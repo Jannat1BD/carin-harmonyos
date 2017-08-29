@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".view.Settings"
+    android:background="#ffffff">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="10">
+
+            <android.support.v7.widget.AppCompatImageView
+                android:id="@+id/sensorIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_above="@+id/line"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginEnd="4dp"
+                android:adjustViewBounds="true"
+                android:padding="12dp"
+                android:scaleType="centerCrop"
+                android:tint="@color/lifesense_light_purple"
+                app:srcCompat="@drawable/ic_carin_sensor" />
+
+            <ImageButton
+                android:id="@+id/closeIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/ripple_effect_white"
+                android:onClick="exitTapped"
+                android:src="@mipmap/cross" />
+
+            <TextView
+                android:id="@+id/tvSettings"
+                style="@style/lsg.Lifesense.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:layout_gravity="center_horizontal"
+                android:src="@mipmap/logo_titlebar"
+                android:text="@string/SETTINGS"
+                android:textColor="#000000"
+                android:textSize="20dp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/line"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_alignParentBottom="true"
+                android:background="#550057" />
+
+            <ImageView
+                android:id="@+id/imgConnected"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginRight="8dp"
+                android:layout_marginTop="12dp"
+                android:src="@mipmap/connected"
+                android:visibility="invisible" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="25">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:text=""
+                android:id="@+id/tvSensorConnectedOrNot"
+                android:layout_centerHorizontal="true"
+                android:textAlignment="center"
+                android:lineSpacingExtra="10dp"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/tvSyncTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="24dp"
+                android:textAlignment="center"
+                android:layout_alignParentBottom="true"
+                android:text="" />
+            <!--
+                        <Button
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/SYNC"
+                            android:id="@+id/button"
+                            android:textColor="#ffffff"
+                            android:background="@color/lifesense_dark_green"
+                            android:layout_alignParentBottom="true"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginBottom="50dp"
+                            android:layout_marginLeft="100dp"
+                            android:onClick="syncTapped"
+                            android:textStyle="bold" />
+                            -->
+        </RelativeLayout>
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="65"
+            android:layout_gravity="bottom">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="55"
+                android:weightSum="220"
+                android:showDividers="beginning|middle"
+                android:divider="@drawable/home_menu_divider">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="40"
+                    android:background="#e0e0e0">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:text="@string/notificationSettings"
+                        android:id="@+id/textView37"
+                        android:textColor="#000000"
+                        android:layout_gravity="center"
+                        android:textSize="13sp" />
+                </FrameLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="60"
+                    android:onClick="allNotifsTapped">
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="match_parent"
+                        android:id="@+id/frameLayout17"
+                        android:background="#907d8f" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/allNotifications"
+                        android:id="@+id/textView42"
+                        android:layout_toEndOf="@+id/frameLayout17"
+                        android:layout_marginStart="20dp"
+                        android:layout_centerVertical="true"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+
+                    <FrameLayout
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="20dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="#EFEFF4" >
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chkAllNotifs"
+                            android:src="@mipmap/check"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_margin="2dp"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="60"
+                    android:onClick="remindersTapped">
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="match_parent"
+                        android:id="@+id/frameLayout18"
+                        android:background="#d4d4d4" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/remindersOnly"
+                        android:id="@+id/textView43"
+                        android:layout_toEndOf="@+id/frameLayout18"
+                        android:layout_marginStart="20dp"
+                        android:layout_centerVertical="true"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+
+                    <FrameLayout
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="20dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="#EFEFF4" >
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chkReminders"
+                            android:src="@mipmap/check"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_margin="2dp"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="60"
+                    android:onClick="noNotifsTapped">
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="match_parent"
+                        android:id="@+id/frameLayout19"
+                        android:background="#d47dbe" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/keepItQuiet"
+                        android:id="@+id/textView44"
+                        android:layout_toEndOf="@+id/frameLayout19"
+                        android:layout_marginStart="20dp"
+                        android:layout_centerVertical="true"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+
+                    <FrameLayout
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="20dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="#EFEFF4" >
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chkNoNotifs"
+                            android:src="@mipmap/check"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_margin="2dp"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                </RelativeLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="22.5"
+                android:divider="@drawable/home_menu_divider"
+                android:showDividers="beginning|middle">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="40"
+                    android:background="#e0e0e0" >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:text="@string/dataSummary"
+                        android:id="@+id/textView41"
+                        android:textColor="#000000"
+                        android:layout_gravity="center"
+                        android:textSize="13sp" />
+                </FrameLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="60"
+                    android:onClick="sendSummary">
+
+                    <FrameLayout
+                        android:id="@+id/downloadSummaryBand"
+                        android:layout_width="5dp"
+                        android:layout_height="match_parent"
+                        android:background="#61ced4" />
+
+                    <TextView
+                        android:id="@+id/textView38"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="20dp"
+                        android:layout_toEndOf="@id/downloadSummaryBand"
+                        android:text="@string/sendSummary"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="22.5"
+                android:divider="@drawable/home_menu_divider"
+                android:showDividers="beginning|middle">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="40"
+                    android:background="#e0e0e0" >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:text="@string/stopMeasuringDayHeader"
+                        android:id="@+id/stopMeasuringDayHeader"
+                        android:textColor="#000000"
+                        android:layout_gravity="center"
+                        android:textSize="13sp" />
+                </FrameLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="60"
+                    android:onClick="stopCurrentMeasuringDay">
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="match_parent"
+                        android:id="@+id/frameLayout16"
+                        android:background="#61ce74" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/stop_measuring_day"
+                        android:id="@+id/textView40"
+                        android:layout_toEndOf="@+id/frameLayout16"
+                        android:layout_marginStart="20dp"
+                        android:layout_centerVertical="true"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="22.5"
+                android:divider="@drawable/home_menu_divider"
+                android:showDividers="beginning|middle">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="40"
+                    android:background="#e0e0e0" >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:text="@string/informationHeader"
+                        android:id="@+id/informationHeader"
+                        android:textColor="#000000"
+                        android:layout_gravity="center"
+                        android:textSize="13sp" />
+                </FrameLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="60"
+                    android:onClick="aboutTapped">
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="match_parent"
+                        android:id="@+id/frameLayoutInformations"
+                        android:background="#8FC8C5" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/about"
+                        android:id="@+id/tvAbout"
+                        android:layout_toEndOf="@+id/frameLayoutInformations"
+                        android:layout_marginStart="20dp"
+                        android:layout_centerVertical="true"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+                </RelativeLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</RelativeLayout>

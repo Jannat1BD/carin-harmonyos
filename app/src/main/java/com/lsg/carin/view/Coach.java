@@ -1,0 +1,168 @@
+package com.lsg.carin.view;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.support.v4.app.Fragment;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.FrameLayout;
+import android.widget.Spinner;
+import android.widget.TextView;
+
+import com.lsg.carin.R;
+import com.lsg.carin.manager.SensorManager;
+import com.lsg.carin.manager.SettingsManager;
+
+import butterknife.BindArray;
+import butterknife.BindView;
+import butterknife.ButterKnife;
+
+public class Coach extends AppCompatActivity {
+
+    @BindView(R.id.frameForFragment) FrameLayout frameGuide;
+    @BindView(R.id.spinnerWeeks) Spinner spinner;
+    @BindArray(R.array.weeks) String[] weeksMenu;
+    private int currentWeek;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_coach);
+        ButterKnife.bind(this);
+
+        currentWeek = SettingsManager.getInstance().getCurrentCycle();
+        spinner.setAdapter(new CoachSpinnerAdapter(this, android.R.layout.simple_spinner_item, weeksMenu));
+
+        if(currentWeek != 0) {
+            setCoachByWeek(currentWeek);
+            spinner.setSelection(currentWeek -1, true);
+        }else{
+            FrameLayout frameLine = (FrameLayout) findViewById(R.id.frameUnderSpinner);
+            TextView noCoach = (TextView) findViewById(R.id.tvNoCoach);
+
+            frameGuide.setVisibility(View.GONE);
+            frameLine.setVisibility(View.GONE);
+            spinner.setVisibility(View.GONE);
+            noCoach.setVisibility(View.VISIBLE);
+        }
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
+                position++;
+                (findViewById(R.id.frameForFragment)).setVisibility(View.VISIBLE);
+                setCoachByWeek(position);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        overrideFonts(this, findViewById(R.id.tvCoachTitle));
+    }
+
+
+    public void exitTapped(View view) {
+        finish();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        SensorManager.getInstance().setDelegate(this);
+    }
+
+    private void overrideFonts(final Context context, final View v) {
+        try {
+            if (v instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) v;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    View child = vg.getChildAt(i);
+                    overrideFonts(context, child);
+                }
+            } else if (v instanceof TextView) {
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void settingsTapped(View view) {
+        Intent i = new Intent(getBaseContext(), Settings.class);
+        startActivity(i);
+    }
+
+    public void setCoachByWeek(int number) {
+
+        // FRA: This way allows to set the right fragment using the path string, so there's no need to fill the switch block
+        // The fragment must have the same pattern name of the string hereunder: "FragmentWeek[number]"
+
+        String fragmentWeekPath = "com.lsg.carin.view.fragments.FragmentWeek" + number;
+        Class<?> fragment;
+        try {
+            fragment = Class.forName(fragmentWeekPath);
+            getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, (Fragment) fragment.newInstance()).commit();
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            (findViewById(R.id.frameForFragment)).setVisibility(View.GONE);
+        } catch (InstantiationException e) {
+            e.printStackTrace();
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    private class CoachSpinnerAdapter extends ArrayAdapter<String>{
+
+        private CoachSpinnerAdapter(Context context, int textViewResourceId, String[] objects) {
+            super(context, textViewResourceId, objects);
+        }
+
+        @Override
+        public View getDropDownView(int position, View cnvtView, ViewGroup prnt){
+
+            this.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+            View spinnerview = super.getDropDownView(position, cnvtView, prnt);
+            TextView tvSpinner = (TextView) spinnerview;
+
+            if(position == currentWeek-1){
+                tvSpinner.setTypeface(Typeface.DEFAULT_BOLD);
+            }
+
+            // FRA: I take the number of the selected week in the spinner, getting the last char of the string: so the LAST CHAR HAS TO BE A NUMBER, in order to work
+            /*
+            String selectedWeek = spinner.getItemAtPosition(spinner.getSelectedItemPosition()).toString();
+            int weekInt = Integer.valueOf(selectedWeek.substring(selectedWeek.length()-1));
+            if(position == weekInt-1)
+                tvSpinner.setBackgroundColor(getResources().getColor(R.color.specialKey));
+            */
+
+
+            // FRA: This is the method if I want to get the name of the fragment, instead of the selected item string in the spinner
+
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameForFragment);
+            if(currentFragment != null){
+                String fragmentName = currentFragment.getClass().getSimpleName();
+                int fragmentNumber;
+                try{
+                    fragmentNumber = Integer.valueOf(fragmentName.substring(fragmentName.length()-1));
+                    if(position == fragmentNumber-1)
+                        tvSpinner.setBackgroundColor(getResources().getColor(R.color.specialKey));
+                }catch (Exception e){
+                    e.printStackTrace();
+                }
+            }
+            return tvSpinner;
+        }
+    }
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".view.SplashScreen">
+
+    <android.support.constraint.Guideline
+        android:id="@+id/glHor1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintGuide_percent="0.02"
+        android:orientation="horizontal" />
+
+    <android.support.constraint.Guideline
+        android:id="@+id/glHor2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintGuide_percent="0.15"
+        android:orientation="horizontal" />
+
+
+    <android.support.constraint.Guideline
+        android:id="@+id/glVer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintGuide_percent="0.5"
+        android:orientation="vertical" />
+
+    <ImageView
+        android:id="@+id/imgLauncher"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitEnd"
+        android:src="@drawable/carin_start_screen"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="h,1:1"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:adjustViewBounds="true" />
+
+    <ImageView
+        android:id="@+id/imgCarinLogo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:srcCompat="@drawable/ic_carin_logo_black_thin"
+        android:tint="@color/white"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/glHor1"
+        app:layout_constraintBottom_toTopOf="@+id/glHor2"
+        app:layout_constraintRight_toLeftOf="@+id/tvAppName1"
+        app:layout_constraintDimensionRatio="w,1:1"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintHorizontal_chainStyle="packed"/>
+
+    <TextView
+        android:id="@+id/tvAppName1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name1"
+        android:textColor="@color/white"
+        android:textAllCaps="true"
+        android:textSize="24sp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/imgCarinLogo"
+        app:layout_constraintRight_toLeftOf="@+id/glVer"
+        app:layout_constraintTop_toTopOf="@+id/imgCarinLogo"
+        app:layout_constraintLeft_toRightOf="@+id/imgCarinLogo"/>
+
+    <TextView
+        android:id="@+id/tvAppName2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name2"
+        android:textColor="@color/white"
+        android:textAllCaps="true"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@+id/glHor2"
+        app:layout_constraintLeft_toLeftOf="@+id/imgCarinLogo"
+        app:layout_constraintRight_toRightOf="@+id/tvAppName1"/>
+
+</android.support.constraint.ConstraintLayout>

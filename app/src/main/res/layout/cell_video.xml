@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:id="@+id/imgThumb"
+        android:layout_width="125dp"
+        android:layout_height="75dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/lblDescription"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="10dp"
+        app:layout_goneMarginBottom="20dp"/>
+
+    <TextView
+        android:id="@+id/lblTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:text="Title"
+        app:layout_constraintLeft_toRightOf="@+id/imgThumb"
+        app:layout_constraintBottom_toTopOf="@+id/lblDuration"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintTop_toTopOf="@+id/imgThumb"
+        app:layout_constraintRight_toLeftOf="@+id/arrowDetails"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="6dp"
+        android:textColor="#000000"
+        android:textSize="14sp"
+        android:maxLines="4"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/lblDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:text="Duration"
+        app:layout_constraintTop_toBottomOf="@+id/lblTitle"
+        app:layout_constraintLeft_toLeftOf="@+id/lblTitle"
+        app:layout_constraintBottom_toBottomOf="@+id/imgThumb"
+        android:textSize="12sp" />
+
+    <ImageButton
+        android:id="@+id/arrowDetails"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:srcCompat="@drawable/ic_keyboard_arrow_down_black_24dp"
+        android:background="@drawable/ripple_effect_white"
+        android:padding="8dp"
+        android:layout_margin="10dp"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/imgThumb"
+        app:layout_constraintBottom_toBottomOf="@+id/imgThumb"
+        android:tint="@android:color/darker_gray"/>
+
+    <TextView
+        android:id="@+id/lblDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Description"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_margin="10dp"
+        android:padding="8dp"
+        android:visibility="gone"/>
+
+</android.support.constraint.ConstraintLayout>

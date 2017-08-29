@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<items version="2" >
+
+    <item
+        is-multidex="true"
+        jar="C:\Users\Francesco\AndroidStudioProjects\Carin\app\build\intermediates\incremental-runtime-classes\debug\instant-run.jar"
+        jumboMode="true"
+        optimize="true"
+        revision="26.0.1"
+        sha1="3be78ebc2706b2e1fe2f12d5726887a92d6c183b">
+        <dex dex="C:\Users\Francesco\AndroidStudioProjects\Carin\app\build\intermediates\transforms\dex\debug\folders\1000\10000\instant-run_6f869bbcfa67478ae7be90a21ef586088418ae06\classes.dex" />
+    </item>
+    <item
+        is-multidex="true"
+        jar="C:\Users\Francesco\AndroidStudioProjects\Carin\app\build\intermediates\incremental-classes\debug\instant-run-bootstrap.jar"
+        jumboMode="true"
+        optimize="true"
+        revision="26.0.1"
+        sha1="5156cfefb87df7afe371a9ee3f824b8d0e75c997">
+        <dex dex="C:\Users\Francesco\AndroidStudioProjects\Carin\app\build\intermediates\transforms\dex\debug\folders\1000\10000\instant-run-bootstrap_bd923e5e0b46bd69e916c787e59f6d2bac32b0ac\classes.dex" />
+    </item>
+
+</items>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FRA: I added the real carin colors, why were there different colors?? -->
+
+    <!--<color name="colorPrimary">#3F51B5</color>-->
+    <!--<color name="colorPrimaryDark">#303F9F</color>-->
+    <!--<color name="colorAccent">#FF4081</color>-->
+    <color name="colorPrimary">#DBD8E3</color>
+    <color name="colorPrimaryDark">#A28E9C</color>
+    <color name="colorAccent">#31B8B6</color>
+    <color name="brightGreen">#C5E842</color>
+
+    <color name="greyKeyPressed">#aaaaaa</color>
+
+    <color name="specialKey">#dddddd</color>
+
+    <color name="appBarDivider">#550057</color>
+    <color name="white">#ffffff</color>
+
+    <color name="black_overlay">#66000000</color>
+
+    <color name="lifesense_dark_green">#FF25B1AF</color>
+    <color name="lifesense_light_green">#FF8FC8C5</color>
+    <color name="lifesense_dark_purple">#7e6779</color>
+    <!--<color name="lifesense_light_purple">#947D8F</color>-->
+    <color name="lifesense_light_purple">#FFA791A4</color>
+
+    <color name="lifesense_water">#FF88A4AA</color>
+    <color name="lifesense_tea">#FF524953</color>
+    <color name="lifesense_carbonated">#FF6B696C</color>
+    <color name="lifesense_nonCarbonated">#FF652464</color>
+    <color name="lifesense_coffee">#FF57335A</color>
+    <color name="lifesense_alcohol">#FFB45174</color>
+</resources>
