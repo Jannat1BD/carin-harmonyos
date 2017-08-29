@@ -156,7 +156,13 @@
     <string name="butter_knife_copyright">Copyright &#169; 2013 Jake Wharton</string>
     <string name="butter_knife_link">http://jakewharton.github.io/butterknife/</string>
     <string name="close">Close</string>
+    <string name="email_subject">Carin - Data Export</string>
+    <string name="email_attachment_name">CarinData.csv</string>
+    <string name="csv_labels_cycles">CYCLE;START DATE;END DATE;FINISHED;NUM LEAKS;NUM DRINKS</string>
+    <string name="csv_labels_leaks">LEAK;CYCLE;DATE;ACTIVITY;FIRST DROPS;LEAK DURATION</string>
+    <string name="csv_labels_drinks">DRINK;CYCLE;DATE;QUANTITY;TYPE</string>
 
+    <!-- Licenses -->
     <string name="apache_license">Apache 2.0 License</string>
     <string name="mit_license">MIT License</string>
     <string name="apache_license_text">
@@ -184,7 +190,7 @@
         WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     </string>
 
-    <!---->
+    <!-- Coach weeks -->
     <string-array name="weeks">
         <item name="week1">Week 1: Find your pelvic floor</item>
         <item name="week2">Week 2: Learn how to contract and relax</item>
@@ -194,28 +200,6 @@
         <item name="week6">Week 6: Strong foundation</item>
         <item name="week7">Week 7: Ultimate core strength</item>
     </string-array>
-
-    <!-- Notifications old -->
-    <!-- Daily -->
-    <!-- Week 1 -->
-    <string name="ntfDayW1D2">The following six days continue to spend at least 10 minutes of your time per day on the exercises. Don\'t forget to enjoy it!</string>
-    <string name="ntfDayW1D3">It\'s already the third day of the week! Do you feel your pelvic floor?</string>
-    <string name="ntfDayW1D4">Just wondering, have you exercised today?</string>
-    <string name="ntfDayW1D5">Keep on going! Just two more days to go for this week…</string>
-    <string name="ntfDayW1D6">Knock knock! Don\'t forget to spend time on your pelvic floor. If you did already, well done!</string>
-    <string name="ntfDayW1D7">Congratulations with finishing the last day of the first week. We advise you to go ahead with the next measure day. Press the plus button when you\'re ready to go. Don\'t wait too long because you\'re doing so well already.</string>
-    <!-- Week 2 -->
-    <string name="ntfDayW2D3">Keep on making progress by spending every day 10 minutes on the exercises.</string>
-    <string name="ntfDayW2D4">Nice job! You are already halfway this week.</string>
-    <string name="ntfDayW2D5">Maybe you already did your exercises. If not, this is a kind reminder…</string>
-    <string name="ntfDayW2D7">Wow, you just finished the 2nd week! We are so proud of your persistence and motivate you to continue the training for just another 5 weeks. It will benefit you now and your future self will be so grateful. Well done and good luck in the next week.</string>
-    <!-- Measure days -->
-    <!-- Day 1 -->
-    <string name="ntfMsrN1SN1">Today you start the first week with a measuring day! Try to do as many as activities possible today. Snap the sensor in the underwear and you\'re ready to go!</string>
-    <string name="ntfMsrN1SN2">Now you finished the first measure day please store the sensor in the purple box.</string>
-    <!-- Day 2 -->
-    <string name="ntfMsrN2SN1">Today is the measuring day of week 2. Snap the sensor in your underwear and enjoy the day!</string>
-    <string name="ntfMsrN2SN2">We calculated your progress compared to the first measuring day. Good job and keep on exercising!</string>
 
 
     <!-- NOTIFICATIONS -->
@@ -290,15 +274,7 @@
     <string name="ntf_msr_d7_n2">Your done! When 100% recovered stop wearing the sensor and store away. Super congratulations! If not, check the FAQ on <a href="carinwear.com/support">carinwear.com/support</a></string>
 
 
-    <!-- Coach old-->
-    <!-- Week 1 -->
-    <string name="coach_week1_part1_old">Welcome to the first measuring day of the Carin exercise programme for your pelvic floor. For the rest of the week we advise you to spend at least 10 minutes of your time on the exercises. Once you are ready to start a new measuring day, press the plus button on the home screen. We meanwhile guide you through the process. The special task for this week is to become aware of your pelvic floor muscles. The first step in your healing process. Good luck!</string>
-    <string name="coach_week1_part2_old">For best results, focus on tightening only your pelvic floor muscles. Be careful not to flex the muscles in your abdomen, thighs or buttocks. Avoid holding your breath. Instead, breathe freely during the exercises.</string>
-    <!-- Week 2 -->
-    <string name="coach_week2_part1_old">Lots of women are having trouble holding their urine during running, sneezing or coughing. To solve this you have to strengthen your entire core including the pelvic muscles. Planking, squats, lunges, twists are all exercises engaging your core. In fact all standing and sitting exercises where you engage multiple muscles (belly, back, butt and pelvic muscles) are efficient.</string>
-    <string name="coach_week2_part2_old">Just as we brush our teeth everyday and see a dentist regularly for check-ups, we should also be paying attention to and maintaining our pelvic floor muscles.  Like our teeth, we use our pelvic floor everyday, many times a day, so it is important to keep it healthy and strong.</string>
-
-    <!-- Coach -->
+    <!-- COACH -->
     <!-- Week 1 -->
     <string name="coach_week1_part1">
         Welcome! Lets kick off the program with learning how to contract and relax your pelvic floor muscles.

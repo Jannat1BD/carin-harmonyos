@@ -61,11 +61,11 @@ public class VideoAdapter extends ArrayAdapter {
         final LayoutInflater inflater = ((Activity) context).getLayoutInflater();
         Object item = getItem(position);
         if(getItemViewType(position) == 0){
-            convertView = inflater.inflate(resourceHeader,parent, false);
+            convertView = inflater.inflate(resourceHeader, parent, false);
             String headerCell = (String) item;
             ((TextView) convertView.findViewById(R.id.lblCycleText)).setText(headerCell);
         }else {
-            convertView = inflater.inflate(resourceVideo,parent, false);
+            convertView = inflater.inflate(resourceVideo, parent, false);
             URL url = null;
             Video video = (Video) item;
             try {
