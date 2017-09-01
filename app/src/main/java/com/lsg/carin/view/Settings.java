@@ -114,13 +114,10 @@ public class Settings extends AppCompatActivity implements Observer{
         intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject);
         String appName = getResources().getString(R.string.app_name);
         File publicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), appName);
-        // FRA: commented
-        //publicDir.mkdirs();
-        //File attachment = File.createTempFile("CarinExerciseData", "csv");
+        publicDir.mkdirs();
         String attachmentName = getResources().getString(R.string.email_attachment_name);
         File attachment = new File(publicDir, attachmentName);
-        // FRA: commented
-        //attachment.createNewFile();
+        attachment.createNewFile();
         FileOutputStream outputStream = new FileOutputStream(attachment);
         outputStream.write(csv.getBytes());
         outputStream.close();
