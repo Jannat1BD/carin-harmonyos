@@ -306,10 +306,7 @@ public class DBManager {
             if(leak.getMillisEnd() != 0) {
                 int millis = DBManager.getInstance().getWetTimeForLeak(leak);
                 if (TimeUnit.MILLISECONDS.toHours(millis) > 0) {
-                    duration = String.format(Locale.ENGLISH, "%dh%dm",
-                            TimeUnit.MILLISECONDS.toHours(millis),
-                            TimeUnit.MILLISECONDS.toMinutes(millis) % 60
-                    );
+                    duration = String.format(Locale.ENGLISH, "%dh%dm", TimeUnit.MILLISECONDS.toHours(millis), TimeUnit.MILLISECONDS.toMinutes(millis) % 60);
                 } else {
                     duration = String.format(Locale.ENGLISH, "%dm",
                             TimeUnit.MILLISECONDS.toMinutes(millis));
@@ -502,21 +499,6 @@ public class DBManager {
         cycle.setProgress(getProgressForCurrentCycle(context));
         realm.commitTransaction();
         realm.close();
-    }
-
-    public Calendar getFirstMeasureDayDate(Context context){
-        Pair<Cycle, Realm> res = getCycle(context, 1);
-        Cycle firstCycle = res.first;
-        int year = firstCycle.getYear();
-        int month = firstCycle.getMonth();
-        int day = firstCycle.getDay();
-        int hour = firstCycle.getHour();
-        int minute = firstCycle.getMinute();
-        Calendar cal = Calendar.getInstance();
-        cal.set(year, month, day, hour, minute);
-        res.second.close();
-
-        return cal;
     }
 
 }
