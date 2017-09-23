@@ -102,7 +102,7 @@ public class Home extends AppCompatActivity{
         }
         if(SettingsManager.getInstance().isFirstUse()){
             // Todo FRA: Change to Intro.class when the Intro ViewPager is completed
-            Intent i = new Intent(getBaseContext(), Login.class);
+            Intent i = new Intent(getBaseContext(), Intro.class);
             startActivity(i);
         }
 
@@ -229,20 +229,19 @@ public class Home extends AppCompatActivity{
             // FRA: Also, I have to wait for the cycle to finish before showing the progress, otherwise I'd have a progress that goes down during the day -> confusing and not good for the user
             Cycle lastFinishedCycle = DBManager.getInstance().getLastFinishedCycle(getApplicationContext());
             Log.d("LastFinishedCycleNo: ", String.valueOf(lastFinishedCycle.getNumber()));
-            if(lastFinishedCycle != null) {
-                progressChart.setMaxValue(100);
-                progressValue.setVisibility(View.VISIBLE);
-                percentageSymbol.setVisibility(View.VISIBLE);
-                progressString.setText(R.string.progress);
-                int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
-                //int currentCycleProgress = DBManager.getInstance().getProgressForCurrentCycle(getContext());
-                Log.d("Progress", String.valueOf(lastFinishedCycleProgress));
-                progressValue.setText(String.valueOf(lastFinishedCycleProgress));
-                if (lastFinishedCycleProgress != 0) {
-                    progressChart.setValue(lastFinishedCycleProgress);
-                } else {
-                    progressChart.setValue(0.01f);
-                }
+
+            progressChart.setMaxValue(100);
+            progressValue.setVisibility(View.VISIBLE);
+            percentageSymbol.setVisibility(View.VISIBLE);
+            progressString.setText(R.string.progress);
+            int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
+            //int currentCycleProgress = DBManager.getInstance().getProgressForCurrentCycle(getContext());
+            Log.d("Progress", String.valueOf(lastFinishedCycleProgress));
+            progressValue.setText(String.valueOf(lastFinishedCycleProgress));
+            if (lastFinishedCycleProgress != 0) {
+                progressChart.setValue(lastFinishedCycleProgress);
+            } else {
+                progressChart.setValue(0.01f);
             }
         }
     }
@@ -274,7 +273,7 @@ public class Home extends AppCompatActivity{
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
             }
         } catch (Exception e) {
             e.printStackTrace();

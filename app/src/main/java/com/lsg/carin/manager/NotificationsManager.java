@@ -52,8 +52,7 @@ public class NotificationsManager extends BroadcastReceiver {
             int priority = (String.valueOf(requestCode)).charAt(0)-48;
             if (SettingsManager.getInstance().getNotificationsFilter() >= priority)
                 launchNotification(requestCode, context);
-            // FRA: I finish the cycle if an "End of cycle notification" arrived
-            // Maybe it's not that good to place a way to finish a cycle in the NotificationsManager...
+            // FRA: I set the cycle finished if an "End of cycle notification" arrived
             if (isEndOfCycleNotification(requestCode))
                 CycleManager.getInstance().finishCurrentCycle(context);
         }
@@ -244,10 +243,10 @@ public class NotificationsManager extends BroadcastReceiver {
 
     public boolean isEndOfCycleNotification(int requestCode){
         int type = (String.valueOf(requestCode)).charAt(0)-48;
-        int subnumber = (String.valueOf(requestCode)).charAt(2)-48;
+        int subNumber = (String.valueOf(requestCode)).charAt(2)-48;
 
         // FRA: I check if the type is "Measure day" (1) and if the subnumber is "2" (that is end of measure day)
-        if(type == 1 && subnumber == 2)
+        if(type == 1 && subNumber == 2)
             return true;
         else
             return false;

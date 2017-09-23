@@ -44,14 +44,13 @@ public class CycleCalendar extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calendar);
-        MaterialCalendarView cal = (MaterialCalendarView) findViewById(R.id.calendarView);
+        MaterialCalendarView cal = findViewById(R.id.calendarView);
         cal.setShowOtherDates(MaterialCalendarView.SHOW_ALL);
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
         cal.setArrowColor(R.color.colorPrimary);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
         cal.setHeaderTextAppearance(R.style.CalendarHeader);
         if(SettingsManager.getInstance().getCurrentCycle() > 0) {
-            // FRA: Here it's saving the first cycle in a variable, I guess
             Pair<Cycle, Realm> res = DBManager.getInstance().getCycle(getApplicationContext(), 1);
             Calendar calendar = CycleManager.getInstance().getCycleDate(getApplicationContext(), res.first, false);
             cal.setMinimumDate(calendar);
@@ -78,7 +77,7 @@ public class CycleCalendar extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
             }
         } catch (Exception e) {
         }

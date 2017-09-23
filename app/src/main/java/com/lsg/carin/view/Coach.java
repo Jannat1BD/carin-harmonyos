@@ -42,8 +42,8 @@ public class Coach extends AppCompatActivity {
             setCoachByWeek(currentWeek);
             spinner.setSelection(currentWeek -1, true);
         }else{
-            FrameLayout frameLine = (FrameLayout) findViewById(R.id.frameUnderSpinner);
-            TextView noCoach = (TextView) findViewById(R.id.tvNoCoach);
+            FrameLayout frameLine = findViewById(R.id.frameUnderSpinner);
+            TextView noCoach = findViewById(R.id.tvNoCoach);
 
             frameGuide.setVisibility(View.GONE);
             frameLine.setVisibility(View.GONE);
@@ -54,9 +54,9 @@ public class Coach extends AppCompatActivity {
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
-                position++;
+                int weekNumber = position+1;
                 (findViewById(R.id.frameForFragment)).setVisibility(View.VISIBLE);
-                setCoachByWeek(position);
+                setCoachByWeek(weekNumber);
             }
 
             @Override
@@ -88,7 +88,7 @@ public class Coach extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -102,7 +102,7 @@ public class Coach extends AppCompatActivity {
 
     public void setCoachByWeek(int number) {
 
-        // FRA: This way allows to set the right fragment using the path string, so there's no need to fill the switch block
+        // FRA: This way allows to set the right fragment using the path string, so there's no need to use a large switch block
         // The fragment must have the same pattern name of the string hereunder: "FragmentWeek[number]"
 
         String fragmentWeekPath = "com.lsg.carin.view.fragments.FragmentWeek" + number;
@@ -164,5 +164,7 @@ public class Coach extends AppCompatActivity {
             }
             return tvSpinner;
         }
+
+
     }
 }

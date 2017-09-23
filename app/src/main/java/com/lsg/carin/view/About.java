@@ -71,7 +71,7 @@ public class About extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
             }
         } catch (Exception e) {
             e.printStackTrace();

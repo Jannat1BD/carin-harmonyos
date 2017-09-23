@@ -86,11 +86,11 @@ public class Settings extends AppCompatActivity implements Observer{
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_medium.otf"));
             }
         } catch (Exception e) {
         }
-        ((TextView)findViewById(R.id.tvSettings)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+        ((TextView)findViewById(R.id.tvSettings)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
     }
 
     public void exitTapped(View view) {

@@ -11,7 +11,6 @@ import io.realm.annotations.PrimaryKey;
 public class Cycle extends RealmObject{
     @PrimaryKey
     private int number;
-
     private int hour;
     private int minute;
     private int day;

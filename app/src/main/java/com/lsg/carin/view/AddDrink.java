@@ -72,12 +72,12 @@ public class AddDrink extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_medium.otf"));
             }
         } catch (Exception e) {
         }
-        ((TextView)findViewById(R.id.imageView4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
-        ((Button)findViewById(R.id.button2)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/Futura Bold BT.ttf"));
+        ((TextView)findViewById(R.id.imageView4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
+        ((Button)findViewById(R.id.button2)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
     }
 
     private void clearAllDrinks(){

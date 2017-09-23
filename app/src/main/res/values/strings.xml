@@ -361,4 +361,13 @@
 
     <string name="intro">Intro</string>
     <string name="settings">Settings</string>
+
+    <!-- INTRO SCREENS -->
+    <string name="intro1title">Feel your\npelvic floor</string>
+    <string name="intro1text">Learn how to focus on,\ncontract and relax\nyour inner muscles</string>
+    <string name="intro2title">Train\nyour body</string>
+    <string name="intro2text">Strengthen your muscles\nwhile maintaining\ngood breathing and core stability</string>
+    <string name="intro3title">Measure\nyour progress</string>
+    <string name="intro3text">Keep track\nof your improvements\nuntil you fully get cured</string>
+
 </resources>

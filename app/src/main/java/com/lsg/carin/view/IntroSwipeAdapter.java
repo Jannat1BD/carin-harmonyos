@@ -3,6 +3,7 @@ package com.lsg.carin.view;
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentPagerAdapter;
+import android.util.Log;
 
 import com.lsg.carin.view.fragments.Intro1Feel;
 import com.lsg.carin.view.fragments.Intro2Train;
@@ -20,7 +21,7 @@ public class IntroSwipeAdapter extends FragmentPagerAdapter {
 
     @Override
     public Fragment getItem(int position) {
-        switch (position){
+        switch (position) {
             case 0:
                 return new Intro1Feel();
             case 1:
@@ -28,6 +29,7 @@ public class IntroSwipeAdapter extends FragmentPagerAdapter {
             case 2:
                 return new Intro3Measure();
             default:
+                Log.d("Error", "Invalid intro fragment");
                 return null;
         }
     }

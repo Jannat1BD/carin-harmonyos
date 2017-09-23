@@ -385,8 +385,8 @@ public class SensorManager extends Observable{
         }
     }
 
-    // FRA: Fixed the crash for exiting the app without having started a new cycle
     public void unregisterReceiver() {
+        // FRA: Fixed the crash for exiting the app without having started a new cycle
         if(applicationContext != null) {
             applicationContext.unregisterReceiver(broadcastReceiver);
         }
