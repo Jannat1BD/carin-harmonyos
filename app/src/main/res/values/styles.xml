@@ -37,7 +37,7 @@
     <style name="CalendarHeader" parent="@android:style/TextAppearance.Medium">
         <item name="android:textSize">17dp</item>
         <item name="android:textColor">#000000</item>
-        <!--<item name="android:typeface" path="../../assets/fonts/futura_bold.ttf"></item>-->
+        <!--<item name="android:typeface" path="../../assets/fonts/FuturaStd-Bold.otf"></item>-->
     </style>
 
     <style name="PopupWindow" parent="Base.Theme.AppCompat.Light">

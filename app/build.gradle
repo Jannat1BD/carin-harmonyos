@@ -10,7 +10,8 @@ android {
         versionCode 1
         versionName "2.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
-        vectorDrawables.useSupportLibrary = true
+        vectorDrawables.useSupportLibrary true
+        multiDexEnabled true
     }
     buildTypes {
         release {
@@ -30,7 +31,6 @@ dependencies {
     compile project(':Volley')
     compile 'io.realm:realm-android:0.87.2'
     compile 'com.android.support:appcompat-v7:26.0.1'
-    compile 'com.android.support:support-v4:26.0.1'
     compile "com.android.support:support-compat:26.0.1"
     compile 'com.android.support:design:26.0.1'
     compile 'com.prolificinteractive:material-calendarview:1.2.0'

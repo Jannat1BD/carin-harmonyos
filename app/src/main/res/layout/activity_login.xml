@@ -60,14 +60,12 @@
                     android:layout_weight="60">
 
                     <TextView
+                        android:id="@+id/tvAppName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textAppearance="?android:attr/textAppearanceMedium"
-                        android:text="@string/app_name"
-                        android:id="@+id/tvAppName"
                         android:layout_gravity="center_horizontal|top"
-                        android:textSize="20sp"
-                        android:textColor="@color/lifesense_dark_green" />
+                        android:text="@string/app_name"
+                        android:textAppearance="@style/?android:attr/textAppearanceMedium" />
                 </FrameLayout>
 
             </LinearLayout>

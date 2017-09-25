@@ -39,7 +39,7 @@
                 android:layout_centerVertical="true"
                 android:onClick="settingsTapped" />
 
-            <com.lsg.carin.view.CustomTextView
+            <com.lsg.carin.utils.FuturaBoldTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/imageView4"

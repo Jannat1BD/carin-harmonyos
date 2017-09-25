@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.lsg.carin.Utils.FuturaHeavyTextView
+    <com.lsg.carin.utils.FuturaHeavyTextView
         android:id="@+id/tvTitleIntro1"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -27,7 +27,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"/>
 
-    <com.lsg.carin.Utils.FuturaMediumTextView
+    <com.lsg.carin.utils.FuturaMediumTextView
         android:id="@+id/tvTextIntro1"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

@@ -60,9 +60,9 @@ public class Measure extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_measure);
 
-        drinksChart = (BarChart) findViewById(R.id.chtDrinks);
-        leaksChart = (ScatterChart) findViewById(R.id.chtLeaks);
-        activityChart = (ScatterChart) findViewById(R.id.chtActivity);
+        drinksChart = findViewById(R.id.chtDrinks);
+        leaksChart = findViewById(R.id.chtLeaks);
+        activityChart = findViewById(R.id.chtActivity);
         // Butterknife gives error here, why?
         // ButterKnife.bind(this);
         cells = new ArrayList<>();
@@ -86,7 +86,7 @@ public class Measure extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
             }
         } catch (Exception e) {
         }

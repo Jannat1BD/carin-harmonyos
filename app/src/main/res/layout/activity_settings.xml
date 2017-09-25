@@ -43,8 +43,8 @@
                 android:onClick="exitTapped"
                 android:src="@mipmap/cross" />
 
-            <TextView
-                android:id="@+id/tvSettings"
+            <com.lsg.carin.utils.FuturaBoldTextView
+                android:id="@+id/tvSettingsTitle"
                 style="@style/lsg.Lifesense.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

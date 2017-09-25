@@ -77,7 +77,7 @@ public class CycleCalendar extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
             }
         } catch (Exception e) {
         }

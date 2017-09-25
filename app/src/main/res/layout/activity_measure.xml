@@ -38,14 +38,14 @@
                 android:layout_alignParentStart="true"
                 android:onClick="exitTapped" />
 
-            <com.lsg.carin.view.CustomTextView
+            <com.lsg.carin.utils.FuturaBoldTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/textView18"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 android:text="@string/MEASURE"
-                android:textColor="#000000"
+                android:textColor="@android:color/black"
                 android:layout_centerInParent="true" />
 
             <FrameLayout

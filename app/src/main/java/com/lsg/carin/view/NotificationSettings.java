@@ -33,11 +33,11 @@ public class NotificationSettings extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_medium.otf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
             }
         } catch (Exception e) {
         }
-        ((Button)findViewById(R.id.button4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
+        ((Button)findViewById(R.id.button4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
     }
 
     private void clearCheckBoxes(){
@@ -47,7 +47,7 @@ public class NotificationSettings extends AppCompatActivity {
     }
 
     public void allNotifsTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkAllNotifs);
+        ImageView checkBox = findViewById(R.id.chkAllNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);

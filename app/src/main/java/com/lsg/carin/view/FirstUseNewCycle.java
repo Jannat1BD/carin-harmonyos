@@ -31,12 +31,12 @@ public class FirstUseNewCycle extends AppCompatActivity {
                     overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_medium.otf"));
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
             }
         } catch (Exception e) {
         }
-        ((Button)findViewById(R.id.button6)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
-        ((TextView)findViewById(R.id.tvStartMeasure)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/futura_bold.ttf"));
+        ((Button)findViewById(R.id.button6)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
+        ((TextView)findViewById(R.id.tvStartMeasure)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
     }
 
     public void nextTapped(View view){

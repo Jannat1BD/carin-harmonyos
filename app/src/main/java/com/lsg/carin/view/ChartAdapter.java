@@ -52,10 +52,10 @@ public class ChartAdapter extends ArrayAdapter {
         final LayoutInflater inflater = ((Activity) context).getLayoutInflater();
         final View row = inflater.inflate(resource, parent, false);
         MeasureCell cell = objects.get(position);
-        BarChart drinksChart = (BarChart) row.findViewById(R.id.chtDrinks);
-        ScatterChart leaksChart = (ScatterChart) row.findViewById(R.id.chtLeaks);
-        ProgressBar leaksBar = (ProgressBar) row.findViewById(R.id.prgLeaks);
-        ScatterChart activityChart = (ScatterChart) row.findViewById(R.id.chtActivity);
+        BarChart drinksChart = row.findViewById(R.id.chtDrinks);
+        ScatterChart leaksChart = row.findViewById(R.id.chtLeaks);
+        ProgressBar leaksBar = row.findViewById(R.id.prgLeaks);
+        ScatterChart activityChart = row.findViewById(R.id.chtActivity);
         Pair<Cycle, Realm> res = DBManager.getInstance().getCycle(context, objects.get(position).getCycleNumber());
         configureDrinksChart(drinksChart, res.first, objects.get(position).getDrinksData());
         configureLeaksCharts(leaksChart, activityChart, res.first, objects.get(position).getLeaksData(), objects.get(position).getActivityData());
@@ -76,7 +76,7 @@ public class ChartAdapter extends ArrayAdapter {
         dropletBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, dropletWeight));
         dryBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, dryWeight));
 
-        TextView progress = (TextView) row.findViewById(R.id.lblProgress);
+        TextView progress = row.findViewById(R.id.lblProgress);
         String progressPercentage;
         if(cell.getCycleNumber() == 1){
             progress.setVisibility(View.INVISIBLE);
