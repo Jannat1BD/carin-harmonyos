@@ -1,6 +1,7 @@
 package com.lsg.carin.view;
 
 import android.content.Intent;
+import android.support.design.widget.TabLayout;
 import android.support.v4.app.FragmentActivity;
 import android.support.v4.view.ViewPager;
 import android.os.Bundle;
@@ -15,6 +16,7 @@ import butterknife.ButterKnife;
 public class Intro extends FragmentActivity {
 
     @BindView(R.id.introViewPager) ViewPager viewPager;
+    @BindView(R.id.tabDots) TabLayout tabDots;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +26,7 @@ public class Intro extends FragmentActivity {
 
         IntroSwipeAdapter introSwipeAdapter = new IntroSwipeAdapter(getSupportFragmentManager());
         viewPager.setAdapter(introSwipeAdapter);
+        tabDots.setupWithViewPager(viewPager, true);
     }
 
     public void startTapped(View view){

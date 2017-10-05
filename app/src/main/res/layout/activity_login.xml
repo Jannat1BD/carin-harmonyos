@@ -65,7 +65,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal|top"
                         android:text="@string/app_name"
-                        android:textAppearance="@style/?android:attr/textAppearanceMedium" />
+                        android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
                 </FrameLayout>
 
             </LinearLayout>

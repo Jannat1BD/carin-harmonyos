@@ -74,7 +74,6 @@ public class CustomAxisFormatter implements XAxisValueFormatter{
         String amPm;
         int ret;
 
-        // FRA: 96 is the number of quarters in a day, does it mean something?
         if((index + offset) % 96 < 48){
             amPm = "am";
         }else{

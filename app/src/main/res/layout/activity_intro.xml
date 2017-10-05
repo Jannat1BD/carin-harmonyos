@@ -10,26 +10,40 @@
         android:id="@+id/imgCarinLogo"
         android:layout_width="70dp"
         android:layout_height="0dp"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="24dp"
         app:layout_constraintDimensionRatio="h,1:1"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_carin_logo_black"
-        android:tint="@color/colorPrimaryDark"
-        android:layout_marginBottom="0dp" />
+        android:tint="@color/colorPrimaryDark" />
 
     <android.support.v4.view.ViewPager
         android:id="@+id/introViewPager"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnStart"
+        app:layout_constraintBottom_toTopOf="@+id/tabDots"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imgCarinLogo"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"/>
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="10dp"/>
+
+    <android.support.design.widget.TabLayout
+        android:id="@+id/tabDots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/introViewPager"
+        app:layout_constraintBottom_toTopOf="@+id/btnStart"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        app:tabGravity="center"
+        app:tabMinWidth="35dp"
+        app:tabIndicatorHeight="5dp"
+        android:background="@drawable/tab_selector"/>
 
     <android.support.v7.widget.AppCompatButton
         android:id="@+id/btnStart"
