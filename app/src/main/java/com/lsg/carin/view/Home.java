@@ -361,4 +361,12 @@ public class Home extends AppCompatActivity{
         startActivity(i);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if(fabLayout.isToolbar()){
+            fabLayout.hide();
+        }
+    }
 }

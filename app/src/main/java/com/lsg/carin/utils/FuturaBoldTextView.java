@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.support.v7.widget.AppCompatTextView;
+import android.widget.TextView;
 
 /**
  * Created by Enric Mayas Márquez on 11/02/16.

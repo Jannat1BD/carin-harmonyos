@@ -33,13 +33,11 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintVertical_bias="0.0" />
 
-    <android.support.v7.widget.AppCompatImageButton
+    <android.support.v7.widget.AppCompatImageView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:id="@+id/btnSettings"
+        android:id="@+id/imgSettings"
         app:srcCompat="@drawable/ic_carin_sensor"
-        android:background="@drawable/ripple_effect_white"
-        android:onClick="settingsTapped"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/glHor1"
@@ -48,16 +46,16 @@
         android:padding="14dp"
         android:tint="@color/lifesense_light_purple"/>
 
-    <ImageView
+    <android.support.v7.widget.AppCompatImageView
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:id="@+id/imgConnected"
         android:src="@mipmap/connected"
         android:visibility="invisible"
-        app:layout_constraintLeft_toLeftOf="@+id/btnSettings"
-        app:layout_constraintRight_toRightOf="@+id/btnSettings"
-        app:layout_constraintTop_toTopOf="@+id/btnSettings"
-        app:layout_constraintBottom_toBottomOf="@+id/btnSettings"
+        app:layout_constraintLeft_toLeftOf="@+id/imgSettings"
+        app:layout_constraintRight_toRightOf="@+id/imgSettings"
+        app:layout_constraintTop_toTopOf="@+id/imgSettings"
+        app:layout_constraintBottom_toBottomOf="@+id/imgSettings"
         app:layout_constraintVertical_bias="0.3"
         app:layout_constraintHorizontal_bias="0.65" />
 
@@ -100,33 +98,14 @@
             android:layout_height="wrap_content"
             android:padding="16dp">
 
-            <android.support.constraint.Guideline
-                android:id="@+id/glHor2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.06"
-                tools:layout_editor_absoluteX="16dp"
-                tools:layout_editor_absoluteY="166dp" />
-
-            <android.support.constraint.Guideline
-                android:id="@+id/glHor3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.12"
-                tools:layout_editor_absoluteX="16dp"
-                tools:layout_editor_absoluteY="225dp" />
-
             <android.support.v7.widget.AppCompatImageView
                 android:id="@+id/imgCarinLogoAbout"
                 android:layout_width="0dp"
-                android:layout_height="0dp"
+                android:layout_height="70dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
                 app:srcCompat="@drawable/ic_carin_logo_black"
                 app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="12dp"
-                app:layout_constraintBottom_toTopOf="@+id/glHor3"
                 app:layout_constraintLeft_toLeftOf="parent"
                 android:tint="@color/colorPrimaryDark"
                 app:layout_constraintDimensionRatio="h,1:1" />
@@ -139,9 +118,10 @@
                 android:textStyle="bold"
                 android:textSize="16sp"
                 app:layout_constraintLeft_toRightOf="@+id/imgCarinLogoAbout"
+                app:layout_constraintTop_toTopOf="@+id/imgCarinLogoAbout"
                 android:layout_marginStart="16dp"
-                android:layout_marginBottom="4dp"
-                app:layout_constraintBottom_toTopOf="@+id/glHor2" />
+                android:layout_marginBottom="5dp"
+                app:layout_constraintBottom_toTopOf="@+id/tvAppVersion" />
 
             <TextView
                 android:id="@+id/tvAppVersion"
@@ -150,17 +130,17 @@
                 android:text="App Version"
                 android:textSize="14sp"
                 app:layout_constraintLeft_toRightOf="@+id/imgCarinLogoAbout"
-                android:layout_marginStart="16dp"
-                app:layout_constraintTop_toTopOf="@+id/glHor2"
-                android:layout_marginTop="4dp" />
+                app:layout_constraintTop_toBottomOf="@+id/tvAppNameAbout"
+                app:layout_constraintLeft_toLeftOf="@+id/tvAppNameAbout"
+                app:layout_constraintBottom_toBottomOf="@+id/imgCarinLogoAbout" />
 
             <TextView
                 android:id="@+id/tvCarinWearWebsite"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/carin_wear_website"
-                app:layout_constraintTop_toTopOf="@+id/glHor3"
-                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/imgCarinLogoAbout"
+                android:layout_marginTop="24dp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 android:textSize="14sp"
                 android:autoLink="web" />
@@ -194,7 +174,9 @@
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/frame1"
                 android:orientation="vertical"
-                android:layout_marginTop="32dp">
+                android:layout_marginTop="32dp"
+                android:showDividers="middle"
+                android:divider="@drawable/linear_spacing_thick">
 
                 <TextView
                     android:id="@+id/tvAppUsesLibraries"
@@ -203,180 +185,231 @@
                     android:text="@string/app_uses_libraries"
                     android:textSize="16sp" />
 
-                <TextView
-                    android:id="@+id/tvFitChart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/fit_chart"
-                    android:textSize="14sp"
-                    android:textStyle="bold"/>
 
-                <TextView
-                    android:id="@+id/tvFitChartCopyright"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/butterKnifeLibrary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/fit_chart_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
 
-                <TextView
-                    android:id="@+id/tvFitChartLicense"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/apache_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    <TextView
+                        android:id="@+id/tvButterKnife"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/butter_knife"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvFABToolbar"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/fab_toolbar"
-                    android:textSize="14sp"
-                    android:layout_marginTop="24dp"
-                    android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tvButterKnifeCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/butter_knife_copyright"
+                        android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/tvFABToolbarCopyright"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/fab_toolbar_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    <TextView
+                        android:id="@+id/tvButterKnifeLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/apache_license"
+                        android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/tvFABToolbarLicense"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mit_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvRealm"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/fabToolbarLibrary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/realm"
-                    android:textSize="14sp"
-                    android:layout_marginTop="24dp"
-                    android:textStyle="bold"/>
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
 
-                <TextView
-                    android:id="@+id/tvRealmCopyright"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/realm_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    <TextView
+                        android:id="@+id/tvFABToolbar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fab_toolbar"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvRealmLicense"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/apache_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp" />
+                    <TextView
+                        android:id="@+id/tvFABToolbarCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fab_toolbar_copyright"
+                        android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/tvMaterialCalendarView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/material_calendar_view"
-                    android:textSize="14sp"
-                    android:layout_marginTop="24dp"
-                    android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tvFABToolbarLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mit_license"
+                        android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/tvMaterialCalendarViewCopyright"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/material_calendar_view_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvMaterialCalendarViewLicense"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/fitChartLibrary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/mit_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
 
-                <TextView
-                    android:id="@+id/tvMPAndroidChart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mp_android_chart"
-                    android:textSize="14sp"
-                    android:layout_marginTop="24dp"
-                    android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tvFitChart"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fit_chart"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
 
-                <TextView
-                    android:id="@+id/tvMPAndroidChartCopyright"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mp_android_chart_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    <TextView
+                        android:id="@+id/tvFitChartCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fit_chart_copyright"
+                        android:textSize="14sp"/>
 
-                <TextView
-                    android:id="@+id/tvMPAndroidChartLicense"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/apache_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    <TextView
+                        android:id="@+id/tvFitChartLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/apache_license"
+                        android:textSize="14sp"/>
 
-                <TextView
-                    android:id="@+id/tvVolley"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/volley"
-                    android:textSize="14sp"
-                    android:layout_marginTop="24dp"
-                    android:textStyle="bold"/>
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvVolleyCopyright"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/volley_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
 
-                <TextView
-                    android:id="@+id/tvVolleyLicense"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/materialCalendarViewLibrary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/apache_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
 
-                <TextView
-                    android:id="@+id/tvButterKnife"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/butter_knife"
-                    android:textSize="14sp"
-                    android:layout_marginTop="24dp"
-                    android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tvMaterialCalendarView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/material_calendar_view"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
 
-                <TextView
-                    android:id="@+id/tvButterKnifeCopyright"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/butter_knife_copyright"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    <TextView
+                        android:id="@+id/tvMaterialCalendarViewCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/material_calendar_view_copyright"
+                        android:textSize="14sp"/>
 
-                <TextView
-                    android:id="@+id/tvButterKnifeLicense"
-                    android:layout_width="wrap_content"
+                    <TextView
+                        android:id="@+id/tvMaterialCalendarViewLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mit_license"
+                        android:textSize="14sp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/mpAndroidChartLibrary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/apache_license"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
+
+                    <TextView
+                        android:id="@+id/tvMPAndroidChart"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mp_android_chart"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/tvMPAndroidChartCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mp_android_chart_copyright"
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tvMPAndroidChartLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/apache_license"
+                        android:textSize="14sp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/realmLibrary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
+
+                    <TextView
+                        android:id="@+id/tvRealm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/realm"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvRealmCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/realm_copyright"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvRealmLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/apache_license"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/volleyLibrary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_spacing_thin">
+
+                    <TextView
+                        android:id="@+id/tvVolley"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/volley"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/tvVolleyCopyright"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/volley_copyright"
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tvVolleyLicense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/apache_license"
+                        android:textSize="14sp"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -397,8 +430,12 @@
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/frame2"
+                app:layout_constraintBottom_toBottomOf="parent"
                 android:orientation="vertical"
-                android:layout_marginTop="32dp">
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="16dp"
+                android:showDividers="middle"
+                android:divider="@drawable/linear_spacing_thick">
 
                 <TextView
                     android:id="@+id/tvApacheLicense"
@@ -414,7 +451,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/mit_license"
-                    android:layout_marginTop="24dp"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     android:onClick="mitLicenseClicked"/>

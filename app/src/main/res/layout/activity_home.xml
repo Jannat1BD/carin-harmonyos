@@ -28,7 +28,7 @@
         android:padding="14dp"
         android:scaleType="fitXY"
         android:tint="@color/lifesense_light_purple"
-        app:srcCompat="@drawable/ic_carin_coach_icon_draft3"
+        app:srcCompat="@drawable/ic_carin_coach_2"
         app:layout_constraintDimensionRatio="h,1:1"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/glFrame"
@@ -295,8 +295,8 @@
         app:containerId="@+id/fabtoolbar_container"
         app:fabToolbarId="@+id/fabtoolbar_toolbar"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintLeft_toLeftOf="parent">
 
         <RelativeLayout
@@ -312,7 +312,7 @@
                 android:layout_height="56dp"
                 android:clickable="true"
                 android:onClick="showToolbar"
-                android:tint="@color/white"
+                android:tint="@android:color/white"
                 app:srcCompat="@drawable/ic_add_black_24dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
