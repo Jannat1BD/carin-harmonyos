@@ -193,14 +193,14 @@ public class Settings extends AppCompatActivity implements Observer{
         res.second.close();
     }
 
-    public void stopCurrentMeasuringDay(View view){
+    public void stopCurrentCycle(View view){
         Pair<Cycle, Realm> res = DBManager.getInstance().getCurrentCycle(getApplicationContext());
         if(res.first != null) {
             if (res.first.isFinished()) {
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setMessage(R.string.stop_measuring_day_confirmation)
+                builder.setMessage(R.string.stop_cycle_confirmation)
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 // FRA: Canceling the notifications of the old system

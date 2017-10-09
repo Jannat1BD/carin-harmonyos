@@ -175,7 +175,7 @@ public class SettingsManager {
         editor.commit();
     }
 
-    public boolean getEverMeasured(){
+    public boolean hasEverMeasured(){
         return prefs.getBoolean("everMeasured", false);
     }
 

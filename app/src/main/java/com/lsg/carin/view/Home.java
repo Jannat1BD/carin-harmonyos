@@ -11,11 +11,14 @@ import android.os.Bundle;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageButton;
+import android.support.v7.widget.AppCompatImageView;
 import android.util.Log;
 import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,32 +46,21 @@ public class Home extends AppCompatActivity{
     private final int REQUEST_COARSE_LOCATION_PERMISSIONS = 001;
     private final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 002;
 
-    private final float alphaBtnDisabled = 0.3f;
-    private final float alphaBtnEnabled = 1f;
-
-    // Donut charts
+    // Donut chart
     @BindView(R.id.progressDonut) FitChart progressChart;
-
-    // Charts icons
-    @BindView(R.id.imgCarinLogo) ImageView carinLogo;
-    @BindView(R.id.imgUnderwearIcon) ImageView underwearIcon;
-    @BindView(R.id.imgCalendarIcon) ImageView calendarIcon;
-    @BindView(R.id.imgPlayIcon) ImageView playIcon;
-    @BindView(R.id.imgCupIcon) ImageView cupIcon;
-
-    // Charts data
-    @BindView(R.id.tvProgressValue) TextView progressValue;
-    @BindView(R.id.tvPercentageSymbol) TextView percentageSymbol;
-    @BindView(R.id.tvProgressString) TextView progressString;
+    @BindView(R.id.tvProgressInfo) TextView progressInformations;
+    @BindView(R.id.imgCarinLogo) AppCompatImageView carinLogo;
 
     // Buttons
-    @BindView(R.id.btnLeaks) Button leaksButton;
-    @BindView(R.id.btnCalendar) Button calendarButton;
-    @BindView(R.id.btnExercise) Button exerciseButton;
-    @BindView(R.id.btnAddDrink) Button addDrinkButton;
+    @BindView(R.id.btnMeasure) AppCompatImageButton measureButton;
+    @BindView(R.id.btnCalendar) AppCompatImageButton calendarButton;
+    @BindView(R.id.btnExercise) AppCompatImageButton exerciseButton;
+    @BindView(R.id.btnAddDrink) AppCompatImageButton addDrinkButton;
 
     // Fab to toolbar
     @BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
+
+    @BindView(R.id.mask) View mask;
 
 
     @Override
@@ -108,8 +100,7 @@ public class Home extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
-        overrideFonts(this, findViewById(android.R.id.content));
-
+        //overrideFonts(this, findViewById(android.R.id.content));
     }
 
     @Override
@@ -131,13 +122,14 @@ public class Home extends AppCompatActivity{
         CycleManager.getInstance().checkCyclesStatus(getApplicationContext());
 
         // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
-        if(SettingsManager.getInstance().getCurrentCycle() == 0) {
+        if(!SettingsManager.getInstance().hasEverMeasured()) {
             setProgressChartDefault();
-            setButtonsDefault();
+            setButtonsDisabled();
+            mask.setVisibility(View.VISIBLE);
+            mask.setEnabled(true);
         }
         else {
             setProgressChart();
-            setButtons();
         }
         setFabVisibility();
     }
@@ -185,43 +177,43 @@ public class Home extends AppCompatActivity{
     private void setProgressChartDefault() {
         progressChart.setMaxValue(100);
         progressChart.setValue(0);
-        progressValue.setVisibility(View.GONE);
-        percentageSymbol.setVisibility(View.GONE);
-        progressString.setText(R.string.Progress);
-        progressChart.setAlpha(alphaBtnDisabled);
-        progressString.setAlpha(alphaBtnDisabled);
-        carinLogo.setAlpha(alphaBtnDisabled);
     }
 
-    private void setButtonsDefault(){
-        // Leaks
-        leaksButton.setEnabled(false);
-        underwearIcon.setAlpha(alphaBtnDisabled);
-
-        // Calendar
+    private void setButtonsDisabled(){
+        measureButton.setEnabled(false);
         calendarButton.setEnabled(false);
-        calendarIcon.setAlpha(alphaBtnDisabled);
-
-        // Exercise
         exerciseButton.setEnabled(false);
-        playIcon.setAlpha(alphaBtnDisabled);
-
-        // Add drink
         addDrinkButton.setEnabled(false);
-        cupIcon.setAlpha(alphaBtnDisabled);
     }
 
     // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
     // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private void setProgressChart() {
+        progressChart.setMaxValue(100);
+        String progressInfo = "";
+        Cycle lastFinishedCycle = DBManager.getInstance().getLastFinishedCycle(getApplicationContext());
+        if(lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
+            int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
+            progressInfo = getString(R.string.Progress) + " " + lastFinishedCycleProgress + " %";
+            if (lastFinishedCycleProgress != 0) {
+                progressChart.setValue(lastFinishedCycleProgress);
+            } else {
+                progressChart.setValue(0.01f);
+            }
+        } else {
+            progressInfo = getString(R.string.progress_not_available);
 
+            progressChart.setValue(0.01f);
+        }
+
+        progressInformations.setText(progressInfo);
+
+
+        /*
         progressValue.setVisibility(View.GONE);
         percentageSymbol.setVisibility(View.GONE);
         progressString.setText(R.string.Progress);
         progressChart.setMaxValue(100);
-        progressChart.setAlpha(alphaBtnEnabled);
-        progressString.setAlpha(alphaBtnEnabled);
-        carinLogo.setAlpha(alphaBtnEnabled);
         // FRA: Just to draw a small colored dot, instead of leaving the circle completely empty
         progressChart.setValue(0.01f);
         // FRA: I can get the progress only after the first cycle is finished. Before, the progress doesn't exist.
@@ -244,23 +236,13 @@ public class Home extends AppCompatActivity{
                 progressChart.setValue(0.01f);
             }
         }
+        */
     }
 
-    public void setButtons(){
-        // Leaks
-        underwearIcon.setAlpha(alphaBtnEnabled);
-        leaksButton.setEnabled(true);
-
-        // Calendar
-        calendarIcon.setAlpha(alphaBtnEnabled);
+    public void setButtonsEnabled(){
+        measureButton.setEnabled(true);
         calendarButton.setEnabled(true);
-
-        // Exercise
-        playIcon.setAlpha(alphaBtnEnabled);
         exerciseButton.setEnabled(true);
-
-        // AddDrink
-        cupIcon.setAlpha(alphaBtnEnabled);
         addDrinkButton.setEnabled(true);
     }
 
@@ -335,12 +317,16 @@ public class Home extends AppCompatActivity{
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
 
+        if(!SettingsManager.getInstance().hasEverMeasured()){
+            SettingsManager.getInstance().setEverMeasured(true);
+            setButtonsEnabled();
+            mask.setVisibility(View.INVISIBLE);
+        }
+
         fabLayout.hide();
         fabLayout.setVisibility(View.GONE);
 
-
         setProgressChart();
-        setButtons();
     }
 
     public void coachTapped(View view) {

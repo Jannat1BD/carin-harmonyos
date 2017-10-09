@@ -30,7 +30,7 @@
     <string name="CYCLE">CYCLE</string>
     <string name="WEEK">WEEK</string>
     <string name="DAY">DAY</string>
-    <string name="stopMeasuringDayHeader">STOP MEASURING DAY</string>
+    <string name="stopCycleHeader">STOP MEASURING DAY</string>
     <string name="dataSummary">DATA SUMMARY</string>
     <string name="notificationSettings">NOTIFICATION SETTINGS</string>
     <string name="restartLastCycle">Restart last cycle</string>
@@ -123,9 +123,9 @@
     <string name="COACH">COACH</string>
     <string name="no_coach">The coach is not available\nuntil you start your first measure day</string>
     <string name="no_measuring">You\'re not currently measuring</string>
-    <string name="stop_measuring_day_confirmation">Are you sure you want to stop the current measuring day?</string>
+    <string name="stop_cycle_confirmation">Are you sure you want to stop the cycle?</string>
     <string name="stop">STOP</string>
-    <string name="stop_measuring_day">Stop current measuring day</string>
+    <string name="stop_cycle">Stop current cycle</string>
     <string name="informationHeader">INFORMATION</string>
     <string name="about">About</string>
     <string name="aboutTitle">ABOUT</string>
@@ -161,6 +161,7 @@
     <string name="csv_labels_cycles">CYCLE;START DATE;END DATE;FINISHED;NUM LEAKS;NUM DRINKS</string>
     <string name="csv_labels_leaks">LEAK;CYCLE;DATE;ACTIVITY;FIRST DROPS;LEAK DURATION</string>
     <string name="csv_labels_drinks">DRINK;CYCLE;DATE;QUANTITY;TYPE</string>
+    <string name="progress_not_available">The progress will be available\nafter the 2° cycle of measurement</string>
 
     <!-- Licenses -->
     <string name="apache_license">Apache 2.0 License</string>
