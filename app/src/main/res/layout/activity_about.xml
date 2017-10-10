@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#ffffff"
     tools:context="com.lsg.carin.view.About">
 
     <android.support.constraint.Guideline
@@ -107,7 +106,7 @@
                 app:srcCompat="@drawable/ic_carin_logo_black"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
-                android:tint="@color/colorPrimaryDark"
+                android:tint="@color/violet"
                 app:layout_constraintDimensionRatio="h,1:1" />
 
             <TextView
@@ -159,7 +158,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                android:background="@color/colorPrimaryDark"
+                android:background="@color/violet"
                 app:layout_constraintTop_toBottomOf="@+id/tvLifesenseGroupWebsite"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
@@ -417,7 +416,7 @@
                 android:id="@+id/frame2"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                android:background="@color/colorPrimaryDark"
+                android:background="@color/violet"
                 app:layout_constraintTop_toBottomOf="@+id/librariesList"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"

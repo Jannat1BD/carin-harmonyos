@@ -5,17 +5,16 @@
     <!--<color name="colorPrimary">#3F51B5</color>-->
     <!--<color name="colorPrimaryDark">#303F9F</color>-->
     <!--<color name="colorAccent">#FF4081</color>-->
-    <color name="colorPrimary">#DBD8E3</color>
-    <color name="colorPrimaryDark">#A28E9C</color>
-    <color name="colorAccent">#31B8B6</color>
-    <color name="brightGreen">#C5E842</color>
+    <color name="lightViolet">#DBD8E3</color>
+    <color name="violet">#A28E9C</color>
+    <color name="persianGreen">#31B8B6</color>
+    <color name="green_yellow">#C5E842</color>
 
-    <color name="greyKeyPressed">#aaaaaa</color>
+    <color name="grey">#aaaaaa</color>
 
-    <color name="specialKey">#dddddd</color>
+    <color name="lightGrey">#dddddd</color>
 
-    <color name="appBarDivider">#550057</color>
-    <color name="white">#ffffff</color>
+    <color name="purple">#550057</color>
 
     <color name="black_overlay">#66000000</color>
 

@@ -35,7 +35,7 @@ public class Intro extends FragmentActivity {
 
     public void startTapped(View view){
         SettingsManager.getInstance().setFirstUse(false);
-        Intent i = new Intent(getApplicationContext(), Home.class);
+        Intent i = new Intent(getBaseContext(), Home.class);
         // FRA: When you go to the Home, this flag clears all the activities from the stack. In this way you can't go back to the starting config through the softkeys after landing to the home.
         i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(i);

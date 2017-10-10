@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:tools="http://schemas.android.com/tools"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:targetApi="lollipop"
-    android:color="?android:colorControlHighlight">
-    <item android:id="@android:id/mask">
-        <color android:color="@android:color/white" />
-    </item>
-</ripple>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"
+        android:drawable="@color/grey"/> <!-- pressed -->
+    <item android:drawable="@android:color/white"/> <!-- default -->
+</selector>

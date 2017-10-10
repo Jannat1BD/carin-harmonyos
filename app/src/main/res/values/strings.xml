@@ -32,9 +32,9 @@
     <string name="DAY">DAY</string>
     <string name="stopCycleHeader">STOP MEASURING DAY</string>
     <string name="dataSummary">DATA SUMMARY</string>
-    <string name="notificationSettings">NOTIFICATION SETTINGS</string>
+    <string name="notificationsSettings">NOTIFICATIONS SETTINGS</string>
     <string name="restartLastCycle">Restart last cycle</string>
-    <string name="sendSummary">Send summary via email</string>
+    <string name="sendSummary">Send summary</string>
     <string name="keepItQuiet">Keep it quiet</string>
     <string name="remindersOnly">Send the reminders only</string>
     <string name="allNotifications">Send all notifications</string>
@@ -162,6 +162,10 @@
     <string name="csv_labels_leaks">LEAK;CYCLE;DATE;ACTIVITY;FIRST DROPS;LEAK DURATION</string>
     <string name="csv_labels_drinks">DRINK;CYCLE;DATE;QUANTITY;TYPE</string>
     <string name="progress_not_available">The progress will be available\nafter the 2° cycle of measurement</string>
+    <string name="send_all">Send all the notifications</string>
+    <string name="send_reminders">Send only the reminders</string>
+    <string name="keep_it_quiet">Keep it quiet</string>
+    <string name="help">Help</string>
 
     <!-- Licenses -->
     <string name="apache_license">Apache 2.0 License</string>

@@ -280,7 +280,7 @@ public class Home extends AppCompatActivity{
     }
 
     public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Settings.class);
+        Intent i = new Intent(getBaseContext(), SettingsNew.class);
         startActivity(i);
     }
 

@@ -6,7 +6,7 @@
             android:shape="ring"
             android:thickness="2dp"
             android:useLevel="false">
-            <solid android:color="@color/colorPrimaryDark" />
+            <solid android:color="@color/violet" />
         </shape>
     </item>
 </layer-list>

@@ -19,7 +19,7 @@
         android:text="@string/intro1title"
         android:textAlignment="center"
         android:textAllCaps="true"
-        android:textColor="@color/colorAccent"
+        android:textColor="@color/persianGreen"
         android:textSize="30sp"
         app:layout_constraintBottom_toTopOf="@+id/tvTextIntro1"
         app:layout_constraintHorizontal_bias="0.0"

@@ -47,7 +47,7 @@ public class CycleCalendar extends AppCompatActivity {
         MaterialCalendarView cal = findViewById(R.id.calendarView);
         cal.setShowOtherDates(MaterialCalendarView.SHOW_ALL);
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
-        cal.setArrowColor(R.color.colorPrimary);
+        cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
         cal.setHeaderTextAppearance(R.style.CalendarHeader);
         if(SettingsManager.getInstance().getCurrentCycle() > 0) {

@@ -157,7 +157,7 @@ public class Coach extends AppCompatActivity {
                 try{
                     fragmentNumber = Integer.valueOf(fragmentName.substring(fragmentName.length()-1));
                     if(position == fragmentNumber-1)
-                        tvSpinner.setBackgroundColor(getResources().getColor(R.color.specialKey));
+                        tvSpinner.setBackgroundColor(getResources().getColor(R.color.grey));
                 }catch (Exception e){
                     e.printStackTrace();
                 }
