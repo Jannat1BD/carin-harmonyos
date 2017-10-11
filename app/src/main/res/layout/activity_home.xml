@@ -280,7 +280,7 @@
             android:paddingStart="8dp"
             android:paddingEnd="8dp">
 
-            <TextView
+            <com.lsg.carin.utils.FuturaHeavyTextView
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:textAlignment="center"
@@ -291,7 +291,7 @@
                 android:layout_margin="8dp"
                 android:layout_weight="1"/>
 
-            <TextView
+            <com.lsg.carin.utils.FuturaHeavyTextView
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:textAlignment="center"
@@ -299,13 +299,13 @@
                 android:text="@string/cancel"
                 android:onClick="hideToolbar"
                 android:textColor="@android:color/white"
-                android:background="@drawable/ripple_effect_green"
+                android:background="?attr/selectableItemBackground"
                 android:paddingLeft="8dp"
                 android:paddingRight="8dp"
                 android:layout_margin="8dp"
                 android:layout_weight="1"/>
 
-            <TextView
+            <com.lsg.carin.utils.FuturaBoldTextView
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:textAlignment="center"
@@ -313,7 +313,7 @@
                 android:text="@string/start"
                 android:onClick="startNewCycle"
                 android:textColor="@android:color/white"
-                android:background="@drawable/ripple_effect_green"
+                android:background="?attr/selectableItemBackground"
                 android:paddingLeft="8dp"
                 android:paddingRight="8dp"
                 android:layout_margin="8dp"

@@ -2,6 +2,7 @@ package com.lsg.carin.view;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v4.app.Fragment;
 import android.support.v7.app.AppCompatActivity;
@@ -40,7 +41,11 @@ public class Coach extends AppCompatActivity {
 
         if(currentWeek != 0) {
             setCoachByWeek(currentWeek);
-            spinner.setSelection(currentWeek -1, true);
+            spinner.setSelection(currentWeek-1, true);
+            // FRA: I set as bold the dropdown item for the current week when the menu is closed
+            if(spinner.getSelectedItemPosition() == currentWeek-1){
+                ((TextView)spinner.getSelectedView()).setTypeface(null, Typeface.BOLD);
+            }
         }else{
             FrameLayout frameLine = findViewById(R.id.frameUnderSpinner);
             TextView noCoach = findViewById(R.id.tvNoCoach);
@@ -54,7 +59,12 @@ public class Coach extends AppCompatActivity {
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
-                int weekNumber = position+1;
+
+                if(position == currentWeek-1){
+                    ((TextView) adapterView.getChildAt(position)).setTypeface(null, Typeface.BOLD);
+                }
+
+                int weekNumber = position + 1;
                 (findViewById(R.id.frameForFragment)).setVisibility(View.VISIBLE);
                 setCoachByWeek(weekNumber);
             }
@@ -67,7 +77,6 @@ public class Coach extends AppCompatActivity {
 
         overrideFonts(this, findViewById(R.id.tvCoachTitle));
     }
-
 
     public void exitTapped(View view) {
         finish();
@@ -157,14 +166,12 @@ public class Coach extends AppCompatActivity {
                 try{
                     fragmentNumber = Integer.valueOf(fragmentName.substring(fragmentName.length()-1));
                     if(position == fragmentNumber-1)
-                        tvSpinner.setBackgroundColor(getResources().getColor(R.color.grey));
+                        tvSpinner.setBackgroundColor(getResources().getColor(R.color.lightGrey));
                 }catch (Exception e){
                     e.printStackTrace();
                 }
             }
             return tvSpinner;
         }
-
-
     }
 }

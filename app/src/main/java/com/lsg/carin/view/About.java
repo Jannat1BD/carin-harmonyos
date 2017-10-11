@@ -44,7 +44,6 @@ public class About extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        SensorManager.getInstance().setDelegate(this);
     }
 
     public void settingsTapped(View view) {

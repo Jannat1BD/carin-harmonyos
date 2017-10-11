@@ -6,13 +6,10 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
-import android.support.v4.widget.ImageViewCompat;
-import android.support.v7.app.ActionBar;
+import android.support.constraint.ConstraintLayout;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageView;
-import android.support.v7.widget.LinearLayoutCompat;
-import android.util.DisplayMetrics;
-import android.util.Log;
+import android.support.v7.widget.AppCompatTextView;
 import android.util.Pair;
 import android.view.View;
 import android.widget.Toast;
@@ -38,9 +35,10 @@ import io.realm.Realm;
 
 public class SettingsNew extends AppCompatActivity {
 
-    @BindView(R.id.imgLedConnectedSyncInfo) AppCompatImageView ledConnectedSyncInfo;
     @BindView(R.id.imgBigSensor) AppCompatImageView bigSensor;
-    @BindView(R.id.mask) View mask;
+    @BindView(R.id.stopCycleLayout) ConstraintLayout stopCycleLayout;
+    @BindView(R.id.imgStop) AppCompatImageView imgStopCycle;
+    @BindView(R.id.tvStopCycle) AppCompatTextView tvStopCycle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,7 +55,6 @@ public class SettingsNew extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
 
-        SensorManager.getInstance().setDelegate(this);
         boolean conn = SensorManager.getInstance().isConnected();
     }
 
@@ -127,10 +124,14 @@ public class SettingsNew extends AppCompatActivity {
         Pair<Cycle, Realm> res = DBManager.getInstance().getCurrentCycle(getApplicationContext());
         if(res.first != null) {
             if (res.first.isFinished()) {
-                mask.setVisibility(View.VISIBLE);
+                imgStopCycle.setAlpha(0.26f);
+                tvStopCycle.setAlpha(0.26f);
+                stopCycleLayout.setClickable(false);
             }
         } else {
-            mask.setVisibility(View.VISIBLE);
+            imgStopCycle.setAlpha(0.26f);
+            tvStopCycle.setAlpha(0.26f);
+            stopCycleLayout.setClickable(false);
         }
     }
 
