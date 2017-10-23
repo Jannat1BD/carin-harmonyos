@@ -13,13 +13,9 @@ import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
-import android.util.Log;
 import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -280,7 +276,7 @@ public class Home extends AppCompatActivity{
     }
 
     public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), SettingsNew.class);
+        Intent i = new Intent(getBaseContext(), Settings.class);
         startActivity(i);
     }
 

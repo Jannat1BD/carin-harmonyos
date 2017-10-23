@@ -15,9 +15,7 @@ import com.lsg.carin.view.fragments.Intro3Measure;
 
 public class IntroSwipeAdapter extends FragmentPagerAdapter {
 
-    public IntroSwipeAdapter(FragmentManager fm) {
-        super(fm);
-    }
+    public IntroSwipeAdapter(FragmentManager fm) {super(fm);}
 
     @Override
     public Fragment getItem(int position) {

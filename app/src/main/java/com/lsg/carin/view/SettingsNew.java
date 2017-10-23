@@ -38,7 +38,7 @@ public class SettingsNew extends AppCompatActivity {
     @BindView(R.id.imgBigSensor) AppCompatImageView bigSensor;
     @BindView(R.id.stopCycleLayout) ConstraintLayout stopCycleLayout;
     @BindView(R.id.imgStop) AppCompatImageView imgStopCycle;
-    @BindView(R.id.tvStopCycle) AppCompatTextView tvStopCycle;
+    @BindView(R.id.tvStopMeasure) AppCompatTextView tvStopCycle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,7 +101,7 @@ public class SettingsNew extends AppCompatActivity {
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setMessage(R.string.stop_cycle_confirmation)
+                builder.setMessage(R.string.stop_measure_confirmation)
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());

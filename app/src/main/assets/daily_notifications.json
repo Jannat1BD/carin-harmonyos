@@ -22,7 +22,7 @@
 		{
 			"name": "ntf_day_w1_d5",
 			"request_code": 215,
-			"text": "Keep on going! Just two more days to go for this cycle…"
+			"text": "Keep on going! Just two more days to go for this week…"
 		},
 		{
 			"name": "ntf_day_w1_d6",
@@ -32,18 +32,18 @@
 		{
 			"name": "ntf_day_w1_d7",
 			"request_code": 217,
-			"text": "Congratulations with finishing the last day of the cycle. Go ahead and plan your next measuring day. If for some reason you want to postpone the measurement it's ok! Don't wait too long because you're doing so well already."
+			"text": "Congratulations with finishing the last day of this week of exercise. Go ahead and plan your next measuring day. If for some reason you want to postpone the measurement it's ok! Don't wait too long because you're doing so well already."
 		}
 	],
 	"week2": [{
 			"name": "ntf_day_w2_d3",
 			"request_code": 223,
-			"text": "Every little helps! Keep making progress by spending just 10 minutes a day on the exercises. Go girl!"
+			"text": "Every little bit helps! Keep making progress by spending just 10 minutes a day on the exercises. Go girl!"
 		},
 		{
 			"name": "ntf_day_w2_d4",
 			"request_code": 224,
-			"text": "Nice job! You are already half way through the cycle. Awesome."
+			"text": "Nice job! You are already half way through the week. Awesome."
 		},
 		{
 			"name": "ntf_day_w2_d5",
@@ -183,12 +183,12 @@
 		{
 			"name": "ntf_day_w7_d6",
 			"request_code": 276,
-			"text": "Your almost done! How has the hard work paid off?"
+			"text": "You're almost done! How has the hard work paid off?"
 		},
 		{
 			"name": "ntf_day_w7_d7",
 			"request_code": 277,
-			"text": "This is your final day! Your done! So proud of you! Remember to maintain your pelvic floor strength from time to time. We wish you all the best!! Xx Team Carin"
+			"text": "This is your final day! You're done! So proud of you! Remember to maintain your pelvic floor strength from time to time. We wish you all the best!! Xx Team Carin"
 		}
 	]
 }

@@ -200,23 +200,17 @@ public class Settings extends AppCompatActivity implements Observer{
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setMessage(R.string.stop_cycle_confirmation)
+                builder.setMessage(R.string.stop_measure_confirmation)
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
-                                // FRA: Canceling the notifications of the old system
-                                /*
+
                                 int currentCycleNumber = SettingsManager.getInstance().getCurrentCycle();
-                                if(SettingsManager.getInstance().getCurrentCycle() == 1)
-                                    NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
-                                else
-                                    NotificationsManager.getInstance().cancelMeasureDayAlarms(currentCycleNumber, getApplicationContext());
                                 Realm realm = Realm.getInstance(getApplicationContext());
                                 realm.beginTransaction();
                                 Cycle currentCycle = realm.where(Cycle.class).equalTo("number", currentCycleNumber).findFirst();
                                 currentCycle.removeFromRealm();
                                 realm.commitTransaction();
                                 SettingsManager.getInstance().decreaseCurrentCycle();
-                                */
 
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together

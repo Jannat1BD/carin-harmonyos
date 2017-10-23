@@ -122,10 +122,10 @@
     <string name="noInternetConnection">Internet connection is required to watch the Exercise material</string>
     <string name="COACH">COACH</string>
     <string name="no_coach">The coach is not available\nuntil you start your first measure day</string>
-    <string name="no_measuring">You\'re not currently measuring</string>
-    <string name="stop_cycle_confirmation">Are you sure you want to stop the cycle?</string>
+    <string name="no_measuring">You\'re not measuring at the moment</string>
+    <string name="stop_measure_confirmation">Are you sure you want to stop the current measure day?\nAll the related data will be deleted.</string>
     <string name="stop">STOP</string>
-    <string name="stop_cycle">Stop current cycle</string>
+    <string name="stop_measure">Stop current measure day</string>
     <string name="informationHeader">INFORMATION</string>
     <string name="about">About</string>
     <string name="aboutTitle">ABOUT</string>
@@ -157,7 +157,7 @@
     <string name="butter_knife_link">http://jakewharton.github.io/butterknife/</string>
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
-    <string name="email_attachment_name">CarinData.csv</string>
+    <string name="email_attachment_name">carin_data.csv</string>
     <string name="csv_labels_cycles">CYCLE;START DATE;END DATE;FINISHED;NUM LEAKS;NUM DRINKS</string>
     <string name="csv_labels_leaks">LEAK;CYCLE;DATE;ACTIVITY;FIRST DROPS;LEAK DURATION</string>
     <string name="csv_labels_drinks">DRINK;CYCLE;DATE;QUANTITY;TYPE</string>
@@ -274,83 +274,61 @@
     <!-- COACH -->
     <!-- Week 1 -->
     <string name="coach_week1_part1">
-        Welcome! Lets kick off the program with learning how to contract and relax your pelvic floor muscles.
-        By the end of the week you should know where your pelvic floor muscles are and what they feel like.
+        Welcome! Lets kick off the program with learning how to contract and relax your pelvic floor muscles. By the end of the week you should know where your pelvic floor muscles are and what they feel like.
     </string>
     <string name="coach_week1_part2">
-        But first some background info. The hidden muscles down below can easily be taken for granted and forgotten.
-        So before you get started, take a moment to ‘feel’ your muscles.
-        This is something we often neglect due to hectic daily lives. Take some time out to ground yourself, close your eyes and turn your attention inwards.
-        Then visualize your pelvic floor in the shape of a hammock. Move your focus all the way from your tailbone to your sitting bones and pubic area.
-        This is the area you focus on during next week’s exercises.
+        Let’s first discuss some background info. The hidden muscles down below can easily be taken for granted and forgotten. So before you get started, take a moment to ‘feel’ your muscles. This is something we often neglect due to our hectic daily lives. Take some time out to ground yourself, close your eyes and turn your attention inwards. Now, visualize your pelvic floor in the shape of a hammock. Move your focus all the way from your tailbone to your sitting bones and pubic area. This is the area you will focus on during next week’s exercises.
     </string>
     <string name="coach_week1_part3">
-        The benefits: By strengthening your pelvic floor you will benefit from all sorts of good things like a good posture, bladder control and even better orgasms!\nGood luck!
+        You will find that there are many benefits to strengthening your pelvic floor, such as better posture, bladder control and more intense orgasms! Pelvic floor exercises also help to prepare your body for pregnancy, childbirth, and menopause. Could there be any better reasons to get started?\nGood luck!
     </string>
     <!-- Week 2 -->
     <string name="coach_week2_part1">
-        Many women experience bladder control loss, why is it still a secret?
-        It’s normal to sometimes have little accidents while running, sneezing or coughing.
-        However, the good news is that you can do something about it! Did you know regular pelvic floor exercises help to prepare your body for pregnancy, childbirth, menopause?
+        Many women experience bladder control loss, so why is it still a secret? Even though it’s normal to sometimes have little accidents whilst running, sneezing or coughing, the good news is that you can do something about it!  So, let’s get started!
     </string>
     <string name="coach_week2_part2">
-        The first rule of pelvic floor exercises is to create consciousness of this invisible muscle group.
-        It means you move your focus inward and carefully connect with your pelvic floor.
-        Now you can contract and relax muscles. Focus on this while doing the week’s exercises.
+        The first rule of pelvic floor exercises is to create consciousness of this invisible muscle group. It means you move your focus inward and carefully connect with your pelvic floor. Now you can contract and relax muscles. Focus on this whilst doing this week’s exercises.
     </string>
-    <string name="coach_week2_part3">What do you need to do the coming week? Spend 10 minutes per day on the exercises.
-        Carefully contract and relax. Research proves that more than 70% of the women will reduce urine loss or even regain full control over their bladder.
-        Try to listen to your body and do what feels good for you!
+    <string name="coach_week2_part3">
+        What do you need to do in the coming week? Spend 10 minutes per day on the exercises. Carefully contract and relax. Research proves that more than 70% of women will reduce urine loss or even regain full control over their bladder after strengthening their pelvic floor. Try to listen to your body and do what feels good for you!
     </string>
     <!-- Week 3 -->
     <string name="coach_week3_part1">
-        Having a perfect posture is not easy. By building up pelvic floor strength you will be able to keep a strong posture.
-        Take a look at yourself in the mirror and check your posture. Are you standing up straight or are your shoulders and tummy hanging down a little?
-        Try ‘zipping up’ the pelvic floor and maintaining a straight back.
+        Having perfect posture is not easy. By building up pelvic floor strength you will be able to keep your posture strong. Take a look at yourself in the mirror and check your posture. Are you standing up straight or are your shoulders and tummy hanging down a little? Try ‘zipping up’ the pelvic floor and maintaining a straight back.
     </string>
     <string name="coach_week3_part2">
-        Check your posture multiple times throughout the day and correct yourself. Use your pelvic floor to keep an upright position while sitting down, standing or walking.
-        Taking care of your posture is an ongoing training for the pelvic floor.\nStay strong!
+        Check your posture multiple times throughout the day and correct yourself. Use your pelvic floor to keep an upright position while sitting down, standing or walking. Taking care of your posture is continuous training for the pelvic floor.\nStay strong!
     </string>
     <!-- Week 4 -->
     <string name="coach_week4_part1">
-        Great work! You have just completed the first half of the program. Awesome! You should now be able to feel your pelvic floor and know how to contract and relax.
-        From this week onwards we will get started with strengthening the muscles. The best way is to strengthen your entire core.
-        Exercises such as planking, squats, lunges, twists are all exercises that engage your core and make you strong.
+        Great work! You have just completed the first half of the program. Awesome! You should now be able to feel your pelvic floor and know how to contract and relax. From this week onwards we will get started with strengthening the muscles. The best way to do this is to strengthen your entire core. Exercises such as planking, squats, lunges, and twists are all exercises that engage your core and make you strong.
     </string>
     <string name="coach_week4_part2">
-        In each video we have listed some levels of intensity. Try to improve on the levels of each exercise with repetitions rather than speed through the program.
+        In each video we have listed some levels of intensity. Try to improve on the levels of each exercise with repetitions rather than speeding through the program.
     </string>
     <!-- Week 5 -->
     <string name="coach_week5_part1">
-        When you think about stability, please don’t confuse it with immobility. Stability is the ability to stay strong when changes happen.
-        Like a tree that stays grounded even if the wind shakes it heavily. Stability is something you learn by practice.
-        That’s why we advise you to practice with a fitness ball. By using the ball you be challenged to keep balance and stability.
-        Practicing balance with a ball that can go rolling anywhere at any moment challenges you to stay strong in difficult times. Try it yourself!
+        When you think about stability, please don’t confuse it with immobility. Stability is the ability to stay strong when changes happen; like a tree that stays grounded even if the wind shakes it heavily. Stability is something you learn by practice. That’s why we advise you to practice with a fitness ball. By using the ball you will be challenged to keep balance and stability. Practicing balance with a ball that can go rolling anywhere at any moment challenges you to stay strong in difficult times. Try it yourself!
     </string>
     <string name="coach_week5_part2">
         Consider this quote: Stability is not about the arms and legs, but about courage and the soul…
     </string>
     <!-- Week 6 -->
     <string name="coach_week6_part1">
-        Your core is the pillar of your body. Build a healthy and active life on this strong foundation. The last exercises of this program focus on core strength.
-        These exercises are true classics based on Pilates basics. Always keep a conscious mind on the pelvic floor when you’re practicing the poses.
+        Your core is the pillar of your body. You can build a healthy and active life on this strong foundation. The last exercises of this program focus on core strength. These exercises are true classics based on Pilates basics. Always keep a conscious mind on the pelvic floor when you’re practicing the poses.
     </string>
     <string name="coach_week6_part2">
-        Keep in mind, strength it’s not about extremes but about balance and stability.
+        Keep in mind, strength is not about extremes but about balance and stability.
     </string>
     <!-- Week 7 -->
     <string name="coach_week7_part1">
-        Check in this week for the toughest exercises yet of the program! All elements of the program come together to test your pelvic floor’s strength and stability.
-        If you stand to the test and your bladder stays strong in these exercises you have definitely nailed it!
+        Check in this week for the toughest exercises yet of the program! At this point all elements of the program come together to test your pelvic floor’s strength and stability. If you stand up to the test and your bladder stays strong in these exercises you have definitely nailed it!
     </string>
     <string name="coach_week7_part2">
-        Ending the program doesn’t mean you end a healthy exercise practice.
-        Finalizing the Carin program means you have built a strong foundation to continue the activities you want to do.
-        Always check in with your pelvic floor and keep it strong and stable.
+        Ending the program doesn’t mean you end a healthy exercise practice. Finalizing the Carin program means you have built a strong foundation to continue the activities you want to do. Continue to check in with your pelvic floor and keep it strong and stable.
     </string>
     <string name="coach_week7_part3">
-        Well done and congratulations with finalizing the Carin exercise program!
+        Well done and congratulations on completing the Carin exercise program!
     </string>
     <string name="coach_week7_part4">
         (If you haven’t recovered 100% by now, please check our FAQ for what to do now. Or contact the Carin Customer Service at <a href="mailto:hi@carinwear.com">hi@carinwear.com</a>)

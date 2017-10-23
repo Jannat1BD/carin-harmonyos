@@ -2,12 +2,12 @@
 	"day1": [{
 			"name": "ntf_msr_d1_n1",
 			"request_code": 111,
-			"text": "Planning a measure day? Then snap the sensor on the underwear. Feel free to change the underwear as many times you like! Good luck!"
+			"text": "Planning a measure day? Snap the sensor on the underwear. Feel free to change the underwear as many times you like! Good luck!"
 		},
 		{
 			"name": "ntf_day_d1_n2",
 			"request_code": 112,
-			"text": "Done with measuring today? Then find a safe place and store the sensor away for next time."
+			"text": "Done with measuring today? Find a safe place and store the sensor away for next time."
 		}
 	],
 	"day2": [{
@@ -18,7 +18,7 @@
 		{
 			"name": "ntf_day_d2_n2",
 			"request_code": 122,
-			"text": "That's quick. You just finished the measuring day. We have calculated the progress you've made in the start screen. Hope this motivates you to continue your training!"
+			"text": "That was quick. You just finished the measuring day. We have calculated the progress you've made in the start screen. Hope this motivates you to continue your training!"
 		}
 	],
 	"day3": [{
@@ -73,7 +73,7 @@
 		{
 			"name": "ntf_day_d7_n2",
 			"request_code": 172,
-			"text": "Your done! When 100% recovered stop wearing the sensor and store away. Super congratulations! If not, check the FAQ on carinwear.com/support."
+			"text": "You're done! When 100% recovered stop wearing the sensor and store away. Super congratulations! If not, check the FAQ on carinwear.com/support."
 		}
 	]
 }

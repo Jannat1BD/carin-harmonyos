@@ -250,10 +250,10 @@
                     app:layout_constraintBottom_toBottomOf="parent"/>
 
                 <android.support.v7.widget.AppCompatTextView
-                    android:id="@+id/tvStopCycle"
+                    android:id="@+id/tvStopMeasure"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/stop_cycle"
+                    android:text="@string/stop_measure"
                     app:layout_constraintLeft_toRightOf="@+id/imgStop"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
