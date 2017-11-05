@@ -83,7 +83,6 @@ public class CycleCalendar extends AppCompatActivity {
         }
     }
 
-
     // ToDo FRA: To test well, it crashes if I change date
     public void createDecorators(MaterialCalendarView cal, Context applicationContext){
         Calendar now = Calendar.getInstance();

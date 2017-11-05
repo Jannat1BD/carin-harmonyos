@@ -161,7 +161,7 @@
     <string name="csv_labels_cycles">CYCLE;START DATE;END DATE;FINISHED;NUM LEAKS;NUM DRINKS</string>
     <string name="csv_labels_leaks">LEAK;CYCLE;DATE;ACTIVITY;FIRST DROPS;LEAK DURATION</string>
     <string name="csv_labels_drinks">DRINK;CYCLE;DATE;QUANTITY;TYPE</string>
-    <string name="progress_not_available">The progress will be available\nafter the 2° cycle of measurement</string>
+    <string name="progress_not_available">The progress will be available\nafter the 2° measuring day</string>
     <string name="send_all">Send all the notifications</string>
     <string name="send_reminders">Send only the reminders</string>
     <string name="keep_it_quiet">Keep it quiet</string>

@@ -94,6 +94,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.6" />
 
+    <!--
     <com.txusballesteros.widgets.FitChart
         android:id="@+id/progressDonut"
         android:layout_width="0dp"
@@ -107,19 +108,48 @@
         app:layout_constraintDimensionRatio="h,1:1"
         app:layout_constraintLeft_toLeftOf="@+id/glVer1"
         app:layout_constraintTop_toTopOf="@+id/glFrame" />
+        -->
+
+    <ProgressBar
+        android:id="@+id/progressDonut"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintRight_toLeftOf="@+id/glVer2"
+        app:layout_constraintBottom_toTopOf="@+id/tvProgressString"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintDimensionRatio="h,1:1"
+        app:layout_constraintLeft_toLeftOf="@+id/glVer1"
+        app:layout_constraintTop_toTopOf="@+id/glFrame"
+        android:indeterminate="false"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/circular_progress"
+        android:background="@drawable/circle_shape"
+        style="?android:attr/progressBarStyleHorizontal"/>
 
     <com.lsg.carin.utils.FuturaBookTextView
-        android:id="@+id/tvProgressInfo"
+        android:id="@+id/tvProgressString"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintLeft_toLeftOf="@+id/progressDonut"
-        app:layout_constraintRight_toRightOf="@+id/progressDonut"
+        app:layout_constraintRight_toLeftOf="@+id/tvProgressInfoPercentage"
         app:layout_constraintTop_toBottomOf="@+id/progressDonut"
         app:layout_constraintBottom_toTopOf="@+id/glHor"
         android:layout_marginTop="16dp"
         android:textAlignment="center"
         android:lineSpacingExtra="3dp"
-        android:text="Progress" />
+        android:text="@string/Progress"
+        app:layout_constraintHorizontal_chainStyle="packed"/>
+
+    <com.lsg.carin.utils.FuturaBookTextView
+        android:id="@+id/tvProgressInfoPercentage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        app:layout_constraintLeft_toRightOf="@+id/tvProgressString"
+        app:layout_constraintRight_toRightOf="@+id/progressDonut"
+        app:layout_constraintBaseline_toBaselineOf="@+id/tvProgressString"
+        android:layout_marginStart="6dp"/>
 
     <android.support.v7.widget.AppCompatImageView
         android:id="@+id/imgCarinLogo"

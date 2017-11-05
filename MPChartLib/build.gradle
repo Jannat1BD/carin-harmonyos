@@ -14,12 +14,12 @@ buildscript {
 apply plugin: 'com.github.dcendents.android-maven'
 
 android {
-    compileSdkVersion 23
+    compileSdkVersion 26
     buildToolsVersion '26.0.2'
     // resourcePrefix 'mpcht'
     defaultConfig {
-        minSdkVersion 8
-        targetSdkVersion 25
+        minSdkVersion 19
+        targetSdkVersion 26
         versionCode 1
         versionName '1.0'
 
@@ -53,6 +53,7 @@ dependencies {
     //compile fileTree(dir: 'libs', include: ['*.jar'])
     //compile 'com.android.support:support-v4:19.+'
     provided 'io.realm:realm-android:0.87.3' // "optional" dependency to realm-database API
+    annotationProcessor 'io.realm:realm-android:0.87.3'
 }
 
 android.libraryVariants.all { variant ->

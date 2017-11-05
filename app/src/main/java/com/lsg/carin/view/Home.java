@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.os.Handler;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
@@ -16,6 +17,7 @@ import android.support.v7.widget.AppCompatImageView;
 import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,6 +29,7 @@ import com.lsg.carin.manager.NotificationsManager;
 import com.lsg.carin.manager.SensorManager;
 import com.lsg.carin.manager.SettingsManager;
 import com.lsg.carin.model.Cycle;
+import com.txusballesteros.widgets.AnimationMode;
 import com.txusballesteros.widgets.FitChart;
 
 import java.util.Calendar;
@@ -42,9 +45,12 @@ public class Home extends AppCompatActivity{
     private final int REQUEST_COARSE_LOCATION_PERMISSIONS = 001;
     private final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 002;
 
+    // DEMO MODE that animates the progress at the start of the Home screen
+    private boolean DEMO_MODE = false;
+
     // Donut chart
-    @BindView(R.id.progressDonut) FitChart progressChart;
-    @BindView(R.id.tvProgressInfo) TextView progressInformations;
+    @BindView(R.id.progressDonut) ProgressBar progressChart;
+    @BindView(R.id.tvProgressString) TextView progressString;
     @BindView(R.id.imgCarinLogo) AppCompatImageView carinLogo;
 
     // Buttons
@@ -53,9 +59,9 @@ public class Home extends AppCompatActivity{
     @BindView(R.id.btnExercise) AppCompatImageButton exerciseButton;
     @BindView(R.id.btnAddDrink) AppCompatImageButton addDrinkButton;
 
-    // Fab to toolbar
-    @BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
 
+    @BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
+    @BindView(R.id.tvProgressInfoPercentage) TextView progressPercentage;
     @BindView(R.id.mask) View mask;
 
 
@@ -171,8 +177,7 @@ public class Home extends AppCompatActivity{
     }
 
     private void setProgressChartDefault() {
-        progressChart.setMaxValue(100);
-        progressChart.setValue(0);
+        progressChart.setProgress(0);
     }
 
     private void setButtonsDisabled(){
@@ -185,54 +190,28 @@ public class Home extends AppCompatActivity{
     // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
     // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private void setProgressChart() {
-        progressChart.setMaxValue(100);
-        String progressInfo = "";
-        Cycle lastFinishedCycle = DBManager.getInstance().getLastFinishedCycle(getApplicationContext());
-        if(lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
-            int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
-            progressInfo = getString(R.string.Progress) + " " + lastFinishedCycleProgress + " %";
-            if (lastFinishedCycleProgress != 0) {
-                progressChart.setValue(lastFinishedCycleProgress);
-            } else {
-                progressChart.setValue(0.01f);
-            }
-        } else {
-            progressInfo = getString(R.string.progress_not_available);
-
-            progressChart.setValue(0.01f);
-        }
-
-        progressInformations.setText(progressInfo);
-
-
-        /*
-        progressValue.setVisibility(View.GONE);
-        percentageSymbol.setVisibility(View.GONE);
-        progressString.setText(R.string.Progress);
-        progressChart.setMaxValue(100);
-        // FRA: Just to draw a small colored dot, instead of leaving the circle completely empty
-        progressChart.setValue(0.01f);
-        // FRA: I can get the progress only after the first cycle is finished. Before, the progress doesn't exist.
-        if(SettingsManager.getInstance().getCurrentCycle() > 1) {
-            // FRA: Also, I have to wait for the cycle to finish before showing the progress, otherwise I'd have a progress that goes down during the day -> confusing and not good for the user
+        if(!DEMO_MODE) {
             Cycle lastFinishedCycle = DBManager.getInstance().getLastFinishedCycle(getApplicationContext());
-            Log.d("LastFinishedCycleNo: ", String.valueOf(lastFinishedCycle.getNumber()));
-
-            progressChart.setMaxValue(100);
-            progressValue.setVisibility(View.VISIBLE);
-            percentageSymbol.setVisibility(View.VISIBLE);
-            progressString.setText(R.string.progress);
-            int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
-            //int currentCycleProgress = DBManager.getInstance().getProgressForCurrentCycle(getContext());
-            Log.d("Progress", String.valueOf(lastFinishedCycleProgress));
-            progressValue.setText(String.valueOf(lastFinishedCycleProgress));
-            if (lastFinishedCycleProgress != 0) {
-                progressChart.setValue(lastFinishedCycleProgress);
+            if (lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
+                int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
+                progressPercentage.setText(String.valueOf(lastFinishedCycleProgress) + "%");
+                if (lastFinishedCycleProgress != 0) {
+                    progressChart.setProgress(lastFinishedCycleProgress);
+                } else {
+                    progressChart.setProgress(1);
+                }
             } else {
-                progressChart.setValue(0.01f);
+                progressPercentage.setVisibility(View.INVISIBLE);
+                progressString.setText(R.string.progress_not_available);
+                progressChart.setProgress(1);
             }
+
+        } else {
+            // DEMO MODE
+            setAnimatedProgress(57, 100);
         }
-        */
+
+
     }
 
     public void setButtonsEnabled(){
@@ -341,6 +320,41 @@ public class Home extends AppCompatActivity{
     public void calendarTapped(View view) {
         Intent i = new Intent(getBaseContext(), CycleCalendar.class);
         startActivity(i);
+    }
+
+    private void setAnimatedProgress(final int startProgress, final int endProgress) {
+
+        progressChart.setProgress(startProgress);
+        progressPercentage.setText(String.valueOf(startProgress) + "%");
+
+        final Handler handler = new Handler();
+
+        Thread thread = new Thread(new Runnable(){
+            @Override
+            public void run() {
+                int step = startProgress;
+                while(step<endProgress){
+                    step += 1;
+                    final int newStep = step;
+
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            progressChart.setProgress(newStep);
+                            progressPercentage.setText(String.valueOf(newStep) + "%");
+                        }
+                    });
+                    try{
+                        Thread.sleep(80);
+                    } catch (InterruptedException e){
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+
+        thread.start();
+
     }
 
     @Override
