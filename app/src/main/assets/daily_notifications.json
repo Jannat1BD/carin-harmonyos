@@ -22,7 +22,7 @@
 		{
 			"name": "ntf_day_w1_d5",
 			"request_code": 215,
-			"text": "Keep on going! Just two more days to go for this week…"
+			"text": "Keep on going! Just two more days to go for this week!"
 		},
 		{
 			"name": "ntf_day_w1_d6",
@@ -48,7 +48,7 @@
 		{
 			"name": "ntf_day_w2_d5",
 			"request_code": 225,
-			"text": "Did you do your exercises today? If not, don't forget… Stay strong!"
+			"text": "Did you do your exercises today? If not, don't forget... Stay strong!"
 		},
 		{
 			"name": "ntf_day_w2_d6",
@@ -90,7 +90,7 @@
 	"week4": [{
 			"name": "ntf_day_w4_d3",
 			"request_code": 243,
-			"text": "You can't pour from an empty cup. Take care of yourself first…"
+			"text": "You can't pour from an empty cup. Take care of yourself firstï¿½"
 		},
 		{
 			"name": "ntf_day_w4_d4",
@@ -110,7 +110,7 @@
 		{
 			"name": "ntf_day_w4_d7",
 			"request_code": 247,
-			"text": "Yup, last day…"
+			"text": "Yup, last dayï¿½"
 		}
 	],
 	"week5": [{

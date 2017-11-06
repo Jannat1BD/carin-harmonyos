@@ -166,6 +166,7 @@
     <string name="send_reminders">Send only the reminders</string>
     <string name="keep_it_quiet">Keep it quiet</string>
     <string name="help">Help</string>
+    <string name="day">day</string>
 
     <!-- Licenses -->
     <string name="apache_license">Apache 2.0 License</string>

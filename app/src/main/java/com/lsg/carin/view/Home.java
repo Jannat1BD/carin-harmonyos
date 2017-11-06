@@ -46,7 +46,7 @@ public class Home extends AppCompatActivity{
     private final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 002;
 
     // DEMO MODE that animates the progress at the start of the Home screen
-    private boolean DEMO_MODE = false;
+    private boolean DEMO_MODE = true;
 
     // Donut chart
     @BindView(R.id.progressDonut) ProgressBar progressChart;
@@ -208,7 +208,7 @@ public class Home extends AppCompatActivity{
 
         } else {
             // DEMO MODE
-            setAnimatedProgress(57, 100);
+            setAnimatedProgress(0, 100);
         }
 
 
@@ -333,10 +333,14 @@ public class Home extends AppCompatActivity{
             @Override
             public void run() {
                 int step = startProgress;
+                try {
+                    Thread.sleep(2500);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
                 while(step<endProgress){
                     step += 1;
                     final int newStep = step;
-
                     handler.post(new Runnable() {
                         @Override
                         public void run() {

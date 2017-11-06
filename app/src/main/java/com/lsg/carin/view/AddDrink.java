@@ -48,12 +48,15 @@ public class AddDrink extends AppCompatActivity {
 
     private View viewTapped;
 
+    private TextView drinkQuantity;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_drink);
         ((TimePicker) findViewById(R.id.drinkDate)).setIs24HourView(true);
         ((TimePicker)findViewById(R.id.drinkDate)).setDescendantFocusability(TimePicker.FOCUS_BLOCK_DESCENDANTS);
+        drinkQuantity = findViewById(R.id.drinkQuantity);
         overrideFonts(this, findViewById(android.R.id.content));
     }
 
@@ -92,7 +95,7 @@ public class AddDrink extends AppCompatActivity {
             viewTapped.setBackgroundColor(Color.WHITE);
         }
         InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.hideSoftInputFromWindow(findViewById(R.id.drinkQuantity).getWindowToken(), 0);
+        imm.hideSoftInputFromWindow(drinkQuantity.getWindowToken(), 0);
     }
 
     public void coffeeTapped(View view) {
@@ -144,7 +147,7 @@ public class AddDrink extends AppCompatActivity {
 
     public void enterTapped(View view) {
         String message = "";
-        String input = ((TextView)findViewById(R.id.drinkQuantity)).getText().toString();
+        String input = drinkQuantity.getText().toString();
         Pair<Cycle, Realm> res = DBManager.getInstance().getCurrentCycle(getApplicationContext());
         boolean cycleFinished = res.first.isFinished();
         res.second.close();
@@ -171,7 +174,7 @@ public class AddDrink extends AppCompatActivity {
             duration = Toast.LENGTH_LONG;
         }
 
-        if(message.equals("")) {
+        if(!message.equals("")) {
             Context context = getApplicationContext();
             CharSequence text = message;
 
@@ -181,9 +184,9 @@ public class AddDrink extends AppCompatActivity {
             int currentCycle = SettingsManager.getInstance().getCurrentCycle();
             if(currentCycle != 0){
                 Calendar now = Calendar.getInstance();
-                TimePicker timePicker = (TimePicker) findViewById(R.id.drinkDate);
+                TimePicker timePicker = findViewById(R.id.drinkDate);
                 int[] time = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), timePicker.getCurrentHour(), timePicker.getCurrentMinute()};
-                TextView quantityField = (TextView) findViewById(R.id.drinkQuantity);
+                TextView quantityField = findViewById(R.id.drinkQuantity);
                 String quantityText = quantityField.getText().toString();
                 int quantity = Integer.parseInt(quantityText);
                 Float postQuantity;
