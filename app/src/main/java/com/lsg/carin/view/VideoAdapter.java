@@ -74,16 +74,16 @@ public class VideoAdapter extends ArrayAdapter {
                 System.out.println("Malformed URL");
                 e.printStackTrace();
             }
-            ImageView image = (ImageView) convertView.findViewById(R.id.imgThumb);
+            ImageView image = convertView.findViewById(R.id.imgThumb);
             GetThumbParams params = new GetThumbParams(image, url, video.getLink());
             new GetThumbTask().execute(params);
-            TextView description = (TextView) convertView.findViewById(R.id.lblDescription);
+            TextView description = convertView.findViewById(R.id.lblDescription);
             description.setText(video.getDescription());
-            TextView duration = (TextView) convertView.findViewById(R.id.lblDuration);
+            TextView duration = convertView.findViewById(R.id.lblDuration);
             duration.setText(video.getDuration());
-            TextView title = (TextView) convertView.findViewById(R.id.lblTitle);
+            TextView title = convertView.findViewById(R.id.lblTitle);
             title.setText(video.getTitle());
-            ImageButton seeMore = (ImageButton) convertView.findViewById(R.id.arrowDetails);
+            ImageButton seeMore = convertView.findViewById(R.id.arrowDetails);
             seeMore.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View arg0) {

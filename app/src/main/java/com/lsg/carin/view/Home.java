@@ -59,11 +59,9 @@ public class Home extends AppCompatActivity{
     @BindView(R.id.btnExercise) AppCompatImageButton exerciseButton;
     @BindView(R.id.btnAddDrink) AppCompatImageButton addDrinkButton;
 
-
     @BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
     @BindView(R.id.tvProgressInfoPercentage) TextView progressPercentage;
     @BindView(R.id.mask) View mask;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -239,9 +237,11 @@ public class Home extends AppCompatActivity{
 
 
     public void exerciseTapped(View view) {
+        // FRA: Videos unlocked regardless the connection status
+        /*
         if(!SettingsManager.getInstance().isSensorEverLinked()){
             Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
-        }else {
+        }else { */
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
             NetworkInfo netInfo = cm.getActiveNetworkInfo();
             //should check null because in air plane mode it will be null
@@ -251,7 +251,7 @@ public class Home extends AppCompatActivity{
             }else{
                 Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
             }
-        }
+        //}
     }
 
     public void settingsTapped(View view) {
@@ -323,7 +323,6 @@ public class Home extends AppCompatActivity{
     }
 
     private void setAnimatedProgress(final int startProgress, final int endProgress) {
-
         progressChart.setProgress(startProgress);
         progressPercentage.setText(String.valueOf(startProgress) + "%");
 
@@ -356,9 +355,7 @@ public class Home extends AppCompatActivity{
                 }
             }
         });
-
         thread.start();
-
     }
 
     @Override
