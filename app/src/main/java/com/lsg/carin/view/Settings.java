@@ -40,7 +40,7 @@ import io.realm.Realm;
 
 public class Settings extends AppCompatActivity implements Observer{
 
-    @BindView(R.id.tvSensorConnectedOrNot) TextView tvConnectedOrNot;
+    @BindView(R.id.tvSensorConnectionStatus) TextView sensorConnectionStatus;
     @BindView(R.id.tvSyncTime) TextView tvSyncTime;
 
     @Override
@@ -83,7 +83,8 @@ public class Settings extends AppCompatActivity implements Observer{
                 ViewGroup vg = (ViewGroup) v;
                 for (int i = 0; i < vg.getChildCount(); i++) {
                     View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
+                    if(child.getId() != R.id.appBar)
+                        overrideFonts(context, child);
                 }
             } else if (v instanceof TextView) {
                 ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
@@ -269,7 +270,7 @@ public class Settings extends AppCompatActivity implements Observer{
     }
 
     private void updateSyncStatus(boolean conn){
-        tvConnectedOrNot.setText(conn ? R.string.carinMeasureConnected : R.string.carinMeasureNotConnected);
+        sensorConnectionStatus.setText(conn ? R.string.carinSensorConnected : R.string.carinSensorNotConnected);
         //updateSyncTime(conn);
     }
 

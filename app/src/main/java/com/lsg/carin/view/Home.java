@@ -46,7 +46,7 @@ public class Home extends AppCompatActivity{
     private final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 002;
 
     // DEMO MODE that animates the progress at the start of the Home screen
-    private boolean DEMO_MODE = true;
+    private boolean DEMO_MODE = false;
 
     // Donut chart
     @BindView(R.id.progressDonut) ProgressBar progressChart;

@@ -93,8 +93,8 @@
     <string name="lastLinked">Last time linked: </string>
     <string name="linkedSince">Linked since: </string>
     <string name="neverLinked">Never linked</string>
-    <string name="carinMeasureConnected">Carin Measure\nconnected</string>
-    <string name="carinMeasureNotConnected">Carin Measure\nnot connected</string>
+    <string name="carinSensorConnected">Carin Sensor\nconnected</string>
+    <string name="carinSensorNotConnected">Carin Sensor\nnot connected</string>
     <string name="progress">progress</string>
     <string name="percentage">%</string>
     <string name="leaks">leaks</string>
@@ -122,7 +122,7 @@
     <string name="noInternetConnection">Internet connection is required to watch the Exercise material</string>
     <string name="COACH">COACH</string>
     <string name="no_coach">The coach is not available\nuntil you start your first measure day</string>
-    <string name="no_measuring">You\'re not measuring at the moment</string>
+    <string name="no_measuring">You\'re not measuring</string>
     <string name="stop_measure_confirmation">Are you sure you want to stop the current measure day?\nAll the related data will be deleted.</string>
     <string name="stop">STOP</string>
     <string name="stop_measure">Stop current measure day</string>

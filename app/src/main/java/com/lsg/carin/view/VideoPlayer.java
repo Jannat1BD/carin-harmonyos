@@ -26,7 +26,7 @@ public class VideoPlayer extends AppCompatActivity {
 
     public void openVideo(String link){
         showLoading(true);
-        VideoView view = (VideoView) findViewById(R.id.videoView);
+        VideoView view = findViewById(R.id.videoView);
         MediaController controller = new MediaController(this);
         controller.setAnchorView(view);
         controller.setMediaPlayer(view);
