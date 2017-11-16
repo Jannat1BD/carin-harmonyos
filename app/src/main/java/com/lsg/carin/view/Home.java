@@ -237,11 +237,10 @@ public class Home extends AppCompatActivity{
 
 
     public void exerciseTapped(View view) {
-        // FRA: Videos unlocked regardless the connection status
-        /*
+
         if(!SettingsManager.getInstance().isSensorEverLinked()){
             Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
-        }else { */
+        }else {
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
             NetworkInfo netInfo = cm.getActiveNetworkInfo();
             //should check null because in air plane mode it will be null
@@ -251,7 +250,7 @@ public class Home extends AppCompatActivity{
             }else{
                 Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
             }
-        //}
+        }
     }
 
     public void settingsTapped(View view) {

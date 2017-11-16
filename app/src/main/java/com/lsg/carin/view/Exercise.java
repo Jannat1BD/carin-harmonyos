@@ -65,7 +65,7 @@ public class Exercise extends AppCompatActivity {
     }
 
     protected void populateList(ArrayList<Object> videos){
-        ListView videoList = (ListView) findViewById(R.id.videoList);
+        ListView videoList = findViewById(R.id.videoList);
         if(videos.size()>0) {
             VideoAdapter adapter = new VideoAdapter(this, R.layout.cell_video, R.layout.header_cycle, videos);
             videoList.setAdapter(adapter);

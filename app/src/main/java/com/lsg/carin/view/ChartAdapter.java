@@ -21,7 +21,7 @@ import com.lsg.carin.R;
 import com.lsg.carin.manager.CycleManager;
 import com.lsg.carin.manager.DBManager;
 import com.lsg.carin.manager.SettingsManager;
-import com.lsg.carin.model.CustomAxisFormatter;
+import com.lsg.carin.CustomAxisFormatter;
 import com.lsg.carin.model.Cycle;
 import com.lsg.carin.model.MeasureCell;
 

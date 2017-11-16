@@ -1,4 +1,4 @@
-package com.lsg.carin.model;
+package com.lsg.carin;
 
 import com.github.mikephil.charting.formatter.XAxisValueFormatter;
 import com.github.mikephil.charting.utils.ViewPortHandler;
