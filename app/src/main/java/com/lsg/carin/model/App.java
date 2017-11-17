@@ -2,6 +2,9 @@ package com.lsg.carin.model;
 
 import android.app.Application;
 import android.content.Context;
+import android.content.res.Configuration;
+
+import java.util.Locale;
 
 /**
  * Created by Enric Mayas Márquez on 29/03/16.
@@ -15,6 +18,11 @@ public class App extends Application {
     public void onCreate() {
         super.onCreate();
         mContext = this;
+
+        // FRA: Trying to set english as the only language
+        Configuration config = new Configuration();
+        config.locale = new Locale("en");
+        getBaseContext().getResources().updateConfiguration(config,getBaseContext().getResources().getDisplayMetrics());
     }
 
     public static Context getContext(){

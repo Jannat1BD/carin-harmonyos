@@ -1,94 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.CycleCalendar"
-    android:background="#ffffff">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@android:color/white"
+    tools:context=".view.CycleCalendar">
 
-    <LinearLayout
-        android:orientation="vertical"
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize">
+
+        <android.support.v7.widget.AppCompatImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:adjustViewBounds="true"
+            android:background="@drawable/ripple_effect_white"
+            android:onClick="exitTapped"
+            android:padding="14dp"
+            android:scaleType="fitXY"
+            android:tint="@color/lifesense_light_purple"
+            app:srcCompat="@drawable/ic_cross"
+            app:layout_constraintDimensionRatio="h,1:1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <com.lsg.carin.utils.FuturaBoldTextView
+            android:id="@+id/tvCalendarTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/CALENDAR"
+            style="@style/lsg.Lifesense.Title"
+            android:layout_marginRight="8dp"
+            app:layout_constraintRight_toRightOf="parent"
+            android:layout_marginLeft="8dp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp" />
+
+        <android.support.v7.widget.AppCompatImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/ripple_effect_white"
+            android:onClick="settingsTapped"
+            android:padding="14dp"
+            android:scaleType="fitXY"
+            android:tint="@color/lifesense_light_purple"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="h,1:1"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_carin_sensor" />
+
+        <ImageView
+            android:id="@+id/imgConnected"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@mipmap/connected"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="@+id/btnSettings"
+            app:layout_constraintHorizontal_bias="0.65"
+            app:layout_constraintLeft_toLeftOf="@+id/btnSettings"
+            app:layout_constraintRight_toRightOf="@+id/btnSettings"
+            app:layout_constraintTop_toTopOf="@+id/btnSettings"
+            app:layout_constraintVertical_bias="0.3" />
+
+        <FrameLayout
+            android:id="@+id/appBarFrame"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="#550057"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent" />
+
+    </android.support.constraint.ConstraintLayout>
+
+    <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:weightSum="100"
-        android:id="@+id/linearLayout">
+        android:id="@+id/content">
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="10"
-            android:visibility="visible">
+        <com.prolificinteractive.materialcalendarview.MaterialCalendarView
+            android:id="@+id/calendarView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageButton
-                android:id="@+id/imageButton12"
-                android:contentDescription="@string/settings"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="left|center_vertical"
-                android:src="@mipmap/sensor"
-                android:background="@drawable/ripple_effect_white"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:onClick="settingsTapped" />
+    </android.support.constraint.ConstraintLayout>
 
-            <ImageButton
-                android:id="@+id/imageButton13"
-                android:contentDescription="@string/close"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@mipmap/cross"
-                android:background="@drawable/ripple_effect_white"
-                android:layout_centerVertical="true"
-                android:layout_alignParentStart="true"
-                android:onClick="exitTapped" />
 
-            <com.lsg.carin.utils.FuturaBoldTextView
-                android:id="@+id/tvCalendarTitle"
-                style="@style/lsg.Lifesense.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:layout_gravity="center_horizontal"
-                android:src="@mipmap/logo_titlebar"
-                android:text="@string/CALENDAR"
-                android:textColor="#000000"
-                android:textSize="20dp"
-                android:textStyle="bold" />
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:background="#550057"
-                android:layout_alignParentBottom="true" />
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:id="@+id/imgConnected"
-                android:layout_alignParentEnd="true"
-                android:src="@mipmap/connected"
-                android:layout_marginEnd="8dp"
-                android:layout_marginTop="12dp"
-                android:visibility="invisible"
-                android:layout_alignParentTop="true" />
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="90"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp">
-
-            <com.prolificinteractive.materialcalendarview.MaterialCalendarView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/calendarView"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"/>
-        </RelativeLayout>
-
-    </LinearLayout>
-
-</RelativeLayout>
+</LinearLayout>

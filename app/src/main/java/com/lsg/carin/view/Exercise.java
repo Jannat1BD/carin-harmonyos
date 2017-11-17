@@ -97,7 +97,7 @@ public class Exercise extends AppCompatActivity {
 
     public void arrowTapped(ImageButton button){
         View cell = (View) button.getParent();
-        TextView description = (TextView) cell.findViewById(R.id.lblDescription);
+        TextView description = cell.findViewById(R.id.lblDescription);
         boolean expanded;
         if(description.getVisibility() == View.GONE) {
             description.setVisibility(View.VISIBLE);
