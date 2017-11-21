@@ -15,6 +15,7 @@ import android.util.Log;
 import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -42,6 +43,7 @@ public class Settings extends AppCompatActivity implements Observer{
 
     @BindView(R.id.tvSensorConnectionStatus) TextView sensorConnectionStatus;
     @BindView(R.id.tvSyncTime) TextView tvSyncTime;
+    @BindView(R.id.stopMeasureMask) FrameLayout stopMeasureMask;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,6 +77,21 @@ public class Settings extends AppCompatActivity implements Observer{
         SensorManager.getInstance().setDelegate(this);
         boolean conn = SensorManager.getInstance().isConnected();
         updateSyncStatus(conn);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if(SettingsManager.getInstance().getCurrentCycle() != 0) {
+            if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
+                stopMeasureMask.setVisibility(View.GONE);
+            } else {
+                stopMeasureMask.setVisibility(View.VISIBLE);
+            }
+        } else {
+            stopMeasureMask.setVisibility(View.VISIBLE);
+        }
     }
 
     private void overrideFonts(final Context context, final View v) {
@@ -177,7 +194,7 @@ public class Settings extends AppCompatActivity implements Observer{
                                 Log.d("Notif", "day set to 1");
                                 SettingsManager.getInstance().setCycleDay(1);
                                 Log.d("Notif", "schedule");
-                                // ToDo FRA: Re-enable when notification for weeks are fixed
+
                                 //NotificationsManager.getInstance().scheduleNotificationsForWeek(getApplicationContext());
                             }
                         })
@@ -216,6 +233,8 @@ public class Settings extends AppCompatActivity implements Observer{
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together
                                 NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
+
+                                stopMeasureMask.setVisibility(View.VISIBLE);
                             }
                         })
                         .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
@@ -231,9 +250,11 @@ public class Settings extends AppCompatActivity implements Observer{
         res.second.close();
     }
 
+    /*
     public void syncTapped(View view){
         SensorManager.getInstance().reLink(this);
     }
+    */
 
     // FRA: When 'connected' changes status
     @Override

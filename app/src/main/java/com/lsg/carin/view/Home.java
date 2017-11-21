@@ -45,8 +45,11 @@ public class Home extends AppCompatActivity{
     private final int REQUEST_COARSE_LOCATION_PERMISSIONS = 001;
     private final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 002;
 
-    // DEMO MODE that animates the progress at the start of the Home screen
-    private boolean DEMO_MODE = false;
+    // PROGRESS DEMO MODE that animates the progress at the start of the Home screen
+    private boolean PROGRESS_DEMO = false;
+
+    // VIDEO DEMO MODE that alllows you to go to video section even if you haven't the sensor
+    private boolean VIDEO_DEMO = false;
 
     // Donut chart
     @BindView(R.id.progressDonut) ProgressBar progressChart;
@@ -160,12 +163,26 @@ public class Home extends AppCompatActivity{
         res.second.close();
         */
 
+        if(SettingsManager.getInstance().getCurrentCycle() != 0) {
+            if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
+                fabLayout.setVisibility(View.GONE);
+            } else {
+                fabLayout.setVisibility(View.VISIBLE);
+            }
+        } else {
+            fabLayout.setVisibility(View.VISIBLE);
+        }
+
+
+        /*
         fabLayout.setVisibility(View.GONE);
         if(SettingsManager.getInstance().getCurrentCycle() != 0) {
             if (CycleManager.getInstance().isCurrentWeekFinished(getApplicationContext()))
                 fabLayout.setVisibility(View.VISIBLE);
         } else
             fabLayout.setVisibility(View.VISIBLE);
+            }
+            */
     }
 
     @Override
@@ -188,7 +205,7 @@ public class Home extends AppCompatActivity{
     // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
     // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private void setProgressChart() {
-        if(!DEMO_MODE) {
+        if(!PROGRESS_DEMO) {
             Cycle lastFinishedCycle = DBManager.getInstance().getLastFinishedCycle(getApplicationContext());
             if (lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
                 int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
@@ -238,7 +255,22 @@ public class Home extends AppCompatActivity{
 
     public void exerciseTapped(View view) {
 
-        if(!SettingsManager.getInstance().isSensorEverLinked()){
+        if(SettingsManager.getInstance().isSensorEverLinked() || VIDEO_DEMO){
+            ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkInfo netInfo = cm.getActiveNetworkInfo();
+            //should check null because in air plane mode it will be null
+            if(netInfo != null && netInfo.isConnected()){
+                Intent i = new Intent(getBaseContext(), Exercise.class);
+                startActivity(i);
+            }else{
+                Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
+            }
+        } else {
+            Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
+        }
+
+        /*
+        if(!SettingsManager.getInstance().isSensorEverLinked() || !VIDEO_DEMO){
             Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
         }else {
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -251,6 +283,7 @@ public class Home extends AppCompatActivity{
                 Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
             }
         }
+        */
     }
 
     public void settingsTapped(View view) {

@@ -189,6 +189,11 @@ public class CycleManager {
             return false;
     }
 
+    public boolean isMeasuring(Context context){
+        Cycle lastCycle = DBManager.getInstance().getCycle(context, SettingsManager.getInstance().getCurrentCycle()).first;
+        return !lastCycle.isFinished();
+    }
+
     // FRA: I check every past cycle's start date and set them finished if they have to be concluded, comparing to the current time
     // Todo FRA: Check if it's not needed anymore, because now I'm already calling the method finishCurrentCycle in the NotificationsManager
     public void checkCyclesStatus(Context context) {

@@ -34,7 +34,6 @@ public class Exercise extends AppCompatActivity {
 
     private ProgressDialog progress;
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
