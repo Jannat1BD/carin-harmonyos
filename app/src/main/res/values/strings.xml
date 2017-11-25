@@ -1,8 +1,8 @@
 <resources xmlns:hrefhttp="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">Carin pelvic floor trainer</string>
+    <string name="app_name" translatable="false">Carin Pelvic Floor Trainer</string>
 
     <string name="app_name1" translatable="false">Carin</string>
-    <string name="app_name2" translatable="false">Pelvic floor trainer</string>
+    <string name="app_name2" translatable="false">Pelvic Floor Trainer</string>
 
     <string name="notif1">Keep up the good work! You are almost finished with the cycle. One more day to go.</string>
     <string name="notif2">You have now finished the cycle! Keep up the good work until the next cycle and remember to export your data.</string>

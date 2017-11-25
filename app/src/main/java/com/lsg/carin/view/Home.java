@@ -141,27 +141,6 @@ public class Home extends AppCompatActivity{
     // FRA: Floating Action Button made visible or not depending on the state of the current cycle (if a cycle is running, you can't start a new one)
     // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
     private void setFabVisibility() {
-        /*
-        //fabLayout.setVisibility(View.GONE);
-        Pair<Cycle, Realm> res = DBManager.getInstance().getCurrentCycle(getApplicationContext());
-        if(res.first != null) {
-            //long cycleDate = res.first.getDateLong();
-            //long dateNow = new Date().getTime();
-            //long timeDifference = dateNow - cycleDate;
-            //if (timeDifference > 1000*60*60*24*CycleManager.getInstance().getDaysPerCycle()) {
-            if(res.first.isFinished()){
-                // Show new cycle button
-                fabLayout.setVisibility(View.VISIBLE);
-            } else {
-                // Hide new cycle button
-                fabLayout.setVisibility(View.GONE);
-            }
-        }else{
-            // Show new cycle button
-            fabLayout.setVisibility(View.VISIBLE);
-        }
-        res.second.close();
-        */
 
         if(SettingsManager.getInstance().getCurrentCycle() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {

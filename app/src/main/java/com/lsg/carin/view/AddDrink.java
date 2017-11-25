@@ -8,9 +8,11 @@ package com.lsg.carin.view;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageButton;
 import android.util.Log;
 import android.util.Pair;
 import android.view.LayoutInflater;
@@ -33,6 +35,8 @@ import com.lsg.carin.model.Cycle;
 import java.util.Calendar;
 import java.util.Date;
 
+import butterknife.BindView;
+import butterknife.ButterKnife;
 import io.realm.Realm;
 
 public class AddDrink extends AppCompatActivity {
@@ -54,10 +58,11 @@ public class AddDrink extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_drink);
+
         ((TimePicker) findViewById(R.id.drinkDate)).setIs24HourView(true);
-        ((TimePicker)findViewById(R.id.drinkDate)).setDescendantFocusability(TimePicker.FOCUS_BLOCK_DESCENDANTS);
+        ((TimePicker) findViewById(R.id.drinkDate)).setDescendantFocusability(TimePicker.FOCUS_BLOCK_DESCENDANTS);
         drinkQuantity = findViewById(R.id.drinkQuantity);
-        overrideFonts(this, findViewById(android.R.id.content));
+        overrideFonts(this, findViewById(R.id.content));
     }
 
     @Override
@@ -78,9 +83,10 @@ public class AddDrink extends AppCompatActivity {
                 ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
             }
         } catch (Exception e) {
+            e.printStackTrace();
         }
-        ((TextView)findViewById(R.id.imageView4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-        ((Button)findViewById(R.id.button2)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
+        //((TextView)findViewById(R.id.imageView4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
+        //((Button)findViewById(R.id.button2)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
     }
 
     private void clearAllDrinks(){
