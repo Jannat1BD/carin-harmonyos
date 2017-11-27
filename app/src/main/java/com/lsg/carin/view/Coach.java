@@ -2,6 +2,7 @@ package com.lsg.carin.view;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v4.app.Fragment;
@@ -143,6 +144,14 @@ public class Coach extends AppCompatActivity {
 
             View spinnerview = super.getDropDownView(position, cnvtView, prnt);
             TextView tvSpinner = (TextView) spinnerview;
+
+            if ((getResources().getConfiguration().screenLayout &
+                    Configuration.SCREENLAYOUT_SIZE_MASK) ==
+                    Configuration.SCREENLAYOUT_SIZE_XLARGE) {
+                tvSpinner.setTextSize(24);
+            } else {
+                tvSpinner.setTextSize(16);
+            }
 
             if(position == currentWeek-1){
                 tvSpinner.setTypeface(Typeface.DEFAULT_BOLD);

@@ -130,6 +130,21 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="packed" />
 
+        <android.support.v7.widget.AppCompatImageView
+            android:id="@+id/imgCarinLogo"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="40dp"
+            android:tint="@color/violet"
+            app:layout_constraintBottom_toBottomOf="@+id/progressDonut"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintLeft_toLeftOf="@+id/progressDonut"
+            app:layout_constraintRight_toRightOf="@+id/progressDonut"
+            app:layout_constraintTop_toTopOf="@+id/progressDonut"
+            app:layout_constraintVertical_bias="0.0"
+            app:srcCompat="@drawable/ic_carin_logo_black" />
+
         <com.lsg.carin.utils.FuturaBookTextView
             android:id="@+id/tvProgressString"
             android:layout_width="wrap_content"
@@ -153,20 +168,6 @@
             app:layout_constraintBaseline_toBaselineOf="@+id/tvProgressString"
             app:layout_constraintLeft_toRightOf="@+id/tvProgressString"
             app:layout_constraintRight_toRightOf="@+id/progressDonut" />
-
-        <android.support.v7.widget.AppCompatImageView
-            android:id="@+id/imgCarinLogo"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_margin="40dp"
-            android:tint="@color/violet"
-            app:layout_constraintBottom_toBottomOf="@+id/progressDonut"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintLeft_toLeftOf="@+id/progressDonut"
-            app:layout_constraintRight_toRightOf="@+id/progressDonut"
-            app:layout_constraintTop_toTopOf="@+id/progressDonut"
-            app:layout_constraintVertical_bias="0.0"
-            app:srcCompat="@drawable/ic_carin_logo_black" />
 
         <LinearLayout
             android:id="@+id/buttonsLayout"
