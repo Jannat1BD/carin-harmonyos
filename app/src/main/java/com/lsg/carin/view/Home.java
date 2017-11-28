@@ -69,6 +69,8 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
+        // FRA: I removed asking the permission for the Coarse Location, because I don't know why it would be useful for the app
+        /*
         int permissionCheck = ContextCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_COARSE_LOCATION);
         if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
@@ -77,7 +79,9 @@ public class Home extends AppCompatActivity{
                             Manifest.permission.ACCESS_COARSE_LOCATION},
                     REQUEST_COARSE_LOCATION_PERMISSIONS);
         }
-        permissionCheck = ContextCompat.checkSelfPermission(this,
+        */
+
+        int permissionCheck = ContextCompat.checkSelfPermission(this,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE);
         if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(Home.this,
@@ -88,18 +92,18 @@ public class Home extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
         SensorManager.getInstance().setDelegate(this);
-        SettingsManager.getInstance().initPrefs(getApplicationContext());
         NotificationsManager.getInstance().init(getApplicationContext());
         NotificationsManager.getInstance().init(getApplicationContext());
         if(SettingsManager.getInstance().isBuildingLeak()){
             SettingsManager.getInstance().increaseExpectedEvent(-1);
             SettingsManager.getInstance().setBuildingLeak(false);
         }
+        /*
         if(SettingsManager.getInstance().isFirstUse()){
-            // Todo FRA: Change to Intro.class when the Intro ViewPager is completed
             Intent i = new Intent(getBaseContext(), Intro.class);
             startActivity(i);
         }
+        */
 
         ButterKnife.bind(this);
 

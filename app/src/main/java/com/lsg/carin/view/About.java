@@ -12,7 +12,6 @@ import android.widget.TextView;
 import com.lsg.carin.BuildConfig;
 
 import com.lsg.carin.R;
-import com.lsg.carin.manager.SensorManager;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;

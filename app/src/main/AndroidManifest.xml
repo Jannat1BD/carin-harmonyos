@@ -20,6 +20,20 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+
+        <receiver android:name=".manager.NotificationsManager">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.lsg.carin.model.NotificationsManager" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".manager.MDLManager">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
+
         <activity
             android:name=".view.AddDrink"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -38,14 +52,6 @@
             android:name=".view.VideoPlayer"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:theme="@style/FullscreenTheme" />
-
-        <receiver android:name=".manager.NotificationsManager">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="com.lsg.carin.model.NotificationsManager" />
-            </intent-filter>
-        </receiver>
-
         <activity
             android:name=".view.Measure"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -83,13 +89,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <receiver android:name=".manager.MDLManager">
-            <intent-filter>
-                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-            </intent-filter>
-        </receiver>
-
         <activity
             android:name=".view.Home"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -108,7 +107,9 @@
         <activity
             android:name=".view.MITLicense"
             android:theme="@style/PopupWindow" />
-        <activity android:name=".view.Intro"></activity>
+        <activity android:name=".view.Intro"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

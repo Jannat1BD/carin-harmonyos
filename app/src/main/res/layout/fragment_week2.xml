@@ -19,7 +19,9 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             android:textAlignment="viewStart"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="@dimen/coachTextFontSize"
+            android:lineSpacingExtra="@dimen/coachTextLineSpacing"/>
 
         <TextView
             android:id="@+id/tvCoachWeek2Part2"
@@ -30,7 +32,9 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             android:textAlignment="viewStart"
-            app:layout_constraintTop_toBottomOf="@+id/tvCoachWeek2Part1" />
+            app:layout_constraintTop_toBottomOf="@+id/tvCoachWeek2Part1"
+            android:textSize="@dimen/coachTextFontSize"
+            android:lineSpacingExtra="@dimen/coachTextLineSpacing"/>
 
         <TextView
             android:id="@+id/tvCoachWeek2Part3"
@@ -41,7 +45,9 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             android:textAlignment="viewStart"
-            app:layout_constraintTop_toBottomOf="@+id/tvCoachWeek2Part2" />
+            app:layout_constraintTop_toBottomOf="@+id/tvCoachWeek2Part2"
+            android:textSize="@dimen/coachTextFontSize"
+            android:lineSpacingExtra="@dimen/coachTextLineSpacing"/>
 
     </android.support.constraint.ConstraintLayout>
 

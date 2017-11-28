@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.lsg.carin.R;
+import com.lsg.carin.manager.SettingsManager;
 
 public class SplashScreen extends AppCompatActivity {
 
@@ -23,12 +24,18 @@ public class SplashScreen extends AppCompatActivity {
         Thread timerThread = new Thread(){
             public void run(){
                 try{
+                    SettingsManager.getInstance().initPrefs(getApplicationContext());
                     sleep(3000);
                 }catch(InterruptedException e){
                     e.printStackTrace();
                 }finally{
-                    Intent intent = new Intent(SplashScreen.this, Home.class);
-                    startActivity(intent);
+                    Intent i;
+                    if(!SettingsManager.getInstance().isFirstUse()) {
+                        i = new Intent(SplashScreen.this, Home.class);
+                    } else {
+                        i = new Intent(SplashScreen.this, Intro.class);
+                    }
+                    startActivity(i);
                 }
             }
         };
