@@ -4,6 +4,12 @@
     <dimen name="activity_vertical_margin">16dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="appbar_padding_top">8dp</dimen>
+    <!-- PROGRESS -->
+    <dimen name="progressFontSize">14sp</dimen>
+    <!-- COACH -->
     <dimen name="coachTextFontSize">14sp</dimen>
     <dimen name="coachTextLineSpacing">5sp</dimen>
+    <!-- SETTINGS -->
+    <dimen name="settingsNormalRowTextSize">12sp</dimen>
+    <dimen name="settingsTitleRowTextSize">13sp</dimen>
 </resources>

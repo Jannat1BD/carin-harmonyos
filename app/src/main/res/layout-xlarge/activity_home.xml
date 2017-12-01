@@ -145,14 +145,14 @@
             app:layout_constraintVertical_bias="0.0"
             app:srcCompat="@drawable/ic_carin_logo_black" />
 
-        <com.lsg.carin.utils.FuturaBookTextView
+        <com.lifesensegroup.carin.utils.FuturaBookTextView
             android:id="@+id/tvProgressString"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:lineSpacingExtra="3dp"
             android:text="@string/Progress"
-            android:textSize="30sp"
+            android:textSize="@dimen/progressFontSize"
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/glHor"
             app:layout_constraintHorizontal_chainStyle="packed"
@@ -160,13 +160,13 @@
             app:layout_constraintRight_toLeftOf="@+id/tvProgressInfoPercentage"
             app:layout_constraintTop_toBottomOf="@+id/progressDonut" />
 
-        <com.lsg.carin.utils.FuturaBookTextView
+        <com.lifesensegroup.carin.utils.FuturaBookTextView
             android:id="@+id/tvProgressInfoPercentage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:text=""
-            android:textSize="30sp"
+            android:textSize="@dimen/progressFontSize"
             app:layout_constraintBaseline_toBaselineOf="@+id/tvProgressString"
             app:layout_constraintLeft_toRightOf="@+id/tvProgressString"
             app:layout_constraintRight_toRightOf="@+id/progressDonut" />
@@ -316,7 +316,7 @@
                 android:paddingEnd="8dp"
                 android:paddingStart="8dp">
 
-                <com.lsg.carin.utils.FuturaHeavyTextView
+                <com.lifesensegroup.carin.utils.FuturaHeavyTextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_margin="8dp"
@@ -328,7 +328,7 @@
                     android:textAlignment="center"
                     android:textSize="24sp" />
 
-                <com.lsg.carin.utils.FuturaHeavyTextView
+                <com.lifesensegroup.carin.utils.FuturaHeavyTextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_margin="8dp"
@@ -343,7 +343,7 @@
                     android:textColor="@android:color/white"
                     android:textSize="24sp" />
 
-                <com.lsg.carin.utils.FuturaBoldTextView
+                <com.lifesensegroup.carin.utils.FuturaBoldTextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_margin="8dp"

@@ -57,7 +57,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent" />
 
-        <com.lsg.carin.utils.FuturaBoldTextView
+        <com.lifesensegroup.carin.utils.FuturaBoldTextView
             android:id="@+id/tvSettingsTitle"
             style="@style/lsg.Lifesense.Title"
             android:layout_width="wrap_content"
@@ -127,13 +127,13 @@
         android:layout_gravity="bottom">
 
         <LinearLayout
-            android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="55"
-            android:weightSum="220"
+            android:divider="@drawable/home_menu_divider"
+            android:orientation="vertical"
             android:showDividers="beginning|middle"
-            android:divider="@drawable/home_menu_divider">
+            android:weightSum="220">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -142,14 +142,14 @@
                 android:background="#e0e0e0">
 
                 <TextView
+                    android:id="@+id/tvNotificationsSettingsTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:text="@string/notificationsSettings"
-                    android:id="@+id/textView37"
-                    android:textColor="#000000"
                     android:layout_gravity="center"
-                    android:textSize="13sp" />
+                    android:text="@string/notificationsSettings"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/settingsTitleRowTextSize" />
             </FrameLayout>
 
             <RelativeLayout
@@ -159,39 +159,39 @@
                 android:onClick="allNotifsTapped">
 
                 <FrameLayout
+                    android:id="@+id/frameLayout17"
                     android:layout_width="5dp"
                     android:layout_height="match_parent"
-                    android:id="@+id/frameLayout17"
                     android:background="#907d8f" />
 
                 <TextView
+                    android:id="@+id/tvSendAllNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:text="@string/allNotifications"
-                    android:id="@+id/textView42"
-                    android:layout_toEndOf="@+id/frameLayout17"
-                    android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
+                    android:layout_marginStart="20dp"
+                    android:layout_toEndOf="@+id/frameLayout17"
+                    android:text="@string/allNotifications"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="#000000"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/settingsNormalRowTextSize" />
 
                 <FrameLayout
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:layout_marginEnd="20dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:background="#EFEFF4" >
+                    android:layout_marginEnd="20dp"
+                    android:background="#EFEFF4">
 
                     <ImageView
+                        android:id="@+id/chkAllNotifs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/chkAllNotifs"
-                        android:src="@mipmap/check"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:layout_margin="2dp"
+                        android:src="@mipmap/check"
                         android:visibility="invisible" />
                 </FrameLayout>
 
@@ -204,39 +204,39 @@
                 android:onClick="remindersTapped">
 
                 <FrameLayout
+                    android:id="@+id/frameLayout18"
                     android:layout_width="5dp"
                     android:layout_height="match_parent"
-                    android:id="@+id/frameLayout18"
                     android:background="#d4d4d4" />
 
                 <TextView
+                    android:id="@+id/tvSendReminders"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:text="@string/remindersOnly"
-                    android:id="@+id/textView43"
-                    android:layout_toEndOf="@+id/frameLayout18"
-                    android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
+                    android:layout_marginStart="20dp"
+                    android:layout_toEndOf="@+id/frameLayout18"
+                    android:text="@string/remindersOnly"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="#000000"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/settingsNormalRowTextSize" />
 
                 <FrameLayout
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:layout_marginEnd="20dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:background="#EFEFF4" >
+                    android:layout_marginEnd="20dp"
+                    android:background="#EFEFF4">
 
                     <ImageView
+                        android:id="@+id/chkReminders"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/chkReminders"
-                        android:src="@mipmap/check"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:layout_margin="2dp"
+                        android:src="@mipmap/check"
                         android:visibility="invisible" />
                 </FrameLayout>
 
@@ -249,39 +249,39 @@
                 android:onClick="noNotifsTapped">
 
                 <FrameLayout
+                    android:id="@+id/frameLayout19"
                     android:layout_width="5dp"
                     android:layout_height="match_parent"
-                    android:id="@+id/frameLayout19"
                     android:background="#d47dbe" />
 
                 <TextView
+                    android:id="@+id/tvKeepItQuiet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:text="@string/keepItQuiet"
-                    android:id="@+id/textView44"
-                    android:layout_toEndOf="@+id/frameLayout19"
-                    android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
+                    android:layout_marginStart="20dp"
+                    android:layout_toEndOf="@+id/frameLayout19"
+                    android:text="@string/keepItQuiet"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="#000000"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/settingsNormalRowTextSize" />
 
                 <FrameLayout
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:layout_marginEnd="20dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:background="#EFEFF4" >
+                    android:layout_marginEnd="20dp"
+                    android:background="#EFEFF4">
 
                     <ImageView
+                        android:id="@+id/chkNoNotifs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/chkNoNotifs"
-                        android:src="@mipmap/check"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:layout_margin="2dp"
+                        android:src="@mipmap/check"
                         android:visibility="invisible" />
                 </FrameLayout>
 
@@ -303,14 +303,14 @@
                 android:background="#e0e0e0" >
 
                 <TextView
+                    android:id="@+id/tvDataSummaryTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:text="@string/dataSummary"
-                    android:id="@+id/textView41"
-                    android:textColor="#000000"
                     android:layout_gravity="center"
-                    android:textSize="13sp" />
+                    android:text="@string/dataSummary"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/settingsTitleRowTextSize" />
             </FrameLayout>
 
             <RelativeLayout
@@ -326,7 +326,7 @@
                     android:background="#61ced4" />
 
                 <TextView
-                    android:id="@+id/textView38"
+                    android:id="@+id/tvSendSummary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
@@ -335,7 +335,7 @@
                     android:text="@string/sendSummary"
                     android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="#000000"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/settingsNormalRowTextSize" />
 
 
             </RelativeLayout>
@@ -356,14 +356,14 @@
                 android:background="#e0e0e0" >
 
                 <TextView
+                    android:id="@+id/tvStopMeasureTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:text="@string/stopCycleHeader"
-                    android:id="@+id/stopCycleHeader"
-                    android:textColor="#000000"
                     android:layout_gravity="center"
-                    android:textSize="13sp" />
+                    android:text="@string/stopCycleHeader"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/settingsTitleRowTextSize" />
             </FrameLayout>
 
             <RelativeLayout
@@ -379,16 +379,16 @@
                     android:background="#61ce74" />
 
                 <TextView
+                    android:id="@+id/tvStopMeasure"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:text="@string/stop_measure"
-                    android:id="@+id/textView40"
-                    android:layout_toEndOf="@+id/frameLayout16"
-                    android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
+                    android:layout_marginStart="20dp"
+                    android:layout_toEndOf="@+id/frameLayout16"
+                    android:text="@string/stop_measure"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="#000000"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/settingsNormalRowTextSize" />
 
                 <FrameLayout
                     android:id="@+id/stopMeasureMask"
@@ -417,14 +417,14 @@
                 android:background="#e0e0e0" >
 
                 <TextView
+                    android:id="@+id/tvInfoTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:text="@string/informationHeader"
-                    android:id="@+id/informationHeader"
-                    android:textColor="#000000"
                     android:layout_gravity="center"
-                    android:textSize="13sp" />
+                    android:text="@string/informationHeader"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/settingsTitleRowTextSize" />
             </FrameLayout>
 
             <RelativeLayout
@@ -449,7 +449,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
                     android:textColor="#000000"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/settingsNormalRowTextSize" />
             </RelativeLayout>
         </LinearLayout>
 

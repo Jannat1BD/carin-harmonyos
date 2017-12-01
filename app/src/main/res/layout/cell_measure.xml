@@ -98,7 +98,7 @@
                 android:background="#25b1af" />
         </LinearLayout>
 
-        <com.lsg.carin.utils.FuturaHeavyTextView
+        <com.lifesensegroup.carin.utils.FuturaHeavyTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?android:attr/textAppearanceMedium"
