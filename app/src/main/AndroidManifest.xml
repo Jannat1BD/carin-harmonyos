@@ -14,10 +14,11 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
+        tools:replace="android:label"
         android:name="com.lifesensegroup.carin.model.App"
         android:allowBackup="true"
         android:icon="@mipmap/app_icon"
-        android:label="@string/app_name"
+        android:label="@string/app_short_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
