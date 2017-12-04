@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.support.v4.app.Fragment;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
@@ -18,6 +19,13 @@ import android.widget.TextView;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek1;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek2;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek3;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek4;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek5;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek6;
+import com.lifesensegroup.carin.view.fragments.FragmentWeek7;
 
 import butterknife.BindArray;
 import butterknife.BindView;
@@ -46,14 +54,6 @@ public class Coach extends AppCompatActivity {
             if(spinner.getSelectedItemPosition() == currentWeek-1){
                 ((TextView)spinner.getSelectedView()).setTypeface(null, Typeface.BOLD);
             }
-        }else{
-            FrameLayout frameLine = findViewById(R.id.frameUnderSpinner);
-            TextView noCoach = findViewById(R.id.tvNoCoach);
-
-            frameGuide.setVisibility(View.GONE);
-            frameLine.setVisibility(View.GONE);
-            spinner.setVisibility(View.GONE);
-            noCoach.setVisibility(View.VISIBLE);
         }
 
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -109,11 +109,38 @@ public class Coach extends AppCompatActivity {
         startActivity(i);
     }
 
-    public void setCoachByWeek(int number) {
+    private void setCoachByWeek(int number) {
 
+        switch (number){
+            case 1:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek1()).commit();
+                break;
+            case 2:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek2()).commit();
+                break;
+            case 3:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek3()).commit();
+                break;
+            case 4:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek4()).commit();
+                break;
+            case 5:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek5()).commit();
+                break;
+            case 6:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek6()).commit();
+                break;
+            case 7:
+                getSupportFragmentManager().beginTransaction().replace(R.id.frameForFragment, new FragmentWeek7()).commit();
+                break;
+            default:
+                Log.d("Error", "Invalid week number to load the fragment");
+                break;
+        }
         // FRA: This way allows to set the right fragment using the path string, so there's no need to use a large switch block
         // The fragment must have the same pattern name of the string hereunder: "FragmentWeek[number]"
 
+        /*
         String fragmentWeekPath = "com.lsg.carin.view.fragments.FragmentWeek" + number;
         Class<?> fragment;
         try {
@@ -127,8 +154,9 @@ public class Coach extends AppCompatActivity {
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }
-
+        */
     }
+
 
     private class CoachSpinnerAdapter extends ArrayAdapter<String>{
 

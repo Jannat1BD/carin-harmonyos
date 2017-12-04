@@ -147,8 +147,10 @@ public class NotificationsManager extends BroadcastReceiver {
         String message = getNotifTextByRequestCode(id, context);
 
         android.support.v4.app.NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
-                .setSmallIcon(R.drawable.logo_notification)
-                .setContentTitle(context.getString(R.string.app_name))
+                //.setSmallIcon(R.drawable.logo_notification)
+                .setSmallIcon(R.drawable.ic_carin_logo_notification)
+                .setColor(context.getResources().getColor(R.color.violet))
+                .setContentTitle(context.getString(R.string.app_full_name))
                 .setContentText(message)
                 .setAutoCancel(true)
                 .setVibrate(new long[]{Notification.DEFAULT_VIBRATE})

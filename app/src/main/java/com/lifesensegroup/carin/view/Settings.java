@@ -129,7 +129,7 @@ public class Settings extends AppCompatActivity implements Observer{
         }
         String emailSubject = getResources().getString(R.string.email_subject);
         intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject);
-        String appName = getResources().getString(R.string.app_name);
+        String appName = getResources().getString(R.string.app_full_name);
         File publicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), appName);
         publicDir.mkdirs();
         String attachmentName = getResources().getString(R.string.email_attachment_name);
