@@ -71,18 +71,6 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName="com.lifesensegroup.carin.view.Home"
             android:screenOrientation="portrait" />
-        <activity
-            android:name="com.lifesensegroup.carin.view.Login"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.lifesensegroup.carin.view.NotificationSettings"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.lifesensegroup.carin.view.FirstUseNewCycle"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
         <activity android:name="com.lifesensegroup.carin.view.SplashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

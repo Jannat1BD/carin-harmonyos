@@ -152,7 +152,7 @@ public class Settings extends AppCompatActivity implements Observer{
     }
 
     public void allNotifsTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkAllNotifs);
+        ImageView checkBox = findViewById(R.id.chkAllNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
@@ -161,7 +161,7 @@ public class Settings extends AppCompatActivity implements Observer{
     }
 
     public void remindersTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkReminders);
+        ImageView checkBox = findViewById(R.id.chkReminders);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
@@ -170,45 +170,12 @@ public class Settings extends AppCompatActivity implements Observer{
     }
 
     public void noNotifsTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkNoNotifs);
+        ImageView checkBox = findViewById(R.id.chkNoNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
             SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NONE);
         }
-    }
-
-    public void restartLastCycleTapped(View view){
-        // Use the Builder class for convenient dialog construction
-        Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
-        if(res.first != null) {
-            if (res.first.isFinished()) {
-                Toast.makeText(this, "The current cycle has already ended", Toast.LENGTH_LONG).show();
-            } else {
-                AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setMessage("Are you sure you want to restart the last cycle?")
-                        .setPositiveButton(R.string.restart, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
-                                CycleManager.getInstance().restartLastCycle(getApplicationContext());
-                                Log.d("Notif", "day set to 1");
-                                SettingsManager.getInstance().setCycleDay(1);
-                                Log.d("Notif", "schedule");
-
-                                //NotificationsManager.getInstance().scheduleNotificationsForWeek(getApplicationContext());
-                            }
-                        })
-                        .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                // User cancelled the dialog
-                            }
-                        });
-                builder.create().show();
-            }
-        }else{
-            Toast.makeText(Settings.this, "You have not started any Cycle yet", Toast.LENGTH_LONG).show();
-        }
-        res.second.close();
     }
 
     public void stopCurrentCycle(View view){

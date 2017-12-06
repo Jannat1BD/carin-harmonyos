@@ -115,12 +115,12 @@
                     android:id="@+id/tvCarinWearWebsite"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:autoLink="web"
                     android:text="@string/carin_wear_website"
-                    app:layout_constraintTop_toBottomOf="@+id/imgCarinLogoAbout"
-                    android:layout_marginTop="24dp"
-                    app:layout_constraintLeft_toLeftOf="parent"
                     android:textSize="14sp"
-                    android:autoLink="web" />
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgCarinLogoAbout" />
 
                 <TextView
                     android:id="@+id/tvLifesenseGroupWebsite"
@@ -134,14 +134,76 @@
                     android:autoLink="web" />
 
                 <FrameLayout
+                    android:id="@+id/frame1"
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:background="@color/violet"
                     app:layout_constraintTop_toBottomOf="@+id/tvLifesenseGroupWebsite"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    android:layout_marginTop="32dp"
-                    android:id="@+id/frame1" />
+                    android:layout_marginTop="32dp" >
+
+                </FrameLayout>
+
+                <android.support.v7.widget.AppCompatImageView
+                    android:id="@+id/imgCarinSensorBig"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="16dp"
+                    android:tint="@color/violet"
+                    app:layout_constraintDimensionRatio="w,1:1"
+                    app:layout_constraintTop_toBottomOf="@+id/frame1"
+                    app:srcCompat="@drawable/ic_carin_sensor_only_border_thick2"
+                    app:layout_constraintLeft_toLeftOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCarinSensor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/carin_sensor"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toEndOf="@+id/imgCarinSensorBig"
+                    app:layout_constraintTop_toTopOf="@+id/imgCarinSensorBig"
+                    app:layout_constraintBottom_toTopOf="@+id/tvSensorMacAddress"
+                    app:layout_constraintVertical_chainStyle="packed"/>
+
+                <TextView
+                    android:id="@+id/tvSensorMacAddress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="MAC ADDRESS"
+                    app:layout_constraintBottom_toBottomOf="@+id/imgCarinSensorBig"
+                    app:layout_constraintStart_toStartOf="@+id/tvCarinSensor"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCarinSensor" />
+
+                <ImageButton
+                    android:id="@+id/imgSearchSensor"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:tint="@color/violet"
+                    android:background="@drawable/ripple_effect_white"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="2dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/imgCarinSensorBig"
+                    app:layout_constraintDimensionRatio="h,1:1"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/imgCarinSensorBig"
+                    app:srcCompat="@drawable/ic_sync_black_24dp"
+                    android:onClick="searchSensor"
+                    android:visibility="gone"/>
+
+                <FrameLayout
+                    android:id="@+id/frame2"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/violet"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgCarinSensorBig" />
 
                 <LinearLayout
                     android:id="@+id/librariesList"
@@ -149,7 +211,7 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/frame1"
+                    app:layout_constraintTop_toBottomOf="@+id/frame2"
                     android:orientation="vertical"
                     android:layout_marginTop="32dp"
                     android:showDividers="middle"
@@ -393,7 +455,7 @@
                 </LinearLayout>
 
                 <FrameLayout
-                    android:id="@+id/frame2"
+                    android:id="@+id/frame3"
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:background="@color/violet"
@@ -408,7 +470,7 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/frame2"
+                    app:layout_constraintTop_toBottomOf="@+id/frame3"
                     app:layout_constraintBottom_toBottomOf="parent"
                     android:orientation="vertical"
                     android:layout_marginTop="32dp"

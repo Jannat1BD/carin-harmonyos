@@ -2,14 +2,7 @@
     <string name="app_short_name" translatable="false">Carin</string>
     <string name="app_full_name" translatable="false">Carin Pelvic Floor Trainer</string>
 
-    <string name="notif1">Keep up the good work! You are almost finished with the cycle. One more day to go.</string>
-    <string name="notif2">You have now finished the cycle! Keep up the good work until the next cycle and remember to export your data.</string>
-    <string name="notif3">How is the training going? One week from now the next cycle begins. Your doing great!</string>
-    <string name="notif4">Are you ready to start the new cycle tomorrow? Don’t forget to charge the sensor before it starts.</string>
-    <string name="See">See</string>
-    <string name="Hide">Hide</string>
     <string name="Description">Description</string>
-    <string name="intake">Your liquid intake for today was:</string>
     <string name="alcohol">alcohol</string>
     <string name="coffee">coffee</string>
     <string name="carbonated">carbonated</string>
@@ -19,27 +12,20 @@
     <string name="Done">Done</string>
     <string name="noQuantity">You have not entered a quantity</string>
     <string name="noType">You have not selected a drink type</string>
-    <string name="newCycle">START NEW CYCLE</string>
-    <string name="confirmCycle">CONFIRM NEW CYCLE</string>
-    <string name="cycle">cycle</string>
-    <string name="videoSource">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
+    <string name="videoSource" translatable="false">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
     <string name="trickle">TRICKLE</string>
     <string name="droplet">DROPLET</string>
-    <string name="CYCLE">CYCLE</string>
     <string name="WEEK">WEEK</string>
     <string name="DAY">DAY</string>
-    <string name="stopCycleHeader">STOP MEASURING DAY</string>
+    <string name="stopMeasureHeader">STOP MEASURING DAY</string>
     <string name="dataSummary">DATA SUMMARY</string>
     <string name="notificationsSettings">NOTIFICATIONS SETTINGS</string>
-    <string name="restartLastCycle">Restart last cycle</string>
     <string name="sendSummary">Send summary</string>
     <string name="keepItQuiet">Keep it quiet</string>
     <string name="remindersOnly">Send the reminders only</string>
     <string name="allNotifications">Send all notifications</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
-    <string name="restartQuestion">Are you sure you want to restart last cycle?</string>
-    <string name="restartCycle">Restart cycle</string>
     <string name="emailError">The email could not be sent</string>
     <string name="linkSensor">Please link the sensor</string>
     <string name="enterAmount">Enter the amount</string>
@@ -73,21 +59,9 @@
     <string name="december">DECEMBER</string>
     <string name="notifications">Notifications</string>
     <string name="newCarin">New Carin Measure</string>
-    <string name="SYNC">SYNC</string>
     <string name="seeDescription">See\nDescription</string>
     <string name="hideDescription">Hide\nDescription</string>
-    <string name="notificationsDescription">During the Carin pelvic floor trainer programme we would  like to send you notifications about your progress</string>
-    <string name="enterPreferences">Please set up your preferences now:</string>
-    <string name="syncNow">SYNC NOW</string>
-    <string name="toStart">To start measuring:</string>
-    <string name="start1">Make sure your sensor is fully charged and \nremove it from the charger</string>
-    <string name="start2">Snap the sensor on your underwear</string>
-    <string name="start3">Press the plus button on the home screen</string>
-    <string name="password">Password</string>
-    <string name="welcome">Welcome to</string>
-    <string name="enterDetails">Please enter your details</string>
     <string name="Progress">Progress</string>
-    <string name="noDrinks">The Cycle has already finished, only drinks entered during an active Cycle will appear in the Measure section</string>
     <string name="lastLinked">Last time linked: </string>
     <string name="linkedSince">Linked since: </string>
     <string name="neverLinked">Never linked</string>
@@ -113,11 +87,8 @@
     <string name="serverError">Sorry, the videos can\'t be loaded.\nTry again later.</string>
     <string name="ml">ml</string>
     <string name="Progress_and_symbol">Progress: %</string>
-    <string name="restart">RESTART</string>
-    <string name="number1">1</string>
-    <string name="number2">2</string>
     <string name="Day">Day</string>
-    <string name="noInternetConnection">Internet connection is required to watch the Exercise material</string>
+    <string name="noInternetConnection">Internet connection is required to watch the Exercise videos</string>
     <string name="COACH">COACH</string>
     <string name="no_coach">The coach is not available\nuntil you start your first measure day</string>
     <string name="no_measuring">You\'re not measuring</string>
@@ -127,32 +98,32 @@
     <string name="informationHeader">INFORMATION</string>
     <string name="about">About</string>
     <string name="aboutTitle">ABOUT</string>
-    <string name="carin_wear_website"><a href="https://carinwear.com/">carinwear.com</a></string>
-    <string name="lifesense_group_website"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
+    <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
+    <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
     <string name="no_bluetooth_module">Can\'t find a bluetooth module</string>
     <!-- CREDITS -->
     <string name="app_uses_libraries">This app uses the following open-source libraries:</string>
-    <string name="fit_chart">Fit Chart</string>
-    <string name="fit_chart_copyright">Copyright &#169; 2015 Txus Ballesteros</string>
-    <string name="fit_chart_link"><a href="https://github.com/txusballesteros/fit-chart">github.com/txusballesteros/fit-chart</a></string>
-    <string name="fab_toolbar">FABToolbar</string>
-    <string name="fab_toolbar_link"><a href="https://github.com/fafaldo/FABToolbar">github.com/fafaldo/FABToolbar</a></string>
-    <string name="fab_toolbar_copyright">Copyright &#169; 2015 Rafał Tułaza</string>
-    <string name="realm">Realm Java</string>
-    <string name="realm_link"><a href="https://github.com/realm/realm-java">github.com/realm/realm-java</a></string>
-    <string name="realm_copyright">Copyright &#169; 2014&#8211;2017 Realm</string>
-    <string name="material_calendar_view">Material Calendar View</string>
-    <string name="material_calendar_view_license_link"><a href="https://github.com/prolificinteractive/material-calendarview">github.com/prolificinteractive/material-calendarview</a></string>
-    <string name="material_calendar_view_copyright">Copyright &#169; 2017 Prolific Interactive</string>
-    <string name="volley">Volley</string>
-    <string name="volley_copyright">Copyright &#169; Google Inc.</string>
-    <string name="volley_link">https://github.com/google/volley</string>
-    <string name="mp_android_chart">MPAndroidChart</string>
-    <string name="mp_android_chart_copyright">Copyright &#169; 2016 Philipp Jahoda</string>
-    <string name="mp_android_chart_link">https://github.com/PhilJay/MPAndroidChart</string>
-    <string name="butter_knife">Butter Knife</string>
-    <string name="butter_knife_copyright">Copyright &#169; 2013 Jake Wharton</string>
-    <string name="butter_knife_link">http://jakewharton.github.io/butterknife/</string>
+    <string name="fit_chart" translatable="false">Fit Chart</string>
+    <string name="fit_chart_copyright" translatable="false">Copyright &#169; 2015 Txus Ballesteros</string>
+    <string name="fit_chart_link" translatable="false"><a href="https://github.com/txusballesteros/fit-chart">github.com/txusballesteros/fit-chart</a></string>
+    <string name="fab_toolbar" translatable="false">FABToolbar</string>
+    <string name="fab_toolbar_link" translatable="false"><a href="https://github.com/fafaldo/FABToolbar">github.com/fafaldo/FABToolbar</a></string>
+    <string name="fab_toolbar_copyright" translatable="false">Copyright &#169; 2015 Rafał Tułaza</string>
+    <string name="realm" translatable="false">Realm Java</string>
+    <string name="realm_link" translatable="false"><a href="https://github.com/realm/realm-java">github.com/realm/realm-java</a></string>
+    <string name="realm_copyright" translatable="false">Copyright &#169; 2014&#8211;2017 Realm</string>
+    <string name="material_calendar_view" translatable="false">Material Calendar View</string>
+    <string name="material_calendar_view_license_link" translatable="false"><a href="https://github.com/prolificinteractive/material-calendarview">github.com/prolificinteractive/material-calendarview</a></string>
+    <string name="material_calendar_view_copyright" translatable="false">Copyright &#169; 2017 Prolific Interactive</string>
+    <string name="volley" translatable="false">Volley</string>
+    <string name="volley_copyright" translatable="false">Copyright &#169; Google Inc.</string>
+    <string name="volley_link" translatable="false">https://github.com/google/volley</string>
+    <string name="mp_android_chart" translatable="false">MPAndroidChart</string>
+    <string name="mp_android_chart_copyright" translatable="false">Copyright &#169; 2016 Philipp Jahoda</string>
+    <string name="mp_android_chart_link" translatable="false">https://github.com/PhilJay/MPAndroidChart</string>
+    <string name="butter_knife" translatable="false">Butter Knife</string>
+    <string name="butter_knife_copyright" translatable="false">Copyright &#169; 2013 Jake Wharton</string>
+    <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="email_attachment_name">carin_data.csv</string>
@@ -196,78 +167,6 @@
         <item name="week6">Week 6: Strong foundation</item>
         <item name="week7">Week 7: Ultimate core strength</item>
     </string-array>
-    
-    <!-- NOTIFICATIONS -->
-    <!-- Daily -->
-    <!-- Week 1 -->
-    <string name="ntf_day_w1_d1">It\'s your first day! Remember to stay active. Enjoy!</string>
-    <string name="ntf_day_w1_d2">During the next week don\'t forget to spend at least 10 minutes a day on the exercises. Good luck! Enjoy!</string>
-    <string name="ntf_day_w1_d3">It\'s already day three! Can you feel your pelvic floor?</string>
-    <string name="ntf_day_w1_d4">Just wondering, have you exercised today?</string>
-    <string name="ntf_day_w1_d5">Keep on going! Just two more days to go for this cycle…</string>
-    <string name="ntf_day_w1_d6">Knock knock! Don\'t forget to spend time on your pelvic floor. If you did already, well done!</string>
-    <string name="ntf_day_w1_d7">Congratulations with finishing the last day of the cycle. Go ahead and plan your next measuring day.
-        If for some reason you want to postpone the measurement it\'s ok! Don\'t wait too long because you\'re doing so well already.
-    </string>
-    <!-- Week 2 -->
-    <string name="ntf_day_w2_d3">Every little helps! Keep making progress by spending just 10 minutes a day on the exercises. Go girl!</string>
-    <string name="ntf_day_w2_d4">Nice job! You are already half way through the cycle. Awesome.</string>
-    <string name="ntf_day_w2_d5">Did you do your exercises today? If not, don\'t forget… Stay strong!</string>
-    <string name="ntf_day_w2_d6">Yeah! Tomorrow is the last day of this week of exercises.</string>
-    <string name="ntf_day_w2_d7">Wow, you just finished the 2nd week! We are so proud of your persistence! Amazing. Good luck in the next week!</string>
-    <!-- Week 3 -->
-    <string name="ntf_day_w3_d3">How are you doing with the exercises?</string>
-    <string name="ntf_day_w3_d4">Psssst, just checking in with you&#8230;</string>
-    <string name="ntf_day_w3_d5">Every moment of contracting the pelvic floor counts!</string>
-    <string name="ntf_day_w3_d6">You\'re almost done this week.</string>
-    <string name="ntf_day_w3_d7">Whoa! You nailed it this week. Keep on going!</string>
-    <!-- Week 4 -->
-    <string name="ntf_day_w4_d3">You can\'t pour from an empty cup. Take care of yourself first…</string>
-    <string name="ntf_day_w4_d4">Keep up with your exercises during a free moment in the car or in the shower. Yup! All you need to do is contract and relax your pelvic floor muscles. Try it!</string>
-    <string name="ntf_day_w4_d5">Roll out your mat or towel for the exercises.</string>
-    <string name="ntf_day_w4_d6">Reward yourself for your pelvic floor activities today! What are you getting?</string>
-    <string name="ntf_day_w4_d7">Yup, last day…</string>
-    <!-- Week 5 -->
-    <string name="ntf_day_w5_d3">Checking in! How are you doing with the exercises this week?</string>
-    <string name="ntf_day_w5_d4">If you\'re using a fitness ball for the exercises, you can prevent it from rolling away by using it on a carpet or mat. </string>
-    <string name="ntf_day_w5_d5">How\'s your pelvic floor doing?</string>
-    <string name="ntf_day_w5_d6">Almost done for the week! So close!</string>
-    <string name="ntf_day_w5_d7">Amazing job! Ready for the next week?</string>
-    <!-- Week 6 -->
-    <string name="ntf_day_w6_d3">The best reward for your hard work is getting back to everyday life with confidence. Good luck this week!</string>
-    <string name="ntf_day_w6_d4">This is your daily reminder to work that pelvic floor. Yay!</string>
-    <string name="ntf_day_w6_d5">Hey hey, just checking in with you&#8230;</string>
-    <string name="ntf_day_w6_d6">Have you taken some time for your exercises today?</string>
-    <string name="ntf_day_w6_d7">Last day is done! Congrats!</string>
-    <!-- Week 7 -->
-    <string name="ntf_day_w7_d3">Good luck today!! Final push for these last days!</string>
-    <string name="ntf_day_w7_d4">Wow, did you know you\'re almost there?</string>
-    <string name="ntf_day_w7_d5">Save the best for last and make this your pelvic glory day!</string>
-    <string name="ntf_day_w7_d6">Your almost done! How has the hard work paid off?</string>
-    <string name="ntf_day_w7_d7">This is your final day! Your done! So proud of you! Remember to maintain your pelvic floor strength from time to time. We wish you all the best!! Xx Team Carin</string>
-    <!-- Measure days -->
-    <!-- Day 1 -->
-    <string name="ntf_msr_d1_n1">Planning a measure day? Then snap the sensor on the underwear. Feel free to change the underwear as many times you like! Good luck!</string>
-    <string name="ntf_msr_d1_n2">Done with measuring today? Then find a safe place and store the sensor away for next time.</string>
-    <!-- Day 2 -->
-    <string name="ntf_msr_d2_n1">It\'s time to jump into something sporty and get started! This is your second measure day. Snap the sensor on your underwear and get going!</string>
-    <string name="ntf_msr_d2_n2">That\'s quick. You just finished the measuring day. We have calculated the progress you\'ve made in the start screen. Hope this motivates you to continue your training!</string>
-    <!-- Day 3 -->
-    <string name="ntf_msr_d3_n1">Yup, it\'s that time again. Get your Carin sensor ready for measuring. It\'s exercise time!</string>
-    <string name="ntf_msr_d3_n2">Done! Check your progress in the start screen. If you\'re curious to dive into the details, click on the underwear button in the app.</string>
-    <!-- Day 4 -->
-    <string name="ntf_msr_d4_n1">Hey! Its time. Grab your sensor and underwear. Are you ready for week four? Go for it!</string>
-    <string name="ntf_msr_d4_n2">Alrighty, it\'s time to check your progress and see how well you\'re doing!</string>
-    <!-- Day 5 -->
-    <string name="ntf_msr_d5_n1">Curious about your progress? Great! Because today it is measuring day of week five!</string>
-    <string name="ntf_msr_d5_n2">What\'s the result? You can now take out the sensor.</string>
-    <!-- Day 6 -->
-    <string name="ntf_msr_d6_n1">It\'s time to measure!</string>
-    <string name="ntf_msr_d6_n2">Measure time is over and you can store your sensor away.</string>
-    <!-- Day 7 -->
-    <string name="ntf_msr_d7_n1">Last time to measure! Make the most out of it!</string>
-    <string name="ntf_msr_d7_n2">Your done! When 100% recovered stop wearing the sensor and store away. Super congratulations! If not, check the FAQ on <a href="carinwear.com/support">carinwear.com/support</a></string>
-
 
     <!-- COACH -->
     <!-- Week 1 -->
@@ -342,5 +241,6 @@
     <string name="intro2text">Strengthen your muscles\nwhile maintaining\ngood breathing and core stability</string>
     <string name="intro3title">Measure\nyour progress</string>
     <string name="intro3text">Keep track\nof your improvements\nuntil you fully get cured</string>
+    <string name="carin_sensor">Carin Sensor</string>
 
 </resources>
