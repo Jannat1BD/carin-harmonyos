@@ -14,64 +14,62 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
-        tools:replace="android:label"
-        android:name="com.lifesensegroup.carin.model.App"
+        android:name=".model.App"
         android:allowBackup="true"
         android:icon="@mipmap/app_icon"
         android:label="@string/app_short_name"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
-
-        <receiver android:name="com.lifesensegroup.carin.manager.NotificationsManager">
+        android:theme="@style/AppTheme"
+        tools:replace="android:label">
+        <receiver android:name=".manager.NotificationsManager">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="com.lsg.carin.model.NotificationsManager" />
             </intent-filter>
         </receiver>
-
-        <receiver android:name="com.lifesensegroup.carin.manager.MDLManager">
+        <receiver android:name=".manager.MDLManager">
             <intent-filter>
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
             </intent-filter>
         </receiver>
 
         <activity
-            android:name="com.lifesensegroup.carin.view.AddDrink"
+            android:name=".view.AddDrink"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:parentActivityName="com.lifesensegroup.carin.view.Home"
+            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.lifesensegroup.carin.view.Home" />
         </activity>
         <activity
-            android:name="com.lifesensegroup.carin.view.Exercise"
+            android:name=".view.Exercise"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:parentActivityName="com.lifesensegroup.carin.view.Home"
+            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.lifesensegroup.carin.view.VideoPlayer"
+            android:name=".view.VideoPlayer"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:theme="@style/FullscreenTheme" />
         <activity
-            android:name="com.lifesensegroup.carin.view.Measure"
+            android:name=".view.Measure"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:parentActivityName="com.lifesensegroup.carin.view.Home"
+            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.lifesensegroup.carin.view.Settings"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.lifesensegroup.carin.view.SettingsNew"
+            android:name=".view.Settings"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.lifesensegroup.carin.view.CycleCalendar"
+            android:name=".view.SettingsNew"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:parentActivityName="com.lifesensegroup.carin.view.Home"
             android:screenOrientation="portrait" />
-        <activity android:name="com.lifesensegroup.carin.view.SplashScreen">
+        <activity
+            android:name=".view.CycleCalendar"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:parentActivityName=".view.Home"
+            android:screenOrientation="portrait" />
+        <activity android:name=".view.SplashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -79,26 +77,30 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.lifesensegroup.carin.view.Home"
+            android:name=".view.Home"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.lifesensegroup.carin.view.Coach"
+            android:name=".view.Coach"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.lifesensegroup.carin.view.About"
+            android:name=".view.About"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.lifesensegroup.carin.view.ApacheLicense"
-            android:theme="@style/PopupWindow" />
+            android:name=".view.ApacheLicense"
+            android:theme="@style/PopupLicenseWindow" />
         <activity
-            android:name="com.lifesensegroup.carin.view.MITLicense"
-            android:theme="@style/PopupWindow" />
-        <activity android:name="com.lifesensegroup.carin.view.Intro"
+            android:name=".view.MITLicense"
+            android:theme="@style/PopupLicenseWindow" />
+        <activity
+            android:name=".view.Intro"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
+
+        <activity android:name=".view.BluetoothDevicesList"
+            android:theme="@style/PopupDeviceListWindow"/>
     </application>
 
 </manifest>

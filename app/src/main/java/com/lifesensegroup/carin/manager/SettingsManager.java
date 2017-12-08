@@ -61,6 +61,15 @@ public class SettingsManager {
         return prefs.getString("sensorName", "");
     }
 
+    public void setSensorAddress(String sensorAddress){
+        editor.putString("sensorAddress", sensorAddress);
+        editor.commit();
+    }
+
+    public String getSensorAddress(){
+        return prefs.getString("sensorAddress", "");
+    }
+
     public int getCurrentCycle(){
         return prefs.getInt("currentCycle", 0);
     }

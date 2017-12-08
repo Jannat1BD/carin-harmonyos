@@ -169,12 +169,87 @@ public class SensorManager extends Observable{
                                 }
                             } else {
                                 SettingsManager.getInstance().setSensorName(deviceName);
+                                SettingsManager.getInstance().setSensorAddress(device.getAddress());
                                 SettingsManager.getInstance().setSensorEverLinked(true);
                                 try {
                                     startCommunication(device);
                                 } catch (IOException e) {
                                     e.printStackTrace();
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
+        intentFilter.addAction(BluetoothDevice.ACTION_FOUND);
+    }
+
+    /**
+     * Use this method for the new sync system, to be implemented
+     */
+    private void createBroadCastReceiverNew(final String sensorName, final String sensorMacAddress){
+        //ACTION_STATE_CHANGED This broadcast contains the extra fields EXTRA_STATE and EXTRA_PREVIOUS_STATE, containing the new and old Bluetooth states, respectively. Possible values for these extra fields are STATE_TURNING_ON, STATE_ON, STATE_TURNING_OFF, and STATE_OFF
+        broadcastReceiver = new BroadcastReceiver() {
+
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                String action = intent.getAction();
+                // When discovery finds a device
+                if (action.equals(BluetoothAdapter.ACTION_STATE_CHANGED)) {
+                    final int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
+                    switch(state) {
+                        case BluetoothAdapter.STATE_OFF:
+                            Log.d("Bluetooth", "OFF");
+                            connected = false;
+                            setConnectedIcon();
+                            setChanged();
+                            notifyObservers(connected);
+                            //unLink(delegate);
+                            //unregisterReceiver();
+                            break;
+                        case BluetoothAdapter.STATE_TURNING_OFF:
+                            Log.d("Bluetooth", "TURNING OFF");
+                            break;
+                        case BluetoothAdapter.STATE_ON:
+                            Log.d("Bluetooth", "ON");
+                            //createBroadcastReceiver();
+                            bluetoothAdapter.startDiscovery();
+//                            startSync(delegate);
+                            applicationContext.registerReceiver(broadcastReceiver, intentFilter);
+                            break;
+                        case BluetoothAdapter.STATE_TURNING_ON:
+                            Log.d("Bluetooth", "TURNING ON");
+                            break;
+                    }
+
+                }
+                if (BluetoothDevice.ACTION_FOUND.equals(action)) {
+                    // Get the BluetoothDevice object from the Intent
+                    BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                    // Add the name and address to an array adapter to show in a ListView
+                    //mArrayAdapter.add(device.getName() + "\n" + device.getAddress());
+                    if(sensorName != null) {
+                        Log.d("Bluetooth", "Sensor name is " + sensorName);
+                        String storedName = SettingsManager.getInstance().getSensorName();
+                        if (!storedName.equals("")) {
+                            if (storedName.equals(sensorName)) {
+                                try {
+                                    startCommunication(device);
+                                } catch (IOException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                        } else {
+                            SettingsManager.getInstance().setSensorName(sensorName);
+                            SettingsManager.getInstance().setSensorAddress(sensorMacAddress);
+                            SettingsManager.getInstance().setSensorEverLinked(true);
+                            try {
+                                startCommunication(device);
+                            } catch (IOException e) {
+                                e.printStackTrace();
                             }
                         }
                     }
@@ -389,7 +464,6 @@ public class SensorManager extends Observable{
     }
 
     public void unregisterReceiver() {
-        // FRA: Fixed the crash for exiting the app without having started a new cycle
         if(applicationContext != null) {
             applicationContext.unregisterReceiver(broadcastReceiver);
         }

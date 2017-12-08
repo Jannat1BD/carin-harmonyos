@@ -1,6 +1,8 @@
 package com.lifesensegroup.carin.view;
 
+import android.app.FragmentManager;
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -13,24 +15,29 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import com.lifesensegroup.carin.BuildConfig;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SettingsManager;
+
+import java.util.Set;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
 public class About extends AppCompatActivity {
 
-    private static final int BLUETOOTH_REQUEST = 0;
-    private static final int BLUETOOTH_REQUEST_ENABLED = 1;
-    private static final int BLUETOOTH_REQUEST_DISCOVERABLE = 2;
+    private static final int REQUEST_ENABLE_BT = 0;
+    private static final int REQUEST_CONNECT_DEVICE_BT = 1;
 
     @BindView(R.id.tvAppVersion) TextView appVersion;
     @BindView(R.id.tvApacheLicense) TextView apacheLicense;
     @BindView(R.id.tvMITLicense) TextView mitLicense;
     @BindView(R.id.tvSensorMacAddress) TextView sensorMacAddress;
+
+    private BluetoothAdapter bluetoothAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,13 +49,18 @@ public class About extends AppCompatActivity {
         mitLicense.setPaintFlags(mitLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
 
         appVersion.setText(BuildConfig.VERSION_NAME);
-
-        String deviceName = SettingsManager.getInstance().getSensorName().toUpperCase();
-        String macAddress = buildMacAddress(deviceName);
-
-        sensorMacAddress.setText(macAddress);
+        setSensorMacAddress();
 
         overrideFonts(this, findViewById(R.id.tvAboutTitle));
+    }
+
+    public void setSensorMacAddress(){
+        String sensorAddress = SettingsManager.getInstance().getSensorAddress();
+        if(!sensorAddress.equals("")) {
+            sensorMacAddress.setText(sensorAddress);
+        } else {
+            sensorMacAddress.setText(R.string.no_device_paired);
+        }
     }
 
     public void exitTapped(View view) {
@@ -91,19 +103,8 @@ public class About extends AppCompatActivity {
         }
     }
 
-    private String buildMacAddress(String deviceName){
-        StringBuilder sbMacAddress = new StringBuilder(deviceName.replace("LSG1 ", ""));
-        int i = 2;
-        while(i<deviceName.length()){
-            sbMacAddress.insert(i, ":");
-            i+=3;
-        }
-        return sbMacAddress.toString();
-    }
-
     public void searchSensor(View view) {
-        Log.d("Search device", "Pressed");
-        BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+        bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
         if(bluetoothAdapter == null){
             new AlertDialog.Builder(this)
                     .setTitle("Not compatible")
@@ -118,10 +119,35 @@ public class About extends AppCompatActivity {
         } else {
             if(!bluetoothAdapter.isEnabled()){
                 Intent enableBT = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
-                startActivityForResult(enableBT, BLUETOOTH_REQUEST);
+                startActivityForResult(enableBT, REQUEST_ENABLE_BT);
             } else {
-
+                launchDeviceSearch();
             }
+        }
+    }
+
+    public void launchDeviceSearch(){
+        Intent searchDevice = new Intent(this, BluetoothDevicesList.class);
+        startActivityForResult(searchDevice, REQUEST_CONNECT_DEVICE_BT);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        switch (requestCode){
+            case REQUEST_ENABLE_BT:
+                if(resultCode == RESULT_OK) {
+                    launchDeviceSearch();
+                }
+                break;
+            case REQUEST_CONNECT_DEVICE_BT:
+                if(resultCode == RESULT_OK){
+                    String name = data.getStringExtra(BluetoothDevicesList.EXTRA_DEVICE_NAME);
+                    String address = data.getStringExtra(BluetoothDevicesList.EXTRA_DEVICE_ADDRESS);
+                    Log.d("Extra name", name);
+                    Log.d("Extra address", address);
+                    // insert the code to connect to the device with the given address
+                }
+                break;
         }
     }
 }

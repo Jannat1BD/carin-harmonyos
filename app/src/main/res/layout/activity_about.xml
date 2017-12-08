@@ -184,7 +184,7 @@
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:tint="@color/violet"
-                    android:background="@drawable/ripple_effect_white"
+                    android:background="?attr/selectableItemBackground"
                     android:layout_marginTop="2dp"
                     android:layout_marginBottom="2dp"
                     app:layout_constraintBottom_toBottomOf="@+id/imgCarinSensorBig"
@@ -193,7 +193,7 @@
                     app:layout_constraintTop_toTopOf="@+id/imgCarinSensorBig"
                     app:srcCompat="@drawable/ic_sync_black_24dp"
                     android:onClick="searchSensor"
-                    android:visibility="gone"/>
+                    android:visibility="visible"/>
 
                 <FrameLayout
                     android:id="@+id/frame2"
