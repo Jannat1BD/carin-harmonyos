@@ -109,6 +109,12 @@ public class SensorManager extends Observable{
         startSync(activity);
     }
 
+    public void reLinkNew(Activity activity, String sensorName, String sensorAddress){
+        unregisterReceiver();
+        SettingsManager.getInstance().setSensorName("");
+        startSyncNew(activity, sensorName, sensorAddress);
+    }
+
     public void unLink(Activity activity){
         unregisterReceiver();
     }
@@ -456,6 +462,25 @@ public class SensorManager extends Observable{
                 activity.startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
             }
             createBroadcastReceiver();
+            bluetoothAdapter.startDiscovery();
+            applicationContext.registerReceiver(broadcastReceiver, intentFilter);
+        } else {
+            Toast.makeText(delegate, R.string.no_bluetooth_module, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public void startSyncNew(Activity activity, String sensorName, String sensorAddress){
+        applicationContext = activity.getApplicationContext();
+        android.bluetooth.BluetoothManager bluetoothManager = (android.bluetooth.BluetoothManager) applicationContext.getSystemService(Context.BLUETOOTH_SERVICE);
+        bluetoothAdapter = bluetoothManager.getAdapter();
+        // Ensures Bluetooth is available on the device and it is enabled.
+        // If not, displays a dialog requesting user permission to enable Bluetooth.
+        if(bluetoothAdapter != null) {
+            if (!bluetoothAdapter.isEnabled()) {
+                Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+                activity.startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
+            }
+            getInstance().createBroadCastReceiverNew(sensorName, sensorAddress);
             bluetoothAdapter.startDiscovery();
             applicationContext.registerReceiver(broadcastReceiver, intentFilter);
         } else {

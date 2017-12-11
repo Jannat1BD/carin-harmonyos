@@ -10,6 +10,7 @@
     tools:context=".view.BluetoothDevicesList">
 
     <android.support.constraint.ConstraintLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/lightViolet">
@@ -56,22 +57,49 @@
             android:onClick="refreshResults"
             android:tint="@color/darkGrey"/>
 
+
+
     </android.support.constraint.ConstraintLayout>
 
 
-    <ListView
-        android:id="@+id/devices_list"
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        />
+        android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/tvScanning"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="20dp"
-        android:text="@string/scanning"
-        android:textAlignment="center"
-        android:visibility="gone"/>
+        <ListView
+            android:id="@+id/devices_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:visibility="gone"
+            android:indeterminate="true"/>
+
+        <!--
+        <TextView
+            android:id="@+id/tvNoSensorFound"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_sensor_found"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:visibility="gone"/>
+            -->
+
+    </android.support.constraint.ConstraintLayout>
+
+
 
 </LinearLayout>

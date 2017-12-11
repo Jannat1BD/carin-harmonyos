@@ -1,8 +1,6 @@
 package com.lifesensegroup.carin.view;
 
-import android.app.FragmentManager;
 import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -15,14 +13,11 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.lifesensegroup.carin.BuildConfig;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SettingsManager;
-
-import java.util.Set;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -49,9 +44,15 @@ public class About extends AppCompatActivity {
         mitLicense.setPaintFlags(mitLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
 
         appVersion.setText(BuildConfig.VERSION_NAME);
-        setSensorMacAddress();
 
         overrideFonts(this, findViewById(R.id.tvAboutTitle));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        setSensorMacAddress();
     }
 
     public void setSensorMacAddress(){

@@ -8,7 +8,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.hardware.Sensor;
 import android.os.Build;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
@@ -19,6 +18,7 @@ import android.view.View;
 import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -52,7 +52,8 @@ public class BluetoothDevicesList extends AppCompatActivity{
     private DeviceCellAdapter devicesAdapter;
 
     @BindView(R.id.devices_list) ListView lvDevices;
-    @BindView(R.id.tvScanning) TextView tvScanning;
+    @BindView(R.id.progressBar) ProgressBar progressBar;
+    //@BindView(R.id.tvNoSensorFound) TextView tvNoSensorFound;
 
     private static BluetoothDevicesList ourInstance = new BluetoothDevicesList();
     public static BluetoothDevicesList getInstance() {
@@ -127,14 +128,12 @@ public class BluetoothDevicesList extends AppCompatActivity{
     private void doDiscovery() {
         Log.d(TAG, "doDiscovery()");
 
-        // Indicate scanning in the title
-        setProgressBarIndeterminateVisibility(true);
-        setTitle(R.string.scanning);
-
+        progressBar.setVisibility(View.VISIBLE);
 
         // If we're already discovering, stop it
         if (mBtAdapter.isDiscovering()) {
             mBtAdapter.cancelDiscovery();
+            progressBar.setVisibility(View.GONE);
         }
 
         // Request discover from BluetoothAdapter
@@ -177,7 +176,7 @@ public class BluetoothDevicesList extends AppCompatActivity{
                 .setMessage("Are you sure you want to link this sensor?")
                 .setPositiveButton(R.string.link, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
-                        // Create the result Intent and include the MAC address
+                        // Create the result Intent and include the MAC add
                         Intent intent = new Intent();
                         intent.putExtra(EXTRA_DEVICE_NAME, sensorName);
                         intent.putExtra(EXTRA_DEVICE_ADDRESS, sensorAddress);
@@ -189,6 +188,9 @@ public class BluetoothDevicesList extends AppCompatActivity{
                          * Write here the code to link the new sensor
                          */
 
+
+
+                        SensorManager.getInstance().reLinkNew(BluetoothDevicesList.this, sensorName, sensorAddress);
 
                         finish();
                     }
@@ -233,27 +235,27 @@ public class BluetoothDevicesList extends AppCompatActivity{
             if (BluetoothDevice.ACTION_FOUND.equals(action)) {
                 // Get the BluetoothDevice object from the Intent
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
-
                 if(device.getName() != null) {
                     if (device.getName().contains("LSG1")) {
                         devicesAdapter.addDevice(new DeviceCell(device.getName(), device.getAddress()));
+                        //lvDevices.setVisibility(View.VISIBLE);
+                        progressBar.setVisibility(View.GONE);
+                        //tvNoSensorFound.setVisibility(View.GONE);
                     }
                 }
+                // When discovery is finished
             } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
-                setProgressBarIndeterminateVisibility(false);
-                setTitle(R.string.select_device);
                 if (devicesAdapter.getCount() == 0) {
-                    lvDevices.setVisibility(View.GONE);
-                    tvScanning.setVisibility(View.VISIBLE);
-                } else {
-                    lvDevices.setVisibility(View.VISIBLE);
-                    tvScanning.setVisibility(View.GONE);
+                    //lvDevices.setVisibility(View.GONE);
+                    progressBar.setVisibility(View.GONE);
+                    //tvNoSensorFound.setVisibility(View.VISIBLE);
                 }
             }
         }
     };
 
     public void refreshResults(View view) {
+        //tvNoSensorFound.setVisibility(View.GONE);
         devicesAdapter.clearList();
         doDiscovery();
     }

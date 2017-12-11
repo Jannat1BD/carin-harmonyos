@@ -254,5 +254,6 @@
 
     <string name="no_device_paired">No device paired</string>
     <string name="link">LINK</string>
+    <string name="no_sensor_found">No sensor found.</string>
 
 </resources>
