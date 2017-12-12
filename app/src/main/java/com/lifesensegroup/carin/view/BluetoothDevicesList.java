@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.view;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
@@ -24,6 +25,8 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SensorManager;
+
+import java.util.Date;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -53,12 +56,14 @@ public class BluetoothDevicesList extends AppCompatActivity{
 
     @BindView(R.id.devices_list) ListView lvDevices;
     @BindView(R.id.progressBar) ProgressBar progressBar;
-    //@BindView(R.id.tvNoSensorFound) TextView tvNoSensorFound;
+    @BindView(R.id.tvNoSensorFound) TextView tvNoSensorFound;
 
     private static BluetoothDevicesList ourInstance = new BluetoothDevicesList();
     public static BluetoothDevicesList getInstance() {
         return ourInstance;
     }
+
+    private Date time;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,6 +75,7 @@ public class BluetoothDevicesList extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
+        time = new Date();
 
         devicesAdapter = new DeviceCellAdapter(this);
 
@@ -105,7 +111,7 @@ public class BluetoothDevicesList extends AppCompatActivity{
         int width = dm.widthPixels;
         int height = dm.heightPixels;
 
-        getWindow().setLayout((int)(width*.9), (int)(height*.7));
+        getWindow().setLayout((int)(width*.9), (int)(height*.8));
     }
 
     @Override
@@ -160,7 +166,9 @@ public class BluetoothDevicesList extends AppCompatActivity{
     private AdapterView.OnItemLongClickListener deviceLongClickListener = new AdapterView.OnItemLongClickListener() {
         @Override
         public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+
             //showActionsAlert();
+
             return true;
         }
     };
@@ -184,12 +192,6 @@ public class BluetoothDevicesList extends AppCompatActivity{
                         // Set result and finish this Activity
                         setResult(Activity.RESULT_OK, intent);
 
-                        /**
-                         * Write here the code to link the new sensor
-                         */
-
-
-
                         SensorManager.getInstance().reLinkNew(BluetoothDevicesList.this, sensorName, sensorAddress);
 
                         finish();
@@ -206,21 +208,23 @@ public class BluetoothDevicesList extends AppCompatActivity{
     private void showActionsAlert(){
         AlertDialog.Builder builder;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            builder = new AlertDialog.Builder(getApplicationContext(), android.R.style.Theme_Material_Light_Dialog_Alert);
+            //builder = new AlertDialog.Builder(getApplicationContext(), android.R.style.Theme_Material_Light_Dialog_Alert);
+            builder = new AlertDialog.Builder(BluetoothDevicesList.this, R.style.AppCompatDialog);
         } else {
-            builder = new AlertDialog.Builder(getApplicationContext());
+            builder = new AlertDialog.Builder(BluetoothDevicesList.this);
         }
         builder.setTitle("What to do?")
-                .setPositiveButton("ok", new DialogInterface.OnClickListener() {
+                .setItems(R.array.sensor_actions, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        Toast.makeText(getApplicationContext(), "ciao", Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-
+                        switch (which){
+                            case 0:
+                                Toast.makeText(getBaseContext(), "Blink", Toast.LENGTH_SHORT).show();
+                                break;
+                            case 1:
+                                Toast.makeText(getBaseContext(), "Battery", Toast.LENGTH_SHORT).show();
+                                break;
+                        }
                     }
                 })
         .show();
@@ -238,24 +242,27 @@ public class BluetoothDevicesList extends AppCompatActivity{
                 if(device.getName() != null) {
                     if (device.getName().contains("LSG1")) {
                         devicesAdapter.addDevice(new DeviceCell(device.getName(), device.getAddress()));
-                        //lvDevices.setVisibility(View.VISIBLE);
                         progressBar.setVisibility(View.GONE);
-                        //tvNoSensorFound.setVisibility(View.GONE);
+                        tvNoSensorFound.setVisibility(View.GONE);
                     }
                 }
                 // When discovery is finished
             } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
                 if (devicesAdapter.getCount() == 0) {
-                    //lvDevices.setVisibility(View.GONE);
+                    Date now = new Date();
                     progressBar.setVisibility(View.GONE);
-                    //tvNoSensorFound.setVisibility(View.VISIBLE);
+                    // FRA: If I don't have results for at least 1 second after refresh, I show the "no sensor found" textview
+                    if (now.getTime() - time.getTime() > 1000)
+
+                        tvNoSensorFound.setVisibility(View.VISIBLE);
                 }
             }
         }
     };
 
     public void refreshResults(View view) {
-        //tvNoSensorFound.setVisibility(View.GONE);
+        time = new Date();
+        tvNoSensorFound.setVisibility(View.GONE);
         devicesAdapter.clearList();
         doDiscovery();
     }

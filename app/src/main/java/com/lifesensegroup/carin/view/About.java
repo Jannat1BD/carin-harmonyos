@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.TextView;
 
 import com.lifesensegroup.carin.BuildConfig;
@@ -66,11 +67,6 @@ public class About extends AppCompatActivity {
 
     public void exitTapped(View view) {
         finish();
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
     }
 
     public void settingsTapped(View view) {

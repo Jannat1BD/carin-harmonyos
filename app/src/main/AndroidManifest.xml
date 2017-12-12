@@ -100,7 +100,7 @@
             android:screenOrientation="portrait" />
 
         <activity android:name=".view.BluetoothDevicesList"
-            android:theme="@style/PopupDeviceListWindow"/>
+            android:theme="@style/DialogActivity"/>
     </application>
 
 </manifest>

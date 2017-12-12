@@ -256,4 +256,9 @@
     <string name="link">LINK</string>
     <string name="no_sensor_found">No sensor found.</string>
 
+    <string-array name="sensor_actions">
+        <item name="blink_led">Blink LED</item>
+        <item name="check_battery">Check battery level</item>
+    </string-array>
+
 </resources>

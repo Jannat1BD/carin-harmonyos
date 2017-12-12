@@ -46,9 +46,12 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="PopupDeviceListWindow" parent="Base.Theme.AppCompat.Light">
-        <item name="android:windowIsTranslucent">true</item>
+    <style name="DialogActivity" parent="Base.V7.Theme.AppCompat.Light.Dialog">
         <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppCompatDialog" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowCloseOnTouchOutside">true</item>
     </style>
 
 </resources>

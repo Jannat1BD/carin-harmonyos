@@ -213,17 +213,13 @@ public class SensorManager extends Observable{
                             setConnectedIcon();
                             setChanged();
                             notifyObservers(connected);
-                            //unLink(delegate);
-                            //unregisterReceiver();
                             break;
                         case BluetoothAdapter.STATE_TURNING_OFF:
                             Log.d("Bluetooth", "TURNING OFF");
                             break;
                         case BluetoothAdapter.STATE_ON:
                             Log.d("Bluetooth", "ON");
-                            //createBroadcastReceiver();
                             bluetoothAdapter.startDiscovery();
-//                            startSync(delegate);
                             applicationContext.registerReceiver(broadcastReceiver, intentFilter);
                             break;
                         case BluetoothAdapter.STATE_TURNING_ON:
