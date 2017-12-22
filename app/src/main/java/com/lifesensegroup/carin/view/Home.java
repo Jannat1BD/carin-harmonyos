@@ -67,8 +67,6 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        // FRA: I removed asking the permission for the Coarse Location, because I don't know why it would be useful for the app
-        /*
         int permissionCheck = ContextCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_COARSE_LOCATION);
         if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
@@ -77,9 +75,8 @@ public class Home extends AppCompatActivity{
                             Manifest.permission.ACCESS_COARSE_LOCATION},
                     REQUEST_COARSE_LOCATION_PERMISSIONS);
         }
-        */
 
-        int permissionCheck = ContextCompat.checkSelfPermission(this,
+        permissionCheck = ContextCompat.checkSelfPermission(this,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE);
         if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(Home.this,
@@ -96,16 +93,8 @@ public class Home extends AppCompatActivity{
             SettingsManager.getInstance().increaseExpectedEvent(-1);
             SettingsManager.getInstance().setBuildingLeak(false);
         }
-        /*
-        if(SettingsManager.getInstance().isFirstUse()){
-            Intent i = new Intent(getBaseContext(), Intro.class);
-            startActivity(i);
-        }
-        */
 
         ButterKnife.bind(this);
-
-        //overrideFonts(this, findViewById(android.R.id.content));
     }
 
     @Override
@@ -153,17 +142,6 @@ public class Home extends AppCompatActivity{
         } else {
             fabLayout.setVisibility(View.VISIBLE);
         }
-
-
-        /*
-        fabLayout.setVisibility(View.GONE);
-        if(SettingsManager.getInstance().getLastCycle() != 0) {
-            if (CycleManager.getInstance().isCurrentWeekFinished(getApplicationContext()))
-                fabLayout.setVisibility(View.VISIBLE);
-        } else
-            fabLayout.setVisibility(View.VISIBLE);
-            }
-            */
     }
 
     @Override
@@ -206,8 +184,6 @@ public class Home extends AppCompatActivity{
             // DEMO MODE
             setAnimatedProgress(0, 100);
         }
-
-
     }
 
     public void setButtonsEnabled(){
@@ -249,22 +225,6 @@ public class Home extends AppCompatActivity{
         } else {
             Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
         }
-
-        /*
-        if(!SettingsManager.getInstance().isSensorEverLinked() || !VIDEO_DEMO){
-            Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
-        }else {
-            ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkInfo netInfo = cm.getActiveNetworkInfo();
-            //should check null because in air plane mode it will be null
-            if(netInfo != null && netInfo.isConnected()){
-                Intent i = new Intent(getBaseContext(), Exercise.class);
-                startActivity(i);
-            }else{
-                Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
-            }
-        }
-        */
     }
 
     public void settingsTapped(View view) {
@@ -292,15 +252,6 @@ public class Home extends AppCompatActivity{
         SettingsManager.getInstance().increaseCurrentCycle();
         SettingsManager.getInstance().setCycleDay(1);
         DBManager.getInstance().createCycle(SettingsManager.getInstance().getCurrentCycle(), time, dateNowLong, getApplicationContext()).second.close();
-
-        // todo FRA: commented for testing the new alarm system, thereunder
-/*
-        if(!SettingsManager.getInstance().getEverMeasured()) {
-            SettingsManager.getInstance().setEverMeasured(true);
-            NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
-        }
-        NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
-*/
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());

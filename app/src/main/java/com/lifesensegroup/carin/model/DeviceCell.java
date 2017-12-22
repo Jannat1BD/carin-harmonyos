@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.view;
+package com.lifesensegroup.carin.model;
 
 
 /**
@@ -7,8 +7,7 @@ package com.lifesensegroup.carin.view;
 
 public class DeviceCell {
 
-    private String deviceName;
-    private String deviceMacAddress;
+    private String deviceName, deviceMacAddress;
 
     public DeviceCell(String deviceName, String deviceMacAddress){
 

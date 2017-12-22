@@ -8,6 +8,7 @@ import android.widget.BaseAdapter;
 import android.widget.TextView;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.model.DeviceCell;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,7 @@ public class DeviceCellAdapter extends BaseAdapter {
 
     private Context context;
     private List<DeviceCell> devicesList = new ArrayList<>();
+    private long downPressTime = 0;
 
     public DeviceCellAdapter(Context context) {
         this.context = context;
@@ -54,8 +56,36 @@ public class DeviceCellAdapter extends BaseAdapter {
 
         view.setTag(devicesList.get(position));
 
+        view.setOnTouchListener(onTouchListener);
+
         return view;
     }
+
+    private View.OnTouchListener onTouchListener = new View.OnTouchListener() {
+
+        long longPressTimeout = 3000;
+
+        @Override
+        public boolean onTouch(View v, MotionEvent event) {
+
+            if(event.getAction() == MotionEvent.ACTION_DOWN){
+                downPressTime = event.getEventTime();
+                return true;
+            }
+            if(event.getAction() == MotionEvent.ACTION_UP){
+                long eventDuration = event.getEventTime() - downPressTime;
+                if(eventDuration < 400){
+                    //BluetoothDevicesList.getInstance().deviceShortClick(v);
+                    return true;
+                }
+                if(eventDuration > longPressTimeout){
+                    //BluetoothDevicesList.getInstance().deviceLongClick(v);
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
 
     public void addDevice(DeviceCell deviceCell){
         devicesList.add(deviceCell);

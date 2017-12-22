@@ -59,6 +59,7 @@
         <activity
             android:name=".view.Settings"
             android:configChanges="orientation|keyboardHidden|screenSize"
+            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.SettingsNew"
@@ -83,10 +84,12 @@
         <activity
             android:name=".view.Coach"
             android:configChanges="orientation|keyboardHidden|screenSize"
+            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.About"
             android:configChanges="orientation|keyboardHidden|screenSize"
+            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.ApacheLicense"

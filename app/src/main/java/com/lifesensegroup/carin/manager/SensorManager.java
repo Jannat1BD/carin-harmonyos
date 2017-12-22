@@ -7,12 +7,16 @@ import android.bluetooth.BluetoothGatt;
 import android.bluetooth.BluetoothGattCallback;
 import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothGattService;
+import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
+import android.bluetooth.BluetoothSocket;
+import android.bluetooth.le.BluetoothLeScanner;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.os.ParcelUuid;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
@@ -21,6 +25,8 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.R;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -30,6 +36,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import static java.lang.Thread.sleep;
+
 /**
  * Created by Enric Mayas Márquez on 21/01/16.
  * Copyright (C) 2016 Zinc
@@ -38,7 +46,8 @@ public class SensorManager extends Observable{
     private static SensorManager ourInstance = new SensorManager();
     private static final int REQUEST_ENABLE_BT = 1;
     private Context applicationContext;
-    private BluetoothGatt bluetoothGatt;
+    private BluetoothGatt bluetoothGattForSync;
+    private BluetoothGatt bluetoothGattForBlink;
     private BluetoothGattCharacteristic characteristic;
     private Activity delegate;
     private static boolean connected = false;
@@ -56,6 +65,8 @@ public class SensorManager extends Observable{
     private static final int STATE_DISCONNECTED = 0;
     private static final int STATE_CONNECTING = 1;
     private static final int STATE_CONNECTED = 2;
+
+    private static final UUID MY_UUID = UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E");
 
     public final static String ACTION_GATT_CONNECTED =
             "com.example.bluetooth.le.ACTION_GATT_CONNECTED";
@@ -266,7 +277,7 @@ public class SensorManager extends Observable{
     private void readValue(int seconds){
         Runnable task = new Runnable(){
             public void run() {
-                bluetoothGatt.readCharacteristic(characteristic);
+                bluetoothGattForSync.readCharacteristic(characteristic);
             }
         };
         worker.schedule(task, seconds, TimeUnit.SECONDS);
@@ -277,7 +288,7 @@ public class SensorManager extends Observable{
         int expectedEvent = prefs.getInt("expectedEvent", 1);
         characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
         Log.d(TAG, "Requesting event " + expectedEvent);
-        bluetoothGatt.writeCharacteristic(characteristic);
+        bluetoothGattForSync.writeCharacteristic(characteristic);
         expectedEvent ++;
         SharedPreferences.Editor editor = prefs.edit();
         editor.putInt("expectedEvent", expectedEvent);
@@ -297,9 +308,9 @@ public class SensorManager extends Observable{
                 setConnectedIcon();
                 setChanged();
                 notifyObservers(connected);
-                BluetoothGattService service = gatt.getService(UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E"));
+                BluetoothGattService service = gatt.getService(MY_UUID);
                 characteristic = service.getCharacteristics().get(0);
-                bluetoothGatt.setCharacteristicNotification(characteristic, true);
+                bluetoothGattForSync.setCharacteristicNotification(characteristic, true);
                 readValue(1);
             }
 
@@ -313,7 +324,7 @@ public class SensorManager extends Observable{
                 super.onCharacteristicRead(gatt, characteristic, status);
                 Log.d(TAG, "Characteristic value is " + characteristic.getStringValue(0));
                 processSensorInput(characteristic.getStringValue(0));
-;            }
+            }
 
             @Override
             public void onConnectionStateChange(BluetoothGatt gatt, int status, int newState) {
@@ -322,7 +333,7 @@ public class SensorManager extends Observable{
                     intentAction = ACTION_GATT_CONNECTED;
                     Log.i("Bluetooth", "Connected to GATT server.");
                     Log.i("Bluetooth", "Attempting to start service discovery:" +
-                            bluetoothGatt.discoverServices());
+                            bluetoothGattForSync.discoverServices());
 
                 } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                     intentAction = ACTION_GATT_DISCONNECTED;
@@ -334,9 +345,9 @@ public class SensorManager extends Observable{
                 }
             }
         };
-        bluetoothGatt = device.connectGatt(applicationContext, true, callback);
-        bluetoothGatt.connect();
-        Log.d("Bluetooth", String.valueOf(bluetoothGatt.discoverServices()));
+        bluetoothGattForSync = device.connectGatt(applicationContext, true, callback);
+        bluetoothGattForSync.connect();
+        Log.d("Bluetooth", String.valueOf(bluetoothGattForSync.discoverServices()));
     }
 
     private void processSensorInput(String input) {
@@ -488,6 +499,81 @@ public class SensorManager extends Observable{
         if(applicationContext != null) {
             applicationContext.unregisterReceiver(broadcastReceiver);
         }
+    }
+
+    public BluetoothDevice getSensorWith(String macAddress){
+        BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+        if(bluetoothAdapter != null){
+            if(bluetoothAdapter.isEnabled()){
+                return bluetoothAdapter.getRemoteDevice(macAddress);
+            }
+        }
+        return null;
+    }
+
+    public void startCommunicationForBlinking(BluetoothDevice sensor) throws IOException {
+        bluetoothAdapter.cancelDiscovery();
+        BluetoothGattCallback callback = new BluetoothGattCallback() {
+            @Override
+            public void onServicesDiscovered(BluetoothGatt gatt, int status) {
+                super.onServicesDiscovered(gatt, status);
+
+                Log.d("Gatt", gatt.toString());
+                BluetoothGattService gattService = gatt.getService(MY_UUID);
+                characteristic = gattService.getCharacteristics().get(0);
+                gatt.setCharacteristicNotification(characteristic, true);
+
+                blinkLed();
+            }
+
+            @Override
+            public void onConnectionStateChange(BluetoothGatt gatt, int status, int newState) {
+                super.onConnectionStateChange(gatt, status, newState);
+
+                if (newState == BluetoothProfile.STATE_CONNECTED) {
+                    Log.i("Bluetooth", "Connected to GATT server.");
+                    Log.i("Bluetooth", "Attempting to start service discovery:" +
+                            bluetoothGattForBlink.discoverServices());
+
+                } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+                    Log.i("Bluetooth", "Disconnected from GATT server.");
+                }
+            }
+        };
+
+        bluetoothGattForBlink = sensor.connectGatt(applicationContext, true, callback);
+        bluetoothGattForBlink.connect();
+    }
+
+    private void blinkLed() {
+
+        final int BLINKING_TIMES = 6;
+
+        Runnable blinkRunnable = new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < BLINKING_TIMES; i++) {
+
+                    try {
+                        characteristic.setValue("{'W_SENS':1}");
+                        bluetoothGattForBlink.writeCharacteristic(characteristic);
+                        Log.i("Led", "ON");
+                        sleep(200);
+                        characteristic.setValue("{'W_SENS':0}");
+                        bluetoothGattForBlink.writeCharacteristic(characteristic);
+                        Log.i("Led", "OFF");
+                        sleep(200);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+                bluetoothGattForBlink.disconnect();
+            }
+        };
+
+        Thread blinkThread = new Thread(blinkRunnable);
+        blinkThread.start();
+
     }
 
     // FRA: For the Observer (Settings.java) to get the connection status
