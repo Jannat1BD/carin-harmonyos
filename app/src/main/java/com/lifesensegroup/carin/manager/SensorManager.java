@@ -117,12 +117,14 @@ public class SensorManager extends Observable{
     public void reLink(Activity activity){
         unregisterReceiver();
         SettingsManager.getInstance().setSensorName("");
+        SettingsManager.getInstance().setSensorAddress("");
         startSync(activity);
     }
 
     public void reLinkNew(Activity activity, String sensorName, String sensorAddress){
         unregisterReceiver();
         SettingsManager.getInstance().setSensorName("");
+        SettingsManager.getInstance().setSensorAddress("");
         startSyncNew(activity, sensorName, sensorAddress);
     }
 
@@ -512,7 +514,7 @@ public class SensorManager extends Observable{
     }
 
     public void startCommunicationForBlinking(BluetoothDevice sensor) throws IOException {
-        bluetoothAdapter.cancelDiscovery();
+        //btAdapter.cancelDiscovery();
         BluetoothGattCallback callback = new BluetoothGattCallback() {
             @Override
             public void onServicesDiscovered(BluetoothGatt gatt, int status) {

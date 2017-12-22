@@ -236,6 +236,7 @@ public class BluetoothDevicesList extends AppCompatActivity{
                                 try{
                                     BluetoothDevice sensor = SensorManager.getInstance().getSensorWith(sensorAddress);
                                     if(sensor != null){
+                                        mBtAdapter.cancelDiscovery();
                                         SensorManager.getInstance().startCommunicationForBlinking(sensor);
                                     }
                                 } catch (IOException e){

@@ -420,6 +420,8 @@
 
                     </LinearLayout>
 
+                    <!-- FRA: We don't use Volley yet -->
+                    <!--
                     <LinearLayout
                         android:id="@+id/volleyLibrary"
                         android:layout_width="match_parent"
@@ -451,6 +453,7 @@
                             android:textSize="14sp"/>
 
                     </LinearLayout>
+                    -->
 
                 </LinearLayout>
 
