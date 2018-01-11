@@ -22,6 +22,12 @@ public class SettingsManager {
     private SharedPreferences prefs;
     private SharedPreferences.Editor editor;
 
+    public boolean arePrefsInitialized(){
+        if(prefs != null)
+            return true;
+        else
+            return false;
+    }
 
     @SuppressLint("CommitPrefEdits")
     public void initPrefs(Context applicationContext){
@@ -70,17 +76,17 @@ public class SettingsManager {
         return prefs.getString("sensorAddress", "");
     }
 
-    public int getCurrentCycle(){
-        return prefs.getInt("currentCycle", 0);
+    public int getLastCycleNumber(){
+        return prefs.getInt("lastCycleNumber", 0);
     }
 
-    public void increaseCurrentCycle(){
-        editor.putInt("currentCycle", getCurrentCycle() + 1);
+    public void increaseCycleNumber(){
+        editor.putInt("lastCycleNumber", getLastCycleNumber() + 1);
         editor.commit();
     }
 
-    public void decreaseCurrentCycle(){
-        editor.putInt("currentCycle", getCurrentCycle() - 1);
+    public void decreaseCycleNumber(){
+        editor.putInt("lastCycleNumber", getLastCycleNumber() - 1);
         editor.commit();
     }
 

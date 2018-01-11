@@ -244,7 +244,7 @@
     <string name="carin_sensor">Carin Sensor</string>
 
     <!--  DeviceListActivity -->
-    <string name="scanning">scanning for devices...</string>
+    <string name="scanning">scanning for devices&#8230;</string>
     <string name="select_device">select a device to connect</string>
     <string name="none_paired">No devices have been paired</string>
     <string name="none_found">No devices found</string>
@@ -252,13 +252,19 @@
     <string name="title_available_devices">Available</string>
     <string name="button_scan">Scan for devices</string>
 
-    <string name="no_device_paired">No device paired</string>
+    <string name="no_linked_sensor">No linked sensor</string>
     <string name="link">LINK</string>
     <string name="no_sensor_found">No sensor found.</string>
-
+    <string name="sensor_name">Sensor name:</string>
+    <string name="link_new_sensor">LINK A NEW SENSOR</string>
+    <string name="link_sensor_confirmation">Are you sure you want to link this sensor?</string>
+    <string name="linking_sensor">Linking the sensor&#8230;</string>
+    <string name="sensor_linked">Sensor linked</string>
+    <string name="what_to_do">What to do?</string>
     <string-array name="sensor_actions">
         <item name="blink_led">Blink LED</item>
         <item name="check_battery">Check battery level</item>
     </string-array>
+    <string name="blinking">Blinking&#8230;</string>
 
 </resources>

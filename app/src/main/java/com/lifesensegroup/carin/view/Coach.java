@@ -44,7 +44,7 @@ public class Coach extends AppCompatActivity {
         setContentView(R.layout.activity_coach);
         ButterKnife.bind(this);
 
-        currentWeek = SettingsManager.getInstance().getCurrentCycle();
+        currentWeek = SettingsManager.getInstance().getLastCycleNumber();
         spinner.setAdapter(new CoachSpinnerAdapter(this, android.R.layout.simple_spinner_item, weeksMenu));
 
         if(currentWeek != 0) {

@@ -84,7 +84,7 @@ public class DBManager {
 
     public Pair<Cycle, Realm> getLastCycle(Context context) {
         Realm realm = Realm.getInstance(context);
-        Cycle res = realm.where(Cycle.class).equalTo("number", SettingsManager.getInstance().getCurrentCycle()).findFirst();
+        Cycle res = realm.where(Cycle.class).equalTo("number", SettingsManager.getInstance().getLastCycleNumber()).findFirst();
         return new Pair<>(res, realm);
     }
 
@@ -291,6 +291,17 @@ public class DBManager {
         realm.close();
     }
 
+    public void removeCycle(int cycleNumber, Context context){
+        Realm realm = Realm.getInstance(context);
+        realm.beginTransaction();
+        Cycle cycle = realm.where(Cycle.class).equalTo("number", cycleNumber).findFirst();
+        cycle.removeFromRealm();
+        realm.commitTransaction();
+        removeDrinksForCycle(cycle, realm);
+        removeLeaksForCycle(cycle, realm);
+        SettingsManager.getInstance().decreaseCycleNumber();
+    }
+
     public String exportDataToCsv(Context applicationContext) {
         String csv;
 
@@ -459,7 +470,7 @@ public class DBManager {
             return;
         }
         realm.beginTransaction();
-        Cycle currentCycle = realm.where(Cycle.class).equalTo("number", SettingsManager.getInstance().getCurrentCycle()).findFirst();
+        Cycle currentCycle = realm.where(Cycle.class).equalTo("number", SettingsManager.getInstance().getLastCycleNumber()).findFirst();
         lastLeak.setMillisEnd(date.getTimeInMillis());
         if(lastLeak.isFirstDrops()) {
             currentCycle.setDropletWetTime(currentCycle.getDropletWetTime() + getWetTimeForLeak(lastLeak));
@@ -480,7 +491,7 @@ public class DBManager {
         Log.d("Trickle wet time:", String.valueOf(currentCycle.getTrickleWetTime()));
         Log.d("Current wet time", String.valueOf(currentWetTime));
         //Get previous cycles
-        RealmResults<Cycle> previousCycles = realm.where(Cycle.class).lessThan("number", SettingsManager.getInstance().getCurrentCycle()).findAll();
+        RealmResults<Cycle> previousCycles = realm.where(Cycle.class).lessThan("number", SettingsManager.getInstance().getLastCycleNumber()).findAll();
         if(previousCycles.size() == 0){
             return 0;
         }

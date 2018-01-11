@@ -83,7 +83,7 @@ public class Settings extends AppCompatActivity implements Observer{
     protected void onResume() {
         super.onResume();
 
-        if(SettingsManager.getInstance().getCurrentCycle() != 0) {
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
@@ -189,6 +189,9 @@ public class Settings extends AppCompatActivity implements Observer{
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
+                                int currentCycleNumber = SettingsManager.getInstance().getLastCycleNumber();
+                                DBManager.getInstance().removeCycle(currentCycleNumber, getApplicationContext());
+                                /*
                                 int currentCycleNumber = SettingsManager.getInstance().getCurrentCycle();
                                 Realm realm = Realm.getInstance(getApplicationContext());
                                 realm.beginTransaction();
@@ -196,6 +199,7 @@ public class Settings extends AppCompatActivity implements Observer{
                                 currentCycle.removeFromRealm();
                                 realm.commitTransaction();
                                 SettingsManager.getInstance().decreaseCurrentCycle();
+                                */
 
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together

@@ -81,7 +81,6 @@
                     android:layout_width="0dp"
                     android:layout_height="70dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginBottom="16dp"
                     app:srcCompat="@drawable/ic_carin_logo_black"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintLeft_toLeftOf="parent"
@@ -115,7 +114,7 @@
                     android:id="@+id/tvCarinWearWebsite"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="24dp"
                     android:autoLink="web"
                     android:text="@string/carin_wear_website"
                     android:textSize="14sp"
@@ -125,13 +124,13 @@
                 <TextView
                     android:id="@+id/tvLifesenseGroupWebsite"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="17dp"
+                    android:layout_marginTop="12dp"
+                    android:autoLink="web"
                     android:text="@string/lifesense_group_website"
-                    app:layout_constraintLeft_toLeftOf="parent"
                     android:textSize="14sp"
-                    android:layout_marginTop="16dp"
-                    app:layout_constraintTop_toBottomOf="@+id/tvCarinWearWebsite"
-                    android:autoLink="web" />
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCarinWearWebsite" />
 
                 <FrameLayout
                     android:id="@+id/frame1"

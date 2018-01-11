@@ -71,6 +71,7 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
     View.OnTouchListener onTouchListener = new View.OnTouchListener() {
 
         private long downPressTime = 0;
+        long shortClickTimeOut = 400;
         long longPressTimeout = 3000;
 
         @Override
@@ -83,12 +84,12 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
             if (event.getAction() == MotionEvent.ACTION_UP) {
                 long eventDuration = event.getEventTime() - downPressTime;
                 if (context instanceof BluetoothDevicesList) {
-                    if (eventDuration < 400) {
+                    if (eventDuration < shortClickTimeOut) {
                         ((BluetoothDevicesList) context).deviceShortClick(v);
                         return true;
                     }
                     if (eventDuration > longPressTimeout) {
-                        ((BluetoothDevicesList) context).deviceLongClick(v);
+                        ((BluetoothDevicesList) context).deviceLongPress(v);
                         return true;
                     }
                 }
@@ -96,50 +97,4 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
             return false;
         }
     };
-
-    /*
-    RecyclerView.OnItemTouchListener onItemTouchListener = new RecyclerView.OnItemTouchListener() {
-
-        View childOnTouchDown;
-        View childOnTouchUp;
-
-        @Override
-        public boolean onInterceptTouchEvent(RecyclerView rv, MotionEvent e) {
-
-            long longPressTimeout = 3000;
-
-            if(e.getAction() == MotionEvent.ACTION_DOWN){
-                downPressTime = e.getEventTime();
-                childOnTouchDown = rv.findChildViewUnder(e.getX(), e.getY());
-                return true;
-            }
-            if(e.getAction() == MotionEvent.ACTION_UP){
-                long eventDuration = e.getEventTime() - downPressTime;
-                childOnTouchUp = rv.findChildViewUnder(e.getX(), e.getY());
-                if(childOnTouchUp == childOnTouchDown) {
-                    if (eventDuration < 400) {
-                        deviceShortClick(childOnTouchUp);
-                        return true;
-                    }
-                    if (eventDuration > longPressTimeout) {
-                        deviceLongClick(childOnTouchUp);
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-
-        @Override
-        public void onTouchEvent(RecyclerView rv, MotionEvent e) {
-
-
-        }
-
-        @Override
-        public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) {
-
-        }
-    };
-    */
 }

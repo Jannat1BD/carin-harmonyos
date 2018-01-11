@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin;
+package com.lifesensegroup.carin.view;
 
 import com.github.mikephil.charting.formatter.XAxisValueFormatter;
 import com.github.mikephil.charting.utils.ViewPortHandler;

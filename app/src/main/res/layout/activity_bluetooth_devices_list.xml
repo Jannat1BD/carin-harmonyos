@@ -14,7 +14,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/lightViolet">
 
-        <ImageButton
+        <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnClose"
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -35,7 +35,7 @@
             android:layout_marginEnd="8dp"
             android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
-            android:text="CONNECT A NEW SENSOR"
+            android:text="@string/link_new_sensor"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -56,7 +56,18 @@
             android:onClick="refreshResults"
             android:tint="@color/darkGrey"/>
 
-
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="8dp"
+            app:layout_constraintLeft_toLeftOf="@id/btnRefresh"
+            app:layout_constraintRight_toRightOf="@id/btnRefresh"
+            app:layout_constraintTop_toTopOf="@id/btnRefresh"
+            app:layout_constraintBottom_toBottomOf="@id/btnRefresh"
+            android:visibility="gone"
+            android:indeterminate="true"/>
 
     </android.support.constraint.ConstraintLayout>
 
@@ -73,19 +84,6 @@
             android:orientation="vertical"
             />
 
-        <ProgressBar
-            android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:visibility="gone"
-            android:indeterminate="true"/>
-
-
         <TextView
             android:id="@+id/tvNoSensorFound"
             android:layout_width="wrap_content"
@@ -98,7 +96,5 @@
             android:visibility="gone"/>
 
     </android.support.constraint.ConstraintLayout>
-
-
 
 </LinearLayout>

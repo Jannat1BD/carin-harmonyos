@@ -89,6 +89,13 @@ public class Home extends AppCompatActivity{
         SensorManager.getInstance().setDelegate(this);
         NotificationsManager.getInstance().init(getApplicationContext());
         NotificationsManager.getInstance().init(getApplicationContext());
+
+        // FRA: I initialize the prefs if I don't pass through the SplashScreen, where they are normally initialized
+        // That happens when I launch the Home directly after pressing a notification
+        if(!SettingsManager.getInstance().arePrefsInitialized()){
+            SettingsManager.getInstance().initPrefs(getApplicationContext());
+        }
+
         if(SettingsManager.getInstance().isBuildingLeak()){
             SettingsManager.getInstance().increaseExpectedEvent(-1);
             SettingsManager.getInstance().setBuildingLeak(false);
@@ -102,11 +109,15 @@ public class Home extends AppCompatActivity{
         super.onStart();
         SensorManager.getInstance().setDelegate(this);
 
+        SensorManager.getInstance().startSync(this);
+
+        /*
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
         if(res.first != null) {
             if (!res.first.isFinished())
                 SensorManager.getInstance().startSync(this);
         }
+        */
     }
 
     @Override
@@ -133,7 +144,7 @@ public class Home extends AppCompatActivity{
     // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
     private void setFabVisibility() {
 
-        if(SettingsManager.getInstance().getCurrentCycle() != 0) {
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
                 fabLayout.setVisibility(View.GONE);
             } else {
@@ -247,11 +258,11 @@ public class Home extends AppCompatActivity{
         Calendar now = Calendar.getInstance();
         int time[] = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE)};
         long dateNowLong = new Date().getTime();
-        if(SettingsManager.getInstance().getCurrentCycle() != 0)
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0)
             DBManager.getInstance().updateProgressForCurrentCycle(getApplicationContext());
-        SettingsManager.getInstance().increaseCurrentCycle();
-        SettingsManager.getInstance().setCycleDay(1);
-        DBManager.getInstance().createCycle(SettingsManager.getInstance().getCurrentCycle(), time, dateNowLong, getApplicationContext()).second.close();
+        SettingsManager.getInstance().increaseCycleNumber();
+        //SettingsManager.getInstance().setCycleDay(1);
+        DBManager.getInstance().createCycle(SettingsManager.getInstance().getLastCycleNumber(), time, dateNowLong, getApplicationContext()).second.close();
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
@@ -286,6 +297,7 @@ public class Home extends AppCompatActivity{
         startActivity(i);
     }
 
+    // FRA: For demo mode
     private void setAnimatedProgress(final int startProgress, final int endProgress) {
         progressChart.setProgress(startProgress);
         progressPercentage.setText(String.valueOf(startProgress) + "%");
