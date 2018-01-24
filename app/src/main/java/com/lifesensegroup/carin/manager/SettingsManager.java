@@ -96,7 +96,7 @@ public class SettingsManager {
     }
 
     public int getNotificationsFilter(){
-        return prefs.getInt("notificationsFilter", NotificationsManager.NOTIFICATION);
+        return prefs.getInt("notificationsFilter", NotificationsManager.ALL_NOTIFICATIONS);
     }
 
     public String getEmail(){

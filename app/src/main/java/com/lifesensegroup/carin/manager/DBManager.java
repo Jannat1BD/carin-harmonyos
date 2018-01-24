@@ -303,21 +303,23 @@ public class DBManager {
     }
 
     public String exportDataToCsv(Context applicationContext) {
-        String csv;
+        StringBuilder csv = new StringBuilder();
 
         //Cycles
-        csv = applicationContext.getResources().getString(R.string.csv_labels_cycles) + "\n";
+        csv.append(applicationContext.getResources().getString(R.string.csv_labels_cycles));
 
         Pair<RealmResults<Cycle>, Realm> res = DBManager.getInstance().getCycles(true, applicationContext);
 
         for (Cycle cycle : res.first) {
             Calendar endDate = CycleManager.getInstance().getCycleDate(applicationContext, cycle, true);
-            csv += cycle.getNumber() + ";" + cycle.getDay() + "/" + (cycle.getMonth() + 1) + "/" + cycle.getYear() + ";" + endDate.get(Calendar.DAY_OF_MONTH) + "/" + (endDate.get(Calendar.MONTH) + 1) + "/" + endDate.get(Calendar.YEAR) + ";" + cycle.isFinished() + ";" + cycle.getLeaks().size() + ";" + cycle.getDrinks().size() + "\n";
+            String cycleValues = cycle.getNumber() + ";" + cycle.getDay() + "/" + (cycle.getMonth() + 1) + "/" + cycle.getYear() + ";" + cycle.getHour() + ":" + cycle.getMinute() + ";" + endDate.get(Calendar.DAY_OF_MONTH) + "/" + (endDate.get(Calendar.MONTH) + 1) + "/" + endDate.get(Calendar.YEAR) + ";" + cycle.isFinished() + ";" + cycle.getLeaks().size() + ";" + cycle.getDrinks().size() + "\n";
+            csv.append(cycleValues);
         }
         res.second.close();
 
         //Leaks
-        csv += "\n\n" + applicationContext.getResources().getString(R.string.csv_labels_leaks) + "\n";
+        csv.append("\n\n");
+        csv.append(applicationContext.getResources().getString(R.string.csv_labels_leaks));
 
         int i = 1;
         Pair<RealmResults<Leak>, Realm> res2 = getLeaks(applicationContext);
@@ -332,22 +334,25 @@ public class DBManager {
                             TimeUnit.MILLISECONDS.toMinutes(millis));
                 }
             }
-            csv += i + ";" + leak.getCycle().getNumber() + ";" + leak.getDay() + "/" + (leak.getMonth() + 1) + "/" + leak.getYear() + ";" + leak.getActivity() + ";" + leak.isFirstDrops() + ";" + duration + "\n";
+            String leakValues = i + ";" + leak.getCycle().getNumber() + ";" + leak.getDay() + "/" + (leak.getMonth() + 1) + "/" + leak.getYear() + ";" + leak.getHour() + ":" + leak.getMinute() + ";" + leak.getActivity() + ";" + leak.isFirstDrops() + ";" + duration + "\n";
+            csv.append(leakValues);
             i++;
         }
         res2.second.close();
 
         //Drinks
         i = 1;
-        csv += "\n\n" + applicationContext.getResources().getString(R.string.csv_labels_drinks) + "\n";
+        csv.append("\n\n");
+        csv.append(applicationContext.getResources().getString(R.string.csv_labels_drinks));
         Pair<RealmResults<Drink>, Realm> res3 = getDrinks(applicationContext);
         for (Drink drink : res3.first) {
-            csv += i + ";" + drink.getCycle().getNumber() + ";" + drink.getDay() + "/" + (drink.getMonth() + 1) + "/" + drink.getYear() + ";" + drink.getQuantity() + ";" + drink.getType() + "\n";
+            String drinkValues = i + ";" + drink.getCycle().getNumber() + ";" + drink.getDay() + "/" + (drink.getMonth() + 1) + "/" + drink.getYear() + ";" + drink.getHour() + ":" + drink.getMinute() + ";" + drink.getQuantity() + ";" + drink.getType() + "\n";
+            csv.append(drinkValues);
             i++;
         }
         res3.second.close();
 
-        return csv;
+        return csv.toString();
     }
 
     public void restartCycleDate(Cycle cycle, Realm realm) {

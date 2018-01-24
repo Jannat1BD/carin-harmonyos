@@ -48,13 +48,13 @@
             android:layout_height="0dp"
             android:layout_margin="8dp"
             android:background="?attr/selectableItemBackground"
+            android:onClick="refreshResults"
+            android:tint="@color/darkGrey"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_refresh_black_24dp"
-            android:onClick="refreshResults"
-            android:tint="@color/darkGrey"/>
+            app:srcCompat="@drawable/ic_refresh_black_24dp" />
 
         <ProgressBar
             android:id="@+id/progressBar"

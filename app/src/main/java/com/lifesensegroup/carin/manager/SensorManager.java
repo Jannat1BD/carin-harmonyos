@@ -177,7 +177,7 @@ public class SensorManager extends Observable{
                     BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                     String deviceName = device.getName();
                     if(deviceName != null) {
-                        if (deviceName.contains("LSG1")) {
+                        if (deviceName.contains("LSG1") && device.getName().length() == 17) {
                             Log.d("Bluetooth", "Sensor name is " + deviceName);
                             String storedName = SettingsManager.getInstance().getSensorName();
                             if (!storedName.equals("")) {

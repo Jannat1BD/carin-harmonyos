@@ -58,9 +58,6 @@
     <string name="november">NOVEMBER</string>
     <string name="december">DECEMBER</string>
     <string name="notifications">Notifications</string>
-    <string name="newCarin">New Carin Measure</string>
-    <string name="seeDescription">See\nDescription</string>
-    <string name="hideDescription">Hide\nDescription</string>
     <string name="Progress">Progress</string>
     <string name="lastLinked">Last time linked: </string>
     <string name="linkedSince">Linked since: </string>
@@ -127,20 +124,20 @@
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="email_attachment_name">carin_data.csv</string>
-    <string name="csv_labels_cycles">CYCLE;START DATE;END DATE;FINISHED;NUM LEAKS;NUM DRINKS</string>
-    <string name="csv_labels_leaks">LEAK;CYCLE;DATE;ACTIVITY;FIRST DROPS;LEAK DURATION</string>
-    <string name="csv_labels_drinks">DRINK;CYCLE;DATE;QUANTITY;TYPE</string>
+    <string name="csv_labels_cycles">CYCLE;START DATE;START TIME;END DATE;FINISHED;NUM LEAKS;NUM DRINKS\n</string>
+    <string name="csv_labels_leaks">LEAK;CYCLE;DATE;TIME;ACTIVITY;FIRST DROPS;LEAK DURATION\n</string>
+    <string name="csv_labels_drinks">DRINK;CYCLE;DATE;TIME;QUANTITY;TYPE\n</string>
     <string name="progress_not_available">The progress will be available\nafter the 2° measuring day</string>
     <string name="send_all">Send all the notifications</string>
-    <string name="send_reminders">Send only the reminders</string>
+    <string name="measureDayNotifsOnly">Send only notifications of measure day </string>
     <string name="keep_it_quiet">Keep it quiet</string>
     <string name="help">Help</string>
     <string name="day">day</string>
 
     <!-- Licenses -->
-    <string name="apache_license">Apache 2.0 License</string>
-    <string name="mit_license">MIT License</string>
-    <string name="apache_license_text">
+    <string name="apache_license" translatable="false">Apache 2.0 License</string>
+    <string name="mit_license" translatable="false">MIT License</string>
+    <string name="apache_license_text" translatable="false">
         Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n<a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
         \n\nUnless required by applicable law or agreed to in writing, software
         distributed under the License is distributed on an "AS IS" BASIS,
@@ -148,7 +145,7 @@
         See the License for the specific language governing permissions and
         limitations under the License.
     </string>
-    <string name="mit_license_text">
+    <string name="mit_license_text" translatable="false">
         Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
         to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
         and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.

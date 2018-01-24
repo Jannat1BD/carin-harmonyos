@@ -40,9 +40,9 @@ public class NotificationsManager extends BroadcastReceiver {
     private String dailyNotifsUri = "daily_notifications.json";
     private String measureDayNotifsUri = "measure_day_notifications.json";
 
-    public static final int NONE = 0;
-    public static final int REMINDER = 1;
-    public static final int NOTIFICATION = 2;
+    public static final int NO_NOTIFICATIONS = 0;
+    public static final int ONLY_MEASURE_DAY = 1;
+    public static final int ALL_NOTIFICATIONS = 2;
 
 
     @Override

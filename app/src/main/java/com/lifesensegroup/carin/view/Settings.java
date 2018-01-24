@@ -55,13 +55,13 @@ public class Settings extends AppCompatActivity implements Observer{
         SensorManager.getInstance().addObserver(this);
 
         switch(SettingsManager.getInstance().getNotificationsFilter()){
-            case NotificationsManager.NONE:
+            case NotificationsManager.NO_NOTIFICATIONS:
                 findViewById(R.id.chkNoNotifs).setVisibility(View.VISIBLE);
                 break;
-            case NotificationsManager.REMINDER:
+            case NotificationsManager.ONLY_MEASURE_DAY:
                 findViewById(R.id.chkReminders).setVisibility(View.VISIBLE);
                 break;
-            case NotificationsManager.NOTIFICATION:
+            case NotificationsManager.ALL_NOTIFICATIONS:
                 findViewById(R.id.chkAllNotifs).setVisibility(View.VISIBLE);
                 break;
             default:
@@ -156,7 +156,7 @@ public class Settings extends AppCompatActivity implements Observer{
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NOTIFICATION);
+            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ALL_NOTIFICATIONS);
         }
     }
 
@@ -165,7 +165,7 @@ public class Settings extends AppCompatActivity implements Observer{
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.REMINDER);
+            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ONLY_MEASURE_DAY);
         }
     }
 
@@ -174,7 +174,7 @@ public class Settings extends AppCompatActivity implements Observer{
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NONE);
+            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NO_NOTIFICATIONS);
         }
     }
 

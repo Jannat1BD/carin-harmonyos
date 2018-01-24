@@ -247,7 +247,7 @@ public class BluetoothDevicesList extends AppCompatActivity{
                 // Get the BluetoothDevice object from the Intent
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                 if(device.getName() != null) {
-                    if (device.getName().contains("LSG1")) {
+                    if (device.getName().contains("LSG1") && device.getName().length() == 17) {
                         devicesRecyclerViewAdapter.addDevice(new DeviceCell(device.getName(), device.getAddress()));
                         Log.d(device.getName(), "Found!");
                         tvNoSensorFound.setVisibility(View.GONE);
