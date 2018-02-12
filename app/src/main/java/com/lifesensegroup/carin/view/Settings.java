@@ -55,13 +55,13 @@ public class Settings extends AppCompatActivity implements Observer{
         SensorManager.getInstance().addObserver(this);
 
         switch(SettingsManager.getInstance().getNotificationsFilter()){
-            case NotificationsManager.NONE:
+            case NotificationsManager.NO_NOTIFICATIONS:
                 findViewById(R.id.chkNoNotifs).setVisibility(View.VISIBLE);
                 break;
-            case NotificationsManager.REMINDER:
+            case NotificationsManager.ONLY_MEASURE_DAY:
                 findViewById(R.id.chkReminders).setVisibility(View.VISIBLE);
                 break;
-            case NotificationsManager.NOTIFICATION:
+            case NotificationsManager.ALL_NOTIFICATIONS:
                 findViewById(R.id.chkAllNotifs).setVisibility(View.VISIBLE);
                 break;
             default:
@@ -83,7 +83,7 @@ public class Settings extends AppCompatActivity implements Observer{
     protected void onResume() {
         super.onResume();
 
-        if(SettingsManager.getInstance().getCurrentCycle() != 0) {
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
@@ -152,63 +152,30 @@ public class Settings extends AppCompatActivity implements Observer{
     }
 
     public void allNotifsTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkAllNotifs);
+        ImageView checkBox = findViewById(R.id.chkAllNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NOTIFICATION);
+            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ALL_NOTIFICATIONS);
         }
     }
 
     public void remindersTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkReminders);
+        ImageView checkBox = findViewById(R.id.chkReminders);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.REMINDER);
+            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ONLY_MEASURE_DAY);
         }
     }
 
     public void noNotifsTapped(View view){
-        ImageView checkBox = (ImageView) findViewById(R.id.chkNoNotifs);
+        ImageView checkBox = findViewById(R.id.chkNoNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NONE);
+            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NO_NOTIFICATIONS);
         }
-    }
-
-    public void restartLastCycleTapped(View view){
-        // Use the Builder class for convenient dialog construction
-        Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
-        if(res.first != null) {
-            if (res.first.isFinished()) {
-                Toast.makeText(this, "The current cycle has already ended", Toast.LENGTH_LONG).show();
-            } else {
-                AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setMessage("Are you sure you want to restart the last cycle?")
-                        .setPositiveButton(R.string.restart, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
-                                CycleManager.getInstance().restartLastCycle(getApplicationContext());
-                                Log.d("Notif", "day set to 1");
-                                SettingsManager.getInstance().setCycleDay(1);
-                                Log.d("Notif", "schedule");
-
-                                //NotificationsManager.getInstance().scheduleNotificationsForWeek(getApplicationContext());
-                            }
-                        })
-                        .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                // User cancelled the dialog
-                            }
-                        });
-                builder.create().show();
-            }
-        }else{
-            Toast.makeText(Settings.this, "You have not started any Cycle yet", Toast.LENGTH_LONG).show();
-        }
-        res.second.close();
     }
 
     public void stopCurrentCycle(View view){
@@ -222,6 +189,9 @@ public class Settings extends AppCompatActivity implements Observer{
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
+                                int currentCycleNumber = SettingsManager.getInstance().getLastCycleNumber();
+                                DBManager.getInstance().removeCycle(currentCycleNumber, getApplicationContext());
+                                /*
                                 int currentCycleNumber = SettingsManager.getInstance().getCurrentCycle();
                                 Realm realm = Realm.getInstance(getApplicationContext());
                                 realm.beginTransaction();
@@ -229,6 +199,7 @@ public class Settings extends AppCompatActivity implements Observer{
                                 currentCycle.removeFromRealm();
                                 realm.commitTransaction();
                                 SettingsManager.getInstance().decreaseCurrentCycle();
+                                */
 
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together

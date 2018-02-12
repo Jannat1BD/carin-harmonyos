@@ -4,6 +4,7 @@ import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.TaskStackBuilder;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -11,6 +12,7 @@ import android.support.v7.app.NotificationCompat;
 import android.util.Log;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.view.Home;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -38,9 +40,9 @@ public class NotificationsManager extends BroadcastReceiver {
     private String dailyNotifsUri = "daily_notifications.json";
     private String measureDayNotifsUri = "measure_day_notifications.json";
 
-    public static final int NONE = 0;
-    public static final int REMINDER = 1;
-    public static final int NOTIFICATION = 2;
+    public static final int NO_NOTIFICATIONS = 0;
+    public static final int ONLY_MEASURE_DAY = 1;
+    public static final int ALL_NOTIFICATIONS = 2;
 
 
     @Override
@@ -64,7 +66,7 @@ public class NotificationsManager extends BroadcastReceiver {
         // FRA: Here I set the hour when I want the daily notification to appear
         time.set(Calendar.HOUR_OF_DAY, 18);
         time.set(Calendar.MINUTE, 0);
-        String week = "week" + SettingsManager.getInstance().getCurrentCycle();
+        String week = "week" + SettingsManager.getInstance().getLastCycleNumber();
         try {
             String json = loadJSONFromAsset(context, dailyNotifsUri);
             JSONObject obj = new JSONObject(json);
@@ -83,7 +85,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void scheduleMeasureDayNotifications(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Calendar time = Calendar.getInstance();
-        String day = "day" + SettingsManager.getInstance().getCurrentCycle();
+        String day = "day" + SettingsManager.getInstance().getLastCycleNumber();
         try {
             String json = loadJSONFromAsset(context, measureDayNotifsUri);
             JSONObject obj = new JSONObject(json);
@@ -146,15 +148,23 @@ public class NotificationsManager extends BroadcastReceiver {
     private void launchNotification(int id, Context context) {
         String message = getNotifTextByRequestCode(id, context);
 
+        Intent resultIntent = new Intent(context, Home.class);
+        TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
+        stackBuilder.addParentStack(Home.class);
+        stackBuilder.addNextIntent(resultIntent);
+
+        PendingIntent contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
+
         android.support.v4.app.NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
-                //.setSmallIcon(R.drawable.logo_notification)
                 .setSmallIcon(R.drawable.ic_carin_logo_notification)
                 .setColor(context.getResources().getColor(R.color.violet))
-                .setContentTitle(context.getString(R.string.app_full_name))
+                .setContentTitle(context.getString(R.string.app_short_name))
                 .setContentText(message)
                 .setAutoCancel(true)
                 .setVibrate(new long[]{Notification.DEFAULT_VIBRATE})
+                .setContentIntent(contentIntent)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(message));
+
         // Sets an ID for the notification
         // Gets an instance of the NotificationManager service
         NotificationManager mNotifyMgr =

@@ -21,7 +21,6 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
-import com.lifesensegroup.carin.CustomAxisFormatter;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.MeasureCell;
 
@@ -81,7 +80,7 @@ public class ChartAdapter extends ArrayAdapter {
         if(cell.getCycleNumber() == 1){
             progress.setVisibility(View.INVISIBLE);
         }
-        if(cell.getCycleNumber() == SettingsManager.getInstance().getCurrentCycle()){
+        if(cell.getCycleNumber() == SettingsManager.getInstance().getLastCycleNumber()){
             progressPercentage = String.valueOf(DBManager.getInstance().getProgressForCurrentCycle(getContext()));
             DBManager.getInstance().updateProgressForCurrentCycle(getContext());
             if(!cycle.isFinished()){

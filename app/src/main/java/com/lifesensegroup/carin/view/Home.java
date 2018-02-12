@@ -67,8 +67,6 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        // FRA: I removed asking the permission for the Coarse Location, because I don't know why it would be useful for the app
-        /*
         int permissionCheck = ContextCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_COARSE_LOCATION);
         if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
@@ -77,9 +75,8 @@ public class Home extends AppCompatActivity{
                             Manifest.permission.ACCESS_COARSE_LOCATION},
                     REQUEST_COARSE_LOCATION_PERMISSIONS);
         }
-        */
 
-        int permissionCheck = ContextCompat.checkSelfPermission(this,
+        permissionCheck = ContextCompat.checkSelfPermission(this,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE);
         if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(Home.this,
@@ -92,20 +89,19 @@ public class Home extends AppCompatActivity{
         SensorManager.getInstance().setDelegate(this);
         NotificationsManager.getInstance().init(getApplicationContext());
         NotificationsManager.getInstance().init(getApplicationContext());
+
+        // FRA: I initialize the prefs if I don't pass through the SplashScreen, where they are normally initialized
+        // That happens when I launch the Home directly after pressing a notification
+        if(!SettingsManager.getInstance().arePrefsInitialized()){
+            SettingsManager.getInstance().initPrefs(getApplicationContext());
+        }
+
         if(SettingsManager.getInstance().isBuildingLeak()){
             SettingsManager.getInstance().increaseExpectedEvent(-1);
             SettingsManager.getInstance().setBuildingLeak(false);
         }
-        /*
-        if(SettingsManager.getInstance().isFirstUse()){
-            Intent i = new Intent(getBaseContext(), Intro.class);
-            startActivity(i);
-        }
-        */
 
         ButterKnife.bind(this);
-
-        //overrideFonts(this, findViewById(android.R.id.content));
     }
 
     @Override
@@ -113,11 +109,15 @@ public class Home extends AppCompatActivity{
         super.onStart();
         SensorManager.getInstance().setDelegate(this);
 
+        SensorManager.getInstance().startSync(this);
+
+        /*
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
         if(res.first != null) {
             if (!res.first.isFinished())
                 SensorManager.getInstance().startSync(this);
         }
+        */
     }
 
     @Override
@@ -144,7 +144,7 @@ public class Home extends AppCompatActivity{
     // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
     private void setFabVisibility() {
 
-        if(SettingsManager.getInstance().getCurrentCycle() != 0) {
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
                 fabLayout.setVisibility(View.GONE);
             } else {
@@ -153,17 +153,6 @@ public class Home extends AppCompatActivity{
         } else {
             fabLayout.setVisibility(View.VISIBLE);
         }
-
-
-        /*
-        fabLayout.setVisibility(View.GONE);
-        if(SettingsManager.getInstance().getLastCycle() != 0) {
-            if (CycleManager.getInstance().isCurrentWeekFinished(getApplicationContext()))
-                fabLayout.setVisibility(View.VISIBLE);
-        } else
-            fabLayout.setVisibility(View.VISIBLE);
-            }
-            */
     }
 
     @Override
@@ -206,8 +195,6 @@ public class Home extends AppCompatActivity{
             // DEMO MODE
             setAnimatedProgress(0, 100);
         }
-
-
     }
 
     public void setButtonsEnabled(){
@@ -249,22 +236,6 @@ public class Home extends AppCompatActivity{
         } else {
             Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
         }
-
-        /*
-        if(!SettingsManager.getInstance().isSensorEverLinked() || !VIDEO_DEMO){
-            Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
-        }else {
-            ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkInfo netInfo = cm.getActiveNetworkInfo();
-            //should check null because in air plane mode it will be null
-            if(netInfo != null && netInfo.isConnected()){
-                Intent i = new Intent(getBaseContext(), Exercise.class);
-                startActivity(i);
-            }else{
-                Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
-            }
-        }
-        */
     }
 
     public void settingsTapped(View view) {
@@ -287,20 +258,11 @@ public class Home extends AppCompatActivity{
         Calendar now = Calendar.getInstance();
         int time[] = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE)};
         long dateNowLong = new Date().getTime();
-        if(SettingsManager.getInstance().getCurrentCycle() != 0)
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0)
             DBManager.getInstance().updateProgressForCurrentCycle(getApplicationContext());
-        SettingsManager.getInstance().increaseCurrentCycle();
-        SettingsManager.getInstance().setCycleDay(1);
-        DBManager.getInstance().createCycle(SettingsManager.getInstance().getCurrentCycle(), time, dateNowLong, getApplicationContext()).second.close();
-
-        // todo FRA: commented for testing the new alarm system, thereunder
-/*
-        if(!SettingsManager.getInstance().getEverMeasured()) {
-            SettingsManager.getInstance().setEverMeasured(true);
-            NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
-        }
-        NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
-*/
+        SettingsManager.getInstance().increaseCycleNumber();
+        //SettingsManager.getInstance().setCycleDay(1);
+        DBManager.getInstance().createCycle(SettingsManager.getInstance().getLastCycleNumber(), time, dateNowLong, getApplicationContext()).second.close();
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
@@ -335,6 +297,7 @@ public class Home extends AppCompatActivity{
         startActivity(i);
     }
 
+    // FRA: For demo mode
     private void setAnimatedProgress(final int startProgress, final int endProgress) {
         progressChart.setProgress(startProgress);
         progressPercentage.setText(String.valueOf(startProgress) + "%");

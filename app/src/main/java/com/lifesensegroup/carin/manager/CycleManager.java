@@ -190,7 +190,7 @@ public class CycleManager {
     }
 
     public boolean isMeasuring(Context context){
-        Cycle lastCycle = DBManager.getInstance().getCycle(context, SettingsManager.getInstance().getCurrentCycle()).first;
+        Cycle lastCycle = DBManager.getInstance().getCycle(context, SettingsManager.getInstance().getLastCycleNumber()).first;
         return !lastCycle.isFinished();
     }
 

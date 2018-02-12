@@ -210,13 +210,13 @@
                     android:background="#d4d4d4" />
 
                 <TextView
-                    android:id="@+id/tvSendReminders"
+                    android:id="@+id/tvSendMeasureDayNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout18"
-                    android:text="@string/remindersOnly"
+                    android:text="@string/measureDayNotifsOnly"
                     android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="#000000"
                     android:textSize="@dimen/settingsNormalRowTextSize" />
@@ -360,7 +360,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/stopCycleHeader"
+                    android:text="@string/stopMeasureHeader"
                     android:textAppearance="?android:attr/textAppearanceMedium"
                     android:textColor="#000000"
                     android:textSize="@dimen/settingsTitleRowTextSize" />

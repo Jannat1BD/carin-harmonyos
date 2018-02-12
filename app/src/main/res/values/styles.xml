@@ -40,10 +40,18 @@
         <!--<item name="android:typeface" path="../../assets/fonts/FuturaStd-Bold.otf"></item>-->
     </style>
 
-    <style name="PopupWindow" parent="Base.Theme.AppCompat.Light">
+    <style name="PopupLicenseWindow" parent="Base.Theme.AppCompat.Light">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowCloseOnTouchOutside">true</item>
         <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="DialogActivity" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppCompatDialog" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowCloseOnTouchOutside">true</item>
     </style>
 
 </resources>

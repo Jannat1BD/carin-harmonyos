@@ -50,7 +50,7 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
         cal.setHeaderTextAppearance(R.style.CalendarHeader);
-        if(SettingsManager.getInstance().getCurrentCycle() > 0) {
+        if(SettingsManager.getInstance().getLastCycleNumber() > 0) {
             Pair<Cycle, Realm> res = DBManager.getInstance().getCycle(getApplicationContext(), 1);
             Calendar calendar = CycleManager.getInstance().getCycleDate(getApplicationContext(), res.first, false);
             cal.setMinimumDate(calendar);

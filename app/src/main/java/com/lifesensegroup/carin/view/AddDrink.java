@@ -182,7 +182,7 @@ public class AddDrink extends AppCompatActivity {
             Toast toast = Toast.makeText(context, text, duration);
             toast.show();
         }else{
-            int currentCycle = SettingsManager.getInstance().getCurrentCycle();
+            int currentCycle = SettingsManager.getInstance().getLastCycleNumber();
             if(currentCycle != 0){
                 Calendar now = Calendar.getInstance();
                 TimePicker timePicker = findViewById(R.id.drinkDate);
