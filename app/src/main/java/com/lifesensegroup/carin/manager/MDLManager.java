@@ -8,12 +8,7 @@ import android.net.NetworkInfo;
 import android.util.Base64;
 import android.util.Log;
 
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.StringRequest;
-import com.android.volley.toolbox.Volley;
+
 import com.lifesensegroup.carin.model.Post;
 
 import java.text.DateFormat;
@@ -78,52 +73,8 @@ public class MDLManager extends BroadcastReceiver{
 
     public void postData(Context applicationContext, String type, float quantity, String timestamp){
         // Instantiate the RequestQueue
-        RequestQueue queue = Volley.newRequestQueue(applicationContext);
-        String url ="https://app.lifesense-group.com/nl/api/v1/measurements/";
-        url += type + "/";
-//        url += "18,3/";
-        url += String.valueOf(quantity).replace('.', ',') + "/";
-        url += timestamp;
+        //RequestQueue queue = Volley.newRequestQueue(applicationContext);
 
-        Log.d("Volley", "URL: " + url);
-
-        // Request a string response from the provided URL.
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
-                new Response.Listener<String>() {
-                    @Override
-                    public void onResponse(String response) {
-                        // Display the first 500 characters of the response string.
-                        Log.d("Volley","Response is: " + response);
-                    }
-                }, new Response.ErrorListener() {
-            @Override
-            public void onErrorResponse(VolleyError error) {
-                Log.d("Volley", "That didn't work! Error: " + error.getMessage());
-            }
-        }){
-            @Override
-             public Map<String, String> getParams(){
-                //Add headers
-                Map<String,String> params = new HashMap<String, String>();
-                return params;
-            }
-            @Override
-            public Map<String, String> getHeaders(){
-                Map<String,String> params = new HashMap<String, String>();
-                // Removed this line if you dont need it or Use application/json
-                //params.put("Content-Type", "application/x-www-form-urlencoded");
-                params.put("Content-Type", "multipart/form-data");
-                //Test account
-//                params.put("X-ECOACHING-EMAIL",getBase64("test1@mydailylifestyle.com"));
-//                params.put("X-ECOACHING-PASSWORD",getBase64("test123"));
-                params.put("X-ECOACHING-EMAIL",getBase64(SettingsManager.getInstance().getEmail()));
-                params.put("X-ECOACHING-PASSWORD",getBase64(SettingsManager.getInstance().getPassword()));
-                return params;
-            }
-        };
-        stringRequest.setShouldCache(false);
-        // Add the request to the RequestQueue.
-        queue.add(stringRequest);
     }
 
     private String getBase64(String source){
