@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 
 import butterknife.BindView;
@@ -34,6 +35,7 @@ public class Intro extends FragmentActivity {
     }
 
     public void startTapped(View view){
+        SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ALL_NOTIFICATIONS);
         SettingsManager.getInstance().setFirstUse(false);
         Intent i = new Intent(getBaseContext(), Home.class);
         // FRA: When you go to the Home, this flag clears all the activities from the stack.

@@ -556,7 +556,7 @@ public class SensorManager extends Observable{
 
     private void blinkLed() {
 
-        final int BLINKING_TIMES = 6;
+        final int BLINKING_TIMES = 4;
 
         Runnable blinkRunnable = new Runnable() {
             @Override
@@ -567,11 +567,11 @@ public class SensorManager extends Observable{
                         characteristic.setValue("{'W_SENS':1}");
                         bluetoothGattForBlink.writeCharacteristic(characteristic);
                         Log.i("Led", "ON");
-                        sleep(200);
+                        sleep(1000);
                         characteristic.setValue("{'W_SENS':0}");
                         bluetoothGattForBlink.writeCharacteristic(characteristic);
                         Log.i("Led", "OFF");
-                        sleep(200);
+                        sleep(1000);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
