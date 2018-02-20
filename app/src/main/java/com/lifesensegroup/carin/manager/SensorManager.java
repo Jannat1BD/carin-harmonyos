@@ -298,6 +298,16 @@ public class SensorManager extends Observable{
         worker.schedule(task, seconds, TimeUnit.SECONDS);
     }
 
+    private void writeValue(final String value, String info){
+
+        characteristic.setValue(value);
+        if (bluetoothGattForSync.writeCharacteristic(characteristic)) {
+            Log.i(info, "OK");
+        } else {
+            Log.i(info, "FAILED");
+        }
+    }
+
     private void requestExpectedEvent(){
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext);
         int expectedEvent = prefs.getInt("expectedEvent", 1);
@@ -324,6 +334,9 @@ public class SensorManager extends Observable{
                 BluetoothGattService service = gatt.getService(MY_UUID);
                 characteristic = service.getCharacteristics().get(0);
                 bluetoothGattForSync.setCharacteristicNotification(characteristic, true);
+
+                writeValue("{'W_T_D':2}", "Sensor level update");
+
                 readValue(1);
             }
 
