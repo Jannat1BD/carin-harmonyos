@@ -31,7 +31,7 @@ public class Intro extends FragmentActivity {
         viewPager.setAdapter(introSwipeAdapter);
         tabDots.setupWithViewPager(viewPager, true);
 
-        setViewPagerListener();
+        //setViewPagerListener();
     }
 
     public void startTapped(View view){
@@ -43,6 +43,7 @@ public class Intro extends FragmentActivity {
         i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(i);
     }
+
 
     public void setViewPagerListener(){
         ViewPager.OnPageChangeListener listener = new ViewPager.OnPageChangeListener() {
@@ -68,4 +69,5 @@ public class Intro extends FragmentActivity {
 
         viewPager.addOnPageChangeListener(listener);
     }
+
 }

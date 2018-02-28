@@ -145,7 +145,7 @@
             app:layout_constraintVertical_bias="0.0"
             app:srcCompat="@drawable/ic_carin_logo_black" />
 
-        <com.lifesensegroup.carin.utils.FuturaBookTextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvProgressString"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -153,6 +153,7 @@
             android:lineSpacingExtra="3dp"
             android:text="@string/Progress"
             android:textSize="@dimen/progressFontSize"
+            android:fontFamily="@font/futura_std_book"
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/glHor"
             app:layout_constraintHorizontal_chainStyle="packed"
@@ -160,13 +161,14 @@
             app:layout_constraintRight_toLeftOf="@+id/tvProgressInfoPercentage"
             app:layout_constraintTop_toBottomOf="@+id/progressDonut" />
 
-        <com.lifesensegroup.carin.utils.FuturaBookTextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvProgressInfoPercentage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:text=""
             android:textSize="@dimen/progressFontSize"
+            android:fontFamily="@font/futura_std_book"
             app:layout_constraintBaseline_toBaselineOf="@+id/tvProgressString"
             app:layout_constraintLeft_toRightOf="@+id/tvProgressString"
             app:layout_constraintRight_toRightOf="@+id/progressDonut" />
@@ -316,7 +318,7 @@
                 android:paddingEnd="8dp"
                 android:paddingStart="8dp">
 
-                <com.lifesensegroup.carin.utils.FuturaHeavyTextView
+                <android.support.v7.widget.AppCompatTextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_margin="8dp"
@@ -325,10 +327,11 @@
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
                     android:text="@string/start_measure"
+                    android:fontFamily="@font/futura_std_heavy"
                     android:textAlignment="center"
                     android:textSize="24sp" />
 
-                <com.lifesensegroup.carin.utils.FuturaHeavyTextView
+                <android.support.v7.widget.AppCompatTextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_margin="8dp"
@@ -339,11 +342,12 @@
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
                     android:text="@string/cancel"
+                    android:fontFamily="@font/futura_std_heavy"
                     android:textAlignment="center"
                     android:textColor="@android:color/white"
                     android:textSize="24sp" />
 
-                <com.lifesensegroup.carin.utils.FuturaBoldTextView
+                <android.support.v7.widget.AppCompatTextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_margin="8dp"
@@ -354,6 +358,7 @@
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
                     android:text="@string/start"
+                    android:fontFamily="@font/futura_std_bold"
                     android:textAlignment="center"
                     android:textColor="@android:color/white"
                     android:textSize="24sp" />

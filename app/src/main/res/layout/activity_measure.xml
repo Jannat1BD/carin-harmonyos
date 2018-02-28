@@ -30,13 +30,14 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent" />
 
-        <com.lifesensegroup.carin.utils.FuturaBoldTextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvMeasureTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/MEASURE"
+            android:layout_margin="8dp"
             android:textColor="@android:color/black"
-            style="@style/lsg.Lifesense.Title"
+            style="@style/SectionTitle"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"

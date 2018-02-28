@@ -62,19 +62,19 @@
 
     <android.support.v7.widget.AppCompatButton
         android:id="@+id/btnStart"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/start"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="16dp"
-        android:layout_marginEnd="16dp"
-        app:layout_constraintRight_toRightOf="parent"
+        android:layout_margin="16dp"
         android:background="@drawable/ripple_effect_green"
+        android:onClick="startTapped"
+        android:padding="12dp"
+        android:text="@string/start"
+        android:fontFamily="@font/futura_std_heavy"
         android:textColor="@android:color/white"
         android:textSize="16sp"
-        android:padding="18dp"
-        android:onClick="startTapped"
-        android:visibility="invisible"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent" />
 
     <android.support.constraint.Guideline
         android:layout_width="wrap_content"

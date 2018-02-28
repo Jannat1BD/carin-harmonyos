@@ -47,12 +47,13 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
-            <com.lifesensegroup.carin.utils.FuturaBoldTextView
+            <android.support.v7.widget.AppCompatTextView
                 android:id="@+id/tvAddDrinkTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                style="@style/lsg.Lifesense.Title"
+                style="@style/SectionTitle"
                 android:text="@string/ADDDRINKS"
+                android:layout_margin="8dp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent"

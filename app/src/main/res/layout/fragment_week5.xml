@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvCoachWeek5Part1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -23,7 +23,7 @@
             android:textSize="@dimen/coachTextFontSize"
             android:lineSpacingExtra="@dimen/coachTextLineSpacing"/>
 
-        <TextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvCoachWeek5Part2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -30,12 +30,12 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintVertical_bias="0.0" />
 
-        <com.lifesensegroup.carin.utils.FuturaBoldTextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvAboutTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/aboutTitle"
-            style="@style/lsg.Lifesense.Title"
+            style="@style/SectionTitle"
             android:layout_marginRight="8dp"
             app:layout_constraintRight_toRightOf="parent"
             android:layout_marginLeft="8dp"
