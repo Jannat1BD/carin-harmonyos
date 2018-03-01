@@ -335,7 +335,7 @@ public class SensorManager extends Observable{
                 characteristic = service.getCharacteristics().get(0);
                 bluetoothGattForSync.setCharacteristicNotification(characteristic, true);
 
-                writeValue("{'W_T_D':2}", "Sensor level update");
+                //writeValue("{'W_T_D':2}", "Sensor level update");
 
                 readValue(1);
             }

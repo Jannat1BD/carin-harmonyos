@@ -12,7 +12,6 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.TextView;
 
 import com.lifesensegroup.carin.BuildConfig;
@@ -124,7 +123,7 @@ public class About extends AppCompatActivity {
     }
 
     public void launchDeviceSearch(){
-        Intent searchDevice = new Intent(this, BluetoothDevicesList.class);
+        Intent searchDevice = new Intent(this, ConnectNewSensor.class);
         startActivityForResult(searchDevice, REQUEST_CONNECT_DEVICE_BT);
     }
 
@@ -138,8 +137,8 @@ public class About extends AppCompatActivity {
                 break;
             case REQUEST_CONNECT_DEVICE_BT:
                 if(resultCode == RESULT_OK){
-                    String name = data.getStringExtra(BluetoothDevicesList.EXTRA_DEVICE_NAME);
-                    String address = data.getStringExtra(BluetoothDevicesList.EXTRA_DEVICE_ADDRESS);
+                    String name = data.getStringExtra(ConnectNewSensor.EXTRA_DEVICE_NAME);
+                    String address = data.getStringExtra(ConnectNewSensor.EXTRA_DEVICE_ADDRESS);
                     Log.d("Extra name", name);
                     Log.d("Extra address", address);
                     // insert the code to connect to the device with the given address

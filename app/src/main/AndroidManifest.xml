@@ -101,9 +101,12 @@
             android:name=".view.Intro"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-
-        <activity android:name=".view.BluetoothDevicesList"
-            android:theme="@style/DialogActivity"/>
+        <activity
+            android:name=".view.ConnectNewSensor"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait" />
+        <activity android:name=".view.SensorConnectionGuidePopup"
+            android:theme="@style/DialogActivity" />
     </application>
 
 </manifest>

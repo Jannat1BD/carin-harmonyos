@@ -3,28 +3,58 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="?android:selectableItemBackground"
-    android:padding="12dp">
+    android:background="?android:selectableItemBackground">
 
     <TextView
-        android:id="@+id/tvDeviceName"
-        android:layout_width="match_parent"
+        android:id="@+id/tvSensorName"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="18dp"
+        android:fontFamily="@font/futura_std_heavy"
         android:text="DEVICE NAME"
-        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="@android:color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        android:textStyle="bold"/>
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/tvSensorMacAddress"/>
 
     <TextView
-        android:id="@+id/tvDeviceMacAddress"
-        android:layout_width="match_parent"
+        android:id="@+id/tvSensorMacAddress"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/futura_std_medium"
         android:text="DEVICE MAC ADDRESS"
-        app:layout_constraintTop_toBottomOf="@+id/tvDeviceName"
+        android:textColor="@android:color/black"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvSensorName" />
+
+    <android.support.v7.widget.AppCompatButton
+        android:id="@+id/btnBlink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/blink"
+        android:textColor="@color/persianGreen"
+        android:background="?attr/selectableItemBackground"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:visibility="invisible"/>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/lightGrey"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginTop="10dp"/>
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"/>
 
 </android.support.constraint.ConstraintLayout>

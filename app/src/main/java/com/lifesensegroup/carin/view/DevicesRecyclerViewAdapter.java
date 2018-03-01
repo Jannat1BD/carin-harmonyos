@@ -28,8 +28,8 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
 
         public MyViewHolder(View view){
             super(view);
-            name = view.findViewById(R.id.tvDeviceName);
-            address = view.findViewById(R.id.tvDeviceMacAddress);
+            name = view.findViewById(R.id.tvSensorName);
+            address = view.findViewById(R.id.tvSensorMacAddress);
         }
     }
 
@@ -83,13 +83,13 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
             }
             if (event.getAction() == MotionEvent.ACTION_UP) {
                 long eventDuration = event.getEventTime() - downPressTime;
-                if (context instanceof BluetoothDevicesList) {
+                if (context instanceof ConnectNewSensor) {
                     if (eventDuration < shortClickTimeOut) {
-                        ((BluetoothDevicesList) context).deviceShortClick(v);
+                        ((ConnectNewSensor) context).deviceShortClick(v);
                         return true;
                     }
                     if (eventDuration > longPressTimeout) {
-                        ((BluetoothDevicesList) context).deviceLongPress(v);
+                        ((ConnectNewSensor) context).deviceLongPress(v);
                         return true;
                     }
                 }
