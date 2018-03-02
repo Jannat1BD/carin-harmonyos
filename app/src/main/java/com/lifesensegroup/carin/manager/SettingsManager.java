@@ -194,4 +194,11 @@ public class SettingsManager {
         return prefs.getBoolean("everMeasured", false);
     }
 
+    public void setEverConnectedSensor(boolean everConnectedSensor){
+        editor.putBoolean("everConnectedSensor", everConnectedSensor);
+        editor.commit();
+    }
+
+    public boolean hasEverConnectedSensor(){return prefs.getBoolean("hasEverConnectedSensor", false);}
+
 }

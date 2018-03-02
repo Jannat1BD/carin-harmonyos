@@ -8,6 +8,8 @@ package com.lifesensegroup.carin.model;
 public class DeviceCell {
 
     private String deviceName, deviceMacAddress;
+    private int id;
+    private boolean isSelected;
 
     public DeviceCell(String deviceName, String deviceMacAddress){
 

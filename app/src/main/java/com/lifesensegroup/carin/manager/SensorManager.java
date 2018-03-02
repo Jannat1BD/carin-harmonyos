@@ -494,7 +494,7 @@ public class SensorManager extends Observable{
             bluetoothAdapter.startDiscovery();
             applicationContext.registerReceiver(broadcastReceiver, intentFilter);
         } else {
-            Toast.makeText(delegate, R.string.no_bluetooth_module, Toast.LENGTH_SHORT).show();
+            Toast.makeText(delegate, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -513,7 +513,7 @@ public class SensorManager extends Observable{
             bluetoothAdapter.startDiscovery();
             applicationContext.registerReceiver(broadcastReceiver, intentFilter);
         } else {
-            Toast.makeText(delegate, R.string.no_bluetooth_module, Toast.LENGTH_SHORT).show();
+            Toast.makeText(delegate, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show();
         }
     }
 

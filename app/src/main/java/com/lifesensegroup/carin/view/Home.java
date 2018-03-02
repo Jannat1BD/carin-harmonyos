@@ -88,7 +88,6 @@ public class Home extends AppCompatActivity{
         setContentView(R.layout.activity_home);
         SensorManager.getInstance().setDelegate(this);
         NotificationsManager.getInstance().init(getApplicationContext());
-        NotificationsManager.getInstance().init(getApplicationContext());
 
         // FRA: I initialize the prefs if I don't pass through the SplashScreen, where they are normally initialized
         // That happens when I launch the Home directly after pressing a notification

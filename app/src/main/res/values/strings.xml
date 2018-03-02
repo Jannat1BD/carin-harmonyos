@@ -97,7 +97,7 @@
     <string name="aboutTitle">ABOUT</string>
     <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
     <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
-    <string name="no_bluetooth_module">Can\'t find a bluetooth module</string>
+    <string name="bluetooth_not_supported">Your device doesn\'t support Bluetooth</string>
     <!-- CREDITS -->
     <string name="app_uses_libraries">This app uses the following open-source libraries:</string>
     <string name="fit_chart" translatable="false">Fit Chart</string>

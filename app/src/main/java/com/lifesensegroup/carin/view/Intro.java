@@ -34,7 +34,6 @@ public class Intro extends FragmentActivity {
 
     public void startTapped(View view){
         SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ALL_NOTIFICATIONS);
-        SettingsManager.getInstance().setFirstUse(false);
         Intent i = new Intent(getBaseContext(), ConnectNewSensor.class);
         i.putExtra("COMING_FROM_INTRO", true);
         // FRA: When you go to the Home, this flag clears all the activities from the stack.

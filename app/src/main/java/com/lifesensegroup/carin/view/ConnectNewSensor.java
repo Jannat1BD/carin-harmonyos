@@ -27,6 +27,7 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.ConnectSensorTask;
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.DeviceCell;
 
 import java.io.IOException;
@@ -34,7 +35,6 @@ import java.io.IOException;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
-import static java.lang.Thread.sleep;
 
 public class ConnectNewSensor extends AppCompatActivity{
 
@@ -57,7 +57,9 @@ public class ConnectNewSensor extends AppCompatActivity{
     /**
      * Adapter
      */
-    private DevicesRecyclerViewAdapter devicesRecyclerViewAdapter;
+    private SensorsRecyclerViewAdapter devicesRecyclerViewAdapter;
+
+    private static final int REQUEST_ENABLE_BT = 1;
 
     private Boolean COMING_FROM_INTRO;
 
@@ -68,6 +70,7 @@ public class ConnectNewSensor extends AppCompatActivity{
     @BindView(R.id.btnClose) AppCompatButton btnClose;
     @BindView(R.id.scanningProgressCircle) ProgressBar scanningProgressBar;
     @BindView(R.id.btnInfo) AppCompatImageButton btnInfo;
+    @BindView(R.id.btnConnect) AppCompatButton btnConnect;
 
     private boolean discoveryFinished = false;
 
@@ -81,6 +84,7 @@ public class ConnectNewSensor extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
+
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
         if(COMING_FROM_INTRO) {
@@ -89,7 +93,14 @@ public class ConnectNewSensor extends AppCompatActivity{
             setLaterTimeUseProperties();
         }
 
-        devicesRecyclerViewAdapter = new DevicesRecyclerViewAdapter(this);
+        btnInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showConnectionGuide();
+            }
+        });
+
+        devicesRecyclerViewAdapter = new SensorsRecyclerViewAdapter(this);
 
         // Set result CANCELED in case the user backs out
         setResult(Activity.RESULT_CANCELED);
@@ -105,6 +116,8 @@ public class ConnectNewSensor extends AppCompatActivity{
         // Get the local Bluetooth adapter
         mBtAdapter = BluetoothAdapter.getDefaultAdapter();
 
+        checkBluetoothConnection();
+
         recyclerViewDevices.setLayoutManager(new LinearLayoutManager(this));
         recyclerViewDevices.setAdapter(devicesRecyclerViewAdapter);
 
@@ -113,14 +126,40 @@ public class ConnectNewSensor extends AppCompatActivity{
         doDiscovery();
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (!SettingsManager.getInstance().hasEverConnectedSensor()){
+            showConnectionGuide();
+        }
+    }
+
+    private void checkBluetoothConnection(){
+        if(mBtAdapter != null){
+            if(!mBtAdapter.isEnabled()){
+                Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+                this.startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
+            }
+        } else {
+            Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private void setFirstTimeUseProperties(){
         btnClose.setText(R.string.later);
         btnClose.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(getBaseContext(), Home.class);
-                i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(i);
+                goToHome();
+            }
+        });
+
+        btnConnect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                SettingsManager.getInstance().setEverConnectedSensor(true);
+                /// FRA: Put the connection methods
+                goToHome();
             }
         });
     }
@@ -133,6 +172,22 @@ public class ConnectNewSensor extends AppCompatActivity{
                 finish();
             }
         });
+
+        btnConnect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                SettingsManager.getInstance().setEverConnectedSensor(true);
+                /// FRA: Put the connection methods
+                finish();
+            }
+        });
+    }
+
+    private void goToHome(){
+        SettingsManager.getInstance().setFirstUse(false);
+        Intent i = new Intent(ConnectNewSensor.this, Home.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(i);
     }
 
     @Override
@@ -271,7 +326,7 @@ public class ConnectNewSensor extends AppCompatActivity{
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                 if(device.getName() != null) {
                     if (device.getName().contains("LSG1") && device.getName().length() == 17) {
-                        devicesRecyclerViewAdapter.addDevice(new DeviceCell(device.getName(), device.getAddress()));
+                        devicesRecyclerViewAdapter.addSensor(new DeviceCell(device.getName(), device.getAddress()));
                         Log.d(device.getName(), "Found!");
                         //tvNoSensorFound.setVisibility(View.GONE);
                         if (scanningProgressBar.getVisibility() == View.VISIBLE) {
@@ -309,7 +364,7 @@ public class ConnectNewSensor extends AppCompatActivity{
         doDiscovery();
     }
 
-    public void showConnectionGuide(View view) {
+    public void showConnectionGuide() {
         Intent i = new Intent(getBaseContext(), SensorConnectionGuidePopup.class);
         startActivity(i);
     }

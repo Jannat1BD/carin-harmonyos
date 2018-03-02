@@ -18,7 +18,7 @@ import java.util.List;
  * Created by Francesco on 21/12/2017.
  */
 
-public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecyclerViewAdapter.MyViewHolder> {
+public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorsRecyclerViewAdapter.MyViewHolder> {
 
     private Context context;
     private List<DeviceCell> devicesList = new ArrayList<>();
@@ -33,15 +33,16 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
         }
     }
 
-    public DevicesRecyclerViewAdapter(Context context){
+    public SensorsRecyclerViewAdapter(Context context){
         this.context = context;
     }
 
     @Override
     public MyViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.cell_device, parent,false);
+        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.cell_sensor, parent,false);
 
-        itemView.setOnTouchListener(onTouchListener);
+        //itemView.setOnTouchListener(onTouchListener);
+        itemView.setOnClickListener(onClickListener);
 
         return new MyViewHolder(itemView);
     }
@@ -58,7 +59,7 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
         return devicesList.size();
     }
 
-    public void addDevice(DeviceCell deviceCell){
+    public void addSensor(DeviceCell deviceCell){
         devicesList.add(deviceCell);
         notifyDataSetChanged();
     }
@@ -67,6 +68,13 @@ public class DevicesRecyclerViewAdapter extends RecyclerView.Adapter<DevicesRecy
         devicesList.clear();
         notifyDataSetChanged();
     }
+
+    View.OnClickListener onClickListener = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+
+        }
+    };
 
     View.OnTouchListener onTouchListener = new View.OnTouchListener() {
 
