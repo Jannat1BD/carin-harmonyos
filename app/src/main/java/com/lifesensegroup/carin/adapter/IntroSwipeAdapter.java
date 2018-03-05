@@ -5,9 +5,9 @@ import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentPagerAdapter;
 import android.util.Log;
 
-import com.lifesensegroup.carin.view.fragments.Intro1Feel;
-import com.lifesensegroup.carin.view.fragments.Intro2Train;
-import com.lifesensegroup.carin.view.fragments.Intro3Measure;
+import com.lifesensegroup.carin.view.fragment.Intro1Feel;
+import com.lifesensegroup.carin.view.fragment.Intro2Train;
+import com.lifesensegroup.carin.view.fragment.Intro3Measure;
 
 /**
  * Created by Francesco on 08/08/2017.
