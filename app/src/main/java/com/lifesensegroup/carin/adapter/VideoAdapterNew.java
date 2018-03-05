@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.view;
+package com.lifesensegroup.carin.adapter;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,6 +15,8 @@ import android.widget.TextView;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.model.Video;
+import com.lifesensegroup.carin.view.Exercise;
+import com.lifesensegroup.carin.view.VideoPlayer;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -24,6 +26,8 @@ import java.util.List;
 /**
  * Created by Francesco on 29/08/2017.
  */
+
+//// FRA: NOT USED AND NOT FINISHED
 
 public class VideoAdapterNew extends RecyclerView.Adapter<VideoAdapterNew.ViewHolder> {
 

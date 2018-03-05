@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.view;
+package com.lifesensegroup.carin.adapter;
 
 import android.app.Activity;
 import android.content.Context;
@@ -16,6 +16,8 @@ import android.widget.TextView;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.model.Video;
+import com.lifesensegroup.carin.view.Exercise;
+import com.lifesensegroup.carin.view.VideoPlayer;
 
 import java.io.IOException;
 import java.net.MalformedURLException;

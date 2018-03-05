@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.adapter.IntroSwipeAdapter;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 

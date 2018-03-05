@@ -104,11 +104,11 @@ public class SettingsManager {
     }
 
     public String getName(){
-        return prefs.getString("name", "");
+        return prefs.getString("tvName", "");
     }
 
     public void setName(String name){
-        editor.putString("name", name);
+        editor.putString("tvName", name);
         editor.commit();
     }
 

@@ -24,7 +24,6 @@ public class SensorConnectionGuidePopup extends AppCompatActivity {
         int width = dm.widthPixels;
         int height = dm.heightPixels;
 
-
         getWindow().setLayout((int)(width*.9), (int)(height*.8));
     }
 

@@ -138,7 +138,7 @@ public class Coach extends AppCompatActivity {
                 break;
         }
         // FRA: This way allows to set the right fragment using the path string, so there's no need to use a large switch block
-        // The fragment must have the same pattern name of the string hereunder: "FragmentWeek[number]"
+        // The fragment must have the same pattern tvName of the string hereunder: "FragmentWeek[number]"
 
         /*
         String fragmentWeekPath = "com.lsg.carin.view.fragments.FragmentWeek" + number;
@@ -193,7 +193,7 @@ public class Coach extends AppCompatActivity {
             */
 
 
-            // FRA: This is the method if I want to get the name of the fragment, instead of the selected item string in the spinner
+            // FRA: This is the method if I want to get the tvName of the fragment, instead of the selected item string in the spinner
 
             Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameForFragment);
             if(currentFragment != null){

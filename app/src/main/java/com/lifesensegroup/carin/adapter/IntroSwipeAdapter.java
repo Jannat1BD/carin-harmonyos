@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.view;
+package com.lifesensegroup.carin.adapter;
 
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;

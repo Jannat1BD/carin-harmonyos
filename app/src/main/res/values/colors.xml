@@ -2,9 +2,9 @@
 <resources>
     <!-- FRA: I added the real carin colors, why were there different colors?? -->
 
-    <!--<color name="colorPrimary">#3F51B5</color>-->
-    <!--<color name="colorPrimaryDark">#303F9F</color>-->
-    <!--<color name="colorAccent">#FF4081</color>-->
+    <!--<cotvNamename="colorPrimary">#3F51B5</color>-->
+    <!--<cotvNamename="colorPrimaryDark">#303F9F</color>-->
+    <!--<cotvNamename="colorAccent">#FF4081</color>-->
     <color name="lightViolet">#DBD8E3</color>
     <color name="violet">#A28E9C</color>
     <color name="persianGreen">#31B8B6</color>
@@ -12,7 +12,7 @@
 
     <color name="grey">#aaaaaa</color>
     <color name="darkGrey">#646368</color>
-
+    <color name="grey226">#E2E2E2</color>
     <color name="lightGrey">#dddddd</color>
 
     <color name="purple">#550057</color>
@@ -22,7 +22,7 @@
     <color name="lifesense_dark_green">#FF25B1AF</color>
     <color name="lifesense_light_green">#FF8FC8C5</color>
     <color name="lifesense_dark_purple">#7e6779</color>
-    <!--<color name="lifesense_light_purple">#947D8F</color>-->
+    <!--<cotvNamename="lifesense_light_purple">#947D8F</color>-->
     <color name="lifesense_light_purple">#FFA791A4</color>
 
     <color name="lifesense_water">#FF88A4AA</color>

@@ -25,10 +25,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter;
 import com.lifesensegroup.carin.manager.ConnectSensorTask;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
-import com.lifesensegroup.carin.model.DeviceCell;
+import com.lifesensegroup.carin.model.SensorItem;
 
 import java.io.IOException;
 
@@ -57,14 +58,13 @@ public class ConnectNewSensor extends AppCompatActivity{
     /**
      * Adapter
      */
-    private SensorsRecyclerViewAdapter devicesRecyclerViewAdapter;
+    private SensorsRecyclerViewAdapter sensorsRecyclerViewAdapter;
 
     private static final int REQUEST_ENABLE_BT = 1;
 
     private Boolean COMING_FROM_INTRO;
 
-    @BindView(R.id.sensors_list) RecyclerView recyclerViewDevices;
-    //@BindView(R.id.progressBar) ProgressBar progressBar;
+    @BindView(R.id.sensors_list) RecyclerView sensorsRecyclerView;
     //@BindView(R.id.tvNoSensorFound) TextView tvNoSensorFound;
     //@BindView(R.id.btnRefresh) AppCompatImageButton btnRefresh;
     @BindView(R.id.btnClose) AppCompatButton btnClose;
@@ -84,7 +84,6 @@ public class ConnectNewSensor extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
-
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
         if(COMING_FROM_INTRO) {
@@ -100,7 +99,7 @@ public class ConnectNewSensor extends AppCompatActivity{
             }
         });
 
-        devicesRecyclerViewAdapter = new SensorsRecyclerViewAdapter(this);
+        sensorsRecyclerViewAdapter = new SensorsRecyclerViewAdapter(this);
 
         // Set result CANCELED in case the user backs out
         setResult(Activity.RESULT_CANCELED);
@@ -118,8 +117,8 @@ public class ConnectNewSensor extends AppCompatActivity{
 
         checkBluetoothConnection();
 
-        recyclerViewDevices.setLayoutManager(new LinearLayoutManager(this));
-        recyclerViewDevices.setAdapter(devicesRecyclerViewAdapter);
+        sensorsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        sensorsRecyclerView.setAdapter(sensorsRecyclerViewAdapter);
 
         scanningProgressBar.setVisibility(View.VISIBLE);
 
@@ -159,6 +158,7 @@ public class ConnectNewSensor extends AppCompatActivity{
             public void onClick(View v) {
                 SettingsManager.getInstance().setEverConnectedSensor(true);
                 /// FRA: Put the connection methods
+                connectSensor();
                 goToHome();
             }
         });
@@ -178,6 +178,7 @@ public class ConnectNewSensor extends AppCompatActivity{
             public void onClick(View v) {
                 SettingsManager.getInstance().setEverConnectedSensor(true);
                 /// FRA: Put the connection methods
+                connectSensor();
                 finish();
             }
         });
@@ -258,7 +259,7 @@ public class ConnectNewSensor extends AppCompatActivity{
                 .setMessage(R.string.link_sensor_confirmation)
                 .setPositiveButton(R.string.link, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
-                        // Create the result Intent and include the MAC address
+                        // Create the result Intent and include the MAC tvAddress
                         Intent intent = new Intent();
                         intent.putExtra(EXTRA_DEVICE_NAME, sensorName);
                         intent.putExtra(EXTRA_DEVICE_ADDRESS, sensorAddress);
@@ -326,7 +327,7 @@ public class ConnectNewSensor extends AppCompatActivity{
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                 if(device.getName() != null) {
                     if (device.getName().contains("LSG1") && device.getName().length() == 17) {
-                        devicesRecyclerViewAdapter.addSensor(new DeviceCell(device.getName(), device.getAddress()));
+                        sensorsRecyclerViewAdapter.addSensor(new SensorItem(device.getName(), device.getAddress()));
                         Log.d(device.getName(), "Found!");
                         //tvNoSensorFound.setVisibility(View.GONE);
                         if (scanningProgressBar.getVisibility() == View.VISIBLE) {
@@ -336,30 +337,15 @@ public class ConnectNewSensor extends AppCompatActivity{
                 }
                 // When discovery is finished
             } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
-                if (devicesRecyclerViewAdapter.getItemCount() == 0 && discoveryFinished) {
+                if (sensorsRecyclerViewAdapter.getItemCount() == 0 && discoveryFinished) {
                     //tvNoSensorFound.setVisibility(View.VISIBLE);
                 }
             }
         }
     };
 
-    public void deviceShortClick(View view){
-        TextView tvName = view.findViewById(R.id.tvSensorName);
-        String name = tvName.getText().toString();
-        TextView tvAddress = view.findViewById(R.id.tvSensorMacAddress);
-        String address = tvAddress.getText().toString();
-
-        showConfirmConnectAlert(name, address);
-    }
-
-    public void deviceLongPress(View view){
-        TextView tvAddress = view.findViewById(R.id.tvSensorMacAddress);
-        String address = tvAddress.getText().toString();
-        showActionsAlert(address);
-    }
-
     public void refreshResults(View view) {
-        devicesRecyclerViewAdapter.clearList();
+        sensorsRecyclerViewAdapter.clearList();
         //tvNoSensorFound.setVisibility(View.GONE);
         doDiscovery();
     }
@@ -367,5 +353,19 @@ public class ConnectNewSensor extends AppCompatActivity{
     public void showConnectionGuide() {
         Intent i = new Intent(getBaseContext(), SensorConnectionGuidePopup.class);
         startActivity(i);
+    }
+
+    public void enableConnectButton(){
+        btnConnect.setEnabled(true);
+        btnConnect.setAlpha(1);
+    }
+
+    public void connectSensor(){
+        for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
+            if (sensor.isSelected()){
+                Toast.makeText(this, sensor.getSensorMacAddress(), Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
     }
 }

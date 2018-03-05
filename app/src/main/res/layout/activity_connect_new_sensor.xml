@@ -16,6 +16,7 @@
         <!--android:background="@color/lightViolet"> -->
 
         <android.support.v7.widget.AppCompatTextView
+            android:id="@+id/tvConnectNewSensorTitle"
             android:layout_width="wrap_content"
             android:layout_height="20dp"
             android:layout_margin="8dp"
@@ -42,21 +43,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_refresh_black_24dp"
-            android:visibility="gone"/>
-
-        <ProgressBar
-            android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyle"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_margin="8dp"
-            app:layout_constraintLeft_toLeftOf="@id/btnRefresh"
-            app:layout_constraintRight_toRightOf="@id/btnRefresh"
-            app:layout_constraintTop_toTopOf="@id/btnRefresh"
-            app:layout_constraintBottom_toBottomOf="@id/btnRefresh"
-            android:visibility="gone"
-            android:indeterminate="true" />
-            -->
+            android:visibility="gone"/> -->
 
         <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnInfo"
@@ -139,7 +126,9 @@
             android:layout_marginLeft="16dp"
             android:layout_marginRight="16dp"
             android:layout_marginBottom="6dp"
-            android:layout_marginTop="24dp"/>
+            android:layout_marginTop="24dp"
+            android:enabled="false"
+            android:alpha="0.24"/>
 
         <android.support.v7.widget.AppCompatButton
             android:id="@+id/btnClose"

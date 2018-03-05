@@ -5,7 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="?android:selectableItemBackground">
 
-    <TextView
+    <android.support.v7.widget.AppCompatTextView
         android:id="@+id/tvSensorName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -20,7 +20,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/tvSensorMacAddress"/>
 
-    <TextView
+    <android.support.v7.widget.AppCompatTextView
         android:id="@+id/tvSensorMacAddress"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -42,10 +42,11 @@
         android:text="@string/blink"
         android:textColor="@color/persianGreen"
         android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/futura_std_heavy"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
 
     <View
         android:layout_width="0dp"

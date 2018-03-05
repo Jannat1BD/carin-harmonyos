@@ -1,7 +1,7 @@
 <resources>
 
     <!-- Base application theme. -->
-    <!-- <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar"> -->
+    <!-- <sttvNamename="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar"> -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize your theme here. -->
         <item name="colorPrimary">@color/lightViolet</item>
@@ -37,7 +37,7 @@
     <style name="CalendarHeader" parent="@android:style/TextAppearance.Medium">
         <item name="android:textSize">17sp</item>
         <item name="android:textColor">#000000</item>
-        <!--<item name="android:typeface" path="../../assets/fonts/FuturaStd-Bold.otf"></item>-->
+        <!--<itvNamename="android:typeface" path="../../assets/fonts/FuturaStd-Bold.otf"></item>-->
     </style>
 
     <style name="PopupLicenseWindow" parent="Base.Theme.AppCompat.Light">

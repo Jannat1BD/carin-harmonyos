@@ -139,9 +139,9 @@ public class About extends AppCompatActivity {
                 if(resultCode == RESULT_OK){
                     String name = data.getStringExtra(ConnectNewSensor.EXTRA_DEVICE_NAME);
                     String address = data.getStringExtra(ConnectNewSensor.EXTRA_DEVICE_ADDRESS);
-                    Log.d("Extra name", name);
-                    Log.d("Extra address", address);
-                    // insert the code to connect to the device with the given address
+                    Log.d("Extra tvName", name);
+                    Log.d("Extra tvAddress", address);
+                    // insert the code to connect to the device with the given tvAddress
                 }
                 break;
         }

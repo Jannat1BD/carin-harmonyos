@@ -178,7 +178,7 @@ public class SensorManager extends Observable{
                     String deviceName = device.getName();
                     if(deviceName != null) {
                         if (deviceName.contains("LSG1") && device.getName().length() == 17) {
-                            Log.d("Bluetooth", "Sensor name is " + deviceName);
+                            Log.d("Bluetooth", "Sensor tvName is " + deviceName);
                             String storedName = SettingsManager.getInstance().getSensorName();
                             if (!storedName.equals("")) {
                                 if (storedName.equals(deviceName)) {
@@ -244,10 +244,10 @@ public class SensorManager extends Observable{
                     // Get the BluetoothDevice object from the Intent
                     //BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                     BluetoothDevice device = getSensorWith(sensorMacAddress);
-                    // Add the name and address to an array adapter to show in a ListView
+                    // Add the tvName and tvAddress to an array adapter to show in a ListView
                     //mArrayAdapter.add(device.getName() + "\n" + device.getAddress());
                     if(sensorName != null) {
-                        Log.d("Bluetooth", "Sensor name is " + sensorName);
+                        Log.d("Bluetooth", "Sensor tvName is " + sensorName);
                         try {
                             startCommunication(device);
                             SettingsManager.getInstance().setSensorName(sensorName);

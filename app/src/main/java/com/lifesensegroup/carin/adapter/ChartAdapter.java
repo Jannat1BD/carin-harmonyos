@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.view;
+package com.lifesensegroup.carin.adapter;
 
 import android.app.Activity;
 import android.content.Context;
@@ -23,6 +23,7 @@ import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.MeasureCell;
+import com.lifesensegroup.carin.view.CustomAxisFormatter;
 
 import java.util.ArrayList;
 import java.util.Calendar;
