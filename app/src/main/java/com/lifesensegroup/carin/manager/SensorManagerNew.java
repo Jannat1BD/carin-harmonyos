@@ -4,20 +4,31 @@ import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattCallback;
 import android.bluetooth.BluetoothGattCharacteristic;
+import android.bluetooth.BluetoothGattService;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
+import android.os.Handler;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Francesco on 05/03/2018.
@@ -26,17 +37,18 @@ import java.util.UUID;
 public class SensorManagerNew {
 
     private static SensorManagerNew ourInstance = new SensorManagerNew();
+    public static SensorManagerNew getInstance() {
+        return ourInstance;
+    }
+
     private static final int REQUEST_ENABLE_BT = 1;
     private Context context;
     private BluetoothGatt bluetoothGattForSync;
     private BluetoothGatt bluetoothGattForBlink;
     private BluetoothGattCharacteristic characteristic;
-    private Activity delegate;
+    private Activity connectionFeedbackDelegate;
     private static boolean connected = false;
 
-    public static SensorManagerNew getInstance() {
-        return ourInstance;
-    }
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
@@ -44,7 +56,20 @@ public class SensorManagerNew {
     private static final int STATE_CONNECTING = 1;
     private static final int STATE_CONNECTED = 2;
 
-    private static final UUID MY_UUID = UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E");
+    private static final UUID serviceUUID = UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E");
+    private static final UUID characteristicUUID = UUID.fromString("00001525-3EDB-ECAC-9B4B-631F8A7F885E");
+
+    //// BLINK STUFF
+    private final String ledOnCommand = "{'W_SENS':1}";
+    private final String ledOffCommand = "{'W_SENS':0}";
+    private Boolean isLedOn = false;
+    private int blinkCounter;
+    private Handler blinkHandler;
+    ////
+
+    private ArrayList<String> leakParams = new ArrayList<String>();
+
+    private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
 
     public final static String ACTION_GATT_CONNECTED =
             "com.example.bluetooth.le.ACTION_GATT_CONNECTED";
@@ -65,16 +90,16 @@ public class SensorManagerNew {
 
     private SensorActionDelegate sensorActionDelegate;
 
-    public void setDelegate(Activity delegate) {
-        Log.d("Bluetooth", "Delegate is " + delegate.getClass().getSimpleName());
-        this.delegate = delegate;
+    public void setConnectionFeedbackDelegate(Activity connectionFeedbackDelegate) {
+        Log.d("Bluetooth", "Delegate is " + connectionFeedbackDelegate.getClass().getSimpleName());
+        this.connectionFeedbackDelegate = connectionFeedbackDelegate;
         setConnectedIcon();
     }
 
     public void setConnectedIcon(){
-        final View connectedIcon = delegate.findViewById(R.id.imgConnected);
+        final View connectedIcon = connectionFeedbackDelegate.findViewById(R.id.imgConnected);
         if(connected){
-            delegate.runOnUiThread(new Runnable() {
+            connectionFeedbackDelegate.runOnUiThread(new Runnable() {
                                        @Override
                                        public void run() {
                                            connectedIcon.setVisibility(View.VISIBLE);
@@ -82,7 +107,7 @@ public class SensorManagerNew {
                                    }
             );
         }else{
-            delegate.runOnUiThread(new Runnable() {
+            connectionFeedbackDelegate.runOnUiThread(new Runnable() {
                                        @Override
                                        public void run() {
                                            connectedIcon.setVisibility(View.INVISIBLE);
@@ -134,5 +159,198 @@ public class SensorManagerNew {
         intentFilter.addAction(BluetoothDevice.ACTION_FOUND);
     }
 
+    public void blinkSensor(BluetoothDevice sensor) throws IOException {
+        BluetoothGattCallback callback = new BluetoothGattCallback() {
+
+            @Override
+            public void onServicesDiscovered(BluetoothGatt gatt, int status) {
+                super.onServicesDiscovered(gatt, status);
+
+                BluetoothGattService gattService = gatt.getService(serviceUUID);
+                characteristic = gattService.getCharacteristic(characteristicUUID);
+                gatt.setCharacteristicNotification(characteristic, true);
+
+                blinkCounter = 0;
+                blinkHandler = new Handler();
+                blinkLed(3, 1000);
+            }
+
+            @Override
+            public void onCharacteristicChanged(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic) {
+                super.onCharacteristicChanged(gatt, characteristic);
+            }
+        };
+    }
+
+    private void blinkLed(final int times, final long intervalInMillis){
+
+        writeLedStatus();
+        isLedOn = true;
+        alternateLed(times, intervalInMillis);
+    }
+
+    private void alternateLed(final int times, final long interval){
+        blinkCounter += 1;
+        blinkHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                writeLedStatus();
+                isLedOn = !isLedOn;
+                blinkHandler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if(blinkCounter < times){
+                            alternateLed(times, interval);
+                        }
+                    }
+                }, interval);
+            }
+        }, interval);
+    }
+
+    private void writeLedStatus(){
+        if(isLedOn){
+            characteristic.setValue(ledOffCommand);
+            bluetoothGattForBlink.writeCharacteristic(characteristic);
+        } else {
+            characteristic.setValue(ledOnCommand);
+            bluetoothGattForBlink.writeCharacteristic(characteristic);
+        }
+    }
+
+    private void processSensorInput(String input){
+        int delay = 0;
+        if(input.contains("CUR_EVT")) {
+            if(SettingsManager.getInstance().isBuildingLeak()) {
+                SettingsManager.getInstance().setBuildingLeak(false);
+            }
+            String currentEvent = input.split(":")[1];
+            currentEvent = currentEvent.split("\\}")[0];
+            if (PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent", 1) <= Integer.valueOf(currentEvent)) {
+                requestExpectedEvent();
+                delay = 5;
+            }
+        }else if(input.contains("LEAK")){
+            if(!DBManager.getInstance().getLastCycle(context).first.isFinished()){
+                SettingsManager.getInstance().setBuildingLeak(true);
+            }
+
+            leakParams.clear();
+        }else if(input.contains("DRY")){
+            if(!DBManager.getInstance().getLastCycle(context).first.isFinished()){
+                SettingsManager.getInstance().setBuildingDry(true);
+                SettingsManager.getInstance().setExpectingDry(false);
+            }
+            leakParams.clear();
+        }else if(SettingsManager.getInstance().isBuildingDry()) {
+            if(input.contains("TMR")){
+                String auxDate = input.split("\"")[3];
+                String[] dates = auxDate.split(":");
+                for (String date : dates) {
+                    leakParams.add(date);
+                }
+                DBManager.getInstance().addDryToLastLeak(context, leakParams);
+                SettingsManager.getInstance().setBuildingDry(false);
+            }
+        }else if(SettingsManager.getInstance().isBuildingLeak()) {
+            if(input.contains("TMR")){
+                String auxDate = input.split("\"")[3];
+                String[] dates = auxDate.split(":");
+                if(Integer.valueOf(dates[0]) < 24*CycleManager.getInstance().getDaysPerCycle()) {
+                    for (String date : dates) {
+                        leakParams.add(date);
+                    }
+                }else {
+                    //The leak event occurred after the cycle finished
+                    SettingsManager.getInstance().setBuildingLeak(false);
+                }
+                if(SettingsManager.getInstance().isExpectingDry()){
+                    if(!(Integer.valueOf(dates[0]) < 24*CycleManager.getInstance().getDaysPerCycle())) {
+                        for (String date : dates) {
+                            leakParams.add(date);
+                        }
+                    }
+                    DBManager.getInstance().addDryToLastLeak(context, leakParams);
+                    SettingsManager.getInstance().setBuildingDry(false);
+                    SettingsManager.getInstance().setExpectingDry(false);
+                }
+            }if(input.contains("QTY")){
+                switch(input.split("\"")[3]){
+                    case "1":
+                        leakParams.add("false");
+                        break;
+                    case "10":
+                        leakParams.add("true");
+                        break;
+                    default:
+                        break;
+                }
+            }if(input.contains("ACT")){
+                leakParams.add(input.split("\"")[3]);
+                boolean firstDrops;
+                switch(leakParams.get(3)) {
+                    case "true":
+                        firstDrops = true;
+                        break;
+                    case "false":
+                        firstDrops = false;
+                        break;
+                    default:
+                        firstDrops = true;
+                        break;
+                }
+                Calendar startDate = CycleManager.getInstance().getCurrentCycleDate(context, false);
+                startDate.add(Calendar.HOUR_OF_DAY, Integer.valueOf(leakParams.get(0)));
+                startDate.add(Calendar.MINUTE, Integer.valueOf(leakParams.get(1)));
+                startDate.add(Calendar.SECOND, Integer.valueOf(leakParams.get(2)));
+                long millis = startDate.getTimeInMillis();
+                int[] time = {startDate.get(Calendar.YEAR), startDate.get(Calendar.MONTH), startDate.get(Calendar.DAY_OF_MONTH), startDate.get(Calendar.HOUR_OF_DAY), startDate.get(Calendar.MINUTE)};
+                DBManager.getInstance().addLeakToLastCycle(context, time, millis, firstDrops, Integer.valueOf(leakParams.get(4)));
+                Date date = new Date(startDate.getTimeInMillis());
+                if(firstDrops){
+                    DBManager.getInstance().createPost(1.0f, date, "leak_type", context);
+                }else{
+                    DBManager.getInstance().createPost(2.0f, date, "leak_type", context);
+                }
+                DBManager.getInstance().createPost(Float.valueOf(leakParams.get(4)), date, "leak_act", context);
+                MDLManager.getInstance().dispatchPosts(context);
+                SettingsManager.getInstance().setBuildingLeak(false);
+                SettingsManager.getInstance().setExpectingDry(true);
+            }
+        }
+        readValue(delay);
+    }
+
+    private void startReading(){
+        readValue(1);
+    }
+
+    private void requestExpectedEvent(){
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        int expectedEvent = prefs.getInt("expectedEvent", 1);
+        characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
+        Log.d(TAG, "Requesting event " + expectedEvent);
+        bluetoothGattForSync.writeCharacteristic(characteristic);
+        expectedEvent ++;
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putInt("expectedEvent", expectedEvent);
+        editor.apply();
+    }
+
+    private void readValue(int seconds){
+        Runnable task = new Runnable(){
+            public void run() {
+                bluetoothGattForSync.readCharacteristic(characteristic);
+            }
+        };
+        worker.schedule(task, seconds, TimeUnit.SECONDS);
+    }
+
     public boolean isConnected() { return connected; }
+
+    public void unregisterReceiver(){
+        if (context != null){
+            context.unregisterReceiver(broadcastReceiver);
+        }
+    }
 }
