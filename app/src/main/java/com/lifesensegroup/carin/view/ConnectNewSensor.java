@@ -25,10 +25,13 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter;
+import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.manager.ConnectSensorTask;
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
+import com.lifesensegroup.carin.util.SensorAction;
 
 import java.io.IOException;
 
@@ -36,7 +39,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 
 
-public class ConnectNewSensor extends AppCompatActivity{
+public class ConnectNewSensor extends AppCompatActivity implements SensorActionDelegate {
 
     /**
      * Tag for Log
@@ -72,6 +75,8 @@ public class ConnectNewSensor extends AppCompatActivity{
     @BindView(R.id.btnConnect) AppCompatButton btnConnect;
 
     private boolean discoveryFinished = false;
+
+    private SensorActionPopup sensorActionPopup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -118,7 +123,6 @@ public class ConnectNewSensor extends AppCompatActivity{
 
         sensorsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         sensorsRecyclerView.setAdapter(sensorsRecyclerViewAdapter);
-
         scanningProgressBar.setVisibility(View.VISIBLE);
 
         doDiscovery();
@@ -155,9 +159,7 @@ public class ConnectNewSensor extends AppCompatActivity{
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                SettingsManager.getInstance().setEverConnectedSensor(true);
-                /// FRA: Put the connection methods
-                connectSensor();
+                saveNewSensorInfo();
                 goToHome();
             }
         });
@@ -175,12 +177,23 @@ public class ConnectNewSensor extends AppCompatActivity{
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                SettingsManager.getInstance().setEverConnectedSensor(true);
-                /// FRA: Put the connection methods
-                connectSensor();
+                saveNewSensorInfo();
                 finish();
             }
         });
+    }
+
+    private void saveNewSensorInfo(){
+        SensorManagerNew.getInstance().setSensorAction(SensorAction.SAVE);
+        SettingsManager.getInstance().setEverConnectedSensor(true);
+        for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
+            if (sensor.isSelected()){
+                SettingsManager.getInstance().setSensorName(sensor.getSensorName());
+                SettingsManager.getInstance().setSensorAddress(sensor.getSensorMacAddress());
+                Toast.makeText(this, sensor.getSensorMacAddress(), Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
     }
 
     private void goToHome(){
@@ -359,12 +372,30 @@ public class ConnectNewSensor extends AppCompatActivity{
         btnConnect.setAlpha(1);
     }
 
-    public void connectSensor(){
-        for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
-            if (sensor.isSelected()){
-                Toast.makeText(this, sensor.getSensorMacAddress(), Toast.LENGTH_SHORT).show();
-                return;
+    @Override
+    public void actionStarted() {
+        SensorAction sensorAction = SensorManagerNew.getInstance().getSensorAction();
+        if (sensorAction != null) {
+            sensorActionPopup = new SensorActionPopup();
+            switch (sensorAction){
+                case BLINK:
+                    sensorActionPopup.tvActionName.setText(R.string.blinking);
+                    break;
+                case SAVE:
+                    sensorActionPopup.tvActionName.setText(R.string.connecting);
+                    break;
+                default:
+                    Log.e("Sensor action", "Wrong value");
+                    return;
             }
+
+            Intent i = new Intent(ConnectNewSensor.this, sensorActionPopup.getClass());
+            startActivity(i);
         }
+    }
+
+    @Override
+    public void actionFinished() {
+
     }
 }

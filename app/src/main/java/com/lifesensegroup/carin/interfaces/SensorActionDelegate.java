@@ -5,7 +5,6 @@ package com.lifesensegroup.carin.interfaces;
  */
 
 public interface SensorActionDelegate {
-
     void actionStarted();
     void actionFinished();
 }

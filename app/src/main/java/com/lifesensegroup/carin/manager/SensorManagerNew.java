@@ -7,6 +7,7 @@ import android.bluetooth.BluetoothGatt;
 import android.bluetooth.BluetoothGattCallback;
 import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothGattService;
+import android.bluetooth.BluetoothManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -19,12 +20,16 @@ import android.os.Handler;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
+import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
+import com.lifesensegroup.carin.util.SensorAction;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -34,6 +39,8 @@ import java.util.concurrent.TimeUnit;
  * Created by Francesco on 05/03/2018.
  */
 
+
+
 public class SensorManagerNew {
 
     private static SensorManagerNew ourInstance = new SensorManagerNew();
@@ -41,10 +48,19 @@ public class SensorManagerNew {
         return ourInstance;
     }
 
+    public static SensorManagerNew init(Context context){
+        bluetoothManager = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
+        bluetoothAdapter = bluetoothManager.getAdapter();
+
+        return ourInstance;
+    }
+
     private static final int REQUEST_ENABLE_BT = 1;
     private Context context;
     private BluetoothGatt bluetoothGattForSync;
+    private BluetoothGatt bluetoothGattForCommunication;
     private BluetoothGatt bluetoothGattForBlink;
+    private BluetoothGattService service;
     private BluetoothGattCharacteristic characteristic;
     private Activity connectionFeedbackDelegate;
     private static boolean connected = false;
@@ -67,6 +83,11 @@ public class SensorManagerNew {
     private Handler blinkHandler;
     ////
 
+    private SensorAction sensorAction;
+
+    // FRA: Ask Marc the right level to set
+    private final String sensorLevelCommand = "{'W_T_D':2}";
+
     private ArrayList<String> leakParams = new ArrayList<String>();
 
     private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
@@ -84,11 +105,13 @@ public class SensorManagerNew {
 
     private static final String TAG = "Bluetooth";
 
+    private static BluetoothManager bluetoothManager;
     private static BluetoothAdapter bluetoothAdapter;
 
     private List<BluetoothDevice> discoveredSensors = new ArrayList<>();
 
     private SensorActionDelegate sensorActionDelegate;
+    private ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
     public void setConnectionFeedbackDelegate(Activity connectionFeedbackDelegate) {
         Log.d("Bluetooth", "Delegate is " + connectionFeedbackDelegate.getClass().getSimpleName());
@@ -147,8 +170,34 @@ public class SensorManagerNew {
                     String deviceName = device.getName();
                     if(deviceName != null) {
                         if (deviceName.contains("LSG1") && device.getName().length() == 17) {
-                            Log.d("Sensor found", deviceName);
-                            discoveredSensors.add(device);
+                            boolean sensorIsInList = false;
+
+                            // FRA: I check if the sensor isn't already in the list, to avoid duplicates
+                            for (BluetoothDevice sensor : discoveredSensors) {
+                                if (sensor.getName().equals(deviceName)) {
+                                    sensorIsInList = true;
+                                }
+                            }
+
+                            // FRA: I exclude the sensors already in the list and my current saved sensor
+                            if (!sensorIsInList && !SettingsManager.getInstance().getSensorName().equals(deviceName)) {
+                                Log.d("Sensor found", deviceName);
+
+                                if(sensorAction != null) {
+                                    if(sensorAction == SensorAction.READ){
+                                        try {
+                                            startCommunication(device);
+                                        } catch (IOException e) {
+                                            e.printStackTrace();
+                                        }
+                                    }
+                                }
+
+                                discoveredSensors.add(device);
+                                if (showScannedSensorsDelegate != null) {
+                                    showScannedSensorsDelegate.newSensorDiscovered();
+                                }
+                            }
                         }
                     }
                 }
@@ -159,27 +208,39 @@ public class SensorManagerNew {
         intentFilter.addAction(BluetoothDevice.ACTION_FOUND);
     }
 
-    public void blinkSensor(BluetoothDevice sensor) throws IOException {
+    public void blinkSensor(Context context, BluetoothDevice sensor) {
         BluetoothGattCallback callback = new BluetoothGattCallback() {
+
+            @Override
+            public void onConnectionStateChange(BluetoothGatt gatt, int status, int newState) {
+                super.onConnectionStateChange(gatt, status, newState);
+
+                if(newState == STATE_CONNECTED){
+                    gatt.discoverServices();
+                }
+            }
 
             @Override
             public void onServicesDiscovered(BluetoothGatt gatt, int status) {
                 super.onServicesDiscovered(gatt, status);
 
-                BluetoothGattService gattService = gatt.getService(serviceUUID);
-                characteristic = gattService.getCharacteristic(characteristicUUID);
+                Log.d("GATT", gatt.getServices().toString());
+                service = gatt.getService(serviceUUID);
+                characteristic = service.getCharacteristic(characteristicUUID);
                 gatt.setCharacteristicNotification(characteristic, true);
+
+                if(sensorActionDelegate != null){
+                    sensorActionDelegate.actionStarted();
+                }
 
                 blinkCounter = 0;
                 blinkHandler = new Handler();
                 blinkLed(3, 1000);
             }
-
-            @Override
-            public void onCharacteristicChanged(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic) {
-                super.onCharacteristicChanged(gatt, characteristic);
-            }
         };
+        bluetoothGattForBlink = sensor.connectGatt(context, true, callback);
+        bluetoothGattForBlink.discoverServices();
+        //bluetoothGattForBlink.connect();
     }
 
     private void blinkLed(final int times, final long intervalInMillis){
@@ -201,11 +262,19 @@ public class SensorManagerNew {
                     public void run() {
                         if(blinkCounter < times){
                             alternateLed(times, interval);
+                        } else {
+                            if(sensorActionDelegate != null){
+                                sensorActionDelegate.actionFinished();
+                            }
                         }
                     }
                 }, interval);
             }
         }, interval);
+    }
+
+    public BluetoothDevice getSensorWith(String sensorMacAddress){
+        return bluetoothAdapter.getRemoteDevice(sensorMacAddress);
     }
 
     private void writeLedStatus(){
@@ -216,6 +285,34 @@ public class SensorManagerNew {
             characteristic.setValue(ledOnCommand);
             bluetoothGattForBlink.writeCharacteristic(characteristic);
         }
+    }
+
+    private void startCommunication(BluetoothDevice sensor) throws IOException {
+        bluetoothAdapter.cancelDiscovery();
+        BluetoothGattCallback callback = new BluetoothGattCallback() {
+            @Override
+            public void onServicesDiscovered(BluetoothGatt gatt, int status) {
+                super.onServicesDiscovered(gatt, status);
+                Log.d("Bluetooth", "Service discovered");
+                connected = true;
+                service = gatt.getService(serviceUUID);
+                characteristic = service.getCharacteristic(characteristicUUID);
+                bluetoothGattForCommunication.setCharacteristicNotification(characteristic, true);
+
+                startReading();
+            }
+
+            @Override
+            public void onCharacteristicRead(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic, int status) {
+                super.onCharacteristicRead(gatt, characteristic, status);
+                String characteristicValue = characteristic.getStringValue(0);
+                Log.d(TAG, "Characteristic value: " + characteristicValue);
+                processSensorInput(characteristicValue);
+            }
+        };
+
+        bluetoothGattForCommunication = sensor.connectGatt(context, true, callback);
+        bluetoothGattForCommunication.connect();
     }
 
     private void processSensorInput(String input){
@@ -322,6 +419,8 @@ public class SensorManagerNew {
     }
 
     private void startReading(){
+        // FRA: Enabled when ready, ask Marc
+        //writeValue(sensorLevelCommand, "SensorLevelWritten");
         readValue(1);
     }
 
@@ -346,7 +445,48 @@ public class SensorManagerNew {
         worker.schedule(task, seconds, TimeUnit.SECONDS);
     }
 
+    private void writeValue(final String value, String info){
+        characteristic.setValue(value);
+        if (bluetoothGattForSync.writeCharacteristic(characteristic)) {
+            Log.i(info, "OK");
+        } else {
+            Log.i(info, "FAILED");
+        }
+    }
+
+    private void connectToMySensor(){
+
+    }
+
+    private void retrievePairedSensor() {
+        boolean found = false;
+        Set<BluetoothDevice> pairedSensors = bluetoothAdapter.getBondedDevices();
+        for(BluetoothDevice sensor : pairedSensors){
+            if(sensor.getName() != null){
+                if(sensor.getName().equals(SettingsManager.getInstance().getSensorName())){
+                    try {
+                        found = true;
+                        startCommunication(sensor);
+                    } catch (IOException e){
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }
+        if(!found){
+            scanForSensors();
+        }
+    }
+
     public boolean isConnected() { return connected; }
+
+    public void setSensorAction(SensorAction sensorAction){
+        this.sensorAction = sensorAction;
+    }
+
+    public SensorAction getSensorAction(){
+        return sensorAction;
+    }
 
     public void unregisterReceiver(){
         if (context != null){

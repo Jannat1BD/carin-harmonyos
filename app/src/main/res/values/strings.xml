@@ -264,6 +264,7 @@
         <item name="check_battery">Check battery level</item>
     </string-array>
     <string name="blinking">Blinking&#8230;</string>
+    <string name="connecting">Connecting&#8230;</string>
     <string name="later">Later</string>
     <string name="blink">Blink</string>
     <string name="sensor_connection_guide">

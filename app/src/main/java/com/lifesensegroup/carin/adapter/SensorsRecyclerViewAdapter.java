@@ -10,7 +10,10 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.model.SensorItem;
+import com.lifesensegroup.carin.util.SensorAction;
 import com.lifesensegroup.carin.view.ConnectNewSensor;
 
 import java.util.ArrayList;
@@ -64,9 +67,10 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
         holder.btnBlink.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(context, sensorItem.getSensorMacAddress(), Toast.LENGTH_SHORT).show();
 
-                // FRA: Put the logic to blink the sensor
+                SensorManagerNew.getInstance().setSensorAction(SensorAction.BLINK);
+                SensorManagerNew.init(context);
+                SensorManagerNew.getInstance().blinkSensor(context, SensorManagerNew.getInstance().getSensorWith(sensorItem.getSensorMacAddress()));
             }
         });
 
