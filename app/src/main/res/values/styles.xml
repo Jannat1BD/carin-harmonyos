@@ -46,7 +46,14 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="DialogDarkOutsideNoTouchOutside" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+    <style name="PopupLightDarkOutsideNoTouchOutside" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="PopupTranslucentNoTouchOutside" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
         <item name="windowNoTitle">true</item>
     </style>
 

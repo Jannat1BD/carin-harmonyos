@@ -1,16 +1,9 @@
 package com.lifesensegroup.carin.view;
 
-import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
 import android.os.Handler;
-import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.AppCompatButton;
@@ -26,25 +19,19 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
-import com.lifesensegroup.carin.manager.ConnectSensorTask;
-import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
 
-import java.io.IOException;
+import java.util.Date;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
 
-public class ConnectNewSensor extends AppCompatActivity implements SensorActionDelegate {
-
-    /**
-     * Tag for Log
-     */
-    private static final String TAG = "DeviceListActivity";
+public class ConnectNewSensor extends AppCompatActivity implements SensorActionDelegate, ShowScannedSensorsDelegate {
 
     /**
      * Return Intent extra
@@ -52,14 +39,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     public static String EXTRA_DEVICE_NAME = "device_name";
     public static String EXTRA_DEVICE_ADDRESS = "device_address";
 
-    /**
-     * Member fields
-     */
-    private BluetoothAdapter mBtAdapter;
-
-    /**
-     * Adapter
-     */
     private SensorsRecyclerViewAdapter sensorsRecyclerViewAdapter;
 
     private static final int REQUEST_ENABLE_BT = 1;
@@ -77,6 +56,11 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     private boolean discoveryFinished = false;
 
     private SensorActionPopup sensorActionPopup;
+
+    private SensorManagerNew sensorManager;
+    private BluetoothAdapter bluetoothAdapter;
+
+    private Date startSavingTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,19 +89,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         sensorsRecyclerViewAdapter = new SensorsRecyclerViewAdapter(this);
 
-        // Set result CANCELED in case the user backs out
-        setResult(Activity.RESULT_CANCELED);
-
-        // Register for broadcasts when a device is discovered
-        IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
-        this.registerReceiver(mReceiver, filter);
-
-        // Register for broadcasts when discovery has finished
-        filter = new IntentFilter(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
-        this.registerReceiver(mReceiver, filter);
-
-        // Get the local Bluetooth adapter
-        mBtAdapter = BluetoothAdapter.getDefaultAdapter();
+        sensorManager = SensorManagerNew.getInstance().init(this);
+        bluetoothAdapter = sensorManager.bluetoothAdapter;
 
         checkBluetoothConnection();
 
@@ -125,7 +98,14 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         sensorsRecyclerView.setAdapter(sensorsRecyclerViewAdapter);
         scanningProgressBar.setVisibility(View.VISIBLE);
 
-        doDiscovery();
+        SensorManagerNew.getInstance().showScannedSensorsDelegate = this;
+
+        btnConnect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveNewSensorInfo();
+            }
+        });
     }
 
     @Override
@@ -134,11 +114,15 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         if (!SettingsManager.getInstance().hasEverConnectedSensor()){
             showConnectionGuide();
         }
+
+        sensorsRecyclerViewAdapter.clearList();
+        SensorManagerNew.getInstance().discoveredSensors.clear();
+        SensorManagerNew.getInstance().scanForSensors();
     }
 
     private void checkBluetoothConnection(){
-        if(mBtAdapter != null){
-            if(!mBtAdapter.isEnabled()){
+        if(bluetoothAdapter != null){
+            if(!bluetoothAdapter.isEnabled()){
                 Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
                 this.startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
             }
@@ -155,14 +139,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                 goToHome();
             }
         });
-
-        btnConnect.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                saveNewSensorInfo();
-                goToHome();
-            }
-        });
     }
 
     private void setLaterTimeUseProperties(){
@@ -173,26 +149,36 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                 finish();
             }
         });
-
-        btnConnect.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                saveNewSensorInfo();
-                finish();
-            }
-        });
     }
 
     private void saveNewSensorInfo(){
+        startSavingTime = new Date();
         SensorManagerNew.getInstance().setSensorAction(SensorAction.SAVE);
         SettingsManager.getInstance().setEverConnectedSensor(true);
+        showActionPopup();
         for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
             if (sensor.isSelected()){
                 SettingsManager.getInstance().setSensorName(sensor.getSensorName());
                 SettingsManager.getInstance().setSensorAddress(sensor.getSensorMacAddress());
-                Toast.makeText(this, sensor.getSensorMacAddress(), Toast.LENGTH_SHORT).show();
-                return;
+                break;
             }
+        }
+        shouldFinishActionInAtLeast(2000);
+    }
+
+    private void shouldFinishActionInAtLeast(long minimumTimeIntervalInMillis){
+        Date now = new Date();
+        long elapsedTime = now.getTime()-startSavingTime.getTime();
+        if(elapsedTime<minimumTimeIntervalInMillis){
+            closeActionPopup();
+        } else {
+            Handler handler = new Handler();
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    closeActionPopup();
+                }
+            }, minimumTimeIntervalInMillis-elapsedTime);
         }
     }
 
@@ -208,158 +194,9 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         super.onDestroy();
 
         // Make sure we're not doing discovery anymore
-        if (mBtAdapter != null) {
-            mBtAdapter.cancelDiscovery();
+        if (bluetoothAdapter != null) {
+            bluetoothAdapter.cancelDiscovery();
         }
-
-        // Unregister broadcast listeners
-        this.unregisterReceiver(mReceiver);
-    }
-
-    /**
-     * Start device discover with the BluetoothAdapter
-     */
-    private void doDiscovery() {
-        Log.d(TAG, "doDiscovery()");
-
-        //progressBar.setVisibility(View.VISIBLE);
-
-        // If we're already discovering, stop it
-        if (mBtAdapter.isDiscovering()) {
-            undoDiscovery();
-        }
-
-        discoveryFinished = false;
-
-        // Request discover from BluetoothAdapter
-        mBtAdapter.startDiscovery();
-        /*
-        progressBar.setVisibility(View.VISIBLE);
-        btnRefresh.setVisibility(View.INVISIBLE);
-        tvNoSensorFound.setVisibility(View.GONE);
-        */
-
-        // FRA: I set a timeout after which I cancel discovery
-        int discoveryTimeout = 5000;
-        Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                discoveryFinished = true;
-                undoDiscovery();
-            }
-        }, discoveryTimeout);
-    }
-
-    private void undoDiscovery(){
-        mBtAdapter.cancelDiscovery();
-        /*
-        progressBar.setVisibility(View.GONE);
-        btnRefresh.setVisibility(View.VISIBLE);
-        */
-    }
-
-    private void showConfirmConnectAlert(final String sensorName, final String sensorAddress){
-        AlertDialog.Builder alertBuilder;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            alertBuilder = new AlertDialog.Builder(ConnectNewSensor.this, android.R.style.Theme_Material_Light_Dialog_Alert);
-        } else {
-            alertBuilder = new AlertDialog.Builder(ConnectNewSensor.this);
-        }
-
-        alertBuilder.setTitle(getResources().getString(R.string.sensor_name) + "\n" + sensorName)
-                .setMessage(R.string.link_sensor_confirmation)
-                .setPositiveButton(R.string.link, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) {
-                        // Create the result Intent and include the MAC tvAddress
-                        Intent intent = new Intent();
-                        intent.putExtra(EXTRA_DEVICE_NAME, sensorName);
-                        intent.putExtra(EXTRA_DEVICE_ADDRESS, sensorAddress);
-
-                        // Set result and finish this Activity
-                        setResult(Activity.RESULT_OK, intent);
-
-                        ConnectSensorTask connectSensorTask = new ConnectSensorTask(ConnectNewSensor.this, ConnectNewSensor.this, sensorName, sensorAddress);
-                        connectSensorTask.execute();
-
-                        //SensorManager.getInstance().reLinkNew(ConnectNewSensor.this, sensorName, sensorAddress);
-
-                        //finish();
-                    }
-                })
-                .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) {
-
-                    }
-                })
-                .show();
-    }
-
-    private void showActionsAlert(final String sensorAddress){
-        AlertDialog.Builder builder;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            builder = new AlertDialog.Builder(ConnectNewSensor.this, R.style.AppCompatDialog);
-        } else {
-            builder = new AlertDialog.Builder(ConnectNewSensor.this);
-        }
-        builder.setTitle(getResources().getString(R.string.what_to_do))
-                .setItems(R.array.sensor_actions, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        switch (which){
-                            case 0:
-                                try{
-                                    BluetoothDevice sensor = SensorManager.getInstance().getSensorWith(sensorAddress);
-                                    if(sensor != null){
-                                        mBtAdapter.cancelDiscovery();
-                                        SensorManager.getInstance().startCommunicationForBlinking(sensor);
-                                    }
-                                } catch (IOException e){
-                                    e.printStackTrace();
-                                }
-                                Toast.makeText(getBaseContext(), R.string.blinking, Toast.LENGTH_SHORT).show();
-                                break;
-                            case 1:
-                                Toast.makeText(getBaseContext(), "Battery level: N/A", Toast.LENGTH_SHORT).show();
-                                break;
-                        }
-                    }
-                })
-        .show();
-    }
-
-    private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            String action = intent.getAction();
-
-            // When discovery finds a device
-            if (BluetoothDevice.ACTION_FOUND.equals(action)) {
-                // Get the BluetoothDevice object from the Intent
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
-                if(device.getName() != null) {
-                    if (device.getName().contains("LSG1") && device.getName().length() == 17) {
-                        sensorsRecyclerViewAdapter.addSensor(new SensorItem(device.getName(), device.getAddress()));
-                        Log.d(device.getName(), "Found!");
-                        //tvNoSensorFound.setVisibility(View.GONE);
-                        if (scanningProgressBar.getVisibility() == View.VISIBLE) {
-                            scanningProgressBar.setVisibility(View.GONE);
-                        }
-                    }
-                }
-                // When discovery is finished
-            } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
-                if (sensorsRecyclerViewAdapter.getItemCount() == 0 && discoveryFinished) {
-                    //tvNoSensorFound.setVisibility(View.VISIBLE);
-                }
-            }
-        }
-    };
-
-    public void refreshResults(View view) {
-        sensorsRecyclerViewAdapter.clearList();
-        //tvNoSensorFound.setVisibility(View.GONE);
-        doDiscovery();
     }
 
     public void showConnectionGuide() {
@@ -374,28 +211,51 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
     @Override
     public void actionStarted() {
+        showActionPopup();
+    }
+
+    @Override
+    public void actionFinished() {
+        closeActionPopup();
+    }
+
+    @Override
+    public void newSensorDiscovered(BluetoothDevice sensor) {
+        sensorsRecyclerViewAdapter.addSensor(new SensorItem(sensor.getName(), sensor.getAddress()));
+        if(scanningProgressBar.getVisibility() == View.VISIBLE){
+            scanningProgressBar.setVisibility(View.GONE);
+        }
+    }
+
+    private void showActionPopup(){
         SensorAction sensorAction = SensorManagerNew.getInstance().getSensorAction();
         if (sensorAction != null) {
             sensorActionPopup = new SensorActionPopup();
+            Intent i = new Intent(ConnectNewSensor.this, sensorActionPopup.getClass());
             switch (sensorAction){
                 case BLINK:
-                    sensorActionPopup.tvActionName.setText(R.string.blinking);
+                    i.putExtra("actionName", getResources().getString(R.string.blinking));
                     break;
                 case SAVE:
-                    sensorActionPopup.tvActionName.setText(R.string.connecting);
+                    i.putExtra("actionName", getResources().getString(R.string.connecting));
                     break;
                 default:
                     Log.e("Sensor action", "Wrong value");
                     return;
             }
-
-            Intent i = new Intent(ConnectNewSensor.this, sensorActionPopup.getClass());
             startActivity(i);
         }
     }
 
-    @Override
-    public void actionFinished() {
-
+    private void closeActionPopup(){
+        if(sensorActionPopup != null) {
+            if(COMING_FROM_INTRO){
+                Intent i = new Intent(this, Home.class);
+                i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(i);
+            } else {
+                sensorActionPopup.finish();
+            }
+        }
     }
 }

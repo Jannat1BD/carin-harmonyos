@@ -48,10 +48,10 @@ public class SensorManagerNew {
         return ourInstance;
     }
 
-    public static SensorManagerNew init(Context context){
+    public SensorManagerNew init(Context context){
+        this.context = context;
         bluetoothManager = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
         bluetoothAdapter = bluetoothManager.getAdapter();
-
         return ourInstance;
     }
 
@@ -105,13 +105,17 @@ public class SensorManagerNew {
 
     private static final String TAG = "Bluetooth";
 
-    private static BluetoothManager bluetoothManager;
-    private static BluetoothAdapter bluetoothAdapter;
+    public BluetoothManager bluetoothManager;
+    public BluetoothAdapter bluetoothAdapter;
 
-    private List<BluetoothDevice> discoveredSensors = new ArrayList<>();
+    public List<BluetoothDevice> discoveredSensors = new ArrayList<>();
 
-    private SensorActionDelegate sensorActionDelegate;
-    private ShowScannedSensorsDelegate showScannedSensorsDelegate;
+    public SensorActionDelegate sensorActionDelegate;
+    public ShowScannedSensorsDelegate showScannedSensorsDelegate;
+
+
+    private int debugCounter = 0;
+
 
     public void setConnectionFeedbackDelegate(Activity connectionFeedbackDelegate) {
         Log.d("Bluetooth", "Delegate is " + connectionFeedbackDelegate.getClass().getSimpleName());
@@ -140,12 +144,11 @@ public class SensorManagerNew {
         }
     }
 
-    private void scanForSensors(){
+    public void scanForSensors(){
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
                 String action = intent.getAction();
-                // When discovery finds a device
                 if(BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)){
                     final int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
                     switch(state) {
@@ -157,8 +160,8 @@ public class SensorManagerNew {
                             break;
                         case BluetoothAdapter.STATE_ON:
                             Log.d("Bluetooth", "ON");
-                            bluetoothAdapter.startDiscovery();
-                            context.registerReceiver(broadcastReceiver, intentFilter);
+                            //bluetoothAdapter.startDiscovery();
+                            //context.registerReceiver(broadcastReceiver, intentFilter);
                             break;
                         case BluetoothAdapter.STATE_TURNING_ON:
                             Log.d("Bluetooth", "TURNING ON");
@@ -169,7 +172,7 @@ public class SensorManagerNew {
                     BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                     String deviceName = device.getName();
                     if(deviceName != null) {
-                        if (deviceName.contains("LSG1") && device.getName().length() == 17) {
+                        if (deviceName.contains("LSG1") && deviceName.length() == 17) {
                             boolean sensorIsInList = false;
 
                             // FRA: I check if the sensor isn't already in the list, to avoid duplicates
@@ -183,6 +186,12 @@ public class SensorManagerNew {
                             if (!sensorIsInList && !SettingsManager.getInstance().getSensorName().equals(deviceName)) {
                                 Log.d("Sensor found", deviceName);
 
+                                discoveredSensors.add(device);
+
+                                if (showScannedSensorsDelegate != null) {
+                                    showScannedSensorsDelegate.newSensorDiscovered(device);
+                                }
+
                                 if(sensorAction != null) {
                                     if(sensorAction == SensorAction.READ){
                                         try {
@@ -191,11 +200,6 @@ public class SensorManagerNew {
                                             e.printStackTrace();
                                         }
                                     }
-                                }
-
-                                discoveredSensors.add(device);
-                                if (showScannedSensorsDelegate != null) {
-                                    showScannedSensorsDelegate.newSensorDiscovered();
                                 }
                             }
                         }
@@ -206,9 +210,14 @@ public class SensorManagerNew {
         intentFilter = new IntentFilter();
         intentFilter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
         intentFilter.addAction(BluetoothDevice.ACTION_FOUND);
+
+        context.registerReceiver(broadcastReceiver, intentFilter);
+        bluetoothAdapter.startDiscovery();
     }
 
-    public void blinkSensor(Context context, BluetoothDevice sensor) {
+    public void blinkSensor(final Context context, BluetoothDevice sensor) {
+        // FRA: I don't know if it's the right choice, but for now I cancel discovery if I blink
+        bluetoothAdapter.cancelDiscovery();
         BluetoothGattCallback callback = new BluetoothGattCallback() {
 
             @Override
@@ -233,14 +242,17 @@ public class SensorManagerNew {
                     sensorActionDelegate.actionStarted();
                 }
 
-                blinkCounter = 0;
-                blinkHandler = new Handler();
-                blinkLed(3, 1000);
+                ((Activity) context).runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        blinkCounter = 0;
+                        blinkHandler = new Handler();
+                        blinkLed(3, 1000);
+                    }
+                });
             }
         };
         bluetoothGattForBlink = sensor.connectGatt(context, true, callback);
-        bluetoothGattForBlink.discoverServices();
-        //bluetoothGattForBlink.connect();
     }
 
     private void blinkLed(final int times, final long intervalInMillis){
@@ -251,7 +263,9 @@ public class SensorManagerNew {
     }
 
     private void alternateLed(final int times, final long interval){
-        blinkCounter += 1;
+        if(isLedOn){
+            blinkCounter += 1;
+        }
         blinkHandler.postDelayed(new Runnable() {
             @Override
             public void run() {

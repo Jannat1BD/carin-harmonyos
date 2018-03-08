@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
 
     <application
         android:name=".model.App"
@@ -107,11 +108,12 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.SensorConnectionGuidePopup"
-            android:theme="@style/DialogDarkOutsideNoTouchOutside"
+            android:theme="@style/PopupLightDarkOutsideNoTouchOutside"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.SensorActionPopup"
+            android:theme="@style/PopupLightDarkOutsideNoTouchOutside"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
     </application>

@@ -7,10 +7,8 @@ import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
@@ -24,10 +22,10 @@ import java.util.List;
  */
 
 class SensorItemViewHolder extends RecyclerView.ViewHolder{
-    public AppCompatTextView tvName, tvAddress;
-    public AppCompatButton btnBlink;
+    AppCompatTextView tvName, tvAddress;
+    AppCompatButton btnBlink;
 
-    public SensorItemViewHolder(View view){
+    SensorItemViewHolder(View view){
         super(view);
         tvName = view.findViewById(R.id.tvSensorName);
         tvAddress = view.findViewById(R.id.tvSensorMacAddress);
@@ -67,9 +65,8 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
         holder.btnBlink.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 SensorManagerNew.getInstance().setSensorAction(SensorAction.BLINK);
-                SensorManagerNew.init(context);
+                SensorManagerNew.getInstance().init(context);
                 SensorManagerNew.getInstance().blinkSensor(context, SensorManagerNew.getInstance().getSensorWith(sensorItem.getSensorMacAddress()));
             }
         });
@@ -88,7 +85,7 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
         });
     }
 
-    public void resetSelection(){
+    private void resetSelection(){
         for (SensorItem item : sensorsList){
             item.setSelected(false);
         }

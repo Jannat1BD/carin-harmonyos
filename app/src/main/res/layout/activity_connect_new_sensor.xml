@@ -73,6 +73,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:layout_margin="8dp"
+            android:scrollbars="vertical"
             >
 
         </android.support.v7.widget.RecyclerView>
