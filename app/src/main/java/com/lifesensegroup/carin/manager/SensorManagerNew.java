@@ -218,6 +218,9 @@ public class SensorManagerNew {
     public void blinkSensor(final Context context, BluetoothDevice sensor) {
         // FRA: I don't know if it's the right choice, but for now I cancel discovery if I blink
         bluetoothAdapter.cancelDiscovery();
+        if(sensorActionDelegate != null){
+            sensorActionDelegate.actionStarted();
+        }
         BluetoothGattCallback callback = new BluetoothGattCallback() {
 
             @Override
@@ -238,9 +241,10 @@ public class SensorManagerNew {
                 characteristic = service.getCharacteristic(characteristicUUID);
                 gatt.setCharacteristicNotification(characteristic, true);
 
+                /*
                 if(sensorActionDelegate != null){
                     sensorActionDelegate.actionStarted();
-                }
+                }*/
 
                 ((Activity) context).runOnUiThread(new Runnable() {
                     @Override

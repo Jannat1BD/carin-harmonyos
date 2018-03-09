@@ -56,6 +56,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     private boolean discoveryFinished = false;
 
     private SensorActionPopup sensorActionPopup;
+    private final int POPUP_REQUEST_CODE = 1;
 
     private SensorManagerNew sensorManager;
     private BluetoothAdapter bluetoothAdapter;
@@ -99,10 +100,12 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         scanningProgressBar.setVisibility(View.VISIBLE);
 
         SensorManagerNew.getInstance().showScannedSensorsDelegate = this;
+        SensorManagerNew.getInstance().sensorActionDelegate = this;
 
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                SettingsManager.getInstance().setEverConnectedSensor(true);
                 saveNewSensorInfo();
             }
         });
@@ -155,7 +158,9 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         startSavingTime = new Date();
         SensorManagerNew.getInstance().setSensorAction(SensorAction.SAVE);
         SettingsManager.getInstance().setEverConnectedSensor(true);
+
         showActionPopup();
+
         for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
             if (sensor.isSelected()){
                 SettingsManager.getInstance().setSensorName(sensor.getSensorName());
@@ -163,13 +168,14 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                 break;
             }
         }
+
         shouldFinishActionInAtLeast(2000);
     }
 
     private void shouldFinishActionInAtLeast(long minimumTimeIntervalInMillis){
         Date now = new Date();
         long elapsedTime = now.getTime()-startSavingTime.getTime();
-        if(elapsedTime<minimumTimeIntervalInMillis){
+        if(minimumTimeIntervalInMillis<elapsedTime){
             closeActionPopup();
         } else {
             Handler handler = new Handler();
@@ -197,6 +203,9 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         if (bluetoothAdapter != null) {
             bluetoothAdapter.cancelDiscovery();
         }
+
+        SensorManagerNew.getInstance().sensorActionDelegate = null;
+        SensorManagerNew.getInstance().showScannedSensorsDelegate = null;
     }
 
     public void showConnectionGuide() {
@@ -243,18 +252,20 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                     Log.e("Sensor action", "Wrong value");
                     return;
             }
-            startActivity(i);
+            startActivityForResult(i, POPUP_REQUEST_CODE);
         }
     }
 
     private void closeActionPopup(){
         if(sensorActionPopup != null) {
-            if(COMING_FROM_INTRO){
-                Intent i = new Intent(this, Home.class);
-                i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(i);
-            } else {
-                sensorActionPopup.finish();
+            finishActivity(POPUP_REQUEST_CODE);
+
+            if(SensorManagerNew.getInstance().getSensorAction() == SensorAction.SAVE) {
+                if (COMING_FROM_INTRO) {
+                    Intent i = new Intent(this, Home.class);
+                    i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    startActivity(i);
+                }
             }
         }
     }
