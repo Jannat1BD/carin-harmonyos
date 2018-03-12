@@ -26,6 +26,7 @@ import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 
@@ -84,7 +85,15 @@ public class Home extends AppCompatActivity{
         }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-        SensorManager.getInstance().setDelegate(this);
+
+        ButterKnife.bind(this);
+
+        if(!SensorManagerNew.getInstance().bluetoothManagerIsInitialized()){
+            SensorManagerNew.getInstance().init(this);
+        }
+
+        //SensorManager.getInstance().setDelegate(this);
+        SensorManagerNew.getInstance().setConnectionFeedbackDelegate(this);
         NotificationsManager.getInstance().init(getApplicationContext());
 
         // FRA: I initialize the prefs if I don't pass through the SplashScreen, where they are normally initialized
@@ -98,15 +107,19 @@ public class Home extends AppCompatActivity{
             SettingsManager.getInstance().setBuildingLeak(false);
         }
 
-        ButterKnife.bind(this);
+        if(SettingsManager.getInstance().isFirstUse()) {
+            SettingsManager.getInstance().setFirstUse(false);
+        }
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        SensorManager.getInstance().setDelegate(this);
+        //SensorManager.getInstance().setDelegate(this);
 
-        SensorManager.getInstance().startSync(this);
+        //SensorManager.getInstance().startSync(this);
+
+        //SensorManagerNew.getInstance().shouldStartReadingFromSensor(this);
 
         /*
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
@@ -134,6 +147,8 @@ public class Home extends AppCompatActivity{
             setProgressChart();
         }
         setFabVisibility();
+
+        SensorManagerNew.getInstance().shouldStartReadingFromSensor(this);
     }
 
 
@@ -155,7 +170,9 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        SensorManager.getInstance().unregisterReceiver();
+        //SensorManager.getInstance().unregisterReceiver();
+        SensorManagerNew.getInstance().unregisterReceiver();
+
     }
 
     private void setProgressChartDefault() {
@@ -201,25 +218,7 @@ public class Home extends AppCompatActivity{
         addDrinkButton.setEnabled(true);
     }
 
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-
     public void exerciseTapped(View view) {
-
         if(SettingsManager.getInstance().isSensorEverLinked() || VIDEO_DEMO){
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
             NetworkInfo netInfo = cm.getActiveNetworkInfo();
@@ -274,6 +273,8 @@ public class Home extends AppCompatActivity{
         fabLayout.setVisibility(View.GONE);
 
         setProgressChart();
+
+        SensorManagerNew.getInstance().shouldStartReadingFromSensor(this);
     }
 
     public void coachTapped(View view) {

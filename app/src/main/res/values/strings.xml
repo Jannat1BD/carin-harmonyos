@@ -253,7 +253,7 @@
     <string name="link">LINK</string>
     <string name="no_sensor_found">No sensor found.</string>
     <string name="sensor_name">Sensor name:</string>
-    <string name="connect_new_sensor">CONNECT A NEW SENSOR</string>
+    <string name="connect_new_sensor">Connect a New Sensor</string>
     <string name="connect">Connect</string>
     <string name="link_sensor_confirmation">Are you sure you want to link this sensor?</string>
     <string name="linking_sensor">Linking the sensor&#8230;</string>

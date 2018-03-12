@@ -84,6 +84,7 @@ public class SensorManagerNew {
     ////
 
     private SensorAction sensorAction;
+    public boolean autoReconnect = false;
 
     // FRA: Ask Marc the right level to set
     private final String sensorLevelCommand = "{'W_T_D':2}";
@@ -113,17 +114,13 @@ public class SensorManagerNew {
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
-
-    private int debugCounter = 0;
-
-
     public void setConnectionFeedbackDelegate(Activity connectionFeedbackDelegate) {
         Log.d("Bluetooth", "Delegate is " + connectionFeedbackDelegate.getClass().getSimpleName());
         this.connectionFeedbackDelegate = connectionFeedbackDelegate;
         setConnectedIcon();
     }
 
-    public void setConnectedIcon(){
+    private void setConnectedIcon(){
         final View connectedIcon = connectionFeedbackDelegate.findViewById(R.id.imgConnected);
         if(connected){
             connectionFeedbackDelegate.runOnUiThread(new Runnable() {
@@ -173,33 +170,48 @@ public class SensorManagerNew {
                     String deviceName = device.getName();
                     if(deviceName != null) {
                         if (deviceName.contains("LSG1") && deviceName.length() == 17) {
-                            boolean sensorIsInList = false;
 
-                            // FRA: I check if the sensor isn't already in the list, to avoid duplicates
-                            for (BluetoothDevice sensor : discoveredSensors) {
-                                if (sensor.getName().equals(deviceName)) {
-                                    sensorIsInList = true;
+                            if(autoReconnect){
+                                if(deviceName.equals(SettingsManager.getInstance().getSensorName())){
+                                    autoReconnect = false;
+                                    bluetoothAdapter.cancelDiscovery();
+                                    try {
+                                        startCommunication(device);
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                    }
                                 }
-                            }
+                            } else {
+                                boolean sensorIsInList = false;
 
-                            // FRA: I exclude the sensors already in the list and my current saved sensor
-                            if (!sensorIsInList && !SettingsManager.getInstance().getSensorName().equals(deviceName)) {
-                                Log.d("Sensor found", deviceName);
-
-                                discoveredSensors.add(device);
-
-                                if (showScannedSensorsDelegate != null) {
-                                    showScannedSensorsDelegate.newSensorDiscovered(device);
+                                // FRA: I check if the sensor isn't already in the list, to avoid duplicates
+                                for (BluetoothDevice sensor : discoveredSensors) {
+                                    if (sensor.getName().equals(deviceName)) {
+                                        sensorIsInList = true;
+                                    }
                                 }
 
-                                if(sensorAction != null) {
-                                    if(sensorAction == SensorAction.READ){
-                                        try {
-                                            startCommunication(device);
-                                        } catch (IOException e) {
-                                            e.printStackTrace();
+                                // FRA: I exclude the sensors already in the list and my current saved sensor
+                                if (!sensorIsInList && !SettingsManager.getInstance().getSensorName().equals(deviceName)) {
+                                    Log.d("Sensor found", deviceName);
+
+                                    discoveredSensors.add(device);
+
+                                    if (showScannedSensorsDelegate != null) {
+                                        showScannedSensorsDelegate.newSensorDiscovered(device);
+                                    }
+
+                                    /*
+                                    if (sensorAction != null) {
+                                        if (sensorAction == SensorAction.READ) {
+                                            try {
+                                                startCommunication(device);
+                                            } catch (IOException e) {
+                                                e.printStackTrace();
+                                            }
                                         }
                                     }
+                                    */
                                 }
                             }
                         }
@@ -473,7 +485,7 @@ public class SensorManagerNew {
     }
 
     private void connectToMySensor(){
-
+        retrievePairedSensor();
     }
 
     private void retrievePairedSensor() {
@@ -488,11 +500,24 @@ public class SensorManagerNew {
                     } catch (IOException e){
                         e.printStackTrace();
                     }
+                    break;
                 }
             }
         }
         if(!found){
+            autoReconnect = true;
             scanForSensors();
+        }
+    }
+
+    public void shouldStartReadingFromSensor(Context context){
+        if(SettingsManager.getInstance().hasEverConnectedSensor()){
+            if(CycleManager.getInstance().isMeasuring(context)){
+                if(!isConnected()){
+                    sensorAction = SensorAction.READ;
+                    connectToMySensor();
+                }
+            }
         }
     }
 
@@ -509,6 +534,14 @@ public class SensorManagerNew {
     public void unregisterReceiver(){
         if (context != null){
             context.unregisterReceiver(broadcastReceiver);
+        }
+    }
+
+    public boolean bluetoothManagerIsInitialized(){
+        if(bluetoothManager == null){
+            return false;
+        } else {
+            return true;
         }
     }
 }

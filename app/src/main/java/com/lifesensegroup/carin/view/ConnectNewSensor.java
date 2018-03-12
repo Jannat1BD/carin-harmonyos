@@ -189,7 +189,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     }
 
     private void goToHome(){
-        SettingsManager.getInstance().setFirstUse(false);
         Intent i = new Intent(ConnectNewSensor.this, Home.class);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(i);

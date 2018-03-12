@@ -191,7 +191,11 @@ public class CycleManager {
 
     public boolean isMeasuring(Context context){
         Cycle lastCycle = DBManager.getInstance().getCycle(context, SettingsManager.getInstance().getLastCycleNumber()).first;
-        return !lastCycle.isFinished();
+        if(lastCycle != null) {
+            return !lastCycle.isFinished();
+        } else {
+            return false;
+        }
     }
 
     // FRA: I check every past cycle's start date and set them finished if they have to be concluded, comparing to the current time

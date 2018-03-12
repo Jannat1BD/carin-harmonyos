@@ -99,7 +99,7 @@ public class About extends AppCompatActivity {
         }
     }
 
-    public void searchSensor(View view) {
+    public void connectNewSensor(View view) {
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
         if(bluetoothAdapter == null){
             new AlertDialog.Builder(this)
@@ -117,7 +117,9 @@ public class About extends AppCompatActivity {
                 Intent enableBT = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
                 startActivityForResult(enableBT, REQUEST_ENABLE_BT);
             } else {
-                launchDeviceSearch();
+                Intent searchDevice = new Intent(this, ConnectNewSensor.class);
+                startActivityForResult(searchDevice, REQUEST_CONNECT_DEVICE_BT);
+                //launchDeviceSearch();
             }
         }
     }
