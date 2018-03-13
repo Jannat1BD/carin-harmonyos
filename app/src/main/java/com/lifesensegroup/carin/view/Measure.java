@@ -1,17 +1,18 @@
 package com.lifesensegroup.carin.view;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
+import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageView;
 import android.util.Log;
 import android.util.Pair;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ListView;
-import android.widget.TextView;
 
 import com.github.mikephil.charting.charts.BarChart;
 import com.github.mikephil.charting.charts.ScatterChart;
@@ -28,12 +29,13 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.ChartAdapter;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
-import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.CycleDay;
 import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.MeasureCell;
+import com.lifesensegroup.carin.util.Broadcast;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -47,6 +49,11 @@ public class Measure extends AppCompatActivity {
     private BarChart drinksChart;
     private ScatterChart leaksChart;
     private ScatterChart activityChart;
+
+    private AppCompatImageView imgConnected;
+
+    private BroadcastReceiver broadcastReceiver;
+    private IntentFilter intentFilter;
 
     // Butterknife gives error here, why?
     /*
@@ -64,33 +71,25 @@ public class Measure extends AppCompatActivity {
         drinksChart = findViewById(R.id.chtDrinks);
         leaksChart = findViewById(R.id.chtLeaks);
         activityChart = findViewById(R.id.chtActivity);
+        imgConnected = findViewById(R.id.imgConnected);
         // Butterknife gives error here, why?
         // ButterKnife.bind(this);
         cells = new ArrayList<>();
         Utils.init(this);
         loadCharts();
-        //overrideFonts(this, findViewById(android.R.id.content));
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        SensorManager.getInstance().setDelegate(this);
+    protected void onResume() {
+        super.onResume();
+        setConnectionStatusBroadcastReceiver();
+        checkSensorConnectivity();
     }
 
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-            }
-        } catch (Exception e) {
-        }
+    @Override
+    protected void onPause() {
+        super.onPause();
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     public void exitTapped(View view) {
@@ -489,39 +488,23 @@ public class Measure extends AppCompatActivity {
 
     }
 
- /*
-
-    import UIKit
-    import Charts
-
-    protocol ChartsCellDelegate {
-        func selectedDay(day: Int, cell: ChartCell)
+    private void setConnectionStatusBroadcastReceiver(){
+        broadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                checkSensorConnectivity();
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
+        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
     }
 
-    class ChartCell: UITableViewCell, UIScrollViewDelegate {
-
-        //The three charts present at the cell
-        @IBOutlet weak var chartsView: UIScrollView!
-                @IBOutlet weak var drinksChart: BarChartView!
-                @IBOutlet weak var leaksChart: ScatterChartView!
-                @IBOutlet weak var activityChart: ScatterChartView!
-
-                var delegate: ChartsCellDelegate?
-
-        class func nib() -> UINib {
-            return UINib(nibName: "ChartCell", bundle: nil)
+    private void checkSensorConnectivity(){
+        if(SensorManagerNew.getInstance().isConnected()){
+            imgConnected.setVisibility(View.VISIBLE);
+        } else {
+            imgConnected.setVisibility(View.INVISIBLE);
         }
-
-        override func awakeFromNib() {
-            super.awakeFromNib()
-            // Initialization code
-        }
-
-        override func setSelected(selected: Bool, animated: Bool) {
-            super.setSelected(selected, animated: animated)
-
-            // Configure the view for the selected state
-        }
-
-    }*/
+    }
 }

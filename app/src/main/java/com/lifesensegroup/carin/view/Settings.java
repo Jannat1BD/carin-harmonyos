@@ -1,16 +1,21 @@
 package com.lifesensegroup.carin.view;
 
 import android.app.AlertDialog;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageView;
+import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
 import android.util.Pair;
 import android.view.View;
@@ -24,35 +29,35 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
-import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.util.Broadcast;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Date;
-import java.util.Observable;
-import java.util.Observer;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import io.realm.Realm;
 
-public class Settings extends AppCompatActivity implements Observer{
+public class Settings extends AppCompatActivity {
 
-    @BindView(R.id.tvSensorConnectionStatus) TextView sensorConnectionStatus;
-    @BindView(R.id.tvSyncTime) TextView tvSyncTime;
+    private BroadcastReceiver broadcastReceiver;
+    private IntentFilter intentFilter;
+
+    @BindView(R.id.tvSensorConnectionStatus) AppCompatTextView tvSensorConnectionStatus;
+    @BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
     @BindView(R.id.stopMeasureMask) FrameLayout stopMeasureMask;
+    @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
         ButterKnife.bind(this);
-
-        // FRA: Made Settings as an observer of SensorManager
-        SensorManager.getInstance().addObserver(this);
 
         switch(SettingsManager.getInstance().getNotificationsFilter()){
             case NotificationsManager.NO_NOTIFICATIONS:
@@ -72,16 +77,11 @@ public class Settings extends AppCompatActivity implements Observer{
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        SensorManager.getInstance().setDelegate(this);
-        boolean conn = SensorManager.getInstance().isConnected();
-        updateSyncStatus(conn);
-    }
-
-    @Override
     protected void onResume() {
         super.onResume();
+
+        setConnectionStatusBroadcastReceiver();
+        checkSensorConnectivity();
 
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
@@ -92,6 +92,12 @@ public class Settings extends AppCompatActivity implements Observer{
         } else {
             stopMeasureMask.setVisibility(View.VISIBLE);
         }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     private void overrideFonts(final Context context, final View v) {
@@ -221,19 +227,6 @@ public class Settings extends AppCompatActivity implements Observer{
         res.second.close();
     }
 
-    /*
-    public void syncTapped(View view){
-        SensorManager.getInstance().reLink(this);
-    }
-    */
-
-    // FRA: When 'connected' changes status
-    @Override
-    public void update(Observable observable, Object data) {
-        boolean conn = SensorManager.getInstance().isConnected();
-        updateSyncStatus(conn);
-    }
-
     private String subtractTime(long previousTime){
 
         String timeIntervalString = "";
@@ -261,13 +254,30 @@ public class Settings extends AppCompatActivity implements Observer{
         editor.apply();
     }
 
-    private void updateSyncStatus(boolean conn){
-        sensorConnectionStatus.setText(conn ? R.string.carinSensorConnected : R.string.carinSensorNotConnected);
-        //updateSyncTime(conn);
-    }
-
     public void aboutTapped(View view) {
         Intent i = new Intent(getBaseContext(), About.class);
         startActivity(i);
+    }
+
+    private void setConnectionStatusBroadcastReceiver(){
+        broadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                checkSensorConnectivity();
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
+        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
+    }
+
+    private void checkSensorConnectivity(){
+        if(SensorManagerNew.getInstance().isConnected()){
+            imgConnected.setVisibility(View.VISIBLE);
+            tvSensorConnectionStatus.setText(R.string.carinSensorConnected);
+        } else {
+            imgConnected.setVisibility(View.INVISIBLE);
+            tvSensorConnectionStatus.setText(R.string.carinSensorNotConnected);
+        }
     }
 }

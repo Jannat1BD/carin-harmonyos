@@ -1,21 +1,22 @@
 package com.lifesensegroup.carin.view;
 
 import android.Manifest;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
-import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
+import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -25,10 +26,10 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
-import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.util.Broadcast;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -48,6 +49,9 @@ public class Home extends AppCompatActivity{
     // VIDEO DEMO MODE that alllows you to go to video section even if you haven't the sensor
     private boolean VIDEO_DEMO = false;
 
+    private BroadcastReceiver broadcastReceiver;
+    private IntentFilter intentFilter;
+
     // Donut chart
     @BindView(R.id.progressDonut) ProgressBar progressChart;
     @BindView(R.id.tvProgressString) TextView progressString;
@@ -62,6 +66,7 @@ public class Home extends AppCompatActivity{
     @BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
     @BindView(R.id.tvProgressInfoPercentage) TextView progressPercentage;
     @BindView(R.id.mask) View mask;
+    @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,11 +94,9 @@ public class Home extends AppCompatActivity{
         ButterKnife.bind(this);
 
         if(!SensorManagerNew.getInstance().bluetoothManagerIsInitialized()){
-            SensorManagerNew.getInstance().init(this);
+            SensorManagerNew.getInstance().init(getApplicationContext());
         }
 
-        //SensorManager.getInstance().setDelegate(this);
-        SensorManagerNew.getInstance().setConnectionFeedbackDelegate(this);
         NotificationsManager.getInstance().init(getApplicationContext());
 
         // FRA: I initialize the prefs if I don't pass through the SplashScreen, where they are normally initialized
@@ -115,11 +118,8 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onStart() {
         super.onStart();
-        //SensorManager.getInstance().setDelegate(this);
 
         //SensorManager.getInstance().startSync(this);
-
-        //SensorManagerNew.getInstance().shouldStartReadingFromSensor(this);
 
         /*
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
@@ -133,6 +133,9 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onResume(){
         super.onResume();
+
+        setConnectionStatusBroadcastReceiver();
+        checkSensorConnectivity();
 
         CycleManager.getInstance().checkCyclesStatus(getApplicationContext());
 
@@ -170,7 +173,6 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        //SensorManager.getInstance().unregisterReceiver();
         SensorManagerNew.getInstance().unregisterReceiver();
 
     }
@@ -219,7 +221,7 @@ public class Home extends AppCompatActivity{
     }
 
     public void exerciseTapped(View view) {
-        if(SettingsManager.getInstance().isSensorEverLinked() || VIDEO_DEMO){
+        if(SettingsManager.getInstance().hasEverConnectedSensor() || VIDEO_DEMO){
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
             NetworkInfo netInfo = cm.getActiveNetworkInfo();
             //should check null because in air plane mode it will be null
@@ -338,6 +340,28 @@ public class Home extends AppCompatActivity{
 
         if(fabLayout.isToolbar()){
             fabLayout.hide();
+        }
+
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+    }
+
+    private void setConnectionStatusBroadcastReceiver(){
+        broadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                checkSensorConnectivity();
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
+        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
+    }
+
+    private void checkSensorConnectivity(){
+        if(SensorManagerNew.getInstance().isConnected()){
+            imgConnected.setVisibility(View.VISIBLE);
+        } else {
+            imgConnected.setVisibility(View.INVISIBLE);
         }
     }
 }

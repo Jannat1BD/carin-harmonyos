@@ -1,12 +1,16 @@
 package com.lifesensegroup.carin.view;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.support.v4.app.Fragment;
+import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.AppCompatImageView;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,8 +21,9 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.util.Broadcast;
 import com.lifesensegroup.carin.view.fragment.FragmentWeek1;
 import com.lifesensegroup.carin.view.fragment.FragmentWeek2;
 import com.lifesensegroup.carin.view.fragment.FragmentWeek3;
@@ -33,10 +38,14 @@ import butterknife.ButterKnife;
 
 public class Coach extends AppCompatActivity {
 
+    private BroadcastReceiver broadcastReceiver;
+    private IntentFilter intentFilter;
+    private int currentWeek;
+
     @BindView(R.id.frameForFragment) FrameLayout frameGuide;
     @BindView(R.id.spinnerWeeks) Spinner spinner;
     @BindArray(R.array.weeks) String[] weeksMenu;
-    private int currentWeek;
+    @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,14 +87,21 @@ public class Coach extends AppCompatActivity {
         overrideFonts(this, findViewById(R.id.tvCoachTitle));
     }
 
-    public void exitTapped(View view) {
-        finish();
+    @Override
+    protected void onResume() {
+        super.onResume();
+        setConnectionStatusBroadcastReceiver();
+        checkSensorConnectivity();
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        SensorManager.getInstance().setDelegate(this);
+    protected void onPause() {
+        super.onPause();
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+    }
+
+    public void exitTapped(View view) {
+        finish();
     }
 
     private void overrideFonts(final Context context, final View v) {
@@ -208,6 +224,26 @@ public class Coach extends AppCompatActivity {
                 }
             }
             return tvSpinner;
+        }
+    }
+
+    private void setConnectionStatusBroadcastReceiver(){
+        broadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                checkSensorConnectivity();
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
+        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
+    }
+
+    private void checkSensorConnectivity(){
+        if(SensorManagerNew.getInstance().isConnected()){
+            imgConnected.setVisibility(View.VISIBLE);
+        } else {
+            imgConnected.setVisibility(View.INVISIBLE);
         }
     }
 }

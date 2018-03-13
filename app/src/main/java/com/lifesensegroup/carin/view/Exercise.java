@@ -6,12 +6,16 @@ package com.lifesensegroup.carin.view;
  */
 
 import android.app.ProgressDialog;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageView;
 import android.util.JsonReader;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,7 +26,9 @@ import android.widget.TextView;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.model.Video;
+import com.lifesensegroup.carin.util.Broadcast;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -31,22 +37,38 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;
 
+import butterknife.BindView;
+
 public class Exercise extends AppCompatActivity {
 
     private ProgressDialog progress;
+    private BroadcastReceiver broadcastReceiver;
+    private IntentFilter intentFilter;
+
+    @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_videos);
+
+        imgConnected = findViewById(R.id.imgConnected);
+
         new ParseVideosTask().execute();
         overrideFonts(this, findViewById(R.id.appBar));
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        SensorManager.getInstance().setDelegate(this);
+    protected void onResume() {
+        super.onResume();
+        setConnectionStatusBroadcastReceiver();
+        checkSensorConnectivity();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     private void overrideFonts(final Context context, final View v) {
@@ -199,7 +221,27 @@ public class Exercise extends AppCompatActivity {
     }
 
     public void showServerErrorMessage(){
-        TextView serverError = (TextView) findViewById(R.id.tvServerError);
+        TextView serverError = findViewById(R.id.tvServerError);
         serverError.setVisibility(View.VISIBLE);
+    }
+
+    private void setConnectionStatusBroadcastReceiver(){
+        broadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                checkSensorConnectivity();
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
+        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
+    }
+
+    private void checkSensorConnectivity(){
+        if(SensorManagerNew.getInstance().isConnected()){
+            imgConnected.setVisibility(View.VISIBLE);
+        } else {
+            imgConnected.setVisibility(View.INVISIBLE);
+        }
     }
 }

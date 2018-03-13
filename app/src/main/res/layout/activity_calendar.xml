@@ -57,7 +57,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_carin_sensor" />
 
-        <ImageView
+        <android.support.v7.widget.AppCompatImageView
             android:id="@+id/imgConnected"
             android:layout_width="20dp"
             android:layout_height="20dp"

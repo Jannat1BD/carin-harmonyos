@@ -123,6 +123,22 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         SensorManagerNew.getInstance().scanForSensors();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if(SensorManagerNew.getInstance().showScannedSensorsDelegate == null){
+            SensorManagerNew.getInstance().showScannedSensorsDelegate = this;
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        SensorManagerNew.getInstance().showScannedSensorsDelegate = null;
+    }
+
     private void checkBluetoothConnection(){
         if(bluetoothAdapter != null){
             if(!bluetoothAdapter.isEnabled()){
@@ -191,6 +207,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     private void goToHome(){
         Intent i = new Intent(ConnectNewSensor.this, Home.class);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        finish();
         startActivity(i);
     }
 
@@ -264,6 +281,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                     Intent i = new Intent(this, Home.class);
                     i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                     startActivity(i);
+                } else {
+                    finish();
                 }
             }
         }

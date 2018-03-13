@@ -146,15 +146,6 @@ public class SettingsManager {
         editor.commit();
     }
 
-    public boolean isSensorEverLinked(){
-        return prefs.getBoolean("sensorEverLinked", false);
-    }
-
-    public void setSensorEverLinked(boolean sensorEverLinked){
-        editor.putBoolean("sensorEverLinked", sensorEverLinked);
-        editor.commit();
-    }
-
     public String getPassword(){
         return prefs.getString("password", "");
     }

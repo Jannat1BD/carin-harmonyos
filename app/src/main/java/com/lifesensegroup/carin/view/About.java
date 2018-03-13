@@ -60,7 +60,7 @@ public class About extends AppCompatActivity {
         if(!sensorAddress.equals("")) {
             sensorMacAddress.setText(sensorAddress);
         } else {
-            sensorMacAddress.setText(R.string.no_linked_sensor);
+            sensorMacAddress.setText(R.string.None);
         }
     }
 

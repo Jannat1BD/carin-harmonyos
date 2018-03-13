@@ -183,7 +183,7 @@ public class SensorManager extends Observable{
                                 if (storedName.equals(deviceName)) {
                                     try {
                                         startCommunication(device);
-                                        SettingsManager.getInstance().setSensorEverLinked(true);
+                                        SettingsManager.getInstance().setEverConnectedSensor(true);
                                     } catch (IOException e) {
                                         e.printStackTrace();
                                     }
@@ -193,7 +193,7 @@ public class SensorManager extends Observable{
                                     startCommunication(device);
                                     SettingsManager.getInstance().setSensorName(deviceName);
                                     SettingsManager.getInstance().setSensorAddress(device.getAddress());
-                                    SettingsManager.getInstance().setSensorEverLinked(true);
+                                    SettingsManager.getInstance().setEverConnectedSensor(true);
                                 } catch (IOException e) {
                                     e.printStackTrace();
                                 }
@@ -251,7 +251,7 @@ public class SensorManager extends Observable{
                             startCommunication(device);
                             SettingsManager.getInstance().setSensorName(sensorName);
                             SettingsManager.getInstance().setSensorAddress(sensorMacAddress);
-                            SettingsManager.getInstance().setSensorEverLinked(true);
+                            SettingsManager.getInstance().setEverConnectedSensor(true);
                         } catch (IOException e) {
                             e.printStackTrace();
                         }

@@ -40,6 +40,7 @@ public class Intro extends FragmentActivity {
         // FRA: When you go to the Home, this flag clears all the activities from the stack.
         // This way you can't go back to the starting config with the back key after landing to the home.
         i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        finish();
         startActivity(i);
     }
 }

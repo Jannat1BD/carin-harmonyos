@@ -270,5 +270,6 @@
     <string name="sensor_connection_guide">
         - Make sure the Bluetooth is on\n- Unsnap the sensor from the base\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect
     </string>
+    <string name="None">None</string>
 
 </resources>

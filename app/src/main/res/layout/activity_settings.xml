@@ -28,7 +28,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_carin_sensor" />
 
-        <ImageView
+        <android.support.v7.widget.AppCompatImageView
             android:id="@+id/imgConnected"
             android:layout_width="20dp"
             android:layout_height="20dp"
@@ -82,18 +82,18 @@
         android:layout_height="0dp"
         android:layout_weight="25">
 
-        <TextView
+        <android.support.v7.widget.AppCompatTextView
+            android:id="@+id/tvSensorConnectionStatus"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:textAppearance="?android:attr/textAppearanceLarge"
-            android:text=""
-            android:id="@+id/tvSensorConnectionStatus"
+            android:text="Connection Status"
             android:layout_centerHorizontal="true"
             android:textAlignment="center"
             android:lineSpacingExtra="10dp"
             android:gravity="center"/>
 
-        <TextView
+        <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvSyncTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -1,13 +1,17 @@
 package com.lifesensegroup.carin.view;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageView;
 import android.text.style.LineBackgroundSpan;
 import android.util.Log;
 import android.util.Pair;
@@ -15,6 +19,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.util.Broadcast;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
 import com.prolificinteractive.materialcalendarview.DayViewFacade;
@@ -24,7 +30,6 @@ import com.prolificinteractive.materialcalendarview.spans.DotSpan;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
-import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import android.text.style.StyleSpan;
@@ -40,10 +45,18 @@ import io.realm.RealmResults;
 
 public class CycleCalendar extends AppCompatActivity {
 
+    private BroadcastReceiver broadcastReceiver;
+    private IntentFilter intentFilter;
+
+    private AppCompatImageView imgConnected;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calendar);
+
+        imgConnected = findViewById(R.id.imgConnected);
+
         MaterialCalendarView cal = findViewById(R.id.calendarView);
         cal.setShowOtherDates(MaterialCalendarView.SHOW_ALL);
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
@@ -63,9 +76,16 @@ public class CycleCalendar extends AppCompatActivity {
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        SensorManager.getInstance().setDelegate(this);
+    protected void onResume() {
+        super.onResume();
+        setConnectionStatusBroadcastReceiver();
+        checkSensorConnectivity();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     private void overrideFonts(final Context context, final View v) {
@@ -154,6 +174,25 @@ public class CycleCalendar extends AppCompatActivity {
         finish();
     }
 
+    private void setConnectionStatusBroadcastReceiver(){
+        broadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                checkSensorConnectivity();
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
+        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
+    }
+
+    private void checkSensorConnectivity(){
+        if(SensorManagerNew.getInstance().isConnected()){
+            imgConnected.setVisibility(View.VISIBLE);
+        } else {
+            imgConnected.setVisibility(View.INVISIBLE);
+        }
+    }
 }
 
 class CycleDayDecorator implements DayViewDecorator {
