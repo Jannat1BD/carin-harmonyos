@@ -26,7 +26,6 @@ import android.widget.TextView;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.manager.SensorManager;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
 import com.lifesensegroup.carin.model.Video;
 import com.lifesensegroup.carin.util.Broadcast;
 
@@ -238,7 +237,7 @@ public class Exercise extends AppCompatActivity {
     }
 
     private void checkSensorConnectivity(){
-        if(SensorManagerNew.getInstance().isConnected()){
+        if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);

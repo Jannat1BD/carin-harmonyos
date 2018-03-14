@@ -29,7 +29,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.ChartAdapter;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.CycleDay;
 import com.lifesensegroup.carin.model.Drink;
@@ -501,7 +501,7 @@ public class Measure extends AppCompatActivity {
     }
 
     private void checkSensorConnectivity(){
-        if(SensorManagerNew.getInstance().isConnected()){
+        if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);

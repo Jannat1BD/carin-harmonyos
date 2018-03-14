@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
 import com.lifesensegroup.carin.view.ConnectNewSensor;
@@ -65,9 +65,9 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
         holder.btnBlink.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                SensorManagerNew.getInstance().setSensorAction(SensorAction.BLINK);
-                SensorManagerNew.getInstance().init(context);
-                SensorManagerNew.getInstance().blinkSensor(context, SensorManagerNew.getInstance().getSensorWith(sensorItem.getSensorMacAddress()));
+                SensorManager.getInstance().setSensorAction(SensorAction.BLINK);
+                SensorManager.getInstance().init(context);
+                SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.getSensorMacAddress()));
             }
         });
 

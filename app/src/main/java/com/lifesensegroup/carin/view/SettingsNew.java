@@ -17,7 +17,6 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
-import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 
@@ -49,13 +48,6 @@ public class SettingsNew extends AppCompatActivity {
         ButterKnife.bind(this);
 
         setStopCurrentCycleButtonStatus();
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-
-        boolean conn = SensorManager.getInstance().isConnected();
     }
 
     public void sendSummary(View view) throws IOException {

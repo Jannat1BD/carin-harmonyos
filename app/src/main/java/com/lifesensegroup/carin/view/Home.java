@@ -26,7 +26,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
@@ -93,8 +93,8 @@ public class Home extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
-        if(!SensorManagerNew.getInstance().bluetoothManagerIsInitialized()){
-            SensorManagerNew.getInstance().init(getApplicationContext());
+        if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
+            SensorManager.getInstance().init(getApplicationContext());
         }
 
         NotificationsManager.getInstance().init(getApplicationContext());
@@ -113,21 +113,6 @@ public class Home extends AppCompatActivity{
         if(SettingsManager.getInstance().isFirstUse()) {
             SettingsManager.getInstance().setFirstUse(false);
         }
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-
-        //SensorManager.getInstance().startSync(this);
-
-        /*
-        Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
-        if(res.first != null) {
-            if (!res.first.isFinished())
-                SensorManager.getInstance().startSync(this);
-        }
-        */
     }
 
     @Override
@@ -151,7 +136,7 @@ public class Home extends AppCompatActivity{
         }
         setFabVisibility();
 
-        SensorManagerNew.getInstance().shouldStartReadingFromSensor(this);
+        SensorManager.getInstance().setSensorCommunicationStatus(this);
     }
 
 
@@ -168,13 +153,6 @@ public class Home extends AppCompatActivity{
         } else {
             fabLayout.setVisibility(View.VISIBLE);
         }
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        SensorManagerNew.getInstance().unregisterReceiver();
-
     }
 
     private void setProgressChartDefault() {
@@ -276,7 +254,7 @@ public class Home extends AppCompatActivity{
 
         setProgressChart();
 
-        SensorManagerNew.getInstance().shouldStartReadingFromSensor(this);
+        SensorManager.getInstance().setSensorCommunicationStatus(this);
     }
 
     public void coachTapped(View view) {
@@ -358,7 +336,7 @@ public class Home extends AppCompatActivity{
     }
 
     private void checkSensorConnectivity(){
-        if(SensorManagerNew.getInstance().isConnected()){
+        if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);

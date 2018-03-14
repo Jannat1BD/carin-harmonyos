@@ -21,7 +21,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.util.Broadcast;
 import com.lifesensegroup.carin.view.fragment.FragmentWeek1;
@@ -240,7 +240,7 @@ public class Coach extends AppCompatActivity {
     }
 
     private void checkSensorConnectivity(){
-        if(SensorManagerNew.getInstance().isConnected()){
+        if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);

@@ -20,7 +20,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
@@ -58,7 +58,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     private SensorActionPopup sensorActionPopup;
     private final int POPUP_REQUEST_CODE = 1;
 
-    private SensorManagerNew sensorManager;
+    private SensorManager sensorManager;
     private BluetoothAdapter bluetoothAdapter;
 
     private Date startSavingTime;
@@ -90,7 +90,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         sensorsRecyclerViewAdapter = new SensorsRecyclerViewAdapter(this);
 
-        sensorManager = SensorManagerNew.getInstance().init(this);
+        sensorManager = SensorManager.getInstance().init(this);
         bluetoothAdapter = sensorManager.bluetoothAdapter;
 
         checkBluetoothConnection();
@@ -99,8 +99,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         sensorsRecyclerView.setAdapter(sensorsRecyclerViewAdapter);
         scanningProgressBar.setVisibility(View.VISIBLE);
 
-        SensorManagerNew.getInstance().showScannedSensorsDelegate = this;
-        SensorManagerNew.getInstance().sensorActionDelegate = this;
+        sensorManager.showScannedSensorsDelegate = this;
+        sensorManager.sensorActionDelegate = this;
 
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -119,16 +119,16 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         }
 
         sensorsRecyclerViewAdapter.clearList();
-        SensorManagerNew.getInstance().discoveredSensors.clear();
-        SensorManagerNew.getInstance().scanForSensors();
+        sensorManager.discoveredSensors.clear();
+        sensorManager.scanForSensors();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
 
-        if(SensorManagerNew.getInstance().showScannedSensorsDelegate == null){
-            SensorManagerNew.getInstance().showScannedSensorsDelegate = this;
+        if(sensorManager.showScannedSensorsDelegate == null){
+            sensorManager.showScannedSensorsDelegate = this;
         }
     }
 
@@ -136,7 +136,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     protected void onPause() {
         super.onPause();
 
-        SensorManagerNew.getInstance().showScannedSensorsDelegate = null;
+        sensorManager.showScannedSensorsDelegate = null;
     }
 
     private void checkBluetoothConnection(){
@@ -172,7 +172,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
     private void saveNewSensorInfo(){
         startSavingTime = new Date();
-        SensorManagerNew.getInstance().setSensorAction(SensorAction.SAVE);
+        sensorManager.setSensorAction(SensorAction.SAVE);
         SettingsManager.getInstance().setEverConnectedSensor(true);
 
         showActionPopup();
@@ -220,8 +220,9 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
             bluetoothAdapter.cancelDiscovery();
         }
 
-        SensorManagerNew.getInstance().sensorActionDelegate = null;
-        SensorManagerNew.getInstance().showScannedSensorsDelegate = null;
+        sensorManager.sensorActionDelegate = null;
+        sensorManager.showScannedSensorsDelegate = null;
+        sensorManager.unregisterReceiver();
     }
 
     public void showConnectionGuide() {
@@ -253,7 +254,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     }
 
     private void showActionPopup(){
-        SensorAction sensorAction = SensorManagerNew.getInstance().getSensorAction();
+        SensorAction sensorAction = sensorManager.getSensorAction();
         if (sensorAction != null) {
             sensorActionPopup = new SensorActionPopup();
             Intent i = new Intent(ConnectNewSensor.this, sensorActionPopup.getClass());
@@ -276,7 +277,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         if(sensorActionPopup != null) {
             finishActivity(POPUP_REQUEST_CODE);
 
-            if(SensorManagerNew.getInstance().getSensorAction() == SensorAction.SAVE) {
+            if(sensorManager.getSensorAction() == SensorAction.SAVE) {
                 if (COMING_FROM_INTRO) {
                     Intent i = new Intent(this, Home.class);
                     i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

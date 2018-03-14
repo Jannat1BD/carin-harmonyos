@@ -293,12 +293,15 @@ public class DBManager {
 
     public void removeCycle(int cycleNumber, Context context){
         Realm realm = Realm.getInstance(context);
-        realm.beginTransaction();
         Cycle cycle = realm.where(Cycle.class).equalTo("number", cycleNumber).findFirst();
-        cycle.removeFromRealm();
-        realm.commitTransaction();
+
         removeDrinksForCycle(cycle, realm);
         removeLeaksForCycle(cycle, realm);
+
+        realm.beginTransaction();
+        cycle.removeFromRealm();
+        realm.commitTransaction();
+
         SettingsManager.getInstance().decreaseCycleNumber();
     }
 

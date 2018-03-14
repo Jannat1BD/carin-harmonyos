@@ -19,7 +19,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.util.Broadcast;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
@@ -187,7 +187,7 @@ public class CycleCalendar extends AppCompatActivity {
     }
 
     private void checkSensorConnectivity(){
-        if(SensorManagerNew.getInstance().isConnected()){
+        if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);

@@ -139,17 +139,6 @@ public class CycleManager {
         }
     }
 
-    public void restartLastCycle(Context applicationContext) {
-        Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(applicationContext);
-        Cycle currentCycle = res.first;
-        Realm realm = res.second;
-        DBManager.getInstance().removeDrinksForCycle(currentCycle, realm);
-        DBManager.getInstance().removeLeaksForCycle(currentCycle, realm);
-        DBManager.getInstance().removeNotificationsForCycle(currentCycle, realm);
-        DBManager.getInstance().restartCycleDate(currentCycle, realm);
-        realm.close();
-    }
-
     public void finishCurrentCycle(Context context) {
         DBManager.getInstance().addDryToLastLeak(context, Calendar.getInstance());
         Pair<Cycle,Realm> res = DBManager.getInstance().getLastCycle(context);

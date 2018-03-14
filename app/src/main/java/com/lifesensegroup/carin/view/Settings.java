@@ -29,7 +29,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
-import com.lifesensegroup.carin.manager.SensorManagerNew;
+import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
@@ -184,7 +184,7 @@ public class Settings extends AppCompatActivity {
         }
     }
 
-    public void stopCurrentCycle(View view){
+    public void stopMeasure(View view){
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
         if(res.first != null) {
             if (res.first.isFinished()) {
@@ -212,6 +212,8 @@ public class Settings extends AppCompatActivity {
                                 NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
 
                                 stopMeasureMask.setVisibility(View.VISIBLE);
+
+                                SensorManager.getInstance().interruptCommunication();
                             }
                         })
                         .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
@@ -272,7 +274,7 @@ public class Settings extends AppCompatActivity {
     }
 
     private void checkSensorConnectivity(){
-        if(SensorManagerNew.getInstance().isConnected()){
+        if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
             tvSensorConnectionStatus.setText(R.string.carinSensorConnected);
         } else {
