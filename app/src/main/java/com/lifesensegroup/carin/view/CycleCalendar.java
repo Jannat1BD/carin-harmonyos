@@ -16,8 +16,6 @@ import android.text.style.LineBackgroundSpan;
 import android.util.Log;
 import android.util.Pair;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.util.Broadcast;
@@ -62,17 +60,15 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
-        cal.setHeaderTextAppearance(R.style.CalendarHeader);
         if(SettingsManager.getInstance().getLastCycleNumber() > 0) {
             Pair<Cycle, Realm> res = DBManager.getInstance().getCycle(getApplicationContext(), 1);
             Calendar calendar = CycleManager.getInstance().getCycleDate(getApplicationContext(), res.first, false);
             cal.setMinimumDate(calendar);
             res.second.close();
-            calendar.add(Calendar.DAY_OF_MONTH, 86);
+            calendar.add(Calendar.DAY_OF_MONTH, 200);
             cal.setMaximumDate(calendar);
             createDecorators(cal, getApplicationContext());
         }
-        overrideFonts(this, findViewById(android.R.id.content));
     }
 
     @Override
@@ -86,21 +82,6 @@ public class CycleCalendar extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
-    }
-
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-            }
-        } catch (Exception e) {
-        }
     }
 
     // ToDo FRA: To test well, it crashes if I change date

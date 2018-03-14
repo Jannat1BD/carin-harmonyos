@@ -109,15 +109,16 @@
                 android:layout_height="0dp"
                 android:layout_weight="9">
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
+                    android:id="@+id/tvChooseYourDrink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:fontFamily="@font/futura_std_medium"
                     android:text="@string/chooseDrink"
-                    android:id="@+id/textView"
                     android:layout_gravity="center_vertical"
                     android:layout_marginLeft="30dp"
-                    android:textColor="#AAAAAA" />
+                    android:textColor="@color/grey" />
 
             </FrameLayout>
 
@@ -168,13 +169,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/Coffee"
                             android:id="@+id/textView9"
                             android:layout_centerVertical="true"
                             android:layout_toEndOf="@+id/frameLayout"
                             android:layout_marginLeft="15dp"
-                            android:textSize="15dp"
-                            android:textColor="#000000" />
+                            android:textSize="15sp"
+                            android:textColor="@android:color/black" />
 
                         <ImageView
                             android:layout_width="20dp"
@@ -218,13 +220,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/Tea"
                             android:id="@+id/textView5"
                             android:layout_centerVertical="true"
                             android:layout_marginLeft="15dp"
                             android:layout_alignParentStart="true"
-                            android:textSize="15dp"
-                            android:textColor="#000000" />
+                            android:textSize="15sp"
+                            android:textColor="@android:color/black" />
 
                         <ImageView
                             android:layout_width="20dp"
@@ -274,13 +277,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/Carbonated"
                             android:id="@+id/textView10"
                             android:layout_centerVertical="true"
                             android:layout_toEndOf="@+id/frameLayout2"
                             android:layout_marginLeft="15dp"
-                            android:textSize="15dp"
-                            android:textColor="#000000" />
+                            android:textSize="15sp"
+                            android:textColor="@android:color/black" />
 
                         <ImageView
                             android:layout_width="20dp"
@@ -330,13 +334,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/Alcohol"
                             android:id="@+id/textView11"
                             android:layout_centerVertical="true"
                             android:layout_marginLeft="15dp"
                             android:layout_alignParentStart="true"
-                            android:textSize="15dp"
-                            android:textColor="#000000" />
+                            android:textSize="15sp"
+                            android:textColor="@android:color/black" />
 
                         <ImageView
                             android:layout_width="20dp"
@@ -385,13 +390,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/NonCarbonated"
                             android:id="@+id/textView12"
                             android:layout_centerVertical="true"
                             android:layout_toEndOf="@+id/frameLayout3"
                             android:layout_marginLeft="15dp"
-                            android:textSize="15dp"
-                            android:textColor="#000000" />
+                            android:textSize="15sp"
+                            android:textColor="@android:color/black" />
 
                         <ImageView
                             android:layout_width="20dp"
@@ -464,13 +470,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/Water"
                             android:id="@+id/textView13"
                             android:layout_centerVertical="true"
                             android:layout_marginLeft="15dp"
                             android:layout_alignParentStart="true"
-                            android:textSize="15dp"
-                            android:textColor="#000000" />
+                            android:textSize="15sp"
+                            android:textColor="@android:color/black" />
 
                         <ImageView
                             android:layout_width="20dp"
@@ -524,17 +531,19 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/enterAmount"
                             android:id="@+id/textView15"
                             android:layout_weight="2"
                             android:gravity="left"
                             android:layout_marginLeft="20dp"
-                            android:textColor="#AAAAAA" />
+                            android:textColor="@color/grey" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:id="@+id/drinkQuantity"
                             android:layout_weight="1.25"
                             android:drawableTint="#000000"
@@ -553,10 +562,11 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="ml"
                             android:layout_weight="0.75"
                             android:gravity="center"
-                            android:textColor="#000000" />
+                            android:textColor="@android:color/black" />
 
                     </LinearLayout>
 
@@ -569,13 +579,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
+                            android:fontFamily="@font/futura_std_medium"
                             android:text="@string/selectTime"
                             android:id="@+id/textView14"
                             android:layout_gravity="center_vertical"
                             android:layout_marginLeft="20dp"
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
-                            android:textColor="#AAAAAA" />
+                            android:textColor="@color/grey" />
 
                         <RelativeLayout
                             android:layout_width="wrap_content"
@@ -594,6 +605,7 @@
                                     android:id="@+id/drinkDate"
                                     android:layout_alignParentEnd="true"
                                     android:timePickerMode="spinner"
+                                    android:fontFamily="@font/futura_std_medium"
                                     android:layout_gravity="center"
                                     android:backgroundTintMode="src_atop" />
                             </FrameLayout>
@@ -640,10 +652,11 @@
                     android:layout_weight="1" />
 
                 <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnEnter"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="@string/enter"
-                    android:id="@+id/btnEnter"
+                    android:fontFamily="@font/futura_std_heavy"
                     android:layout_gravity="center"
                     android:textColor="@android:color/white"
                     android:background="@drawable/ripple_effect_purple"

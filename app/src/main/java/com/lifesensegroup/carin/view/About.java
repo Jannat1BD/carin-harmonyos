@@ -1,17 +1,14 @@
 package com.lifesensegroup.carin.view;
 
 import android.bluetooth.BluetoothAdapter;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.lifesensegroup.carin.BuildConfig;
@@ -44,8 +41,6 @@ public class About extends AppCompatActivity {
         mitLicense.setPaintFlags(mitLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
 
         appVersion.setText(BuildConfig.VERSION_NAME);
-
-        overrideFonts(this, findViewById(R.id.tvAboutTitle));
     }
 
     @Override
@@ -81,22 +76,6 @@ public class About extends AppCompatActivity {
     public void mitLicenseClicked(View view){
         Intent i = new Intent(About.this, MITLicense.class);
         startActivity(i);
-    }
-
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     public void connectNewSensor(View view) {

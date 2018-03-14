@@ -10,7 +10,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
@@ -68,7 +67,6 @@ public class AddDrink extends AppCompatActivity {
         ((TimePicker) findViewById(R.id.drinkDate)).setDescendantFocusability(TimePicker.FOCUS_BLOCK_DESCENDANTS);
         drinkQuantity = findViewById(R.id.drinkQuantity);
         imgConnected = findViewById(R.id.imgConnected);
-        overrideFonts(this, findViewById(R.id.content));
     }
 
     @Override
@@ -82,24 +80,6 @@ public class AddDrink extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
-    }
-
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView ) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        //((TextView)findViewById(R.id.imageView4)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-        //((Button)findViewById(R.id.button2)).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
     }
 
     private void clearAllDrinks(){

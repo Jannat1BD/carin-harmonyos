@@ -7,7 +7,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -19,10 +18,8 @@ import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
 import android.util.Pair;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
@@ -73,7 +70,6 @@ public class Settings extends AppCompatActivity {
                 Log.d("Notifications", "Unknown notifications filter!");
                 break;
         }
-        overrideFonts(this, findViewById(android.R.id.content));
     }
 
     @Override
@@ -98,22 +94,6 @@ public class Settings extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
-    }
-
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    if(child.getId() != R.id.appBar)
-                        overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Medium.otf"));
-            }
-        } catch (Exception e) {
-        }
     }
 
     public void exitTapped(View view) {

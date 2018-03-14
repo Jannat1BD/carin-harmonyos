@@ -88,6 +88,7 @@
             android:layout_height="match_parent"
             android:textAppearance="?android:attr/textAppearanceLarge"
             android:text="Connection Status"
+            android:fontFamily="@font/futura_std_medium"
             android:layout_centerHorizontal="true"
             android:textAlignment="center"
             android:lineSpacingExtra="10dp"
@@ -147,9 +148,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/notificationsSettings"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsTitleRowTextSize" />
+                    style="@style/Settings_Title_Row" />
             </FrameLayout>
 
             <RelativeLayout
@@ -172,9 +171,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout17"
                     android:text="@string/allNotifications"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsNormalRowTextSize" />
+                    style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
                     android:layout_width="20dp"
@@ -217,9 +214,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout18"
                     android:text="@string/measureDayNotifsOnly"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsNormalRowTextSize" />
+                    style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
                     android:layout_width="20dp"
@@ -262,9 +257,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout19"
                     android:text="@string/keepItQuiet"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsNormalRowTextSize" />
+                    style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
                     android:layout_width="20dp"
@@ -308,9 +301,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/dataSummary"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsTitleRowTextSize" />
+                    style="@style/Settings_Title_Row" />
             </FrameLayout>
 
             <RelativeLayout
@@ -333,9 +324,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@id/downloadSummaryBand"
                     android:text="@string/sendSummary"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsNormalRowTextSize" />
+                    style="@style/Settings_Normal_Row" />
 
 
             </RelativeLayout>
@@ -361,9 +350,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/stopMeasureHeader"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsTitleRowTextSize" />
+                    style="@style/Settings_Title_Row" />
             </FrameLayout>
 
             <RelativeLayout
@@ -386,9 +373,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout16"
                     android:text="@string/stop_measure"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsNormalRowTextSize" />
+                    style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
                     android:id="@+id/stopMeasureMask"
@@ -422,9 +407,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/informationHeader"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsTitleRowTextSize" />
+                    style="@style/Settings_Title_Row" />
             </FrameLayout>
 
             <RelativeLayout
@@ -440,16 +423,14 @@
                     android:background="#8FC8C5" />
 
                 <TextView
+                    android:id="@+id/tvAbout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
                     android:text="@string/about"
-                    android:id="@+id/tvAbout"
                     android:layout_toEndOf="@+id/frameLayoutInformations"
                     android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
-                    android:textColor="#000000"
-                    android:textSize="@dimen/settingsNormalRowTextSize" />
+                    style="@style/Settings_Normal_Row" />
             </RelativeLayout>
         </LinearLayout>
 

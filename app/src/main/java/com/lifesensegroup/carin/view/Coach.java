@@ -84,7 +84,6 @@ public class Coach extends AppCompatActivity {
             }
         });
 
-        overrideFonts(this, findViewById(R.id.tvCoachTitle));
     }
 
     @Override
@@ -102,22 +101,6 @@ public class Coach extends AppCompatActivity {
 
     public void exitTapped(View view) {
         finish();
-    }
-
-    private void overrideFonts(final Context context, final View v) {
-        try {
-            if (v instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) v;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    overrideFonts(context, child);
-                }
-            } else if (v instanceof TextView) {
-                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/FuturaStd-Bold.otf"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     public void settingsTapped(View view) {
