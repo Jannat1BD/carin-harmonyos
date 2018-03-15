@@ -353,7 +353,7 @@
                     android:layout_weight="1"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:onClick="startNewCycle"
+                    android:onClick="startMeasure"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
                     android:text="@string/start"

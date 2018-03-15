@@ -130,15 +130,24 @@ public class Home extends AppCompatActivity{
             setButtonsDisabled();
             mask.setVisibility(View.VISIBLE);
             mask.setEnabled(true);
-        }
-        else {
+        } else {
             setProgressChart();
         }
         setFabVisibility();
 
-        SensorManager.getInstance().setSensorCommunicationStatus(this);
+        SensorManager.getInstance().setSensorCommunication(this);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if(fabLayout.isToolbar()){
+            fabLayout.hide();
+        }
+
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+    }
 
     // FRA: Floating Action Button made visible or not depending on the state of the current cycle (if a cycle is running, you can't start a new one)
     // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
@@ -230,14 +239,13 @@ public class Home extends AppCompatActivity{
         startActivity(i);
     }
 
-    public void startNewCycle(View view){
+    public void startMeasure(View view){
         Calendar now = Calendar.getInstance();
         int time[] = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE)};
         long dateNowLong = new Date().getTime();
         if(SettingsManager.getInstance().getLastCycleNumber() != 0)
             DBManager.getInstance().updateProgressForCurrentCycle(getApplicationContext());
         SettingsManager.getInstance().increaseCycleNumber();
-        //SettingsManager.getInstance().setCycleDay(1);
         DBManager.getInstance().createCycle(SettingsManager.getInstance().getLastCycleNumber(), time, dateNowLong, getApplicationContext()).second.close();
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
@@ -254,7 +262,7 @@ public class Home extends AppCompatActivity{
 
         setProgressChart();
 
-        SensorManager.getInstance().setSensorCommunicationStatus(this);
+        SensorManager.getInstance().setSensorCommunication(this);
     }
 
     public void coachTapped(View view) {
@@ -310,17 +318,6 @@ public class Home extends AppCompatActivity{
             }
         });
         thread.start();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-
-        if(fabLayout.isToolbar()){
-            fabLayout.hide();
-        }
-
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     private void setConnectionStatusBroadcastReceiver(){

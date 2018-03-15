@@ -167,7 +167,6 @@ public class SensorManager {
                                     Log.d("Sensor found", deviceName);
 
                                     discoveredSensors.add(device);
-
                                     showScannedSensorsDelegate.newSensorDiscovered(device);
                                 }
                             }
@@ -205,7 +204,6 @@ public class SensorManager {
             public void onServicesDiscovered(BluetoothGatt gatt, int status) {
                 super.onServicesDiscovered(gatt, status);
 
-                Log.d("GATT", gatt.getServices().toString());
                 service = gatt.getService(serviceUUID);
                 characteristic = service.getCharacteristic(characteristicUUID);
                 gatt.setCharacteristicNotification(characteristic, true);
@@ -478,7 +476,6 @@ public class SensorManager {
             }
         }
         if(!found){
-            autoReconnect = true;
             retrieveConnectedSensor();
         }
     }
@@ -505,7 +502,7 @@ public class SensorManager {
         }
     }
 
-    public void setSensorCommunicationStatus(Context context){
+    public void setSensorCommunication(Context context){
         if(SettingsManager.getInstance().hasEverConnectedSensor()){
             // FRA: If I'm in a measuring day, I connect to my sensor
             if(CycleManager.getInstance().isMeasuring(context)){

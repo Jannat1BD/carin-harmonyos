@@ -87,7 +87,7 @@
                     android:tint="@color/violet"
                     app:layout_constraintDimensionRatio="h,1:1" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvAppNameAbout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -100,7 +100,7 @@
                     android:layout_marginBottom="5dp"
                     app:layout_constraintBottom_toTopOf="@+id/tvAppVersion" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvAppVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -110,7 +110,7 @@
                     app:layout_constraintLeft_toLeftOf="@+id/tvAppNameAbout"
                     app:layout_constraintBottom_toBottomOf="@+id/imgCarinLogoAbout" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvCarinWearWebsite"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -121,7 +121,7 @@
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/imgCarinLogoAbout" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvLifesenseGroupWebsite"
                     android:layout_width="wrap_content"
                     android:layout_height="17dp"
@@ -155,7 +155,7 @@
                     app:srcCompat="@drawable/ic_carin_sensor_only_border_thick2"
                     app:layout_constraintLeft_toLeftOf="parent" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvCarinSensor"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -168,7 +168,7 @@
                     app:layout_constraintBottom_toTopOf="@+id/tvSensorMacAddress"
                     app:layout_constraintVertical_chainStyle="packed"/>
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvSensorMacAddress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -241,7 +241,7 @@
                     android:showDividers="middle"
                     android:divider="@drawable/linear_spacing_thick">
 
-                    <TextView
+                    <android.support.v7.widget.AppCompatTextView
                         android:id="@+id/tvAppUsesLibraries"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -257,7 +257,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvButterKnife"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -265,14 +265,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvButterKnifeCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/butter_knife_copyright"
                             android:textSize="14sp" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvButterKnifeLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -289,7 +289,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvFABToolbar"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -297,14 +297,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvFABToolbarCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/fab_toolbar_copyright"
                             android:textSize="14sp" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvFABToolbarLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -323,7 +323,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvFitChart"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -331,14 +331,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvFitChartCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/fit_chart_copyright"
                             android:textSize="14sp"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvFitChartLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -356,7 +356,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMaterialCalendarView"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -364,14 +364,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMaterialCalendarViewCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/material_calendar_view_copyright"
                             android:textSize="14sp"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMaterialCalendarViewLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -388,7 +388,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMPAndroidChart"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -396,14 +396,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMPAndroidChartCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/mp_android_chart_copyright"
                             android:textSize="14sp"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMPAndroidChartLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -420,7 +420,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvRealm"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -428,14 +428,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvRealmCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/realm_copyright"
                             android:textSize="14sp" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvRealmLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -454,7 +454,7 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_spacing_thin">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvVolley"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -462,14 +462,14 @@
                             android:textSize="14sp"
                             android:textStyle="bold"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvVolleyCopyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/volley_copyright"
                             android:textSize="14sp"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvVolleyLicense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -505,7 +505,7 @@
                     android:showDividers="middle"
                     android:divider="@drawable/linear_spacing_thick">
 
-                    <TextView
+                    <android.support.v7.widget.AppCompatTextView
                         android:id="@+id/tvApacheLicense"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -514,7 +514,7 @@
                         android:textSize="16sp"
                         android:onClick="apacheLicenseClicked"/>
 
-                    <TextView
+                    <android.support.v7.widget.AppCompatTextView
                         android:id="@+id/tvMITLicense"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

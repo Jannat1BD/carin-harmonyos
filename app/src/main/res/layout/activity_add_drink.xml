@@ -165,7 +165,7 @@
                             android:background="#57335b"
                             android:id="@+id/frameLayout"/>
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -178,7 +178,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <ImageView
+                        <android.support.v7.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView6"
@@ -216,7 +216,7 @@
                             android:id="@+id/frameLayout4"
                             android:layout_alignParentEnd="true" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -229,7 +229,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <ImageView
+                        <android.support.v7.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView9"
@@ -273,7 +273,7 @@
                             android:background="#6b696c"
                             android:id="@+id/frameLayout2" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -286,7 +286,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <ImageView
+                        <android.support.v7.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView7"
@@ -330,7 +330,7 @@
                             android:id="@+id/frameLayout5"
                             android:layout_alignParentEnd="true" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -343,7 +343,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <ImageView
+                        <android.support.v7.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView10"
@@ -386,7 +386,7 @@
                             android:background="#652464"
                             android:id="@+id/frameLayout3" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -399,7 +399,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <ImageView
+                        <android.support.v7.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView8"
@@ -466,7 +466,7 @@
                             android:id="@+id/frameLayout6"
                             android:layout_alignParentEnd="true" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -479,7 +479,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <ImageView
+                        <android.support.v7.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView11"
@@ -527,7 +527,7 @@
                         android:layout_weight="1"
                         android:gravity="center">
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -539,7 +539,7 @@
                             android:layout_marginLeft="20dp"
                             android:textColor="@color/grey" />
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -558,7 +558,7 @@
                             android:maxLength="5"/>
 
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -575,7 +575,7 @@
                         android:layout_height="0dp"
                         android:layout_weight="1" >
 
-                        <TextView
+                        <android.support.v7.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
