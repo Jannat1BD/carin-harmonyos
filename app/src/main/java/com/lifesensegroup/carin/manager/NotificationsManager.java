@@ -68,9 +68,8 @@ public class NotificationsManager extends BroadcastReceiver {
         time.set(Calendar.MINUTE, 0);
         String week = "week" + SettingsManager.getInstance().getLastCycleNumber();
         try {
-            String json = loadJSONFromAsset(context, dailyNotifsUri);
-            JSONObject obj = new JSONObject(json);
-            JSONArray array = obj.getJSONArray(week);
+            JSONObject dailyNotifsJsonObj = getJsonObjectByAssetUri(dailyNotifsUri, context);
+            JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
                 int requestCode = notif.getInt("request_code");
@@ -87,9 +86,8 @@ public class NotificationsManager extends BroadcastReceiver {
         Calendar time = Calendar.getInstance();
         String day = "day" + SettingsManager.getInstance().getLastCycleNumber();
         try {
-            String json = loadJSONFromAsset(context, measureDayNotifsUri);
-            JSONObject obj = new JSONObject(json);
-            JSONArray array = obj.getJSONArray(day);
+            JSONObject measureDayNotifsJsonObj = getJsonObjectByAssetUri(measureDayNotifsUri, context);
+            JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
                 int requestCode = notif.getInt("request_code");
@@ -118,9 +116,9 @@ public class NotificationsManager extends BroadcastReceiver {
     }
 
     private JSONObject getJsonObjectByAssetUri(String uri, Context context) throws JSONException {
-        String json = loadJSONFromAsset(context, uri);
-        JSONObject obj = new JSONObject().getJSONObject(json);
-        return obj;
+        String jsonString = loadJSONFromAsset(context, uri);
+        JSONObject jsonObj = new JSONObject(jsonString);
+        return jsonObj;
     }
 
     public void setDailyAlarm(int requestCode, int daysToAdd, Calendar time, AlarmManager alarmManager, Context context) {
@@ -131,7 +129,6 @@ public class NotificationsManager extends BroadcastReceiver {
         Calendar newAlarm = (Calendar) time.clone();
         newAlarm.add(Calendar.DAY_OF_MONTH, daysToAdd);
         alarmManager.set(AlarmManager.RTC_WAKEUP, newAlarm.getTimeInMillis(), pi);
-        Log.d("DLY Alarm manager set" + String.valueOf(requestCode), newAlarm.toString());
     }
 
     public void setMeasureDayAlarm(int requestCode, int daysToAdd, Calendar time, AlarmManager alarmManager, Context context) {
@@ -142,7 +139,6 @@ public class NotificationsManager extends BroadcastReceiver {
         Calendar newAlarm = (Calendar) time.clone();
         newAlarm.add(Calendar.DAY_OF_MONTH, daysToAdd);
         alarmManager.set(AlarmManager.RTC_WAKEUP, newAlarm.getTimeInMillis(), pi);
-        Log.d("MSR Alarm manager set" + String.valueOf(requestCode), newAlarm.toString());
     }
 
     private void launchNotification(int id, Context context) {
@@ -220,12 +216,12 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllDailyNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject dailyNotifsObj = getJsonObjectByAssetUri(dailyNotifsUri, context);
-            int objLength = dailyNotifsObj.length();
-            for(int i=0; i<objLength; i++) {
-                JSONArray array = dailyNotifsObj.getJSONArray("week"+i);
+            JSONObject dailyNotifsJsonObj = getJsonObjectByAssetUri(dailyNotifsUri, context);
+            int objLength = dailyNotifsJsonObj.length();
+            for(int i=1; i<=objLength; i++) {
+                JSONArray array = dailyNotifsJsonObj.getJSONArray("week"+i);
                 for (int j = 0; j < array.length(); j++) {
-                    JSONObject notif = array.getJSONObject(i);
+                    JSONObject notif = array.getJSONObject(j);
                     int requestCode = notif.getInt("request_code");
                     cancelAlarm(requestCode, alarmManager, context);
                 }
@@ -238,12 +234,12 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllMeasureDaysNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject measureDayNotifsObj = getJsonObjectByAssetUri(measureDayNotifsUri, context);
-            int objLength = measureDayNotifsObj.length();
-            for(int i=0; i<objLength; i++) {
-                JSONArray array = measureDayNotifsObj.getJSONArray("day"+i);
+            JSONObject measureDayNotifsJsonObj = getJsonObjectByAssetUri(measureDayNotifsUri, context);
+            int objLength = measureDayNotifsJsonObj.length();
+            for(int i=1; i<=objLength; i++) {
+                JSONArray array = measureDayNotifsJsonObj.getJSONArray("day"+i);
                 for (int j = 0; j < array.length(); j++) {
-                    JSONObject notif = array.getJSONObject(i);
+                    JSONObject notif = array.getJSONObject(j);
                     int requestCode = notif.getInt("request_code");
                     cancelAlarm(requestCode, alarmManager, context);
                 }
