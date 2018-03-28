@@ -208,7 +208,7 @@ public class Home extends AppCompatActivity{
     }
 
     public void exerciseTapped(View view) {
-        if(SettingsManager.getInstance().hasEverConnectedSensor() || VIDEO_DEMO){
+        if(!SettingsManager.getInstance().getSensorName().equals("") || VIDEO_DEMO){
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
             NetworkInfo netInfo = cm.getActiveNetworkInfo();
             //should check null because in air plane mode it will be null

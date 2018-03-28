@@ -105,7 +105,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                SettingsManager.getInstance().setEverConnectedSensor(true);
                 saveNewSensorInfo();
             }
         });
@@ -114,7 +113,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     @Override
     protected void onStart() {
         super.onStart();
-        if (!SettingsManager.getInstance().hasEverConnectedSensor()){
+        if (SettingsManager.getInstance().getSensorName().equals("")){
             showConnectionGuide();
         }
 
@@ -173,7 +172,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     private void saveNewSensorInfo(){
         startSavingTime = new Date();
         sensorManager.setSensorAction(SensorAction.SAVE);
-        SettingsManager.getInstance().setEverConnectedSensor(true);
 
         showActionPopup();
 

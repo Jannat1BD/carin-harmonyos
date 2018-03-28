@@ -7,8 +7,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 26
-        versionCode 10
-        versionName "2.1.3"
+        versionCode 11
+        versionName "2.1.4"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
         multiDexEnabled true

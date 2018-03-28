@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
 import com.lifesensegroup.carin.view.ConnectNewSensor;

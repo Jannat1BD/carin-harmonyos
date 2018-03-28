@@ -163,7 +163,7 @@ public class SensorManager {
                                 }
 
                                 // FRA: I exclude the sensors already in the list and my current saved sensor
-                                if (!sensorIsInList && !SettingsManager.getInstance().getSensorName().equals(deviceName)) {
+                                if (!sensorIsInList) {
                                     Log.d("Sensor found", deviceName);
 
                                     discoveredSensors.add(device);
@@ -503,7 +503,7 @@ public class SensorManager {
     }
 
     public void setSensorCommunication(Context context){
-        if(SettingsManager.getInstance().hasEverConnectedSensor()){
+        if(!SettingsManager.getInstance().getSensorName().equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
             if(CycleManager.getInstance().isMeasuring(context)){
                 if(!isConnected()){
