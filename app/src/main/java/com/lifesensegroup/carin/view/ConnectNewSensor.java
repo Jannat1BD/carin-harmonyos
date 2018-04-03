@@ -54,6 +54,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     @BindView(R.id.btnConnect) AppCompatButton btnConnect;
 
     private boolean discoveryFinished = false;
+    private boolean infoGuideDisplayed = false;
 
     private SensorActionPopup sensorActionPopup;
     private final int POPUP_REQUEST_CODE = 1;
@@ -108,18 +109,24 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                 saveNewSensorInfo();
             }
         });
+
+        /*
+        if (SettingsManager.getInstance().getSensorName().equals("") && !infoGuideDisplayed){
+            showConnectionGuide();
+            infoGuideDisplayed = true;
+        }
+        */
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        if (SettingsManager.getInstance().getSensorName().equals("")){
+
+        if (SettingsManager.getInstance().getSensorName().equals("") && !infoGuideDisplayed){
             showConnectionGuide();
+            infoGuideDisplayed = true;
         }
 
-        sensorsRecyclerViewAdapter.clearList();
-        sensorManager.discoveredSensors.clear();
-        sensorManager.scanForSensors();
     }
 
     @Override
@@ -129,6 +136,10 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         if(sensorManager.showScannedSensorsDelegate == null){
             sensorManager.showScannedSensorsDelegate = this;
         }
+
+        sensorsRecyclerViewAdapter.clearList();
+        sensorManager.discoveredSensors.clear();
+        sensorManager.scanForSensors();
     }
 
     @Override
