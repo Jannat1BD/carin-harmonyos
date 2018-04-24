@@ -26,7 +26,7 @@ public class SplashScreen extends AppCompatActivity {
                     if(!SettingsManager.getInstance().isFirstUse()) {
                         i = new Intent(SplashScreen.this, Home.class);
                     } else {
-                        i = new Intent(SplashScreen.this, Intro.class);
+                        i = new Intent(SplashScreen.this, IntroActivity.class);
                     }
                     startActivity(i);
                 }

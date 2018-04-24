@@ -272,4 +272,13 @@
     </string>
     <string name="None">None</string>
 
+    <string name="optional">(optional)</string>
+    <string name="get_started">Get started</string>
+    <string name="welcome_to_carin">Welcome to Carin!</string>
+    <string-array name="intro_titles">
+        <item name="intro1_feel">Feel your\npelvic floor</item>
+        <item name="intro2_train">Train\nyour body</item>
+        <item name="intro3_measure">Measure\nyour progress</item>
+    </string-array>
+
 </resources>

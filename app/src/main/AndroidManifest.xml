@@ -35,6 +35,10 @@
         </receiver>
 
         <activity
+            android:name=".view.IntroActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
             android:name=".view.AddDrink"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
