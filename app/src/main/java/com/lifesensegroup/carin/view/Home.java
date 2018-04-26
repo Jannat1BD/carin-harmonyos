@@ -1,17 +1,13 @@
 package com.lifesensegroup.carin.view;
 
-import android.Manifest;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
@@ -30,6 +26,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -39,9 +36,6 @@ import butterknife.ButterKnife;
 
 
 public class Home extends AppCompatActivity{
-
-    private final int REQUEST_COARSE_LOCATION_PERMISSIONS = 001;
-    private final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 002;
 
     // PROGRESS DEMO MODE that animates the progress at the start of the Home screen
     private boolean PROGRESS_DEMO = false;
@@ -70,28 +64,12 @@ public class Home extends AppCompatActivity{
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
-        int permissionCheck = ContextCompat.checkSelfPermission(this,
-                Manifest.permission.ACCESS_COARSE_LOCATION);
-        if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(Home.this,
-                    new String[]{
-                            Manifest.permission.ACCESS_COARSE_LOCATION},
-                    REQUEST_COARSE_LOCATION_PERMISSIONS);
-        }
-
-        permissionCheck = ContextCompat.checkSelfPermission(this,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE);
-        if(permissionCheck != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(Home.this,
-                    new String[]{
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                    REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS);
-        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
         ButterKnife.bind(this);
+
+        new Utils().askForAccessCoarseLocationPermission(this);
 
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
             SensorManager.getInstance().init(getApplicationContext());

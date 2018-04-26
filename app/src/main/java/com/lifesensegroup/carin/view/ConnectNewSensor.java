@@ -3,7 +3,9 @@ package com.lifesensegroup.carin.view;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Handler;
+import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.AppCompatButton;
@@ -24,6 +26,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
 
@@ -76,6 +79,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
+        new Utils().askForAccessCoarseLocationPermission(this);
+
         if(COMING_FROM_INTRO) {
             setFirstTimeUseProperties();
         } else {
@@ -122,11 +127,13 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     protected void onStart() {
         super.onStart();
 
+        // FRA: Disabled. It gave me some troubles, and also I think it's a bit annoying.
+        /*
         if (SettingsManager.getInstance().getSensorName().equals("") && !infoGuideDisplayed){
             showConnectionGuide();
             infoGuideDisplayed = true;
         }
-
+*/
     }
 
     @Override
@@ -147,6 +154,21 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         super.onPause();
 
         sensorManager.showScannedSensorsDelegate = null;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if(requestCode == new Utils().REQUEST_COARSE_LOCATION_PERMISSIONS){
+            if(!(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)){
+                if(COMING_FROM_INTRO){
+                    goToHome();
+                } else {
+                    finish();
+                }
+            }
+        }
     }
 
     private void checkBluetoothConnection(){
