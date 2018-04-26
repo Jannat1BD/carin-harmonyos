@@ -35,6 +35,7 @@ import java.net.URL;
 import java.util.ArrayList;
 
 import butterknife.BindView;
+import butterknife.ButterKnife;
 
 public class Exercise extends AppCompatActivity {
 
@@ -48,6 +49,7 @@ public class Exercise extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_videos);
+        ButterKnife.bind(this);
 
         imgConnected = findViewById(R.id.imgConnected);
 

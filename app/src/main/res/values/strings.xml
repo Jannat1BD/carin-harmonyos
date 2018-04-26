@@ -280,8 +280,6 @@
         <item name="intro2_train">Train\nyour body</item>
         <item name="intro3_measure">Measure\nyour progress</item>
     </string-array>
-
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="birthday">Birthday</string>
 
 </resources>
