@@ -70,6 +70,7 @@ public class Home extends AppCompatActivity{
         ButterKnife.bind(this);
 
         new Utils().askForAccessCoarseLocationPermission(this);
+        new Utils().askForWriteExternalStoragePermission(this);
 
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
             SensorManager.getInstance().init(getApplicationContext());

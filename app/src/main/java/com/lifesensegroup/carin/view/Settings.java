@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.support.v4.content.FileProvider;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageView;
@@ -30,6 +31,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -101,6 +103,7 @@ public class Settings extends AppCompatActivity {
     }
 
     public void sendSummary(View view) throws IOException {
+
         String state = Environment.getExternalStorageState();
         if (!Environment.MEDIA_MOUNTED.equals(state)) {
             Toast.makeText(this, "External Storage is not available, please unplug the USB cable from your smartphone", Toast.LENGTH_LONG).show();
@@ -117,18 +120,33 @@ public class Settings extends AppCompatActivity {
         intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject);
         String appName = getResources().getString(R.string.app_full_name);
         File publicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), appName);
-        publicDir.mkdirs();
-        String attachmentName = getResources().getString(R.string.email_attachment_name);
+        if(!publicDir.exists()) {
+            publicDir.mkdirs();
+        }
+        String date = new Utils().dateFormatYMD.format(new Date());
+        String attachmentName = getResources().getString(R.string.email_attachment_name) + date + ".csv";
         File attachment = new File(publicDir, attachmentName);
         attachment.createNewFile();
+
         FileOutputStream outputStream = new FileOutputStream(attachment);
         outputStream.write(csv.getBytes());
         outputStream.close();
+
         Uri attachmentUri = Uri.fromFile(attachment);
         intent.putExtra(Intent.EXTRA_STREAM, attachmentUri);
+
+/*
+        // NEW
+        Uri attachmentUriNew = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", attachment);
+        intent.setDataAndType(attachmentUriNew, "csv");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        //
+*/
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivityForResult(intent, 0);
         }
+
+
     }
 
     private void clearCheckBoxes(){

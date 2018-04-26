@@ -123,7 +123,7 @@
     <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
-    <string name="email_attachment_name">carin_data.csv</string>
+    <string name="email_attachment_name">carin_data_</string>
     <string name="csv_labels_cycles">CYCLE;START DATE;START TIME;END DATE;FINISHED;NUM LEAKS;NUM DRINKS\n</string>
     <string name="csv_labels_leaks">LEAK;CYCLE;DATE;TIME;ACTIVITY;FIRST DROPS;LEAK DURATION\n</string>
     <string name="csv_labels_drinks">DRINK;CYCLE;DATE;TIME;QUANTITY;TYPE\n</string>

@@ -9,10 +9,19 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 
+import java.text.DateFormat;
+import java.text.FieldPosition;
+import java.text.ParsePosition;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 public class Utils {
 
     public final int REQUEST_COARSE_LOCATION_PERMISSIONS = 1;
     public final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 2;
+
+    public final SimpleDateFormat dateFormatYMD = new SimpleDateFormat("yyyy-MM-dd");
 
     public void askForAccessCoarseLocationPermission(Activity activity){
 
