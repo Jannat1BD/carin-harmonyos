@@ -71,7 +71,9 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.SplashScreen">
+        <activity android:name=".view.SplashScreen"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
