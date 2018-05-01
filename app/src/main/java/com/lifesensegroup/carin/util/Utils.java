@@ -35,6 +35,7 @@ public class Utils {
     public static final int REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 2;
 
     public static final SimpleDateFormat dateFormatYMD = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+    public static final SimpleDateFormat dateFormatYMDhms = new SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault());
 
     public static void askForAccessCoarseLocationPermission(final Activity activity){
         if(ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED){
