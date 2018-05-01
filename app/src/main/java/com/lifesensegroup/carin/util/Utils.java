@@ -37,21 +37,32 @@ public class Utils {
     public static final SimpleDateFormat dateFormatYMD = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
     public static void askForAccessCoarseLocationPermission(final Activity activity){
+        if(ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED){
+            AlertDialog dialog = new AlertDialog.Builder(activity).create();
 
-        if(Build.VERSION.SDK_INT >= 23){
-            if(ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED){
-                AlertDialog dialog = new AlertDialog.Builder(activity).create();
+            dialog.setMessage(activity.getResources().getString(R.string.access_coarse_location_permission_reason));
+            dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQUEST_COARSE_LOCATION_PERMISSIONS);
+                }
+            });
+            dialog.show();
+        }
+    }
 
-                dialog.setMessage(activity.getResources().getString(R.string.access_coarse_location_permission_reason));
-                dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQUEST_COARSE_LOCATION_PERMISSIONS);
-                    }
-                });
+    public static void askForWriteExternalStoragePermission(final Activity activity){
+        if(ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
+            AlertDialog dialog = new AlertDialog.Builder(activity).create();
 
-                dialog.show();
-            }
+            dialog.setMessage(activity.getResources().getString(R.string.write_external_storage_permission_reason));
+            dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS);
+                }
+            });
+            dialog.show();
         }
     }
 

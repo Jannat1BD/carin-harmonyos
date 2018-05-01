@@ -8,9 +8,11 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.support.annotation.NonNull;
 import android.support.v4.content.FileProvider;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
@@ -102,8 +104,32 @@ public class Settings extends AppCompatActivity {
         finish();
     }
 
-    public void sendSummary(View view) throws IOException {
+    public void sendSummaryTapped(View view){
+        if(Build.VERSION.SDK_INT >= 23) {
+            Utils.askForWriteExternalStoragePermission(this);
+        } else {
+            try {
+                saveAndSendSummary();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
+            try {
+                saveAndSendSummary();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private void saveAndSendSummary() throws IOException {
         String state = Environment.getExternalStorageState();
         if (!Environment.MEDIA_MOUNTED.equals(state)) {
             Toast.makeText(this, "External Storage is not available, please unplug the USB cable from your smartphone", Toast.LENGTH_LONG).show();
@@ -123,7 +149,7 @@ public class Settings extends AppCompatActivity {
         if(!publicDir.exists()) {
             publicDir.mkdirs();
         }
-        String date = new Utils().dateFormatYMD.format(new Date());
+        String date = Utils.dateFormatYMD.format(new Date());
         String attachmentName = getResources().getString(R.string.email_attachment_name) + date + ".csv";
         File attachment = new File(publicDir, attachmentName);
         attachment.createNewFile();
@@ -135,18 +161,9 @@ public class Settings extends AppCompatActivity {
         Uri attachmentUri = Uri.fromFile(attachment);
         intent.putExtra(Intent.EXTRA_STREAM, attachmentUri);
 
-/*
-        // NEW
-        Uri attachmentUriNew = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", attachment);
-        intent.setDataAndType(attachmentUriNew, "csv");
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        //
-*/
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivityForResult(intent, 0);
         }
-
-
     }
 
     private void clearCheckBoxes(){

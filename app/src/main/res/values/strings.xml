@@ -272,7 +272,7 @@
     </string>
     <string name="None">None</string>
     <string name="access_coarse_location_permission_reason">Location permission is needed to use Bluetooth.\nAllow Carin to see and connect to your sensor.</string>
-    <string name="write_external_storage_permission_reason">External storage write permission is needed to export your summary.</string>
+    <string name="write_external_storage_permission_reason">External storage write permission is needed to save the summary on your phone.</string>
     <string name="got_it">Got it</string>
 
 </resources>

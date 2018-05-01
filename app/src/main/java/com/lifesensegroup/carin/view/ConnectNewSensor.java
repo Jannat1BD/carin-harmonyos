@@ -4,6 +4,7 @@ import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Handler;
 import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
@@ -79,7 +80,9 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
-        Utils.askForAccessCoarseLocationPermission(this);
+        if(Build.VERSION.SDK_INT >= 23) {
+            Utils.askForAccessCoarseLocationPermission(this);
+        }
 
         if(COMING_FROM_INTRO) {
             setFirstTimeUseProperties();
