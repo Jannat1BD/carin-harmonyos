@@ -69,8 +69,7 @@ public class Home extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
-        new Utils().askForAccessCoarseLocationPermission(this);
-        new Utils().askForWriteExternalStoragePermission(this);
+        Utils.askForAccessCoarseLocationPermission(this);
 
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
             SensorManager.getInstance().init(getApplicationContext());
@@ -88,6 +87,7 @@ public class Home extends AppCompatActivity{
             SettingsManager.getInstance().increaseExpectedEvent(-1);
             SettingsManager.getInstance().setBuildingLeak(false);
         }
+
 
         if(SettingsManager.getInstance().isFirstUse()) {
             SettingsManager.getInstance().setFirstUse(false);

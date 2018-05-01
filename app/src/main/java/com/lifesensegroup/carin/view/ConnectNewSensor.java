@@ -79,7 +79,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
-        new Utils().askForAccessCoarseLocationPermission(this);
+        Utils.askForAccessCoarseLocationPermission(this);
 
         if(COMING_FROM_INTRO) {
             setFirstTimeUseProperties();
@@ -115,61 +115,42 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
             }
         });
 
-        /*
-        if (SettingsManager.getInstance().getSensorName().equals("") && !infoGuideDisplayed){
-            showConnectionGuide();
-            infoGuideDisplayed = true;
+        if(sensorManager.showScannedSensorsDelegate == null){
+            sensorManager.showScannedSensorsDelegate = this;
         }
-        */
     }
 
     @Override
     protected void onStart() {
         super.onStart();
 
-        // FRA: Disabled. It gave me some troubles, and also I think it's a bit annoying.
-        /*
-        if (SettingsManager.getInstance().getSensorName().equals("") && !infoGuideDisplayed){
-            showConnectionGuide();
-            infoGuideDisplayed = true;
-        }
-*/
+        startScanning();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        if(sensorManager.showScannedSensorsDelegate == null){
-            sensorManager.showScannedSensorsDelegate = this;
-        }
-
-        sensorsRecyclerViewAdapter.clearList();
-        sensorManager.discoveredSensors.clear();
-        sensorManager.scanForSensors();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-
-        sensorManager.showScannedSensorsDelegate = null;
-    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        if(requestCode == new Utils().REQUEST_COARSE_LOCATION_PERMISSIONS){
+        if(requestCode == Utils.REQUEST_COARSE_LOCATION_PERMISSIONS){
             if(!(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)){
                 if(COMING_FROM_INTRO){
                     goToHome();
                 } else {
                     finish();
                 }
+            } else {
+                startScanning();
             }
         }
     }
+
+    private void startScanning(){
+        sensorsRecyclerViewAdapter.clearList();
+        sensorManager.discoveredSensors.clear();
+        sensorManager.scanForSensors();
+    }
+
 
     private void checkBluetoothConnection(){
         if(bluetoothAdapter != null){
