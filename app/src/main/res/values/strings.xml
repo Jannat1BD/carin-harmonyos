@@ -271,8 +271,8 @@
         - Make sure the Bluetooth is on\n- Unsnap the sensor from the base\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect
     </string>
     <string name="None">None</string>
-    <string name="access_coarse_location_permission_reason">Location permission is needed to use Bluetooth.\nAllow Carin to see and connect to your sensor.</string>
-    <string name="write_external_storage_permission_reason">External storage write permission is needed to save the summary on your phone.</string>
+    <string name="access_coarse_location_permission_reason">Carin needs the <b>location permission</b> to use the Bluetooth.\nAllow Carin to connect to your sensor.</string>
+    <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
     <string name="got_it">Got it</string>
 
 </resources>

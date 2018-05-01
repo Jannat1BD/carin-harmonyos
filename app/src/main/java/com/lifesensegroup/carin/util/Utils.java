@@ -13,6 +13,9 @@ import android.os.CountDownTimer;
 import android.os.Handler;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
+import android.support.v4.content.res.ResourcesCompat;
+import android.support.v4.widget.TextViewCompat;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,7 +44,7 @@ public class Utils {
         if(ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED){
             AlertDialog dialog = new AlertDialog.Builder(activity).create();
 
-            dialog.setMessage(activity.getResources().getString(R.string.access_coarse_location_permission_reason));
+            dialog.setMessage(activity.getResources().getText(R.string.access_coarse_location_permission_reason));
             dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
@@ -56,7 +59,7 @@ public class Utils {
         if(ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
             AlertDialog dialog = new AlertDialog.Builder(activity).create();
 
-            dialog.setMessage(activity.getResources().getString(R.string.write_external_storage_permission_reason));
+            dialog.setMessage(activity.getResources().getText(R.string.write_external_storage_permission_reason));
             dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
