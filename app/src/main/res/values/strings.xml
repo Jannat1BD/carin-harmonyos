@@ -281,5 +281,6 @@
         <item name="intro3_measure">Measure\nyour progress</item>
     </string-array>
     <string name="birthday">Birthday</string>
+    <string name="weight">Weight</string>
 
 </resources>
