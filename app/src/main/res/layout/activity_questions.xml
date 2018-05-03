@@ -41,14 +41,14 @@
             android:id="@+id/dotsTabLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/tab_selector_new"
+            app:tabBackground="@drawable/tab_selector_new"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:tabIndicatorHeight="0dp"
             app:tabGravity="center"
-            app:tabMinWidth="36dp"/>
+            app:tabMinWidth="32dp"/>
 
         <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnNext"

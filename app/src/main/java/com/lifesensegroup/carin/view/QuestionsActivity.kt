@@ -14,22 +14,22 @@ import com.lifesensegroup.carin.view.fragment.Question3
 
 class QuestionsActivity : AppCompatActivity() {
 
-    private var viewPager: ViewPager? = null
-    private var dots: TabLayout? = null
+    private lateinit var viewPager: ViewPager
+    private lateinit var dotsTabLayout: TabLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_questions)
 
         viewPager = findViewById(R.id.viewPager)
-        dots = findViewById(R.id.dotsTabLayout)
+        dotsTabLayout = findViewById(R.id.dotsTabLayout)
 
         val questionsArray = arrayListOf(Question1(), Question2(), Question3())
 
         val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)
-        viewPager!!.adapter = questionsPagerAdapter
+        viewPager.adapter = questionsPagerAdapter
 
-        dots!!.setupWithViewPager(viewPager!!, true)
+        dotsTabLayout.setupWithViewPager(viewPager, true)
 
     }
 }
