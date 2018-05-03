@@ -9,10 +9,12 @@
     <color name="violet">#A28E9C</color>
     <color name="persianGreen">#31B8B6</color>
     <color name="green_yellow">#C5E842</color>
+    <color name="lifesense_light_purple_alpha0.3">#4DA791A4</color>
 
     <color name="grey">#aaaaaa</color>
     <color name="darkGrey">#646368</color>
     <color name="grey226">#E2E2E2</color>
+    <color name="grey242">#F2F2F2</color>
     <color name="lightGrey">#dddddd</color>
 
     <color name="purple">#550057</color>

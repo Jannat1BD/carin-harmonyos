@@ -19,8 +19,8 @@ import java.util.TimerTask
 
 class IntroActivity : AppCompatActivity() {
 
-    @BindView(R.id.introViewPager) private lateinit var introViewPager: ViewPager
-    @BindView(R.id.txtEmail) private lateinit var txtEmail: AppCompatEditText
+    private var introViewPager: ViewPager? = null
+    private var txtEmail: AppCompatEditText? = null
 
     internal var introSwipeAdapter: IntroSwipeAdapterNew? = null
     private var counter = 0
@@ -28,9 +28,12 @@ class IntroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_intro_new)
-        ButterKnife.bind(this)
+
+        introViewPager = findViewById(R.id.introViewPager)
+        txtEmail = findViewById(R.id.txtEmail)
+
         introSwipeAdapter = IntroSwipeAdapterNew(supportFragmentManager, this)
-        introViewPager.adapter = introSwipeAdapter
+        introViewPager!!.adapter = introSwipeAdapter
 
         val timer = Timer()
         timer.scheduleAtFixedRate(ScrollTimerTask(), 2200, 2200)

@@ -20,6 +20,9 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+    dataBinding {
+        enabled = true
+    }
 }
 
 dependencies {
@@ -34,6 +37,7 @@ dependencies {
     implementation 'io.realm:realm-android:0.87.3'
     implementation 'com.android.support:appcompat-v7:27.1.1'
     implementation "com.android.support:support-compat:27.1.1"
+    implementation "com.android.support:support-v4:27.1.1"
     implementation 'com.android.support:design:27.1.1'
     implementation 'com.prolificinteractive:material-calendarview:1.2.0'
     implementation 'com.txusballesteros:FitChart:1.0'
