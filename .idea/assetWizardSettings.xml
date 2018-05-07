@@ -29,8 +29,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_scale" />
-                            <entry key="sourceFile" value="D:\01_Lavoro\Lifesense\Visual\stas_intro_images\svg\scale.svg" />
+                            <entry key="outputName" value="ic_still" />
+                            <entry key="sourceFile" value="D:\01_Lavoro\Lifesense\Visual\stas_intro_images\svg\still.svg" />
                           </map>
                         </option>
                       </PersistentState>

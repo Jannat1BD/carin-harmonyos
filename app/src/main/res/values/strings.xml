@@ -282,5 +282,7 @@
     </string-array>
     <string name="birthday">Birthday</string>
     <string name="weight">Weight</string>
+    <string name="you_have_a_leak_while">You have a leak while&#8230;</string>
+    <string name="multiple_choices">(You can make multiple choices)</string>
 
 </resources>
