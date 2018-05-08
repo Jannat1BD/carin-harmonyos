@@ -35,7 +35,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginStart="16dp"
             app:layout_constraintTop_toTopOf="@+id/dotsTabLayout"
-            app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout"/>
+            app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout" />
 
         <android.support.design.widget.TabLayout
             android:id="@+id/dotsTabLayout"
@@ -62,6 +62,6 @@
             android:layout_marginEnd="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/dotsTabLayout"
-            app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout"/>
+            app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout" />
     </android.support.constraint.ConstraintLayout>
 </LinearLayout>
