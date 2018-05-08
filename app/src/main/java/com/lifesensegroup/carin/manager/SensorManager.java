@@ -180,7 +180,9 @@ public class SensorManager {
         intentFilter.addAction(BluetoothDevice.ACTION_FOUND);
 
         context.registerReceiver(broadcastReceiver, intentFilter);
-        bluetoothAdapter.startDiscovery();
+        if(bluetoothAdapter != null) {
+            bluetoothAdapter.startDiscovery();
+        }
     }
 
     public void blinkSensor(final Context context, BluetoothDevice sensor) {

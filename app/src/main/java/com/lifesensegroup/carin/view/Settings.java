@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.view;
 
+import android.Manifest;
 import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -7,10 +8,15 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.support.annotation.NonNull;
+import android.support.v4.content.ContextCompat;
+import android.support.v4.content.FileProvider;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageView;
@@ -30,6 +36,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -100,7 +107,34 @@ public class Settings extends AppCompatActivity {
         finish();
     }
 
-    public void sendSummary(View view) throws IOException {
+    public void sendSummaryTapped(View view){
+        if((ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) && Build.VERSION.SDK_INT >= 23) {
+            Utils.askForWriteExternalStoragePermission(this);
+        } else {
+            try {
+                saveAndSendSummary();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
+            if((grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
+                try {
+                    saveAndSendSummary();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    private void saveAndSendSummary() throws IOException {
         String state = Environment.getExternalStorageState();
         if (!Environment.MEDIA_MOUNTED.equals(state)) {
             Toast.makeText(this, "External Storage is not available, please unplug the USB cable from your smartphone", Toast.LENGTH_LONG).show();
@@ -115,17 +149,23 @@ public class Settings extends AppCompatActivity {
         }
         String emailSubject = getResources().getString(R.string.email_subject);
         intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject);
-        String appName = getResources().getString(R.string.app_full_name);
-        File publicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), appName);
-        publicDir.mkdirs();
-        String attachmentName = getResources().getString(R.string.email_attachment_name);
+        //File publicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), appName);
+        File publicDir = new File(Environment.getExternalStorageDirectory(), getResources().getString(R.string.app_short_name));
+        if(!publicDir.exists()) {
+            publicDir.mkdirs();
+        }
+        String date = Utils.dateFormatYMDhms.format(new Date());
+        String attachmentName = getResources().getString(R.string.email_attachment_name) + date + ".csv";
         File attachment = new File(publicDir, attachmentName);
         attachment.createNewFile();
+
         FileOutputStream outputStream = new FileOutputStream(attachment);
         outputStream.write(csv.getBytes());
         outputStream.close();
-        Uri attachmentUri = Uri.fromFile(attachment);
+
+        Uri attachmentUri = FileProvider.getUriForFile(Settings.this, getPackageName() + ".provider", attachment);
         intent.putExtra(Intent.EXTRA_STREAM, attachmentUri);
+
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivityForResult(intent, 0);
         }

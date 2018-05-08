@@ -13,7 +13,7 @@
     <android.support.constraint.ConstraintLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize">
+        android:layout_height="?android:attr/actionBarSize">
 
         <android.support.v7.widget.AppCompatImageView
             android:id="@+id/imgSensor"
@@ -308,7 +308,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="60"
-                android:onClick="sendSummary">
+                android:onClick="sendSummaryTapped">
 
                 <FrameLayout
                     android:id="@+id/downloadSummaryBand"

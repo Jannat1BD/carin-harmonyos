@@ -123,7 +123,7 @@
     <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
-    <string name="email_attachment_name">carin_data.csv</string>
+    <string name="email_attachment_name">carin_data_</string>
     <string name="csv_labels_cycles">CYCLE;START DATE;START TIME;END DATE;FINISHED;NUM LEAKS;NUM DRINKS\n</string>
     <string name="csv_labels_leaks">LEAK;CYCLE;DATE;TIME;ACTIVITY;FIRST DROPS;LEAK DURATION\n</string>
     <string name="csv_labels_drinks">DRINK;CYCLE;DATE;TIME;QUANTITY;TYPE\n</string>
@@ -271,6 +271,9 @@
         - Make sure the Bluetooth is on\n- Unsnap the sensor from the base\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect
     </string>
     <string name="None">None</string>
+    <string name="access_coarse_location_permission_reason">Carin needs the <b>location permission</b> to use the Bluetooth.\nAllow Carin to connect to your sensor.</string>
+    <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
+    <string name="got_it">Got it</string>
 
     <string name="optional">(optional)</string>
     <string name="get_started">Get started</string>
