@@ -5,6 +5,7 @@ import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.design.widget.TabLayout
+import android.support.transition.Visibility
 import android.support.v7.widget.AppCompatImageButton
 import android.util.Log
 import android.view.MotionEvent
@@ -47,13 +48,15 @@ class QuestionsActivity : AppCompatActivity() {
 
         dotsTabLayout.setupWithViewPager(viewPager, true)
 
+        btnBack.visibility = View.INVISIBLE
+
         btnBack.setOnClickListener {
-            Log.d("Pressed", "Back")
+            setBackArrowButton()
             changePage(Direction.Back)
         }
 
         btnNext.setOnClickListener {
-            Log.d("Pressed", "Next")
+            setBackArrowButton()
             changePage(Direction.Next)
         }
 
@@ -78,6 +81,10 @@ class QuestionsActivity : AppCompatActivity() {
         })
     }
 
+    private fun setBackArrowButton(){
+        btnBack.visibility = if (viewPager.currentItem == 0) View.VISIBLE else View.INVISIBLE
+    }
+
     private fun changePage(direction: Direction){
         val currentPage = viewPager.currentItem
         val targetPage = currentPage + direction.value
@@ -86,6 +93,9 @@ class QuestionsActivity : AppCompatActivity() {
         }
         if (targetPage >= viewPager.adapter!!.count){
             val i = Intent(this, ConnectNewSensor::class.java)
+            i.putExtra("COMING_FROM_INTRO", true)
+            i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            finish()
             startActivity(i)
         }
     }

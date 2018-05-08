@@ -7,6 +7,7 @@ import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.AppCompatButton
 import android.support.v7.widget.AppCompatEditText
 import android.view.View
+import android.view.inputmethod.EditorInfo
 
 import butterknife.BindView
 import butterknife.ButterKnife
@@ -38,6 +39,8 @@ class IntroActivity : AppCompatActivity() {
         introSwipeAdapter = IntroSwipeAdapterNew(supportFragmentManager, this)
         introViewPager.adapter = introSwipeAdapter
 
+        txtEmail.imeOptions = EditorInfo.IME_ACTION_DONE
+
         btnStart.setOnClickListener {
             SettingsManager.getInstance().email = txtEmail.text.toString()
             val i = Intent(this, QuestionsActivity::class.java)
@@ -47,13 +50,6 @@ class IntroActivity : AppCompatActivity() {
         val timer = Timer()
         timer.scheduleAtFixedRate(ScrollTimerTask(), 2200, 2200)
     }
-
-    /*
-    fun startTapped(view: View) {
-        SettingsManager.getInstance().email = txtEmail.text.toString()
-        val i = Intent(this, QuestionsActivity::class.java)
-        startActivity(i)
-    }*/
 
     private inner class ScrollTimerTask : TimerTask() {
         override fun run() {

@@ -65,12 +65,13 @@
         android:id="@+id/txtEmail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="@string/optional"
         android:layout_marginEnd="24dp"
-        app:layout_constraintStart_toEndOf="@id/imgEmail"
+        android:hint="@string/optional"
+        android:lines="1"
+        app:layout_constraintBottom_toBottomOf="@+id/imgEmail"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/imgEmail"
-        app:layout_constraintBottom_toBottomOf="@+id/imgEmail"/>
+        app:layout_constraintStart_toEndOf="@id/imgEmail"
+        app:layout_constraintTop_toTopOf="@+id/imgEmail" />
 
     <android.support.v7.widget.AppCompatTextView
         android:id="@+id/tvTermsConditions"
