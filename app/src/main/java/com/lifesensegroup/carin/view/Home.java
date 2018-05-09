@@ -1,13 +1,17 @@
 package com.lifesensegroup.carin.view;
 
+import android.Manifest;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
@@ -21,6 +25,7 @@ import com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
+import com.lifesensegroup.carin.manager.DataManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
@@ -92,6 +97,9 @@ public class Home extends AppCompatActivity{
         if(SettingsManager.getInstance().isFirstUse()) {
             SettingsManager.getInstance().setFirstUse(false);
         }
+
+        // TODO Enable when database ready
+        //isPermissionGranted();
     }
 
     @Override
@@ -115,6 +123,9 @@ public class Home extends AppCompatActivity{
         setFabVisibility();
 
         SensorManager.getInstance().setSensorCommunication(this);
+
+        // TODO Enable when database ready
+        //new DataManager(getApplicationContext());
     }
 
     @Override
@@ -126,6 +137,17 @@ public class Home extends AppCompatActivity{
         }
 
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+    }
+
+    public boolean isPermissionGranted() {
+        if (Build.VERSION.SDK_INT >= 23) {
+            if (checkSelfPermission(android.Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
+                return true;
+            } else {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_PHONE_STATE}, 2);
+                return false;
+            }
+        } else return true;
     }
 
     // FRA: Floating Action Button made visible or not depending on the state of the current cycle (if a cycle is running, you can't start a new one)

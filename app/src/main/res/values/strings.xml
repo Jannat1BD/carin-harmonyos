@@ -287,5 +287,9 @@
     <string name="weight">Weight</string>
     <string name="you_have_a_leak_while">You have a leak while&#8230;</string>
     <string name="multiple_choices">(You can make multiple choices)</string>
+    <string-array name="weight_units">
+        <item name="kg">kg</item>
+        <item name="lbs">lbs</item>
+    </string-array>
 
 </resources>
