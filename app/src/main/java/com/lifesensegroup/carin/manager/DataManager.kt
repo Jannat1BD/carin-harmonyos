@@ -287,7 +287,8 @@ class DataManager(context: Context) {
             return ""
         }
         if (tManager != null) {
-            uuid = tManager.deviceId
+            // TODO get the id when solved read_phone_state permission problem
+            //uuid = tManager.deviceId
         }
         return uuid
     }
