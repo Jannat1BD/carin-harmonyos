@@ -5,12 +5,25 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import com.lifesensegroup.carin.R
 
 class Question2 : Fragment() {
 
+    private lateinit var spinnerWeightUnit: Spinner
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 
-        return inflater.inflate(R.layout.fragment_question2, container, false)
+        val view = inflater.inflate(R.layout.fragment_question2, container, false)
+
+        spinnerWeightUnit = view.findViewById(R.id.spinnerWeightUnit)
+
+        val arrayAdapter = ArrayAdapter.createFromResource(this.context,
+                R.array.weight_units, android.R.layout.simple_spinner_item)
+        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerWeightUnit.adapter = arrayAdapter
+
+        return view
     }
 }
