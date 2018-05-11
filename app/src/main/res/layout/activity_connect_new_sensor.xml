@@ -12,7 +12,7 @@
     <android.support.constraint.ConstraintLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize">
+        android:layout_height="?android:attr/actionBarSize">
         <!--android:background="@color/lightViolet"> -->
 
         <android.support.v7.widget.AppCompatTextView
@@ -36,7 +36,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_margin="8dp"
-            android:background="?attr/selectableItemBackground"
+            android:background="?android:attr/selectableItemBackground"
             android:onClick="refreshResults"
             android:tint="@color/darkGrey"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -51,7 +51,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_margin="6dp"
-            android:background="?attr/selectableItemBackground"
+            android:background="?android:attr/selectableItemBackground"
             android:tint="@color/persianGreen"
             app:srcCompat="@drawable/ic_info_outline_black_24dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -115,6 +115,7 @@
             android:id="@+id/btnConnect"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:background="@color/persianGreen"
             android:backgroundTint="@color/persianGreen"
             android:text="@string/connect"
             android:textAllCaps="true"
@@ -141,7 +142,7 @@
             android:textSize="16sp"
             android:textAllCaps="false"
             android:textColor="@android:color/black"
-            android:background="?attr/selectableItemBackground"
+            android:background="?android:attr/selectableItemBackground"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"

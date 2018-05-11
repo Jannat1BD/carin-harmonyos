@@ -20,16 +20,12 @@
         android:layout_height="match_parent"
         android:weightSum="100"
         android:layout_alignParentLeft="true"
-        android:layout_marginLeft="0dp"
-        android:layout_alignParentTop="true"
-        android:layout_marginTop="0dp">
-
-
+        android:layout_alignParentTop="true">
 
         <android.support.constraint.ConstraintLayout
             android:id="@+id/appBar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize" >
+            android:layout_height="?android:attr/actionBarSize" >
 
             <android.support.v7.widget.AppCompatImageButton
                 android:id="@+id/btnClose"
