@@ -2,14 +2,16 @@ package com.lifesensegroup.carin.view.fragment
 
 import android.os.Bundle
 import android.support.v4.app.Fragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.view.QuestionDelegate
 
-class Question2 : Fragment() {
+class Question2 : Fragment(), QuestionDelegate {
 
     private lateinit var spinnerWeightUnit: Spinner
 
@@ -25,5 +27,9 @@ class Question2 : Fragment() {
         spinnerWeightUnit.adapter = arrayAdapter
 
         return view
+    }
+
+    override fun saveSetting() {
+        Log.d("Question", "2")
     }
 }

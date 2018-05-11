@@ -1,11 +1,11 @@
 package com.lifesensegroup.carin.view
 
+import android.app.Fragment
 import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.design.widget.TabLayout
-import android.support.transition.Visibility
 import android.support.v7.widget.AppCompatImageButton
 import android.util.Log
 import android.view.MotionEvent
@@ -14,10 +14,13 @@ import android.view.View
 import com.lifesensegroup.carin.R
 
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
-import com.lifesensegroup.carin.util.NonSwipeableViewPager
 import com.lifesensegroup.carin.view.fragment.Question1
 import com.lifesensegroup.carin.view.fragment.Question2
 import com.lifesensegroup.carin.view.fragment.Question3
+
+interface QuestionDelegate {
+    fun saveSetting()
+}
 
 class QuestionsActivity : AppCompatActivity() {
 
@@ -41,8 +44,6 @@ class QuestionsActivity : AppCompatActivity() {
 
         val questionsArray = arrayListOf(Question1(), Question2())
 
-        //viewPager = NonSwipeableViewPager(this)
-
         val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)
         viewPager.adapter = questionsPagerAdapter
 
@@ -56,7 +57,8 @@ class QuestionsActivity : AppCompatActivity() {
         }
 
         btnNext.setOnClickListener {
-            setBackArrowButton()
+            val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
+            (currentQuestion as QuestionDelegate).saveSetting()
             changePage(Direction.Next)
         }
 
