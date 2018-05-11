@@ -27,6 +27,7 @@ import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.DataManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
+import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
@@ -86,6 +87,10 @@ public class Home extends AppCompatActivity{
         // That happens when I launch the Home directly after pressing a notification
         if(!SettingsManager.getInstance().arePrefsInitialized()){
             SettingsManager.getInstance().initPrefs(getApplicationContext());
+        }
+
+        if(!ProfileManager.Companion.getInstance().areProfilePrefsInitialised()){
+            ProfileManager.Companion.getInstance().initPrefs(getApplicationContext());
         }
 
         if(SettingsManager.getInstance().isBuildingLeak()){

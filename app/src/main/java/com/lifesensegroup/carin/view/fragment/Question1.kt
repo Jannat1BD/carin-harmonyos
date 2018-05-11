@@ -24,7 +24,6 @@ class Question1 : Fragment(), QuestionDelegate {
         datePicker.maxDate = Date().time
 
         return view
-
     }
 
     override fun saveSetting(){

@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 
 public class SplashScreen extends AppCompatActivity {
@@ -18,6 +19,7 @@ public class SplashScreen extends AppCompatActivity {
             public void run(){
                 try{
                     SettingsManager.getInstance().initPrefs(getApplicationContext());
+                    ProfileManager.Companion.getInstance().initPrefs(getApplicationContext());
                     sleep(2000);
                 }catch(InterruptedException e){
                     e.printStackTrace();
