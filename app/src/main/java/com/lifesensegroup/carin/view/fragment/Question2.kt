@@ -11,6 +11,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.util.UtilsNew
 import com.lifesensegroup.carin.view.QuestionDelegate
 
 class Question2 : Fragment(), QuestionDelegate {
@@ -34,10 +35,10 @@ class Question2 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting() {
-        var weight = txtWeight.text.toString()
+        var weight = txtWeight.text.toString().toInt()
 
         if(spinnerWeightUnit.selectedItemPosition == 1){
-            TODO() // convert from lbs to kg
+            weight = UtilsNew.convert(weight, UtilsNew.WeightUnit.Kg)
         }
 
         ProfileManager.instance.set(weight, ProfileManager.InfoType.Weight)
