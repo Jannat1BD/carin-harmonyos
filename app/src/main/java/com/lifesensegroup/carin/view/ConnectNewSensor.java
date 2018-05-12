@@ -81,7 +81,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
         if(Build.VERSION.SDK_INT >= 23) {
-            Utils.askForAccessCoarseLocationPermission(this);
+            //Utils.askForAccessCoarseLocationPermission(this);
+            Utils.INSTANCE.askForAccessCoarseLocationPermission(this);
         }
 
         if(COMING_FROM_INTRO) {
@@ -135,7 +136,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        if(requestCode == Utils.REQUEST_COARSE_LOCATION_PERMISSIONS){
+        //if(requestCode == Utils.REQUEST_COARSE_LOCATION_PERMISSIONS){
+        if(requestCode == Utils.INSTANCE.getREQUEST_COARSE_LOCATION_PERMISSIONS()){
             if(!(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)){
                 if(COMING_FROM_INTRO){
                     goToHome();

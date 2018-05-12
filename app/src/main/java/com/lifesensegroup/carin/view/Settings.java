@@ -109,7 +109,8 @@ public class Settings extends AppCompatActivity {
 
     public void sendSummaryTapped(View view){
         if((ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) && Build.VERSION.SDK_INT >= 23) {
-            Utils.askForWriteExternalStoragePermission(this);
+            //Utils.askForWriteExternalStoragePermission(this);
+            Utils.INSTANCE.askForWriteExternalStoragePermission(this);
         } else {
             try {
                 saveAndSendSummary();
@@ -123,7 +124,8 @@ public class Settings extends AppCompatActivity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
+        //if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
+        if(requestCode == Utils.INSTANCE.getREQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS()){
             if((grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
                 try {
                     saveAndSendSummary();
@@ -154,7 +156,8 @@ public class Settings extends AppCompatActivity {
         if(!publicDir.exists()) {
             publicDir.mkdirs();
         }
-        String date = Utils.dateFormatYMDhms.format(new Date());
+        //String date = Utils.dateFormatYMDhms.format(new Date());
+        String date = Utils.INSTANCE.getDateFormatYMDhms().format(new Date());
         String attachmentName = getResources().getString(R.string.email_attachment_name) + date + ".csv";
         File attachment = new File(publicDir, attachmentName);
         attachment.createNewFile();
