@@ -1,6 +1,8 @@
 package com.lifesensegroup.carin.view.fragment
 
+import android.content.SharedPreferences
 import android.os.Bundle
+import android.preference.PreferenceManager
 import android.support.v4.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
@@ -8,8 +10,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.DatePicker
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.view.QuestionDelegate
 import java.util.*
+import java.util.Calendar.YEAR
 
 class Question1 : Fragment(), QuestionDelegate {
 
@@ -27,7 +31,20 @@ class Question1 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting(){
-        Log.d("Question", "1")
+
+        val now = Calendar.getInstance(Locale.getDefault())
+        now.time = Date()
+
+        val selectedYear = datePicker.year
+        val selectedMonth = datePicker.month
+        val selectedDay = datePicker.dayOfMonth
+
+        val selectedDate = Calendar.getInstance(Locale.getDefault())
+        selectedDate.set(selectedYear, selectedMonth, selectedDay)
+
+        val age = now.get(YEAR) - selectedDate.get(YEAR)
+
+        ProfileManager.instance.set(age, ProfileManager.InfoType.Age)
     }
 }
 

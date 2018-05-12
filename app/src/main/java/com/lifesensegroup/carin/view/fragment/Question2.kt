@@ -7,18 +7,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.Spinner
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.view.QuestionDelegate
 
 class Question2 : Fragment(), QuestionDelegate {
 
     private lateinit var spinnerWeightUnit: Spinner
+    private lateinit var txtWeight: EditText
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 
         val view = inflater.inflate(R.layout.fragment_question2, container, false)
 
+        txtWeight = view.findViewById(R.id.txtWeight)
         spinnerWeightUnit = view.findViewById(R.id.spinnerWeightUnit)
 
         val arrayAdapter = ArrayAdapter.createFromResource(this.context,
@@ -30,6 +34,12 @@ class Question2 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting() {
-        Log.d("Question", "2")
+        var weight = txtWeight.text.toString()
+
+        if(spinnerWeightUnit.selectedItemPosition == 1){
+            TODO() // convert from lbs to kg
+        }
+
+        ProfileManager.instance.set(weight, ProfileManager.InfoType.Weight)
     }
 }

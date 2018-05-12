@@ -4,25 +4,30 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
+import android.util.Log
+import com.lifesensegroup.carin.model.App
 
 class ProfileManager {
+
+    private val PREFS_FILENAME = "com.lifesensegroup.carin.userinfos"
+
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
 
     companion object {
-        fun getInstance(): ProfileManager{
-            return ProfileManager()
-        }
+        val instance = ProfileManager()
     }
 
     fun areProfilePrefsInitialised(): Boolean {
-        return prefs != null
+        return prefs != null && editor != null
     }
 
     @SuppressLint("CommitPrefEdits")
     fun initPrefs(applicationContext: Context) {
-        prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        prefs = applicationContext.getSharedPreferences(PREFS_FILENAME, 0)
+        //prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
         editor = prefs.edit()
+        editor.apply()
     }
 
     enum class InfoType(val value: String) {
@@ -32,7 +37,7 @@ class ProfileManager {
 
     fun set(value: Int, type: InfoType){
         editor.putInt(type.value, value)
-        editor.commit()
+        editor.apply()
     }
 
     fun getIntFor(type: InfoType): Int {
@@ -41,7 +46,7 @@ class ProfileManager {
 
     fun set(value: String, type: InfoType){
         editor.putString(type.value, value)
-        editor.commit()
+        editor.apply()
     }
 
     fun getStringFor(type: InfoType): String {
