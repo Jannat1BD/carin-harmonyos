@@ -34,15 +34,15 @@ import java.util.*
 import javax.net.ssl.*
 import java.net.URI
 
-class DataManager(context: Context) {
+class DataManager(val context: Context) {
 
     private var realm: Realm? = null
     private var dataTransferList: ArrayList<DataTransfer>? = null
-    private lateinit var context: Context
+    //private var context: Context
     private var newLogs: String? = null
 
-    fun DataManager(context: Context) {
-        this.context = context
+    init {
+        //this.context = context
         dataSendCheck()
     }
 
@@ -68,7 +68,6 @@ class DataManager(context: Context) {
         if (dataTransferList!!.isEmpty()) {
             insertDate()
         } else {
-
             if (finishedTerm()) {
                 sendJson()
             }
@@ -79,9 +78,9 @@ class DataManager(context: Context) {
 
         val currentTime = Calendar.getInstance().time
         val dataTransfer = DataTransfer()
-        dataTransfer.setDate(MDLManager.getInstance().getDate2(currentTime))
+        dataTransfer.date = MDLManager.getInstance().getDate2(currentTime)
         val newLogs = getLogsData().toString()
-        dataTransfer.setLogs(newLogs)
+        dataTransfer.logs = newLogs
 
         realm!!.beginTransaction()
         realm!!.copyToRealm(dataTransfer)
@@ -94,7 +93,7 @@ class DataManager(context: Context) {
 
             override fun compare(o1: DataTransfer, o2: DataTransfer): Int {
                 try {
-                    return df.parse(o1.getDate()).compareTo(df.parse(o2.getDate()))
+                    return df.parse(o1.date).compareTo(df.parse(o2.date))
                 } catch (e: ParseException) {
                     throw IllegalArgumentException(e)
                 }
@@ -107,14 +106,14 @@ class DataManager(context: Context) {
     private fun finishedTerm(): Boolean {
         val lastDateString = sortAndReturnLast()
         try {
-            val lastDate = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.ENGLISH).parse(lastDateString.getDate())
+            val lastDate = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.ENGLISH).parse(lastDateString.date)
             val currentDate = Calendar.getInstance().time
             val interval = currentDate.time - lastDate.time
             val days = (interval / (1000 * 60 * 60 * 24)).toFloat()
             if (days <= 7) {
                 newLogs = getLogsData().toString()
 
-                if (!lastDateString.getLogs().equals(newLogs, true)){
+                if (!lastDateString.logs.equals(newLogs, true)){
                     insertDate()
                     return true
                 }

@@ -81,7 +81,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         COMING_FROM_INTRO = getIntent().getBooleanExtra("COMING_FROM_INTRO", false);
 
         if(Build.VERSION.SDK_INT >= 23) {
-            //Utils.askForAccessCoarseLocationPermission(this);
             Utils.INSTANCE.askForAccessCoarseLocationPermission(this);
         }
 

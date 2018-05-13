@@ -1,5 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-android-extensions'
 
 android {
     compileSdkVersion 27
@@ -34,7 +35,7 @@ dependencies {
     //compile 'com.github.PhilJay:MPAndroidChart:v2.2.0'
     implementation project(':MPChartLib')
     implementation project(':Volley')
-    implementation 'io.realm:realm-android:0.87.3'
+
     implementation 'com.android.support:appcompat-v7:27.1.1'
     implementation "com.android.support:support-compat:27.1.1"
     implementation "com.android.support:support-v4:27.1.1"
@@ -46,11 +47,12 @@ dependencies {
     implementation 'com.jakewharton:butterknife:8.8.0'
     testImplementation 'junit:junit:4.12'
     annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.0'
-    annotationProcessor 'io.realm:realm-android:0.87.3'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'io.realm:realm-android:0.87.3'
+    annotationProcessor 'io.realm:realm-android:0.87.3'
 }
 repositories {
     mavenCentral()
 }
 
-apply plugin: 'kotlin-android-extensions'
+

@@ -25,6 +25,8 @@ import com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
+import com.lifesensegroup.carin.manager.DataManager;
+import com.lifesensegroup.carin.manager.DataManagerJava;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SensorManager;
@@ -74,7 +76,6 @@ public class Home extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
-        //Utils.askForAccessCoarseLocationPermission(this);
         Utils.INSTANCE.askForAccessCoarseLocationPermission(this);
 
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
@@ -130,7 +131,8 @@ public class Home extends AppCompatActivity{
         SensorManager.getInstance().setSensorCommunication(this);
 
         // TODO Enable when database ready
-        //new DataManager(getApplicationContext());
+        new DataManager(getApplicationContext());
+        //new DataManagerJava(getApplicationContext());
     }
 
     @Override

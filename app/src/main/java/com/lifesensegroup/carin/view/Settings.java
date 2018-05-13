@@ -109,7 +109,6 @@ public class Settings extends AppCompatActivity {
 
     public void sendSummaryTapped(View view){
         if((ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) && Build.VERSION.SDK_INT >= 23) {
-            //Utils.askForWriteExternalStoragePermission(this);
             Utils.INSTANCE.askForWriteExternalStoragePermission(this);
         } else {
             try {
