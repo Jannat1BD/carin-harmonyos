@@ -134,6 +134,10 @@
         <activity android:name=".view.QuestionsActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait"/>
+		 <service
+            android:name="com.lifesensegroup.carin.dfu.service.DfuService"
+            >
+        </service>
     </application>
 
 </manifest>

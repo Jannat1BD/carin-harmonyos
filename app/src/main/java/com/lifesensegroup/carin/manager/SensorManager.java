@@ -18,13 +18,17 @@ import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
+import android.widget.Toast;
 
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.util.Broadcast;
 import com.lifesensegroup.carin.util.SensorAction;
 
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -34,6 +38,18 @@ import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+
+import no.nordicsemi.android.dfu.DfuServiceInitiator;
+import com.lifesensegroup.carin.dfu.service.DfuService;
+
+import no.nordicsemi.android.dfu.DfuProgressListener;
+import no.nordicsemi.android.dfu.DfuProgressListenerAdapter;
+import no.nordicsemi.android.dfu.DfuServiceInitiator;
+import no.nordicsemi.android.dfu.DfuServiceListenerHelper;
+import android.content.res.AssetManager;
+
+import java.io.File;
+
 
 /**
  * Created by Francesco on 05/03/2018.
@@ -78,6 +94,11 @@ public class SensorManager {
     private int blinkCounter;
     private Handler blinkHandler;
     ////
+  
+    //// FW UPDATE VARS
+    private Boolean checkFWUpdate = false;
+    private String fwFileName;
+    private int FWnrOfRetries = 0;
 
     private SensorAction sensorAction;
     public boolean autoReconnect = false;
@@ -109,6 +130,117 @@ public class SensorManager {
 
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
+    private void copyFile(InputStream in, OutputStream out) throws IOException {
+        byte[] buffer = new byte[1024];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
+        }
+    }
+
+    private void copyFWfileFromAssetToTmp()
+    {
+        // needed because DFU library cannot access Assets directly
+        AssetManager assetManager;
+        assetManager = context.getAssets();
+
+        InputStream in = null;
+        OutputStream out = null;
+        String filename = "SensorFW_V7.hex";  // TODO: change Hardcoded filename
+
+        try {
+            in = assetManager.open("raw/" + filename);
+
+            File outFile = new File(context.getCacheDir(), "SensorFW_V7.hex");
+            fwFileName = outFile.getAbsolutePath();
+
+            out = new FileOutputStream(outFile);
+            copyFile(in, out);
+            in.close();
+            in = null;
+            out.flush();
+            out.close();
+            out = null;
+        } catch(IOException e) {
+            Log.e("tag", "Failed to copy asset file: " + filename, e);
+        }
+    }
+
+
+    private final DfuProgressListener mDfuProgressListener = new DfuProgressListenerAdapter() {
+        @Override
+        public void onDeviceConnecting(final String deviceAddress) {
+            Log.d("DFU","connecting");
+
+        }
+
+        @Override
+        public void onDfuProcessStarting(final String deviceAddress) {
+            Log.d("DFU","starting");
+
+        }
+
+        @Override
+        public void onEnablingDfuMode(final String deviceAddress) {
+            Log.d("DFU","enabling DFU");
+
+        }
+
+        @Override
+        public void onFirmwareValidating(final String deviceAddress) {
+            Log.d("DFU","validating");
+            //mProgressBar.setIndeterminate(true);
+            //mUploadPercentageView.setText(R.string.dfu_status_validating);
+        }
+
+        @Override
+        public void onDeviceDisconnecting(final String deviceAddress) {
+            Log.d("DFU","disconnecting");
+
+        }
+
+        @Override
+        public void onDfuCompleted(final String deviceAddress) {
+            Log.d("DFU","completed");
+            try {
+                  Thread.sleep(5000);
+                 } catch (InterruptedException e) {
+                           // TODO Auto-generated catch block
+            }
+
+            SensorManager.getInstance().setSensorCommunication(context);
+        }
+
+        @Override
+        public void onDfuAborted(final String deviceAddress) {
+            Log.d("DFU","aborted");
+
+        }
+
+        @Override
+        public void onProgressChanged(final String deviceAddress, final int percent, final float speed, final float avgSpeed, final int currentPart, final int partsTotal) {
+            Log.d("DFU","progress changed");
+
+        }
+
+        @Override
+        public void onError(final String deviceAddress, final int error, final int errorType, final String message) {
+
+            Log.d("DFU","Error");
+            // sensor is probably still in DFU mode so try again one more time.
+            if (FWnrOfRetries < 2)
+            {
+                FWnrOfRetries++;
+                updateFW();
+            }
+            else
+            {
+                Toast.makeText(context,message,Toast.LENGTH_SHORT).show();
+                SensorManager.getInstance().setSensorCommunication(context);
+            }
+
+        }
+    };
 
     public void scanForSensors(){
         broadcastReceiver = new BroadcastReceiver() {
@@ -270,6 +402,48 @@ public class SensorManager {
         }
     }
 
+    private void updateFW()
+    {
+
+        copyFWfileFromAssetToTmp();
+        final DfuServiceInitiator starter = new DfuServiceInitiator(SettingsManager.getInstance().getSensorAddress())
+                .setDeviceName(SettingsManager.getInstance().getSensorName())
+                .setKeepBond(true)
+                .setForceDfu(true)
+            .setPacketsReceiptNotificationsEnabled(true)
+            .setPacketsReceiptNotificationsValue(12)
+            .setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true);
+// If you want to have experimental buttonless DFU feature supported call additionally:
+        //   starter.setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true);
+// but be aware of this: https://devzone.nordicsemi.com/question/100609/sdk-12-bootloader-erased-after-programming/
+// and other issues related to this experimental service.
+
+// Init packet is required by Bootloader/DFU from SDK 7.0+ if HEX or BIN file is given above.
+// In case of a ZIP file, the init packet (a DAT file) must be included inside the ZIP file.
+        starter.setBinOrHex(4, null, fwFileName).setInitFile(null, null);
+        starter.start(this.context, /* getActivity(),*/ DfuService.class);
+
+        DfuServiceListenerHelper.registerProgressListener(this.context, mDfuProgressListener);
+    }
+
+    private void checkAndUpdateFirmwareIfNeeded(String FWText)
+    {
+
+     //   long firmwareVersion = new Long(10);
+     //   firmwareVersion = Long.parseLong(FWText, 16);
+        if (FWText.contains("0x6")) {   // parseLong doesn't work so use text search for now
+        //if (firmwareVersion == 0x6) {
+
+            //TODO: set hardcoded nrOfRetries (4) into prefs or settingsmanager and also the variable itself?
+            if (FWnrOfRetries < 4) {
+                FWnrOfRetries++;
+                writeValue("{'FW_UPD',1}", " FW updating");
+            }
+
+        }
+
+    }
+
     private void startCommunication(BluetoothDevice sensor) throws IOException {
         bluetoothAdapter.cancelDiscovery();
         BluetoothGattCallback callback = new BluetoothGattCallback() {
@@ -289,6 +463,21 @@ public class SensorManager {
                     case STATE_DISCONNECTED:
                         Log.d("Gatt", "Disconnected");
                         sendConnectionStatusBroadcast(false);
+                        if (bluetoothManager.getAdapter().disable()) {
+                            try {
+                                Thread.sleep(2000);
+                            } catch (InterruptedException e) {
+                                // TODO Auto-generated catch block
+                            }
+                            boolean test  = bluetoothManager.getAdapter().enable();
+                            test = false;
+                            try {
+                                Thread.sleep(2000);
+                            } catch (InterruptedException e) {
+                                // TODO Auto-generated catch block
+                            }
+                        }
+                        updateFW();
                         break;
                 }
             }
@@ -303,6 +492,22 @@ public class SensorManager {
                 bluetoothGattForCommunication.setCharacteristicNotification(characteristic, true);
 
                 sendConnectionStatusBroadcast(true);
+
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException e) {
+                    // TODO Auto-generated catch block
+                }
+                writeValue("{'R_SW_V',1}","Check FW update needed");
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    // TODO Auto-generated catch block
+                }
+                checkFWUpdate = true;
+
+
                 startReading();
             }
 
@@ -311,7 +516,16 @@ public class SensorManager {
                 super.onCharacteristicRead(gatt, characteristic, status);
                 String characteristicValue = characteristic.getStringValue(0);
                 Log.d(TAG, "Characteristic value: " + characteristicValue);
-                processSensorInput(characteristicValue);
+                if (checkFWUpdate )
+                {
+                    checkFWUpdate = false;
+                    checkAndUpdateFirmwareIfNeeded(characteristicValue);
+                }
+                else
+                {
+                    processSensorInput(characteristicValue);
+                }
+                //readValueValid = true;
             }
         };
 

@@ -33,7 +33,9 @@ dependencies {
     })
     //compile 'com.github.PhilJay:MPAndroidChart:v2.2.0'
     implementation project(':MPChartLib')
-    implementation project(':Volley')
+	implementation 'no.nordicsemi.android:dfu:1.6.1'
+    //implementation project(':Volley')
+    compile 'com.android.volley:volley:1.0.0'
     implementation 'io.realm:realm-android:0.87.3'
     implementation 'com.android.support:appcompat-v7:27.1.1'
     implementation "com.android.support:support-compat:27.1.1"
