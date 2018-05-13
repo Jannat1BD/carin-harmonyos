@@ -173,6 +173,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         btnClose.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                deinit();
                 goToHome();
             }
         });
@@ -183,6 +184,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         btnClose.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                deinit();
                 finish();
             }
         });
@@ -228,11 +230,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         startActivity(i);
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-
-        // Make sure we're not doing discovery anymore
+    private void deinit(){
         if (bluetoothAdapter != null) {
             bluetoothAdapter.cancelDiscovery();
         }
@@ -298,8 +296,11 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
                 if (COMING_FROM_INTRO) {
                     Intent i = new Intent(this, Home.class);
                     i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    deinit();
+                    finish();
                     startActivity(i);
                 } else {
+                    deinit();
                     finish();
                 }
             }

@@ -34,7 +34,10 @@ class Question2 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting() {
-        var weight = txtWeight.text.toString().toInt()
+        var weight = 0
+        if (txtWeight.text.toString() != ""){
+            weight = txtWeight.text.toString().toInt()
+        }
 
         if(spinnerWeightUnit.selectedItemPosition == 1){
             weight = Utils.convert(weight, Utils.WeightUnit.Kg)

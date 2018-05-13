@@ -1,5 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-android-extensions'
 
 android {
     compileSdkVersion 27
@@ -8,7 +9,7 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 27
-        versionCode 16
+        versionCode 17
         versionName "2.2.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
@@ -43,14 +44,13 @@ dependencies {
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.0'
     implementation 'com.github.fafaldo:fab-toolbar:1.2.0'
-    implementation 'com.jakewharton:butterknife:8.8.0'
+    implementation 'com.jakewharton:butterknife:8.8.1'
     testImplementation 'junit:junit:4.12'
-    annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.0'
-    annotationProcessor 'io.realm:realm-android:0.87.3'
+    annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.1'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    annotationProcessor 'io.realm:realm-android:0.87.3'
 }
 repositories {
     mavenCentral()
 }
 
-apply plugin: 'kotlin-android-extensions'

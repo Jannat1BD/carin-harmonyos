@@ -25,6 +25,7 @@ import com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
+import com.lifesensegroup.carin.manager.DataManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SensorManager;
