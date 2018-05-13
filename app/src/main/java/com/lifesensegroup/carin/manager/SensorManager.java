@@ -441,6 +441,10 @@ public class SensorManager {
             }
 
         }
+        else
+        {
+            readValue(1);
+        }
 
     }
 
