@@ -100,9 +100,7 @@ public class Home extends AppCompatActivity{
         }
 
 
-        if(SettingsManager.getInstance().isFirstUse()) {
-            SettingsManager.getInstance().setFirstUse(false);
-        }
+
 
         // TODO Enable when database ready
         //isPermissionGranted();

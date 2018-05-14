@@ -185,4 +185,13 @@ public class SettingsManager {
         return prefs.getBoolean("hasEverMeasured", false);
     }
 
+    public void hasDoneFirstConfiguration(boolean hasDoneFirstConfiguration){
+        editor.putBoolean("hasDoneFirstConfiguration", hasDoneFirstConfiguration);
+        editor.commit();
+    }
+
+    public boolean hasDoneFirstConfiguration(){
+        return prefs.getBoolean("hasDoneFirstConfiguration", false);
+    }
+
 }

@@ -195,7 +195,12 @@ public class DBManager {
     }
 
     public int getWetTimeForLeak(Leak leak){
-        return (int) (leak.getMillisEnd() - leak.getMillis());
+        long oneMinute = 60*1000;
+        long leakDuration = leak.getMillisEnd() - leak.getMillis();
+        if (leakDuration < oneMinute){
+            leakDuration = oneMinute;
+        }
+        return (int) leakDuration;
     }
 
     public void removeLeaksForCycle(Cycle cycle, Realm realm) {
