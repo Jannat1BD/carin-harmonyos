@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.view;
 import android.Manifest;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
@@ -13,6 +14,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.LocalBroadcastManager;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
@@ -99,11 +101,27 @@ public class Home extends AppCompatActivity{
             SettingsManager.getInstance().setBuildingLeak(false);
         }
 
-
-
+        if(!SettingsManager.getInstance().hasDoneFirstConfiguration()) {
+            showDoFirstConfigurationAlert();
+        }
 
         // TODO Enable when database ready
         //isPermissionGranted();
+    }
+
+    private void showDoFirstConfigurationAlert(){
+        AlertDialog dialog = new AlertDialog.Builder(this).create();
+        dialog.setTitle(R.string.do_first_configuration_title);
+        dialog.setMessage(getText(R.string.do_first_configuration_message));
+        dialog.setButton(DialogInterface.BUTTON_POSITIVE, getText(R.string.got_it), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Intent i = new Intent(Home.this, IntroActivity.class);
+                finish();
+                startActivity(i);
+            }
+        });
+        dialog.show();
     }
 
     @Override
