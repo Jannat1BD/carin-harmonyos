@@ -52,7 +52,7 @@ public class MDLManager extends BroadcastReceiver{
         if(isOnline(context)){
             Log.d("Volley", "Internet available, starting posts...");
             dispatchPosts(context);
-//            Log.d("Network Available ", "Flag No 1");
+//            DBLog.d("Network Available ", "Flag No 1");
         }
     }
 

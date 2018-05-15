@@ -12,6 +12,7 @@ import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.Notification;
 import com.lifesensegroup.carin.model.Post;
+import com.lifesensegroup.carin.model.DBLog;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -532,6 +533,13 @@ public class DBManager {
         cycle.setProgress(getProgressForCurrentCycle(context));
         realm.commitTransaction();
         realm.close();
+    }
+
+    public void createLog(Date date, String type, int value, String extra_info){
+        DBLog log = new DBLog(type, value, date.toString(), extra_info);
+        Realm realm = Realm.getDefaultInstance();
+        realm.copyToRealm(log);
+        realm.commitTransaction();
     }
 
 }

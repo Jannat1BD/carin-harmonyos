@@ -1,17 +1,12 @@
 package com.lifesensegroup.carin.manager;
 
-import android.Manifest;
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.os.AsyncTask;
-import android.support.v4.app.ActivityCompat;
-import android.telephony.TelephonyManager;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.BuildConfig;
+import com.lifesensegroup.carin.model.DBLog;
 import com.lifesensegroup.carin.model.DataTransfer;
-import com.lifesensegroup.carin.model.Log;
-import com.lifesensegroup.carin.view.Settings;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
@@ -39,7 +34,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.Locale;
-import java.util.UUID;
 
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
@@ -226,7 +220,7 @@ public class DataManager {
             android.util.Log.d("Server response", response);
             try {
                 JSONObject jsonArray = new JSONObject(response);
-                if(jsonArray.has("status") && jsonArray.getString("status").equals("success")) Toast.makeText(context, "Log sent successfully", Toast.LENGTH_SHORT).show();
+                if(jsonArray.has("status") && jsonArray.getString("status").equals("success")) Toast.makeText(context, "DBLog sent successfully", Toast.LENGTH_SHORT).show();
                 else Toast.makeText(context, "Error sending logs", Toast.LENGTH_SHORT).show();
             } catch (JSONException e) {
                 e.printStackTrace();
@@ -247,10 +241,10 @@ public class DataManager {
     {
         Realm realm = Realm.getInstance(context);
         android.util.Log.i("contexto", realm.toString());
-        ArrayList<Log> logs = new ArrayList(realm.where(Log.class).findAll());
+        ArrayList<DBLog> logs = new ArrayList(realm.where(DBLog.class).findAll());
         android.util.Log.i("loslogs",logs.toString());
         JSONArray jsonArray = new JSONArray();
-        for(Log log : logs){
+        for(DBLog log : logs){
             try {
                 JSONObject jsonObject = new JSONObject();
                 jsonObject.put("type", log.getType());
@@ -305,7 +299,7 @@ public class DataManager {
     private static String getUUID() {
         // TODO fra: set this uuid for now
         return SettingsManager.getInstance().getUUID();
-        
+
         /*
         String uuid = "";
         TelephonyManager tManager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
