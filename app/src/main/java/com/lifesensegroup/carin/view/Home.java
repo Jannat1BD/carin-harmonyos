@@ -12,6 +12,7 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.provider.ContactsContract;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AlertDialog;
@@ -106,7 +107,7 @@ public class Home extends AppCompatActivity{
         }
 
         // TODO Enable when database ready
-        //isPermissionGranted();
+        isPermissionGranted();
     }
 
     private void showDoFirstConfigurationAlert(){
@@ -147,7 +148,7 @@ public class Home extends AppCompatActivity{
         SensorManager.getInstance().setSensorCommunication(this);
 
         // TODO Enable when database ready
-        //new DataManager(getApplicationContext());
+        new DataManager(getApplicationContext());
     }
 
     @Override

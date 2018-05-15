@@ -22,7 +22,7 @@ public class App extends Application {
         // FRA: Trying to set english as the only language
         Configuration config = new Configuration();
         config.locale = new Locale("en");
-        getBaseContext().getResources().updateConfiguration(config,getBaseContext().getResources().getDisplayMetrics());
+        createConfigurationContext(config);
     }
 
     public static Context getContext(){

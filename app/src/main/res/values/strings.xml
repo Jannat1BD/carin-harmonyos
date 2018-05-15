@@ -293,5 +293,9 @@
     </string-array>
     <string name="do_first_configuration_title">Carin has changed!</string>
     <string name="do_first_configuration_message">To constantly improve our products, we kindly ask you to provide us some information.</string>
+    <string name="sleeping">sleeping</string>
+    <string name="sneezing">sneezing</string>
+    <string name="exercising">exercising</string>
+    <string name="staying_still">staying still</string>
 
 </resources>

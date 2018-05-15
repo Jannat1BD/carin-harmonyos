@@ -6,12 +6,11 @@ import android.content.pm.PackageManager;
 import android.os.AsyncTask;
 import android.support.v4.app.ActivityCompat;
 import android.telephony.TelephonyManager;
-import android.util.Log;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.BuildConfig;
 import com.lifesensegroup.carin.model.DataTransfer;
-import com.lifesensegroup.carin.model.Logs;
+import com.lifesensegroup.carin.model.Log;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
@@ -76,7 +75,6 @@ public class DataManager {
 
         else
         {
-
             if (finishedTerm())
             {
                 sendJson();
@@ -123,6 +121,8 @@ public class DataManager {
             Date currentDate = Calendar.getInstance().getTime();
             long interval = currentDate.getTime() - lastDate.getTime();
             float days = (interval / (1000 * 60 * 60 * 24));
+            // TODO fra: testing the calls to db removing min time interval
+            //if(true)
             if (days <= 7)
             {
                 newLogs = getLogsData().toString();
@@ -185,8 +185,8 @@ public class DataManager {
             jsonObject.put("logs", getLogsData());
 
             trustAllCertificates();
-            new HttpAsyncTask().execute("https://34.246.164.227/api/v1/logs", jsonObject.toString());
-            Log.i("sehaenviadoooooo","sehaenviado");
+            new HttpAsyncTask().execute("https://dashboard.carinwear.com/api/v1/logs", jsonObject.toString());
+            android.util.Log.i("sehaenviadoooooo","sehaenviado");
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -202,7 +202,7 @@ public class DataManager {
                 HttpClient httpclient = new DefaultHttpClient();
                 HttpPost httpPost = new HttpPost(params[0]);
 
-                Log.i("jsonInit", params[1]);
+                android.util.Log.i("jsonInit", params[1]);
 
                 StringEntity se = new StringEntity(params[1]);
                 se.setContentType(new BasicHeader(HTTP.CONTENT_TYPE, "application/json"));
@@ -220,13 +220,13 @@ public class DataManager {
                 } else result = "{\"status\":\"error\",\"data \":\"Couldn't convert response to string\"}";
 
             } catch (Exception e) {
-                Log.d("InputStream error", e.getLocalizedMessage());
+                android.util.Log.d("InputStream error", e.getLocalizedMessage());
             }
             return result;
         }
 
         protected void onPostExecute(String response) {
-            Log.d("Server response", response);
+            android.util.Log.d("Server response", response);
             try {
                 JSONObject jsonArray = new JSONObject(response);
                 if(jsonArray.has("status") && jsonArray.getString("status").equals("success")) Toast.makeText(context, "Log sended successfully", Toast.LENGTH_SHORT).show();
@@ -249,21 +249,21 @@ public class DataManager {
     private static JSONArray getLogsData()
     {
         Realm realm = Realm.getInstance(context);
-        Log.i("contexto", realm.toString());
-        ArrayList<Logs> logs = new ArrayList(realm.where(Logs.class).findAll());
-        Log.i("loslogs",logs.toString());
+        android.util.Log.i("contexto", realm.toString());
+        ArrayList<Log> logs = new ArrayList(realm.where(Log.class).findAll());
+        android.util.Log.i("loslogs",logs.toString());
         JSONArray jsonArray = new JSONArray();
-        for (int i = 0; i < logs.size(); i++) {
+        for(Log log : logs){
             try {
                 JSONObject jsonObject = new JSONObject();
-                jsonObject.put("type", logs.get(i).getType());
-                jsonObject.put("value", logs.get(i).getValue());
-                jsonObject.put("date", logs.get(i).getDate());
-                jsonObject.put("extra_info", logs.get(i).getExtra_info());
+                jsonObject.put("type", log.getType());
+                jsonObject.put("value", log.getValue());
+                jsonObject.put("date", log.getDate());
+                jsonObject.put("extra_info", log.getExtra_info());
 
                 jsonArray.put(jsonObject);
             } catch (JSONException e) {
-                Log.d("getLogsData", "ERROR" + logs.size());
+                android.util.Log.d("getLogsData", "ERROR" + logs.size());
                 e.printStackTrace();
             }
         }
@@ -273,16 +273,17 @@ public class DataManager {
     private static JSONObject getUserData(){
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("email", "test11@test.com");
-            jsonObject.put("name", "testName");
-            jsonObject.put("surname", "testSurname");
-            jsonObject.put("country", "testCountry");
-            jsonObject.put("age", 18);
-            jsonObject.put("weight", 70);
-            jsonObject.put("length", 186);
-            jsonObject.put("children", 2);
-            jsonObject.put("urine_loss_period", "2");
-            jsonObject.put("life_impact", "3");
+            jsonObject.put("email", SettingsManager.getInstance().getEmail());
+            jsonObject.put("name", null);
+            jsonObject.put("surname", null);
+            jsonObject.put("country", context.getResources().getConfiguration().locale.getCountry());
+            jsonObject.put("age", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Age));
+            jsonObject.put("weight", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Weight));
+            jsonObject.put("length", null);
+            jsonObject.put("children", null);
+            jsonObject.put("urine_loss_period", null);
+            jsonObject.put("life_impact", null);
+            jsonObject.put("targetFibers", null);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -311,6 +312,7 @@ public class DataManager {
             return "";
         }
         if (tManager != null) {
+            // TODO fra: replace with less critical id, or just enable it if really necessary
             //uuid = tManager.getDeviceId();
         }
         return uuid;

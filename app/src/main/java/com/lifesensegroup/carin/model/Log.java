@@ -6,14 +6,14 @@ import io.realm.RealmObject;
  * Created by equipo16 on 12/04/18.
  */
 
-public class Logs extends RealmObject {
+public class Log extends RealmObject {
     private String type, date, extra_info;
     private int value;
 
-    public Logs() {
+    public Log() {
     }
 
-    public Logs(String type, int value, String date, String extra_info) {
+    public Log(String type, int value, String date, String extra_info) {
         this.type = type;
         this.value = value;
         this.date = date;
