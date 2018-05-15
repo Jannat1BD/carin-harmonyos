@@ -8,6 +8,8 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 
+import java.util.UUID;
+
 public class SplashScreen extends AppCompatActivity {
 
     @Override
@@ -19,6 +21,7 @@ public class SplashScreen extends AppCompatActivity {
             public void run(){
                 try{
                     SettingsManager.getInstance().initPrefs(getApplicationContext());
+                    createUUIDIfNecessary();
                     ProfileManager.Companion.getInstance().initPrefs(getApplicationContext());
                     sleep(2000);
                 }catch(InterruptedException e){
@@ -35,6 +38,12 @@ public class SplashScreen extends AppCompatActivity {
             }
         };
         timerThread.start();
+    }
+
+    private void createUUIDIfNecessary(){
+        if(SettingsManager.getInstance().getUUID().toString().equals("")) {
+            SettingsManager.getInstance().setUUID(UUID.randomUUID().toString());
+        }
     }
 
     @Override

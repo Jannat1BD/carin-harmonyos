@@ -11,6 +11,7 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.BuildConfig;
 import com.lifesensegroup.carin.model.DataTransfer;
 import com.lifesensegroup.carin.model.Log;
+import com.lifesensegroup.carin.view.Settings;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
@@ -38,6 +39,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.Locale;
+import java.util.UUID;
 
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
@@ -122,7 +124,7 @@ public class DataManager {
             {
                 newLogs = getLogsData().toString();
 
-                //if(!lastDateString.getLogs().equalsIgnoreCase(newLogs))
+                if(!lastDataTransfer.getLogs().equalsIgnoreCase(newLogs))
                 //{
                     insertDate();
                     return true;
@@ -301,6 +303,10 @@ public class DataManager {
     }
 
     private static String getUUID() {
+        // TODO fra: set this uuid for now
+        return SettingsManager.getInstance().getUUID();
+        
+        /*
         String uuid = "";
         TelephonyManager tManager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
         if (ActivityCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
@@ -311,5 +317,6 @@ public class DataManager {
             //uuid = tManager.getDeviceId();
         }
         return uuid;
+        */
     }
 }

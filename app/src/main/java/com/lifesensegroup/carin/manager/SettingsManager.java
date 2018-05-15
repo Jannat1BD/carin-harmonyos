@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
+import java.util.UUID;
+
 /**
  * Created by Enric Mayas Márquez on 25/01/16.
  * Copyright (C) 2016 Zinc
@@ -192,6 +194,15 @@ public class SettingsManager {
 
     public boolean hasDoneFirstConfiguration(){
         return prefs.getBoolean("hasDoneFirstConfiguration", false);
+    }
+
+    public void setUUID(String uuid){
+        editor.putString("uuid", uuid);
+        editor.commit();
+    }
+
+    public String getUUID(){
+        return prefs.getString("uuid", "");
     }
 
 }

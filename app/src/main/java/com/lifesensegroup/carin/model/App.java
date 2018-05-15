@@ -4,6 +4,8 @@ import android.app.Application;
 import android.content.Context;
 import android.content.res.Configuration;
 
+import com.lifesensegroup.carin.manager.SettingsManager;
+
 import java.util.Locale;
 
 /**
