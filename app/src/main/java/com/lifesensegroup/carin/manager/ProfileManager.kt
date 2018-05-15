@@ -18,6 +18,13 @@ class ProfileManager {
         val instance = ProfileManager()
     }
 
+    enum class LeakDuring {
+        Sleeping,
+        Sneezing,
+        Exercising,
+        StayingStill
+    }
+
     fun areProfilePrefsInitialised(): Boolean {
         return prefs != null && editor != null
     }

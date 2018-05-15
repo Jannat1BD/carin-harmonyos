@@ -68,15 +68,10 @@ public class DataManager {
         realm = Realm.getInstance(context);
         dataTransferList = new ArrayList(realm.where(DataTransfer.class).findAll());
 
-        if (dataTransferList.isEmpty())
-        {
+        if (dataTransferList.isEmpty()){
             insertDate();
-        }
-
-        else
-        {
-            if (finishedTerm())
-            {
+        } else {
+            if (finishedTerm()){
                 sendJson();
             }
         }
@@ -110,14 +105,14 @@ public class DataManager {
                 }
             }
         });
-        DataTransfer lastDate = dataTransferList.get(dataTransferList.size() - 1);
-        return lastDate;
+        DataTransfer lastDataTransfer = dataTransferList.get(dataTransferList.size() - 1);
+        return lastDataTransfer;
     }
 
     private boolean finishedTerm() {
-        DataTransfer lastDateString = sortAndReturnLast();
+        DataTransfer lastDataTransfer = sortAndReturnLast();
         try {
-            Date lastDate = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.ENGLISH).parse(lastDateString.getDate());
+            Date lastDate = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.ENGLISH).parse(lastDataTransfer.getDate());
             Date currentDate = Calendar.getInstance().getTime();
             long interval = currentDate.getTime() - lastDate.getTime();
             float days = (interval / (1000 * 60 * 60 * 24));
@@ -127,11 +122,11 @@ public class DataManager {
             {
                 newLogs = getLogsData().toString();
 
-                if(!lastDateString.getLogs().equalsIgnoreCase(newLogs))
-                {
+                //if(!lastDateString.getLogs().equalsIgnoreCase(newLogs))
+                //{
                     insertDate();
                     return true;
-                }
+                //}
             }
             else
             {
@@ -229,7 +224,7 @@ public class DataManager {
             android.util.Log.d("Server response", response);
             try {
                 JSONObject jsonArray = new JSONObject(response);
-                if(jsonArray.has("status") && jsonArray.getString("status").equals("success")) Toast.makeText(context, "Log sended successfully", Toast.LENGTH_SHORT).show();
+                if(jsonArray.has("status") && jsonArray.getString("status").equals("success")) Toast.makeText(context, "Log sent successfully", Toast.LENGTH_SHORT).show();
                 else Toast.makeText(context, "Error sending logs", Toast.LENGTH_SHORT).show();
             } catch (JSONException e) {
                 e.printStackTrace();
