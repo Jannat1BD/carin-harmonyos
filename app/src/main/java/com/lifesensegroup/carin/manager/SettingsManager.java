@@ -98,11 +98,18 @@ public class SettingsManager {
     }
 
     public int getNotificationsFilter(){
-        return prefs.getInt("notificationsFilter", NotificationsManager.ALL_NOTIFICATIONS);
+        // FRA: I set ALL_NOTIFICATIONS value as default
+        // Don't use that reference, just the raw number
+        return prefs.getInt("notificationsFilter", 2);
     }
 
     public String getEmail(){
         return prefs.getString("email", "");
+    }
+
+    public void setEmail(String email){
+        editor.putString("email", email);
+        editor.commit();
     }
 
     public String getName(){
@@ -111,11 +118,6 @@ public class SettingsManager {
 
     public void setName(String name){
         editor.putString("tvName", name);
-        editor.commit();
-    }
-
-    public void setEmail(String email){
-        editor.putString("email", email);
         editor.commit();
     }
 
@@ -164,18 +166,6 @@ public class SettingsManager {
     public void setExpectingDry(boolean expectingDry) {
         editor.putBoolean("expectingDry", expectingDry);
         editor.commit();
-    }
-
-    public int getFirstStartDateYear(){
-        return prefs.getInt("firstStartYear", -1);
-    }
-
-    public int getFirstStartDateMonth(){
-        return prefs.getInt("firstStartMonth", -1);
-    }
-
-    public int getFirstStartDateDay(){
-        return prefs.getInt("firstStartDay", -1);
     }
 
     public void setEverMeasured(boolean everMeasured){
