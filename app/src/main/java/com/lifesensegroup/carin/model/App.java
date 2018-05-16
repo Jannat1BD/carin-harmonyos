@@ -8,6 +8,9 @@ import com.lifesensegroup.carin.manager.SettingsManager;
 
 import java.util.Locale;
 
+import io.realm.Realm;
+import io.realm.RealmConfiguration;
+
 /**
  * Created by Enric Mayas Márquez on 29/03/16.
  * Copyright (C) 2016 Zinc
@@ -20,6 +23,9 @@ public class App extends Application {
     public void onCreate() {
         super.onCreate();
         mContext = this;
+
+        RealmConfiguration realmConfiguration = new RealmConfiguration.Builder(this).build();
+        Realm.setDefaultConfiguration(realmConfiguration);
 
         // FRA: Trying to set english as the only language
         Configuration config = new Configuration();

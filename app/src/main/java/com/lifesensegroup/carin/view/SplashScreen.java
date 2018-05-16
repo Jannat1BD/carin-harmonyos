@@ -10,6 +10,9 @@ import com.lifesensegroup.carin.manager.SettingsManager;
 
 import java.util.UUID;
 
+import io.realm.Realm;
+import io.realm.RealmConfiguration;
+
 public class SplashScreen extends AppCompatActivity {
 
     @Override

@@ -215,7 +215,9 @@ public class CycleManager {
             long timeDifference = dateNow - cycleDate;
             if (timeDifference > MILLIS_IN_A_DAY * CycleManager.getInstance().getDaysPerCycle()) {
                 //DBManager.getInstance().finishCycle(cycle, getApplicationContext());
-                c.setFinished(true);
+                // TODO fra: added, check if it works
+                finishCurrentCycle(context);
+                //c.setFinished(true);
             }
         }
 

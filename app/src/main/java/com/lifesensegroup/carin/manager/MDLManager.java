@@ -49,11 +49,15 @@ public class MDLManager extends BroadcastReceiver{
 //                .getNetworkInfo(ConnectivityManager.TYPE_MOBILE);
 
 //        if (wifi.isAvailable() || mobile.isAvailable()) {
+
+        // TODO fra: disabled
+        /*
         if(isOnline(context)){
             Log.d("Volley", "Internet available, starting posts...");
             dispatchPosts(context);
 //            DBLog.d("Network Available ", "Flag No 1");
         }
+        */
     }
 
     public void dispatchPosts(Context context){

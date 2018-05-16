@@ -7,6 +7,7 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.BuildConfig;
 import com.lifesensegroup.carin.model.DBLog;
 import com.lifesensegroup.carin.model.DataTransfer;
+import com.lifesensegroup.carin.util.Utils;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
@@ -77,7 +78,9 @@ public class DataManager {
 
         Date currentTime = Calendar.getInstance().getTime();
         DataTransfer dataTransfer = new DataTransfer();
-        dataTransfer.setDate(MDLManager.getInstance().getDate2(currentTime));
+        // todo FRA: changed, check if it works
+        //dataTransfer.setDate(MDLManager.getInstance().getDate2(currentTime));
+        dataTransfer.setDate(Utils.INSTANCE.getStringFromDate(currentTime));
         String newLogs = getLogsData().toString();
         dataTransfer.setLogs(newLogs);
 
@@ -118,14 +121,11 @@ public class DataManager {
             {
                 newLogs = getLogsData().toString();
 
-                if(!lastDataTransfer.getLogs().equalsIgnoreCase(newLogs))
-                //{
+                if(!lastDataTransfer.getLogs().equalsIgnoreCase(newLogs)){
                     insertDate();
                     return true;
-                //}
-            }
-            else
-            {
+                }
+            } else {
                 realm.beginTransaction();
                 realm.commitTransaction();
                 realm.close();
@@ -250,7 +250,7 @@ public class DataManager {
                 jsonObject.put("type", log.getType());
                 jsonObject.put("value", log.getValue());
                 jsonObject.put("date", log.getDate());
-                jsonObject.put("extra_info", log.getExtra_info());
+                jsonObject.put("extra_info", log.getExtraInfo());
 
                 jsonArray.put(jsonObject);
             } catch (JSONException e) {

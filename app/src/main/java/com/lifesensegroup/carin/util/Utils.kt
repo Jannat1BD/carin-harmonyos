@@ -56,4 +56,11 @@ object Utils {
             WeightUnit.Lbs -> return (value / kgLbsConversion).toInt()
         }
     }
+
+    fun getStringFromDate(date: Date): String {
+        val tz = TimeZone.getDefault()
+        val df = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.getDefault())
+        df.timeZone = tz
+        return df.format(date)
+    }
 }

@@ -7,6 +7,7 @@ import android.util.Log;
 import android.util.Pair;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
@@ -17,6 +18,7 @@ import com.lifesensegroup.carin.model.DBLog;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
@@ -493,6 +495,8 @@ public class DBManager {
         }
         realm.commitTransaction();
         realm.close();
+
+        DBManager.getInstance().createLog("dry", 0, new Date(), "");
     }
 
     public int getProgressForCurrentCycle(Context context){
@@ -535,9 +539,10 @@ public class DBManager {
         realm.close();
     }
 
-    public void createLog(Date date, String type, int value, String extra_info){
-        DBLog log = new DBLog(type, value, date.toString(), extra_info);
-        Realm realm = Realm.getDefaultInstance();
+    public void createLog(String type, int value, Date date, String extraInfo){
+        DBLog log = new DBLog(type, value, date, extraInfo);
+        Realm realm = Realm.getInstance(App.getContext());
+        realm.beginTransaction();
         realm.copyToRealm(log);
         realm.commitTransaction();
     }

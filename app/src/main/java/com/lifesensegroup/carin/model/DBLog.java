@@ -1,5 +1,7 @@
 package com.lifesensegroup.carin.model;
 
+import java.util.Date;
+
 import io.realm.RealmObject;
 
 /**
@@ -7,17 +9,19 @@ import io.realm.RealmObject;
  */
 
 public class DBLog extends RealmObject {
-    private String type, date, extra_info;
+    private String type;
     private int value;
+    private Date date;
+    private String extraInfo;
 
     public DBLog() {
     }
 
-    public DBLog(String type, int value, String date, String extra_info) {
+    public DBLog(String type, int value, Date date, String extraInfo) {
         this.type = type;
         this.value = value;
         this.date = date;
-        this.extra_info = extra_info;
+        this.extraInfo = extraInfo;
     }
 
     public String getType() {
@@ -36,20 +40,20 @@ public class DBLog extends RealmObject {
         this.value = value;
     }
 
-    public String getDate() {
+    public Date getDate() {
         return date;
     }
 
-    public void setDate(String date) {
+    public void setDate(Date date) {
         this.date = date;
     }
 
-    public String getExtra_info() {
-        return extra_info;
+    public String getExtraInfo() {
+        return extraInfo;
     }
 
-    public void setExtra_info(String extra_info) {
-        this.extra_info = extra_info;
+    public void setExtraInfo(String extraInfo) {
+        this.extraInfo = extraInfo;
     }
 
 //    @Override
