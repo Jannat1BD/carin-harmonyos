@@ -45,7 +45,7 @@ public class SplashScreen extends AppCompatActivity {
 
     private void createUUIDIfNecessary(){
         if(SettingsManager.getInstance().getUUID().equals("")) {
-            SettingsManager.getInstance().setUUID(UUID.randomUUID().toString());
+            SettingsManager.getInstance().setUUID(UUID.randomUUID().toString().toUpperCase());
         }
     }
 

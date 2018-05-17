@@ -66,7 +66,7 @@ public class DataManager {
         dataTransferList = new ArrayList(realm.where(DataTransfer.class).findAll());
 
         if (dataTransferList.isEmpty()){
-            insertDate();
+            insertDataTransfer();
         } else {
             if (finishedTerm()){
                 sendJson();
@@ -74,7 +74,7 @@ public class DataManager {
         }
     }
 
-    private void insertDate() {
+    private void insertDataTransfer() {
 
         Date currentTime = Calendar.getInstance().getTime();
         DataTransfer dataTransfer = new DataTransfer();
@@ -87,8 +87,6 @@ public class DataManager {
         realm.beginTransaction();
         realm.copyToRealm(dataTransfer);
         realm.commitTransaction();
-
-
     }
 
     private DataTransfer sortAndReturnLast() {
@@ -117,12 +115,11 @@ public class DataManager {
             float days = (interval / (1000 * 60 * 60 * 24));
             // TODO fra: testing the calls to db removing min time interval
             //if(true)
-            if (days <= 7)
-            {
+            if (days <= 7){
                 newLogs = getLogsData().toString();
 
                 if(!lastDataTransfer.getLogs().equalsIgnoreCase(newLogs)){
-                    insertDate();
+                    insertDataTransfer();
                     return true;
                 }
             } else {
@@ -130,7 +127,6 @@ public class DataManager {
                 realm.commitTransaction();
                 realm.close();
             }
-
         } catch (ParseException e) {
             e.printStackTrace();
         }

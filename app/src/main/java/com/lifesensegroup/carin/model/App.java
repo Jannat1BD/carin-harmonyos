@@ -19,6 +19,10 @@ public class App extends Application {
 
     private static Context mContext;
 
+    public static Context getContext(){
+        return mContext;
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -33,7 +37,5 @@ public class App extends Application {
         createConfigurationContext(config);
     }
 
-    public static Context getContext(){
-        return mContext;
-    }
+
 }
