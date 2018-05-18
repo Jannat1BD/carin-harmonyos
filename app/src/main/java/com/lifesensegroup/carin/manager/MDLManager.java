@@ -65,7 +65,7 @@ public class MDLManager extends BroadcastReceiver{
             Log.d("Volley", "State is offline, won't dispatch posts");
             return;
         }
-        Realm realm = Realm.getInstance(context);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         RealmResults<Post> pendingPosts = realm.where(Post.class).findAll();
         for(int i = pendingPosts.size() - 1; i >= 0; i--){

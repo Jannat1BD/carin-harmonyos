@@ -193,7 +193,7 @@ public class CycleManager {
         Pair<RealmResults<Cycle>, Realm> res = DBManager.getInstance().getCycles(false, context);
         RealmResults<Cycle> allCycles = res.first;
         long dateNow = new Date().getTime();
-        Realm realm = Realm.getInstance(context);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
 
         /*
@@ -215,9 +215,8 @@ public class CycleManager {
             long timeDifference = dateNow - cycleDate;
             if (timeDifference > MILLIS_IN_A_DAY * CycleManager.getInstance().getDaysPerCycle()) {
                 //DBManager.getInstance().finishCycle(cycle, getApplicationContext());
-                // TODO fra: added, check if it works
-                finishCurrentCycle(context);
-                //c.setFinished(true);
+
+                c.setFinished(true);
             }
         }
 

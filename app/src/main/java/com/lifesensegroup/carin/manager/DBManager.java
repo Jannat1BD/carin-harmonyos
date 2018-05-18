@@ -9,16 +9,16 @@ import android.util.Pair;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.model.DBLog;
 import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.Notification;
 import com.lifesensegroup.carin.model.Post;
-import com.lifesensegroup.carin.model.DBLog;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.GregorianCalendar;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
@@ -30,6 +30,8 @@ import io.realm.Sort;
  * Created by Enric Mayas Márquez on 14/01/16.
  * Copyright (C) 2016 Zinc
  */
+
+
 public class DBManager {
     private static DBManager ourInstance = new DBManager();
 
@@ -86,7 +88,7 @@ public class DBManager {
     }
 
     public Pair<Cycle, Realm> getLastCycle(Context context) {
-        Realm realm = Realm.getInstance(context);
+        Realm realm = Realm.getDefaultInstance();
         Cycle res = realm.where(Cycle.class).equalTo("number", SettingsManager.getInstance().getLastCycleNumber()).findFirst();
         return new Pair<>(res, realm);
     }
@@ -123,7 +125,7 @@ public class DBManager {
     public void finishCurrentCycle(Context applicationContext) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext);
         int currentCycleNumber = prefs.getInt("currentCycle", 0);
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         Cycle currentCycle = realm.where(Cycle.class).equalTo("number", currentCycleNumber).findFirst();
 
@@ -134,7 +136,7 @@ public class DBManager {
     }
 
     public void finishCycle(Cycle cycle, Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         cycle.setFinished(true);
         realm.commitTransaction();
@@ -142,7 +144,7 @@ public class DBManager {
     }
 
     public Pair<RealmResults<Cycle>, Realm> getCycles(boolean ascending, Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         RealmResults<Cycle> res = realm.where(Cycle.class).findAll();
         if (ascending) {
             res.sort("number", Sort.ASCENDING);
@@ -153,25 +155,25 @@ public class DBManager {
     }
 
     public Pair<RealmResults<Leak>, Realm> getLeaks(Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         RealmResults<Leak> res = realm.where(Leak.class).findAll();
         return new Pair<>(res, realm);
     }
 
     public Pair<RealmResults<Drink>, Realm> getDrinks(Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         RealmResults<Drink> res = realm.where(Drink.class).findAll();
         return new Pair<>(res, realm);
     }
 
     public Pair<Cycle, Realm> getCycle(Context applicationContext, int cycleNumber) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         Cycle cycle = realm.where(Cycle.class).equalTo("number", cycleNumber).findFirst();
         return new Pair<>(cycle, realm);
     }
 
     public Pair<Cycle, Realm> createCycle(int numCycle, int time[], long timeLong, Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         Cycle newCycle = realm.createObject(Cycle.class);
         newCycle.setFinished(false);
@@ -187,7 +189,7 @@ public class DBManager {
     }
 
     public void createPost(float quantity, Date date, String type, Context applicationContext){
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         Post newPost = realm.createObject(Post.class);
         newPost.setDate(MDLManager.getInstance().getDate(date));
@@ -300,7 +302,7 @@ public class DBManager {
     }
 
     public void removeCycle(int cycleNumber, Context context){
-        Realm realm = Realm.getInstance(context);
+        Realm realm = Realm.getDefaultInstance();
         Cycle cycle = realm.where(Cycle.class).equalTo("number", cycleNumber).findFirst();
 
         removeDrinksForCycle(cycle, realm);
@@ -435,7 +437,7 @@ public class DBManager {
     }
 
     public void readNotification(long timeInMillis, Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         Notification notification = realm.where(Notification.class).equalTo("timeInMillis", timeInMillis).findFirst();
         notification.setIsRead(true);
@@ -444,7 +446,7 @@ public class DBManager {
     }
 
     public Pair<String, String> getNotificationMenuContent(Context applicationContext) {
-        Realm realm = Realm.getInstance(applicationContext);
+        Realm realm = Realm.getDefaultInstance();
         RealmResults<Notification> notifications = realm.where(Notification.class).findAllSorted("timeInMillis", Sort.DESCENDING);
         int count = 0;
         boolean found = false;
@@ -480,7 +482,13 @@ public class DBManager {
         Realm realm;
         Pair<Cycle, Realm> results = getLastCycle(applicationContext);
         realm = results.second;
-        Leak lastLeak = realm.where(Leak.class).findAllSorted("millis", Sort.DESCENDING).first();
+        RealmResults<Leak> leaks = realm.where(Leak.class).findAllSorted("millis", Sort.DESCENDING);
+        if (leaks.size() == 0)
+        {
+            return;
+        }
+        Leak lastLeak = leaks.first();
+
         if(lastLeak.getMillisEnd() != 0){
             realm.close();
             return;
@@ -540,7 +548,7 @@ public class DBManager {
     }
 
     public void createLog(String type, int value, Date date, String extraInfo){
-        DBLog log = new DBLog(type, value, date, extraInfo);
+        DBLog log = new DBLog(type, value, Utils.INSTANCE.getStringFromDate(date), extraInfo);
         Realm realm = Realm.getInstance(App.getContext());
         realm.beginTransaction();
         realm.copyToRealm(log);

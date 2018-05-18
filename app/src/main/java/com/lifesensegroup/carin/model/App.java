@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.util.RealmMigrations;
 
 import java.util.Locale;
 
@@ -28,7 +29,10 @@ public class App extends Application {
         super.onCreate();
         mContext = this;
 
-        RealmConfiguration realmConfiguration = new RealmConfiguration.Builder(this).build();
+        RealmConfiguration realmConfiguration = new RealmConfiguration.Builder(this)
+                .schemaVersion(1)
+                .migration(new RealmMigrations())
+                .build();
         Realm.setDefaultConfiguration(realmConfiguration);
 
         // FRA: Trying to set english as the only language

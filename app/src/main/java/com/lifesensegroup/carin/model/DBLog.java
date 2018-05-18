@@ -11,13 +11,13 @@ import io.realm.RealmObject;
 public class DBLog extends RealmObject {
     private String type;
     private int value;
-    private Date date;
+    private String date;
     private String extraInfo;
 
     public DBLog() {
     }
 
-    public DBLog(String type, int value, Date date, String extraInfo) {
+    public DBLog(String type, int value, String date, String extraInfo) {
         this.type = type;
         this.value = value;
         this.date = date;
@@ -40,11 +40,11 @@ public class DBLog extends RealmObject {
         this.value = value;
     }
 
-    public Date getDate() {
+    public String getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(String date) {
         this.date = date;
     }
 

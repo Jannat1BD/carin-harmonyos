@@ -62,7 +62,7 @@ public class DataManager {
     }
 
     private void dataSendCheck() {
-        realm = Realm.getInstance(context);
+        realm = Realm.getDefaultInstance();
         dataTransferList = new ArrayList(realm.where(DataTransfer.class).findAll());
 
         if (dataTransferList.isEmpty()){
@@ -235,7 +235,7 @@ public class DataManager {
 
     private static JSONArray getLogsData()
     {
-        Realm realm = Realm.getInstance(context);
+        Realm realm = Realm.getDefaultInstance();
         android.util.Log.i("contexto", realm.toString());
         ArrayList<DBLog> logs = new ArrayList(realm.where(DBLog.class).findAll());
         android.util.Log.i("loslogs",logs.toString());
