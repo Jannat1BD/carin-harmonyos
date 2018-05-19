@@ -8,7 +8,10 @@ import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.util.Log
+import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
@@ -89,5 +92,24 @@ object Utils {
         val minimumTimeDifference = minimumDays * 1000 * 60 * 60 * 24
 
         return if(dateDifference >= minimumTimeDifference) true else false
+    }
+
+    fun checkIfAppFirstTimeInstalled() : Boolean{
+        val appFirstTimeInstalled = !SettingsManager.getInstance().didSentAppInstalledLog()
+        if(appFirstTimeInstalled){
+            SettingsManager.getInstance().lastSavedAppBuild = BuildConfig.VERSION_CODE
+            DBManager.getInstance().createLog("app_installed", SettingsManager.getInstance().lastSavedAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+            SettingsManager.getInstance().didSentAppInstalledLog(true)
+        }
+        return appFirstTimeInstalled
+    }
+
+    fun checkIfAppUpdated(){
+        val lastSavedAppBuild = SettingsManager.getInstance().lastSavedAppBuild
+        val currentAppBuild = BuildConfig.VERSION_CODE
+        if(currentAppBuild > lastSavedAppBuild){
+            DBManager.getInstance().createLog("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+            SettingsManager.getInstance().lastSavedAppBuild = currentAppBuild
+        }
     }
 }

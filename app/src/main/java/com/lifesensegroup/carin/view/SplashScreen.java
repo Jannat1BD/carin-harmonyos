@@ -8,6 +8,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.UUID;
 
@@ -27,10 +28,17 @@ public class SplashScreen extends AppCompatActivity {
                     SettingsManager.getInstance().initPrefs(getApplicationContext());
                     createUUIDIfNecessary();
                     ProfileManager.Companion.getInstance().initPrefs(getApplicationContext());
+
                     // I remove all the logs, otherwise I would get tons of logs in the aws db, because they weren't deleted in the version before
                     if(SettingsManager.getInstance().getLastTimeDidSendLogs() == null){
                         DBManager.getInstance().deleteAllLogs();
                     }
+
+                    // I create log for app_installed or app_updated, if necessary
+                    if(!Utils.INSTANCE.checkIfAppFirstTimeInstalled()){
+                        Utils.INSTANCE.checkIfAppUpdated();
+                    }
+
                     sleep(2000);
                 }catch(InterruptedException e){
                     e.printStackTrace();

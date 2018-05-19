@@ -212,4 +212,22 @@ public class SettingsManager {
         }
     }
 
+    public void didSentAppInstalledLog(boolean didSentAppInstalledLog){
+        editor.putBoolean("didSentAppInstalledLog", didSentAppInstalledLog);
+        editor.commit();
+    }
+
+    public boolean didSentAppInstalledLog(){
+        return prefs.getBoolean("didSentAppInstalledLog", false);
+    }
+
+    public void setLastSavedAppBuild(int lastSavedAppBuild){
+        editor.putInt("lastSavedAppBuild", lastSavedAppBuild);
+        editor.commit();
+    }
+
+    public int getLastSavedAppBuild(){
+        return prefs.getInt("lastSavedAppBuild", 0);
+    }
+
 }

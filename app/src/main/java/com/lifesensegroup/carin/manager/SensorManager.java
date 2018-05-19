@@ -416,16 +416,6 @@ public class SensorManager {
 
                 DBManager.getInstance().createLog("leak", leakType, new Date(), "Activity: " + leakParams.get(4));
 
-                /*
-                Date date = new Date(startDate.getTimeInMillis());
-                if(firstDrops){
-                    DBManager.getInstance().createPost(1.0f, date, "leak_type", context);
-                }else{
-                    DBManager.getInstance().createPost(2.0f, date, "leak_type", context);
-                }
-                DBManager.getInstance().createPost(Float.valueOf(leakParams.get(4)), date, "leak_act", context);
-                MDLManager.getInstance().dispatchPosts(context);
-                */
                 SettingsManager.getInstance().setBuildingLeak(false);
                 SettingsManager.getInstance().setExpectingDry(true);
             }
