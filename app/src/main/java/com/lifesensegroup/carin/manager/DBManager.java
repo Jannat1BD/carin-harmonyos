@@ -25,6 +25,7 @@ import java.util.concurrent.TimeUnit;
 import io.realm.Realm;
 import io.realm.RealmResults;
 import io.realm.Sort;
+import io.realm.internal.Util;
 
 /**
  * Created by Enric Mayas Márquez on 14/01/16.
@@ -548,11 +549,29 @@ public class DBManager {
     }
 
     public void createLog(String type, int value, Date date, String extraInfo){
-        DBLog log = new DBLog(type, value, Utils.INSTANCE.getStringFromDate(date), extraInfo);
-        Realm realm = Realm.getInstance(App.getContext());
+        DBLog log = new DBLog(type, value, Utils.INSTANCE.getStringFromDate(date, Utils.INSTANCE.getDateFormatYMDhmz()), extraInfo);
+        Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         realm.copyToRealm(log);
         realm.commitTransaction();
+    }
+
+    public void deleteAllLogs(){
+        Realm realm;
+        realm = Realm.getDefaultInstance();
+        final RealmResults<DBLog> logs = realm.where(DBLog.class).findAll();
+        realm.beginTransaction();
+        logs.clear();
+        realm.commitTransaction();
+        realm.close();
+        /*
+        realm.beginTransaction();
+        for(DBLog log : logs){
+            log.removeFromRealm();
+        }
+        realm.commitTransaction();
+        realm.close();
+        */
     }
 
 }

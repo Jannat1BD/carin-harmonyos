@@ -7,7 +7,9 @@ import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
+import android.util.Log
 import com.lifesensegroup.carin.R
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -18,6 +20,7 @@ object Utils {
 
     val dateFormatYMD = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     val dateFormatYMDhms = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault())
+    val dateFormatYMDhmz = SimpleDateFormat("yyyy-MM-dd'T'HH:mmZZZZZ", Locale.getDefault())
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
@@ -57,10 +60,34 @@ object Utils {
         }
     }
 
-    fun getStringFromDate(date: Date): String {
-        val tz = TimeZone.getDefault()
-        val df = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.getDefault())
-        df.timeZone = tz
-        return df.format(date)
+    fun getStringFromDate(date: Date, dateFormat: SimpleDateFormat) : String {
+        dateFormat.timeZone = TimeZone.getDefault()
+        return dateFormat.format(date)
+    }
+
+    fun getDateFromString(string: String, dateFormat: SimpleDateFormat) : Date? {
+        dateFormat.timeZone = TimeZone.getDefault()
+        try {
+            return dateFormat.parse(string)
+        } catch (e : ParseException){
+            e.printStackTrace()
+            return null
+        }
+    }
+
+    fun Date.convertToString(dateFormat: SimpleDateFormat) : String {
+        dateFormat.timeZone = TimeZone.getDefault()
+        return dateFormat.format(this)
+    }
+
+    fun elapsedDaysBetweenDate(minimumDays: Int, dateBefore: Date, dateAfter: Date) : Boolean {
+        val calDateBefore = GregorianCalendar(dateBefore.year, dateBefore.month, dateBefore.day)
+        val calDateAfter = GregorianCalendar(dateAfter.year, dateAfter.month, dateAfter.day)
+        val dateBeforeTime = calDateBefore.timeInMillis
+        val dateAfterTime = calDateAfter.timeInMillis
+        val dateDifference = dateAfterTime - dateBeforeTime
+        val minimumTimeDifference = minimumDays * 1000 * 60 * 60 * 24
+
+        return if(dateDifference >= minimumTimeDifference) true else false
     }
 }

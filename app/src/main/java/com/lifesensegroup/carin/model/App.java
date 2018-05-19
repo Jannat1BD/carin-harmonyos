@@ -40,6 +40,4 @@ public class App extends Application {
         config.locale = new Locale("en");
         createConfigurationContext(config);
     }
-
-
 }

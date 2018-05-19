@@ -5,6 +5,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
+import com.lifesensegroup.carin.util.Utils;
+
+import java.util.Date;
 import java.util.UUID;
 
 /**
@@ -193,6 +196,20 @@ public class SettingsManager {
 
     public String getUUID(){
         return prefs.getString("uuid", "");
+    }
+
+    public void setLastTimeDidSendLogs(Date date){
+        editor.putString("lastTimeDidSendLogs", Utils.INSTANCE.getStringFromDate(date, Utils.INSTANCE.getDateFormatYMDhmz()));
+        editor.commit();
+    }
+
+    public Date getLastTimeDidSendLogs(){
+        String dateString = prefs.getString("lastTimeDidSendLogs", null);
+        if(dateString == null){
+            return null;
+        } else {
+            return Utils.INSTANCE.getDateFromString(dateString, Utils.INSTANCE.getDateFormatYMDhmz());
+        }
     }
 
 }

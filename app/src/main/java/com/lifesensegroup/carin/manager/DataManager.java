@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.manager;
 
 import android.content.Context;
 import android.os.AsyncTask;
+import android.util.Log;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.BuildConfig;
@@ -44,6 +45,7 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 import io.realm.Realm;
+import io.realm.RealmResults;
 
 /**
  * Created by equipo16 on 13/04/18.
@@ -51,86 +53,25 @@ import io.realm.Realm;
 
 public class DataManager {
 
-    private Realm realm;
-    private ArrayList<DataTransfer> dataTransferList;
     private static Context context;
-    private String newLogs;
 
     public DataManager(Context context) {
         this.context = context;
-        dataSendCheck();
+        shouldSendLogsToDB();
     }
 
-    private void dataSendCheck() {
-        realm = Realm.getDefaultInstance();
-        dataTransferList = new ArrayList(realm.where(DataTransfer.class).findAll());
-
-        if (dataTransferList.isEmpty()){
-            insertDataTransfer();
-        } else {
-            if (finishedTerm()){
+    private void shouldSendLogsToDB(){
+        Date lastTimeDidSendLogs = SettingsManager.getInstance().getLastTimeDidSendLogs();
+        if(lastTimeDidSendLogs != null){
+            Date now = new Date();
+            // I try to send the logs to DB every day (you can change the minimumDays value)
+            if(Utils.INSTANCE.elapsedDaysBetweenDate(1, lastTimeDidSendLogs, now)){
                 sendJson();
             }
+        } else {
+            // I've never sent the logs -> Send them without checking the date difference
+            sendJson();
         }
-    }
-
-    private void insertDataTransfer() {
-
-        Date currentTime = Calendar.getInstance().getTime();
-        DataTransfer dataTransfer = new DataTransfer();
-        // todo FRA: changed, check if it works
-        //dataTransfer.setDate(MDLManager.getInstance().getDate2(currentTime));
-        dataTransfer.setDate(Utils.INSTANCE.getStringFromDate(currentTime));
-        String newLogs = getLogsData().toString();
-        dataTransfer.setLogs(newLogs);
-
-        realm.beginTransaction();
-        realm.copyToRealm(dataTransfer);
-        realm.commitTransaction();
-    }
-
-    private DataTransfer sortAndReturnLast() {
-        Collections.sort(dataTransferList, new Comparator<DataTransfer>() {
-            DateFormat df = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
-
-            @Override
-            public int compare(DataTransfer o1, DataTransfer o2) {
-                try {
-                    return df.parse(o1.getDate()).compareTo(df.parse(o2.getDate()));
-                } catch (ParseException e) {
-                    throw new IllegalArgumentException(e);
-                }
-            }
-        });
-        DataTransfer lastDataTransfer = dataTransferList.get(dataTransferList.size() - 1);
-        return lastDataTransfer;
-    }
-
-    private boolean finishedTerm() {
-        DataTransfer lastDataTransfer = sortAndReturnLast();
-        try {
-            Date lastDate = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.ENGLISH).parse(lastDataTransfer.getDate());
-            Date currentDate = Calendar.getInstance().getTime();
-            long interval = currentDate.getTime() - lastDate.getTime();
-            float days = (interval / (1000 * 60 * 60 * 24));
-            // TODO fra: testing the calls to db removing min time interval
-            //if(true)
-            if (days <= 7){
-                newLogs = getLogsData().toString();
-
-                if(!lastDataTransfer.getLogs().equalsIgnoreCase(newLogs)){
-                    insertDataTransfer();
-                    return true;
-                }
-            } else {
-                realm.beginTransaction();
-                realm.commitTransaction();
-                realm.close();
-            }
-        } catch (ParseException e) {
-            e.printStackTrace();
-        }
-        return false;
     }
 
     private void trustAllCertificates() {
@@ -173,7 +114,6 @@ public class DataManager {
 
             trustAllCertificates();
             new HttpAsyncTask().execute("https://dashboard.carinwear.com/api/v1/logs", jsonObject.toString());
-            android.util.Log.i("sehaenviadoooooo","sehaenviado");
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -189,7 +129,7 @@ public class DataManager {
                 HttpClient httpclient = new DefaultHttpClient();
                 HttpPost httpPost = new HttpPost(params[0]);
 
-                android.util.Log.i("jsonInit", params[1]);
+                Log.i("jsonInit", params[1]);
 
                 StringEntity se = new StringEntity(params[1]);
                 se.setContentType(new BasicHeader(HTTP.CONTENT_TYPE, "application/json"));
@@ -207,17 +147,25 @@ public class DataManager {
                 } else result = "{\"status\":\"error\",\"data \":\"Couldn't convert response to string\"}";
 
             } catch (Exception e) {
-                android.util.Log.d("InputStream error", e.getLocalizedMessage());
+                Log.d("InputStream error", e.getLocalizedMessage());
             }
             return result;
         }
 
         protected void onPostExecute(String response) {
-            android.util.Log.d("Server response", response);
+            Log.d("Server response", response);
             try {
                 JSONObject jsonArray = new JSONObject(response);
-                if(jsonArray.has("status") && jsonArray.getString("status").equals("success")) Toast.makeText(context, "DBLog sent successfully", Toast.LENGTH_SHORT).show();
-                else Toast.makeText(context, "Error sending logs", Toast.LENGTH_SHORT).show();
+                if(jsonArray.has("status") && jsonArray.getString("status").equals("success")){
+                    Log.d("Log", "Sent successfully");
+                    SettingsManager.getInstance().setLastTimeDidSendLogs(new Date());
+                    DBManager.getInstance().deleteAllLogs();
+                    //Toast.makeText(context, "DBLog sent successfully", Toast.LENGTH_SHORT).show();
+                }
+                else{
+                    Log.d("Log", "Error sending logs");
+                    //Toast.makeText(context, "Error sending logs", Toast.LENGTH_SHORT).show();
+                }
             } catch (JSONException e) {
                 e.printStackTrace();
             }
@@ -236,9 +184,8 @@ public class DataManager {
     private static JSONArray getLogsData()
     {
         Realm realm = Realm.getDefaultInstance();
-        android.util.Log.i("contexto", realm.toString());
-        ArrayList<DBLog> logs = new ArrayList(realm.where(DBLog.class).findAll());
-        android.util.Log.i("loslogs",logs.toString());
+        RealmResults<DBLog> logs = realm.where(DBLog.class).findAll();
+        Log.i("Logs",logs.toString());
         JSONArray jsonArray = new JSONArray();
         for(DBLog log : logs){
             try {
@@ -250,10 +197,11 @@ public class DataManager {
 
                 jsonArray.put(jsonObject);
             } catch (JSONException e) {
-                android.util.Log.d("getLogsData", "ERROR" + logs.size());
+                Log.d("getLogsData", "ERROR" + logs.size());
                 e.printStackTrace();
             }
         }
+        realm.close();
         return jsonArray;
     }
 
