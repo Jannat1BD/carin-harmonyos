@@ -4,11 +4,7 @@ package com.lifesensegroup.carin.util;
  * Created by m_lif on 18/05/2018.
  */
 
-
-import android.util.Log;
-
 import io.realm.DynamicRealm;
-import io.realm.Realm;
 import io.realm.RealmMigration;
 import io.realm.RealmObjectSchema;
 import io.realm.RealmSchema;
@@ -28,9 +24,7 @@ public class RealmMigrations implements RealmMigration {
                 schema.rename("Logs", "DBLog");
                 final RealmObjectSchema ldbLogSchema = schema.get("DBLog");
                 ldbLogSchema.renameField("extra_info", "extraInfo");
-            }
-            else
-            {
+            } else {
                 if (!schema.contains("DBLog")) {
                     schema.create("DBLog")
                             .addField("type", String.class)
@@ -38,6 +32,17 @@ public class RealmMigrations implements RealmMigration {
                             .addField("date", String.class)
                             .addField("extraInfo", String.class);
                 }
+            }
+            if(!schema.contains("DataTransfer")){
+                schema.create("DataTransfer")
+                        .addField("date", String.class)
+                        .addField("logs", String.class);
+            }
+            if(!schema.contains("VersionSystem")){
+                schema.create("VersionSystem")
+                        .addField("app_version_code", int.class)
+                        .addField("sensor_fw_version", int.class)
+                        .addField("app_version_name", String.class);
             }
         }
 

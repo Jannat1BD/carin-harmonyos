@@ -78,7 +78,6 @@ public class Home extends AppCompatActivity{
 
         ButterKnife.bind(this);
 
-        //Utils.askForAccessCoarseLocationPermission(this);
         Utils.INSTANCE.askForAccessCoarseLocationPermission(this);
 
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
@@ -86,16 +85,6 @@ public class Home extends AppCompatActivity{
         }
 
         NotificationsManager.getInstance().init(getApplicationContext());
-
-        // FRA: I initialize the prefs if I don't pass through the SplashScreen, where they are normally initialized
-        // That happens when I launch the Home directly after pressing a notification
-        if(!SettingsManager.getInstance().arePrefsInitialized()){
-            SettingsManager.getInstance().initPrefs(getApplicationContext());
-        }
-
-        if(!ProfileManager.Companion.getInstance().areProfilePrefsInitialised()){
-            ProfileManager.Companion.getInstance().initPrefs(getApplicationContext());
-        }
 
         if(SettingsManager.getInstance().isBuildingLeak()){
             SettingsManager.getInstance().increaseExpectedEvent(-1);

@@ -27,13 +27,6 @@ public class SettingsManager {
     private SharedPreferences prefs;
     private SharedPreferences.Editor editor;
 
-    public boolean arePrefsInitialized(){
-        if(prefs != null)
-            return true;
-        else
-            return false;
-    }
-
     @SuppressLint("CommitPrefEdits")
     public void initPrefs(Context applicationContext){
         prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext);

@@ -3,13 +3,10 @@ package com.lifesensegroup.carin.manager
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
-import android.preference.PreferenceManager
-import android.util.Log
-import com.lifesensegroup.carin.model.App
 
 class ProfileManager {
 
-    private val PREFS_FILENAME = "com.lifesensegroup.carin.userinfos"
+    private val USER_INFO_PREFS = "com.lifesensegroup.carin.userinfos"
 
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
@@ -25,14 +22,9 @@ class ProfileManager {
         StayingStill
     }
 
-    fun areProfilePrefsInitialised(): Boolean {
-        return prefs != null && editor != null
-    }
-
     @SuppressLint("CommitPrefEdits")
     fun initPrefs(applicationContext: Context) {
-        prefs = applicationContext.getSharedPreferences(PREFS_FILENAME, 0)
-        //prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        prefs = applicationContext.getSharedPreferences(USER_INFO_PREFS, 0)
         editor = prefs.edit()
         editor.apply()
     }

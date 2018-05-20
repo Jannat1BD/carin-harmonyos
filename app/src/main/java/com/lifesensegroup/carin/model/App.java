@@ -4,6 +4,7 @@ import android.app.Application;
 import android.content.Context;
 import android.content.res.Configuration;
 
+import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.util.RealmMigrations;
 
@@ -34,6 +35,9 @@ public class App extends Application {
                 .migration(new RealmMigrations())
                 .build();
         Realm.setDefaultConfiguration(realmConfiguration);
+
+        SettingsManager.getInstance().initPrefs(mContext);
+        ProfileManager.Companion.getInstance().initPrefs(mContext);
 
         // FRA: Trying to set english as the only language
         Configuration config = new Configuration();

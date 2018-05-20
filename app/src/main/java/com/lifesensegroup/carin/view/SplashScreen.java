@@ -25,9 +25,7 @@ public class SplashScreen extends AppCompatActivity {
         Thread timerThread = new Thread(){
             public void run(){
                 try{
-                    SettingsManager.getInstance().initPrefs(getApplicationContext());
                     createUUIDIfNecessary();
-                    ProfileManager.Companion.getInstance().initPrefs(getApplicationContext());
 
                     // I remove all the logs, otherwise I would get tons of logs in the aws db, because they weren't deleted in the version before
                     if(SettingsManager.getInstance().getLastTimeDidSendLogs() == null){
