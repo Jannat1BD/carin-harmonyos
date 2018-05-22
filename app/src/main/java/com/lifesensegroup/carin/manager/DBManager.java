@@ -176,9 +176,8 @@ public class DBManager {
     public Pair<Cycle, Realm> createCycle(int numCycle, int time[], long timeLong, Context applicationContext) {
         Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
-        Cycle newCycle = realm.createObject(Cycle.class);
+        Cycle newCycle = realm.createObject(Cycle.class, numCycle);
         newCycle.setFinished(false);
-        newCycle.setNumber(numCycle);
         newCycle.setYear(time[0]);
         newCycle.setMonth(time[1]);
         newCycle.setDay(time[2]);

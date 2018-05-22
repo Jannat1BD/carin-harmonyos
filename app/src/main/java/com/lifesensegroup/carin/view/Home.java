@@ -96,7 +96,7 @@ public class Home extends AppCompatActivity{
         }
 
         // TODO Enable when database ready
-        isPermissionGranted();
+        //isPermissionGranted();
     }
 
     private void showDoFirstConfigurationAlert(){
