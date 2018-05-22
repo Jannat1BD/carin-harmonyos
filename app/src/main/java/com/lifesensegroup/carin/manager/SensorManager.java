@@ -532,8 +532,14 @@ public class SensorManager {
     }
 
     public void unregisterReceiver(){
+        context.unregisterReceiver(broadcastReceiver);
         if (context != null){
-            context.unregisterReceiver(broadcastReceiver);
+            try {
+                context.unregisterReceiver(broadcastReceiver);
+            } catch (Exception e) {
+                Log.i("", "BroadcastReceiver already unregistered");
+                e.printStackTrace();
+            }
         }
     }
 

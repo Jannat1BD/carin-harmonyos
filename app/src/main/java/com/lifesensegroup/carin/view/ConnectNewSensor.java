@@ -231,9 +231,9 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
             bluetoothAdapter.cancelDiscovery();
         }
 
+        sensorManager.unregisterReceiver();
         sensorManager.sensorActionDelegate = null;
         sensorManager.showScannedSensorsDelegate = null;
-        sensorManager.unregisterReceiver();
     }
 
     public void showConnectionGuide() {
