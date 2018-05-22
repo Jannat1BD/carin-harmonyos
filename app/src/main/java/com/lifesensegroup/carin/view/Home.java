@@ -115,6 +115,12 @@ public class Home extends AppCompatActivity{
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        DataManager.getInstance().shouldSendLogsToDB();
+    }
+
+    @Override
     protected void onResume(){
         super.onResume();
 
@@ -135,9 +141,6 @@ public class Home extends AppCompatActivity{
         setFabVisibility();
 
         SensorManager.getInstance().setSensorCommunication(this);
-
-        // TODO Enable when database ready
-        new DataManager(getApplicationContext());
     }
 
     @Override

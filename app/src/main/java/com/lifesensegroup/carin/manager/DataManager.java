@@ -1,13 +1,11 @@
 package com.lifesensegroup.carin.manager;
 
-import android.content.Context;
 import android.os.AsyncTask;
 import android.util.Log;
-import android.widget.Toast;
 
 import com.lifesensegroup.carin.BuildConfig;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.DBLog;
-import com.lifesensegroup.carin.model.DataTransfer;
 import com.lifesensegroup.carin.util.Utils;
 
 import org.apache.http.HttpResponse;
@@ -27,15 +25,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
-import java.util.Locale;
 
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
@@ -53,14 +43,15 @@ import io.realm.RealmResults;
 
 public class DataManager {
 
-    private static Context context;
+    private static DataManager ourInstance = new DataManager();
 
-    public DataManager(Context context) {
-        this.context = context;
-        shouldSendLogsToDB();
+    public static DataManager getInstance() {
+        return ourInstance;
     }
 
-    private void shouldSendLogsToDB(){
+    private DataManager(){}
+
+    public void shouldSendLogsToDB(){
         Date lastTimeDidSendLogs = SettingsManager.getInstance().getLastTimeDidSendLogs();
         if(lastTimeDidSendLogs != null){
             Date now = new Date();
@@ -121,6 +112,9 @@ public class DataManager {
     }
 
     private static class HttpAsyncTask extends AsyncTask<String, Void, String> {
+
+        boolean logsSent = false;
+
         @Override
         protected String doInBackground(String... params) {
             InputStream inputStream = null;
@@ -158,13 +152,12 @@ public class DataManager {
                 JSONObject jsonArray = new JSONObject(response);
                 if(jsonArray.has("status") && jsonArray.getString("status").equals("success")){
                     Log.d("Log", "Sent successfully");
+                    logsSent = true;
                     SettingsManager.getInstance().setLastTimeDidSendLogs(new Date());
                     DBManager.getInstance().deleteAllLogs();
-                    //Toast.makeText(context, "DBLog sent successfully", Toast.LENGTH_SHORT).show();
                 }
                 else{
                     Log.d("Log", "Error sending logs");
-                    //Toast.makeText(context, "Error sending logs", Toast.LENGTH_SHORT).show();
                 }
             } catch (JSONException e) {
                 e.printStackTrace();
@@ -211,7 +204,7 @@ public class DataManager {
             jsonObject.put("email", SettingsManager.getInstance().getEmail());
             jsonObject.put("name", null);
             jsonObject.put("surname", null);
-            jsonObject.put("country", context.getResources().getConfiguration().locale.getCountry());
+            jsonObject.put("country", App.getContext().getResources().getConfiguration().locale.getCountry());
             jsonObject.put("age", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Age));
             jsonObject.put("weight", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Weight));
             jsonObject.put("length", null);
