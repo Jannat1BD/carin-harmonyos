@@ -131,12 +131,10 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         startScanning();
     }
 
-
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        //if(requestCode == Utils.REQUEST_COARSE_LOCATION_PERMISSIONS){
         if(requestCode == Utils.INSTANCE.getREQUEST_COARSE_LOCATION_PERMISSIONS()){
             if(!(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)){
                 if(COMING_FROM_INTRO){
@@ -173,7 +171,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         btnClose.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                deinit();
                 goToHome();
             }
         });
@@ -184,7 +181,6 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
         btnClose.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                deinit();
                 finish();
             }
         });
@@ -291,19 +287,20 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     private void closeActionPopup(){
         if(sensorActionPopup != null) {
             finishActivity(POPUP_REQUEST_CODE);
-
             if(sensorManager.getSensorAction() == SensorAction.SAVE) {
                 if (COMING_FROM_INTRO) {
                     Intent i = new Intent(this, Home.class);
                     i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                    deinit();
-                    finish();
                     startActivity(i);
-                } else {
-                    deinit();
-                    finish();
                 }
+                finish();
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        deinit();
     }
 }
