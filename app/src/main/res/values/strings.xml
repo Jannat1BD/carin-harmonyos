@@ -112,9 +112,6 @@
     <string name="material_calendar_view" translatable="false">Material Calendar View</string>
     <string name="material_calendar_view_license_link" translatable="false"><a href="https://github.com/prolificinteractive/material-calendarview">github.com/prolificinteractive/material-calendarview</a></string>
     <string name="material_calendar_view_copyright" translatable="false">Copyright &#169; 2017 Prolific Interactive</string>
-    <string name="volley" translatable="false">Volley</string>
-    <string name="volley_copyright" translatable="false">Copyright &#169; Google Inc.</string>
-    <string name="volley_link" translatable="false">https://github.com/google/volley</string>
     <string name="mp_android_chart" translatable="false">MPAndroidChart</string>
     <string name="mp_android_chart_copyright" translatable="false">Copyright &#169; 2016 Philipp Jahoda</string>
     <string name="mp_android_chart_link" translatable="false">https://github.com/PhilJay/MPAndroidChart</string>

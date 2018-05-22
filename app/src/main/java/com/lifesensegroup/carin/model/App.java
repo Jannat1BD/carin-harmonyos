@@ -30,7 +30,8 @@ public class App extends Application {
         super.onCreate();
         mContext = this;
 
-        RealmConfiguration realmConfiguration = new RealmConfiguration.Builder(this)
+        Realm.init(this);
+        RealmConfiguration realmConfiguration = new RealmConfiguration.Builder()
                 .schemaVersion(1)
                 .migration(new RealmMigrations())
                 .build();

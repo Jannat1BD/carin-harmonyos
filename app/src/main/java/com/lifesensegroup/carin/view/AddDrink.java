@@ -27,7 +27,6 @@ import android.widget.Toast;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
-import com.lifesensegroup.carin.manager.MDLManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
@@ -188,15 +187,7 @@ public class AddDrink extends AppCompatActivity {
                 TextView quantityField = findViewById(R.id.drinkQuantity);
                 String quantityText = quantityField.getText().toString();
                 int quantity = Integer.parseInt(quantityText);
-                /*
-                Float postQuantity;
-                if(quantityText.length() > 5) {
-                    postQuantity = Float.valueOf(quantityText.substring(quantityText.length() - 5)) / 10.0f;
-                }else{
-                    postQuantity = Float.valueOf(quantityText) / 10.0f;
-                }
-                Log.d("Volley", postQuantity.toString());
-                */
+
                 now.set(Calendar.HOUR_OF_DAY, timePicker.getCurrentHour());
                 now.set(Calendar.MINUTE, timePicker.getCurrentMinute());
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
@@ -230,7 +221,6 @@ public class AddDrink extends AppCompatActivity {
                             break;
                     }
                     //DBManager.getInstance().createPost(postQuantity, date, "drink_type", getApplicationContext());
-                    //MDLManager.getInstance().dispatchPosts(getApplicationContext());
 
                     */
                 }

@@ -189,17 +189,6 @@ public class DBManager {
         return new Pair<>(newCycle, realm);
     }
 
-    public void createPost(float quantity, Date date, String type, Context applicationContext){
-        Realm realm = Realm.getDefaultInstance();
-        realm.beginTransaction();
-        Post newPost = realm.createObject(Post.class);
-        newPost.setDate(MDLManager.getInstance().getDate(date));
-        newPost.setType(type);
-        newPost.setQuantity(quantity);
-        realm.commitTransaction();
-        realm.close();
-    }
-
     public int getWetTimeForLeak(Leak leak){
         long oneMinute = 60*1000;
         long leakDuration = leak.getMillisEnd() - leak.getMillis();
@@ -219,7 +208,7 @@ public class DBManager {
         }*/
         for (int i = results.size() - 1; i >= 0; i--) {
             if (results.get(i).getCycle().getNumber() == cycle.getNumber()) {
-                results.get(i).removeFromRealm();
+                results.get(i).deleteFromRealm();
             }
         }
         realm.commitTransaction();
@@ -236,7 +225,7 @@ public class DBManager {
         }*/
         for (int i = results.size() - 1; i >= 0; i--) {
             if (results.get(i).getCycle().getNumber() == cycle.getNumber()) {
-                results.get(i).removeFromRealm();
+                results.get(i).deleteFromRealm();
             }
         }
         realm.commitTransaction();
@@ -252,7 +241,7 @@ public class DBManager {
         }*/
         for (int i = results.size() - 1; i >= 0; i--) {
             if (results.get(i).getCycle().getNumber() == cycle.getNumber()) {
-                results.get(i).removeFromRealm();
+                results.get(i).deleteFromRealm();
             }
         }
         realm.commitTransaction();
@@ -310,7 +299,7 @@ public class DBManager {
         removeLeaksForCycle(cycle, realm);
 
         realm.beginTransaction();
-        cycle.removeFromRealm();
+        cycle.deleteFromRealm();
         realm.commitTransaction();
 
         SettingsManager.getInstance().decreaseCycleNumber();
@@ -448,7 +437,7 @@ public class DBManager {
 
     public Pair<String, String> getNotificationMenuContent(Context applicationContext) {
         Realm realm = Realm.getDefaultInstance();
-        RealmResults<Notification> notifications = realm.where(Notification.class).findAllSorted("timeInMillis", Sort.DESCENDING);
+        RealmResults<Notification> notifications = realm.where(Notification.class).findAll().sort("timeInMillis", Sort.DESCENDING);
         int count = 0;
         boolean found = false;
         String message = applicationContext.getString(R.string.noNotifications);
@@ -483,7 +472,7 @@ public class DBManager {
         Realm realm;
         Pair<Cycle, Realm> results = getLastCycle(applicationContext);
         realm = results.second;
-        RealmResults<Leak> leaks = realm.where(Leak.class).findAllSorted("millis", Sort.DESCENDING);
+        RealmResults<Leak> leaks = realm.where(Leak.class).findAll().sort("millis", Sort.DESCENDING);
         if (leaks.size() == 0)
         {
             return;
@@ -561,17 +550,9 @@ public class DBManager {
         realm = Realm.getDefaultInstance();
         final RealmResults<DBLog> logs = realm.where(DBLog.class).findAll();
         realm.beginTransaction();
-        logs.clear();
+        logs.deleteAllFromRealm();
         realm.commitTransaction();
         realm.close();
-        /*
-        realm.beginTransaction();
-        for(DBLog log : logs){
-            log.removeFromRealm();
-        }
-        realm.commitTransaction();
-        realm.close();
-        */
     }
 
 }

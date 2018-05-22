@@ -40,11 +40,6 @@
                 <action android:name="com.lsg.carin.model.NotificationsManager" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".manager.MDLManager">
-            <intent-filter>
-                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-            </intent-filter>
-        </receiver>
 
         <activity
             android:name=".view.IntroActivity"

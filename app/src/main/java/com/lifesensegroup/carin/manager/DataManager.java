@@ -147,7 +147,7 @@ public class DataManager {
                 } else result = "{\"status\":\"error\",\"data \":\"Couldn't convert response to string\"}";
 
             } catch (Exception e) {
-                Log.d("InputStream error", e.getLocalizedMessage());
+                e.printStackTrace();
             }
             return result;
         }

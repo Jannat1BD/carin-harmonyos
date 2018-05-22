@@ -444,41 +444,6 @@
 
                     </LinearLayout>
 
-                    <!-- FRA: We don't use Volley yet -->
-                    <!--
-                    <LinearLayout
-                        android:id="@+id/volleyLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvVolley"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/volley"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvVolleyCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/volley_copyright"
-                            android:textSize="14sp"/>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvVolleyLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp"/>
-
-                    </LinearLayout>
-                    -->
-
                 </LinearLayout>
 
                 <FrameLayout

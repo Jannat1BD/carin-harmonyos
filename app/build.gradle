@@ -1,6 +1,8 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
 apply plugin: 'kotlin-android-extensions'
+apply plugin: 'realm-android'
 
 android {
     compileSdkVersion 27
@@ -29,10 +31,7 @@ dependencies {
     androidTestImplementation('com.android.support.test.espresso:espresso-core:2.2.2', {
         exclude group: 'com.android.support', module: 'support-annotations'
     })
-    //compile 'com.github.PhilJay:MPAndroidChart:v2.2.0'
     implementation project(':MPChartLib')
-    implementation project(':Volley')
-    implementation 'io.realm:realm-android:0.87.3'
     implementation 'com.android.support:appcompat-v7:27.1.1'
     implementation "com.android.support:support-compat:27.1.1"
     implementation "com.android.support:support-v4:27.1.1"
@@ -41,11 +40,11 @@ dependencies {
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.0'
     implementation 'com.github.fafaldo:fab-toolbar:1.2.0'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'com.jakewharton:butterknife:8.8.1'
     testImplementation 'junit:junit:4.12'
-    annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.1'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    annotationProcessor 'io.realm:realm-android:0.87.3'
+    kapt 'com.jakewharton:butterknife-compiler:8.8.1'
+    kapt 'io.realm:realm-gradle-plugin:5.1.0'
 }
 repositories {
     mavenCentral()
