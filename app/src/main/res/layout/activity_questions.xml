@@ -48,7 +48,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:tabIndicatorHeight="0dp"
             app:tabGravity="center"
-            app:tabMinWidth="32dp"/>
+            app:tabMinWidth="32dp" />
 
         <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnNext"

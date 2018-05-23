@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.view.fragment
 
 import android.os.Bundle
 import android.support.v4.app.Fragment
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,12 +12,19 @@ import android.widget.Spinner
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
+import android.text.Editable
+import android.util.Log
+
 
 class Question2 : Fragment(), QuestionDelegate {
 
+    override var nextButtonDelegate: NextButtonDelegate? = null
+
     private lateinit var spinnerWeightUnit: Spinner
     private lateinit var txtWeight: EditText
+    private var weightFieldFilled = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 
@@ -25,12 +33,34 @@ class Question2 : Fragment(), QuestionDelegate {
         txtWeight = view.findViewById(R.id.txtWeight)
         spinnerWeightUnit = view.findViewById(R.id.spinnerWeightUnit)
 
+        txtWeight.addTextChangedListener(
+                object : TextWatcher {
+                    override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                        weightFieldFilled = count != 0
+                        setNextButton()
+                    }
+
+                    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
+                    }
+
+                    override fun afterTextChanged(s: Editable) {
+                    }
+                }
+        )
+
+        setNextButton()
+
         val arrayAdapter = ArrayAdapter.createFromResource(this.context,
                 R.array.weight_units, android.R.layout.simple_spinner_item)
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerWeightUnit.adapter = arrayAdapter
 
         return view
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d("OnStart", "yes")
     }
 
     override fun saveSetting() {
@@ -44,5 +74,11 @@ class Question2 : Fragment(), QuestionDelegate {
         }
 
         ProfileManager.instance.set(weight, ProfileManager.InfoType.Weight)
+    }
+
+    override fun setNextButton() {
+        nextButtonDelegate?.let{
+            it.setNextButtonStatus(weightFieldFilled)
+        }
     }
 }

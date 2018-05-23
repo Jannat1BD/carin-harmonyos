@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
+import android.provider.CalendarContract
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.util.Log
@@ -111,5 +112,11 @@ object Utils {
             DBManager.getInstance().createLog("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.getInstance().lastSavedAppBuild = currentAppBuild
         }
+    }
+
+    fun getYearsBetween(dateBefore: Date, dateAfter: Date) : Int {
+        val timeDifference: Long = dateAfter.time - dateBefore.time
+        val years: Long = timeDifference / (1000L * 60L * 60L * 24L * 365L)
+        return years.toInt()
     }
 }

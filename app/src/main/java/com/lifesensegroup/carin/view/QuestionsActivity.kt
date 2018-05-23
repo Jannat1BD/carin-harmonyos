@@ -20,10 +20,16 @@ import com.lifesensegroup.carin.view.fragment.Question2
 import com.lifesensegroup.carin.view.fragment.Question3
 
 interface QuestionDelegate {
+    var nextButtonDelegate: NextButtonDelegate?
+    fun setNextButton()
     fun saveSetting()
 }
 
-class QuestionsActivity : AppCompatActivity() {
+interface NextButtonDelegate {
+    fun setNextButtonStatus(enabled: Boolean)
+}
+
+class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
     private lateinit var viewPager: ViewPager
     private lateinit var dotsTabLayout: TabLayout
@@ -43,12 +49,18 @@ class QuestionsActivity : AppCompatActivity() {
         btnBack = findViewById(R.id.btnBack)
         btnNext = findViewById(R.id.btnNext)
 
-        val questionsArray = arrayListOf(Question1(), Question2())
+        val question1 = Question1()
+        question1.nextButtonDelegate = this@QuestionsActivity
+        val question2 = Question2()
+        question2.nextButtonDelegate = this@QuestionsActivity
+        val questionsArray = arrayListOf(question1, question2)
 
         val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)
         viewPager.adapter = questionsPagerAdapter
 
         dotsTabLayout.setupWithViewPager(viewPager, true)
+        dotsTabLayout.clearOnTabSelectedListeners()
+        dotsTabLayout.isClickable = false
 
         btnBack.visibility = View.INVISIBLE
 
@@ -61,6 +73,7 @@ class QuestionsActivity : AppCompatActivity() {
             setBackArrowButton()
             val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
             (currentQuestion as QuestionDelegate).saveSetting()
+
             changePage(Direction.Next)
         }
 
@@ -81,6 +94,7 @@ class QuestionsActivity : AppCompatActivity() {
 
             override fun onPageSelected(position: Int) {
                 Log.d("Page", position.toString())
+                (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
             }
         })
     }
@@ -94,6 +108,7 @@ class QuestionsActivity : AppCompatActivity() {
         val targetPage = currentPage + direction.value
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
             viewPager.currentItem = targetPage
+            ((viewPager.adapter as QuestionsPagerAdapter).getItem(targetPage) as QuestionDelegate).setNextButton()
         }
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.getInstance().isFirstUse = false
@@ -106,5 +121,10 @@ class QuestionsActivity : AppCompatActivity() {
             finish()
             startActivity(i)
         }
+    }
+
+    override fun setNextButtonStatus(enabled: Boolean) {
+        btnNext.isEnabled = enabled
+        btnNext.alpha = if (enabled) 1f else 0.3f
     }
 }
