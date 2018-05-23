@@ -43,6 +43,7 @@ import java.util.Calendar;
 import io.realm.Realm;
 import io.realm.RealmList;
 import io.realm.RealmResults;
+import io.realm.Sort;
 
 public class Measure extends AppCompatActivity {
 
@@ -117,7 +118,7 @@ public class Measure extends AppCompatActivity {
                 // drinksChart.frame.size.width = chartsView.frame.width
                 //chartsView.setContentOffset(CGPoint.init(x: 1062, y: 200), animated: true)
         Pair<RealmResults<Cycle>, Realm> res = DBManager.getInstance().getCycles(false, getApplicationContext());
-        RealmResults<Cycle> cycles = res.first;
+        RealmResults<Cycle> cycles = res.first.sort("number", Sort.DESCENDING);
         for(Cycle cycle: cycles) {
             MeasureCell cell = new MeasureCell();
             cell.setCycleNumber(cycle.getNumber());
