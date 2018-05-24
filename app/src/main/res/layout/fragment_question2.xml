@@ -25,7 +25,7 @@
         android:text="@string/weight"
         android:fontFamily="@font/futura_std_heavy"
         android:textSize="18sp"
-        android:textColor="@android:color/black"
+        android:textColor="@color/lifesense_dark_purple"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
