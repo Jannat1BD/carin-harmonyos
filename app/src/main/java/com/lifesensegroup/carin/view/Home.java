@@ -117,7 +117,8 @@ public class Home extends AppCompatActivity{
     @Override
     protected void onStart() {
         super.onStart();
-        DataManager.getInstance().shouldSendLogsToDB();
+        // TODO disable when not testing Database! (to avoid fake logs)
+        //DataManager.getInstance().shouldSendLogsToDB();
     }
 
     @Override

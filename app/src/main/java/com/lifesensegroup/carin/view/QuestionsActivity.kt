@@ -53,7 +53,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         question1.nextButtonDelegate = this@QuestionsActivity
         val question2 = Question2()
         question2.nextButtonDelegate = this@QuestionsActivity
-        val questionsArray = arrayListOf(question1, question2)
+        val question3 = Question3()
+        question3.nextButtonDelegate = this@QuestionsActivity
+        val questionsArray = arrayListOf(question1, question2, question3)
 
         val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)
         viewPager.adapter = questionsPagerAdapter
@@ -65,12 +67,10 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         btnBack.visibility = View.INVISIBLE
 
         btnBack.setOnClickListener {
-            setBackArrowButton()
             changePage(Direction.Back)
         }
 
         btnNext.setOnClickListener {
-            setBackArrowButton()
             val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
             (currentQuestion as QuestionDelegate).saveSetting()
 
@@ -100,7 +100,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     }
 
     private fun setBackArrowButton(){
-        btnBack.visibility = if (viewPager.currentItem == 0) View.VISIBLE else View.INVISIBLE
+        btnBack.visibility = if (viewPager.currentItem != 0) View.VISIBLE else View.INVISIBLE
     }
 
     private fun changePage(direction: Direction){
@@ -109,6 +109,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
             viewPager.currentItem = targetPage
             ((viewPager.adapter as QuestionsPagerAdapter).getItem(targetPage) as QuestionDelegate).setNextButton()
+            setBackArrowButton()
         }
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.getInstance().isFirstUse = false
