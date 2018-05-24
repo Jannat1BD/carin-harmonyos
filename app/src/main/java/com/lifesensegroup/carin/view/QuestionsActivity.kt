@@ -42,6 +42,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         question2.nextButtonDelegate = this@QuestionsActivity
         val question3 = Question3()
         question3.nextButtonDelegate = this@QuestionsActivity
+
         val questionsArray = arrayListOf(question1, question2, question3)
 
         val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)

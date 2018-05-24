@@ -87,6 +87,15 @@ class Question3 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting() {
-
+        val fibers = ProfileManager.instance.calculateFibersType(leakDuring)
+        if (fibers.slow && fibers.fast){
+            ProfileManager.instance.set(ProfileManager.TargetFibersValues.Both.name, ProfileManager.InfoType.TargetFibers)
+        } else {
+            if (fibers.slow){
+                ProfileManager.instance.set(ProfileManager.TargetFibersValues.Slow.name, ProfileManager.InfoType.TargetFibers)
+            } else {
+                ProfileManager.instance.set(ProfileManager.TargetFibersValues.Fast.name, ProfileManager.InfoType.TargetFibers)
+            }
+        }
     }
 }

@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.manager
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import kotlin.math.abs
 
 class ProfileManager {
 
@@ -22,6 +23,14 @@ class ProfileManager {
         StayingStill
     }
 
+    enum class TargetFibersValues {
+        Slow,
+        Fast,
+        Both
+    }
+
+    data class TargetFibers(val slow: Boolean, val fast: Boolean)
+
     @SuppressLint("CommitPrefEdits")
     fun initPrefs(applicationContext: Context) {
         prefs = applicationContext.getSharedPreferences(USER_INFO_PREFS, 0)
@@ -31,7 +40,8 @@ class ProfileManager {
 
     enum class InfoType(val value: String) {
         Age("age"),
-        Weight("weight")
+        Weight("weight"),
+        TargetFibers("targetFibers")
     }
 
     fun set(value: Int, type: InfoType){
@@ -50,5 +60,40 @@ class ProfileManager {
 
     fun getStringFor(type: InfoType): String {
         return prefs.getString(type.value, "")
+    }
+
+    fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
+
+        val targetFibers: TargetFibers
+
+        var slowFibersScore = 0
+        var fastFibersScore = 0
+
+        if (answers[LeakDuring.Sleeping]!!){
+            slowFibersScore += 1
+        }
+        if (answers[LeakDuring.Sneezing]!!){
+            fastFibersScore += 1
+        }
+        if (answers[LeakDuring.Exercising]!!){
+            slowFibersScore += 1
+            fastFibersScore += 1
+        }
+        if (answers[LeakDuring.StayingStill]!!){
+            slowFibersScore += 1
+        }
+
+        val fibersScoreDifference = abs(slowFibersScore - fastFibersScore)
+        if (fibersScoreDifference <= 1 && (slowFibersScore != 0 && fastFibersScore != 0)){
+            targetFibers = TargetFibers(true, true)
+        } else {
+            if (slowFibersScore > fastFibersScore){
+                targetFibers = TargetFibers(true, false)
+            } else {
+                targetFibers = TargetFibers(false, true)
+            }
+        }
+
+        return targetFibers
     }
 }

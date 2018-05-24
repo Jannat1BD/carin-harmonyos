@@ -59,11 +59,6 @@ class Question2 : Fragment(), QuestionDelegate {
         return view
     }
 
-    override fun onStart() {
-        super.onStart()
-        Log.d("OnStart", "yes")
-    }
-
     override fun saveSetting() {
         var weight = 0
         if (txtWeight.text.toString() != ""){
