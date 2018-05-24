@@ -1,13 +1,9 @@
 package com.lifesensegroup.carin.view
 
-import android.app.Fragment
 import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.support.design.widget.TabLayout
-import android.support.v7.widget.AppCompatImageButton
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 
@@ -18,6 +14,7 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.view.fragment.Question1
 import com.lifesensegroup.carin.view.fragment.Question2
 import com.lifesensegroup.carin.view.fragment.Question3
+import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
     var nextButtonDelegate: NextButtonDelegate?
@@ -31,11 +28,6 @@ interface NextButtonDelegate {
 
 class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
-    private lateinit var viewPager: ViewPager
-    private lateinit var dotsTabLayout: TabLayout
-    private lateinit var btnBack: AppCompatImageButton
-    private lateinit var btnNext: AppCompatImageButton
-
     enum class Direction(val value: Int) {
         Back(-1), Next(+1)
     }
@@ -43,11 +35,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_questions)
-
-        viewPager = findViewById(R.id.viewPager)
-        dotsTabLayout = findViewById(R.id.dotsTabLayout)
-        btnBack = findViewById(R.id.btnBack)
-        btnNext = findViewById(R.id.btnNext)
 
         val question1 = Question1()
         question1.nextButtonDelegate = this@QuestionsActivity
@@ -93,7 +80,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             }
 
             override fun onPageSelected(position: Int) {
-                Log.d("Page", position.toString())
                 (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
             }
         })

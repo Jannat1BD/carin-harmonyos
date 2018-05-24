@@ -12,12 +12,11 @@ import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
+import kotlinx.android.synthetic.main.fragment_question1.view.*
 import java.util.*
 import java.util.Calendar.*
 
 class Question1 : Fragment(), QuestionDelegate {
-
-    private lateinit var datePicker: DatePicker
 
     override var nextButtonDelegate: NextButtonDelegate? = null
     private var age = 0
@@ -27,8 +26,6 @@ class Question1 : Fragment(), QuestionDelegate {
         super.onCreateView(inflater, container, savedInstanceState)
 
         val view = inflater.inflate(R.layout.fragment_question1, container, false)
-
-        datePicker = view.findViewById(R.id.datePicker)
 
         setNextButton()
 
@@ -42,14 +39,9 @@ class Question1 : Fragment(), QuestionDelegate {
         }
 
         val now = Calendar.getInstance(Locale.getDefault())
-        datePicker.init(now.get(YEAR), now.get(MONTH), now.get(DAY_OF_MONTH), dateChangedListener)
+        view.datePicker.init(now.get(YEAR), now.get(MONTH), now.get(DAY_OF_MONTH), dateChangedListener)
 
         return view
-    }
-
-    override fun onStart() {
-        super.onStart()
-        Log.d("OnStart", "yes")
     }
 
     override fun setNextButton() {

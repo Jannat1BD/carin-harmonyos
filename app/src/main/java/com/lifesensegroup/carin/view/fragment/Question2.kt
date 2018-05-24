@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
 import android.util.Log
+import kotlinx.android.synthetic.main.fragment_question2.view.*
 
 
 class Question2 : Fragment(), QuestionDelegate {
@@ -30,8 +31,8 @@ class Question2 : Fragment(), QuestionDelegate {
 
         val view = inflater.inflate(R.layout.fragment_question2, container, false)
 
-        txtWeight = view.findViewById(R.id.txtWeight)
-        spinnerWeightUnit = view.findViewById(R.id.spinnerWeightUnit)
+        txtWeight = view.txtWeight
+        spinnerWeightUnit = view.spinnerWeightUnit
 
         txtWeight.addTextChangedListener(
                 object : TextWatcher {
