@@ -87,6 +87,8 @@ class Question3 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting() {
+        ProfileManager.instance.set(ProfileManager.UrineLossPeriod(leakDuring).toString(), ProfileManager.InfoType.UrineLossPeriod)
+
         val fibers = ProfileManager.instance.calculateFibersType(leakDuring)
         if (fibers.slow && fibers.fast){
             ProfileManager.instance.set(ProfileManager.TargetFibersValues.Both.name, ProfileManager.InfoType.TargetFibers)

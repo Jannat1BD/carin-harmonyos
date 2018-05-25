@@ -209,9 +209,9 @@ public class DataManager {
             jsonObject.put("weight", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Weight));
             jsonObject.put("length", null);
             jsonObject.put("children", null);
-            jsonObject.put("urine_loss_period", null);
+            jsonObject.put("urine_loss_period", ProfileManager.Companion.getInstance().getStringFor(ProfileManager.InfoType.UrineLossPeriod));
             jsonObject.put("life_impact", null);
-            jsonObject.put("targetFibers", null);
+            jsonObject.put("targetFibers", ProfileManager.Companion.getInstance().getStringFor(ProfileManager.InfoType.TargetFibers));
         } catch (JSONException e) {
             e.printStackTrace();
         }

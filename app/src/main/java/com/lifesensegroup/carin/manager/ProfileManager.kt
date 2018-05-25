@@ -41,7 +41,8 @@ class ProfileManager {
     enum class InfoType(val value: String) {
         Age("age"),
         Weight("weight"),
-        TargetFibers("targetFibers")
+        TargetFibers("targetFibers"),
+        UrineLossPeriod("urineLossPeriod")
     }
 
     fun set(value: Int, type: InfoType){
@@ -95,5 +96,23 @@ class ProfileManager {
         }
 
         return targetFibers
+    }
+
+    data class UrineLossPeriod(private val leakDuring: HashMap<ProfileManager.LeakDuring, Boolean>){
+        override fun toString(): String {
+            val stringBuilder = StringBuilder()
+            var firstItem = true
+
+            for (item in leakDuring){
+                if (item.value){
+                    if (!firstItem){
+                        stringBuilder.append(", ")
+                    }
+                    stringBuilder.append(item.key.name)
+                    firstItem = false
+                }
+            }
+            return stringBuilder.toString()
+        }
     }
 }
