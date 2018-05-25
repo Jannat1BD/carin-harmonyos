@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.view
 import android.os.AsyncTask
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Log
@@ -25,6 +26,7 @@ class VideoTutorials : AppCompatActivity() {
         readVideoTutorialsJson()
 
         rvVideoTutorials.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        rvVideoTutorials.addItemDecoration(DividerItemDecoration(rvVideoTutorials.context, LinearLayoutManager.VERTICAL))
         rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialTutorialsList)
 
         btnClose.setOnClickListener {
