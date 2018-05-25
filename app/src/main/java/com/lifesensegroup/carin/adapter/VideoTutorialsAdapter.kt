@@ -7,23 +7,23 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.model.TutorialVideo
+import com.lifesensegroup.carin.model.VideoTutorial
 import com.lifesensegroup.carin.view.VideoPlayer
 import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
 
-class VideoTutorialsAdapter(val context: Context, val videoList: List<TutorialVideo>) : RecyclerView.Adapter<VideoTutorialsAdapter.ViewHolder>(){
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.cell_tutorial_video, parent, false)
-        return ViewHolder(view)
-    }
+class VideoTutorialsAdapter(val context: Context, val videoTutorialsList: List<VideoTutorial>) : RecyclerView.Adapter<VideoTutorialsAdapter.MyViewHolder>(){
 
     override fun getItemCount(): Int {
-        return videoList.size
+        return videoTutorialsList.count()
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val video = videoList[position]
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.cell_tutorial_video, parent, false)
+        return MyViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        val video = videoTutorialsList[position]
 
         holder.tvTitle.text = video.title
         holder.btnPlay.setOnClickListener {
@@ -33,9 +33,8 @@ class VideoTutorialsAdapter(val context: Context, val videoList: List<TutorialVi
         }
     }
 
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvTitle = view.tvTitle
         val btnPlay = view.btnPlay
     }
-
 }
