@@ -36,6 +36,3 @@ local.properties
 .Trashes
 ehthumbs.db
 Thumbs.db
-
-# Volley (useless for now)
-Volley/

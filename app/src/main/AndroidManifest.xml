@@ -32,8 +32,9 @@
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_provider_path"/>
+                android:resource="@xml/file_provider_path" />
         </provider>
+
         <receiver android:name=".manager.NotificationsManager">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -82,7 +83,8 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.SplashScreen"
+        <activity
+            android:name=".view.SplashScreen"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait">
             <intent-filter>
@@ -125,9 +127,13 @@
         <activity
             android:name=".view.SensorActionPopup"
             android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
-        <activity android:name=".view.QuestionsActivity"
+        <activity
+            android:name=".view.QuestionsActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
+        <activity android:name=".view.VideoTutorials"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

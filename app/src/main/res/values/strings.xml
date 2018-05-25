@@ -294,5 +294,6 @@
     <string name="sneezing">sneezing</string>
     <string name="exercising">exercising</string>
     <string name="staying_still">staying still</string>
+    <string name="tutorialTitle">Tutorial</string>
 
 </resources>

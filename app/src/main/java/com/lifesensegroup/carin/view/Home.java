@@ -118,7 +118,7 @@ public class Home extends AppCompatActivity{
     protected void onStart() {
         super.onStart();
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.getInstance().shouldSendLogsToDB();
+        //DataManager.getInstance().shouldSendLogsToDB();
     }
 
     @Override
@@ -238,6 +238,11 @@ public class Home extends AppCompatActivity{
         } else {
             Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
         }
+    }
+
+    public void tutorialTapped(View view){
+        Intent i = new Intent(Home.this, VideoTutorials.class);
+        startActivity(i);
     }
 
     public void settingsTapped(View view) {
