@@ -33,7 +33,6 @@
                 android:layout_height="0dp"
                 android:adjustViewBounds="true"
                 android:background="@drawable/ripple_effect_white"
-                android:onClick="exitTapped"
                 android:padding="14dp"
                 android:scaleType="fitXY"
                 android:tint="@color/lifesense_light_purple"
@@ -134,8 +133,13 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:onClick="coffeeTapped"
                         android:id="@+id/coffeeLayout">
+
+                        <android.support.v7.widget.AppCompatButton
+                            android:id="@+id/btnCoffee"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?android:selectableItemBackground"/>
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -190,8 +194,13 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:id="@+id/teaLayout"
-                        android:onClick="teaTapped">
+                        android:id="@+id/teaLayout">
+
+                        <android.support.v7.widget.AppCompatButton
+                            android:id="@+id/btnTea"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?android:selectableItemBackground"/>
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -248,8 +257,13 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:id="@+id/carbonatedLayout"
-                        android:onClick="carbonatedTapped">
+                        android:id="@+id/carbonatedLayout">
+
+                        <android.support.v7.widget.AppCompatButton
+                            android:id="@+id/btnCarbonated"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?android:selectableItemBackground"/>
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -304,8 +318,13 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:id="@+id/alcoholLayout"
-                        android:onClick="alcoholTapped">
+                        android:id="@+id/alcoholLayout">
+
+                        <android.support.v7.widget.AppCompatButton
+                            android:id="@+id/btnAlcohol"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?android:selectableItemBackground"/>
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -362,8 +381,13 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:id="@+id/nonCarbonatedLayout"
-                        android:onClick="nonCarbonatedTapped">
+                        android:id="@+id/nonCarbonatedLayout">
+
+                        <android.support.v7.widget.AppCompatButton
+                            android:id="@+id/btnNonCarbonated"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?android:selectableItemBackground"/>
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -428,8 +452,13 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:id="@+id/waterLayout"
-                        android:onClick="waterTapped">
+                        android:id="@+id/waterLayout">
+
+                        <android.support.v7.widget.AppCompatButton
+                            android:id="@+id/btnWater"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?android:selectableItemBackground"/>
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -540,7 +569,7 @@
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
                             android:fontFamily="@font/futura_std_medium"
-                            android:id="@+id/drinkQuantity"
+                            android:id="@+id/tvDrinkQuantity"
                             android:layout_weight="1.25"
                             android:drawableTint="#000000"
                             android:editable="true"
@@ -550,7 +579,6 @@
                             android:singleLine="true"
                             android:textAlignment="textEnd"
                             android:background="@drawable/grey_underline"
-                            android:onClick="showKeyboard"
                             android:maxLength="5"/>
 
 
@@ -657,7 +685,6 @@
                     android:textColor="@android:color/white"
                     android:background="@drawable/ripple_effect_purple"
                     android:layout_weight="18"
-                    android:onClick="enterTapped"
                     android:textStyle="bold"
                     android:textSize="20sp" />
 

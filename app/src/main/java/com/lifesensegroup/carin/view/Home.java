@@ -126,8 +126,21 @@ public class Home extends AppCompatActivity{
         addDrinkButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, AddDrink.class);
-                startActivity(i);
+                if(CycleManager.getInstance().isMeasuring(Home.this)) {
+                    Intent i = new Intent(Home.this, AddDrink.class);
+                    startActivity(i);
+                } else {
+                    AlertDialog dialog = new AlertDialog.Builder(Home.this).create();
+                    dialog.setTitle(getResources().getText(R.string.not_yet));
+                    dialog.setMessage(getResources().getText(R.string.log_drinks_while_measuring));
+                    dialog.setButton(DialogInterface.BUTTON_POSITIVE, getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            dialog.dismiss();
+                        }
+                    });
+                    dialog.show();
+                }
             }
         });
 
@@ -176,7 +189,7 @@ public class Home extends AppCompatActivity{
     protected void onStart() {
         super.onStart();
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.getInstance().shouldSendLogsToDB();
+        //DataManager.getInstance().shouldSendLogsToDB();
     }
 
     @Override

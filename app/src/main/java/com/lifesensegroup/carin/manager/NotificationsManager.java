@@ -8,6 +8,7 @@ import android.app.TaskStackBuilder;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 
@@ -152,7 +153,6 @@ public class NotificationsManager extends BroadcastReceiver {
         PendingIntent contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
 
         android.support.v4.app.NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
-                .setSmallIcon(R.drawable.ic_carin_logo_notification)
                 .setColor(context.getResources().getColor(R.color.violet))
                 .setContentTitle(context.getString(R.string.app_short_name))
                 .setContentText(message)
@@ -160,6 +160,12 @@ public class NotificationsManager extends BroadcastReceiver {
                 .setVibrate(new long[]{Notification.DEFAULT_VIBRATE})
                 .setContentIntent(contentIntent)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(message));
+
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP){
+            mBuilder.setSmallIcon(R.drawable.ic_carin_logo_notification);
+        } else {
+            //TODO Add png image for KITKAT
+        }
 
         // Sets an ID for the notification
         // Gets an instance of the NotificationManager service

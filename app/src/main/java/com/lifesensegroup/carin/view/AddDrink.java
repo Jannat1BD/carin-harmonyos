@@ -13,13 +13,17 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatButton;
+import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
+import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
 import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
@@ -50,12 +54,19 @@ public class AddDrink extends AppCompatActivity {
 
     private View viewTapped;
 
-    private TextView drinkQuantity;
+    private AppCompatTextView tvDrinkQuantity;
 
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
     private AppCompatImageView imgConnected;
+
+    private AppCompatImageButton btnClose;
+
+    private AppCompatButton btnEnter;
+
+    private AppCompatButton btnCoffee, btnTea, btnCarbonated, btnAlcohol, btnNonCarbonated, btnWater;
+    private RelativeLayout coffeeLayout, teaLayout, carbonatedLayout, alcoholLayout, nonCarbonatedLayout, waterlayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,8 +75,27 @@ public class AddDrink extends AppCompatActivity {
 
         ((TimePicker) findViewById(R.id.drinkDate)).setIs24HourView(true);
         ((TimePicker) findViewById(R.id.drinkDate)).setDescendantFocusability(TimePicker.FOCUS_BLOCK_DESCENDANTS);
-        drinkQuantity = findViewById(R.id.drinkQuantity);
+        tvDrinkQuantity = findViewById(R.id.tvDrinkQuantity);
         imgConnected = findViewById(R.id.imgConnected);
+
+        btnClose = findViewById(R.id.btnClose);
+        btnEnter = findViewById(R.id.btnEnter);
+
+        btnCoffee = findViewById(R.id.btnCoffee);
+        btnTea = findViewById(R.id.btnTea);
+        btnCarbonated = findViewById(R.id.btnCarbonated);
+        btnAlcohol = findViewById(R.id.btnAlcohol);
+        btnNonCarbonated = findViewById(R.id.btnNonCarbonated);
+        btnWater = findViewById(R.id.btnWater);
+
+        coffeeLayout = findViewById(R.id.coffeeLayout);
+        teaLayout = findViewById(R.id.teaLayout);
+        carbonatedLayout = findViewById(R.id.carbonatedLayout);
+        alcoholLayout = findViewById(R.id.alcoholLayout);
+        nonCarbonatedLayout = findViewById(R.id.nonCarbonatedLayout);
+        waterlayout = findViewById(R.id.waterLayout);
+
+        setButtonsListeners();
     }
 
     @Override
@@ -81,6 +111,71 @@ public class AddDrink extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
+    private void setButtonsListeners(){
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnCoffee.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                coffeeTapped();
+            }
+        });
+
+        btnTea.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                teaTapped();
+            }
+        });
+
+        btnCarbonated.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                carbonatedTapped();
+            }
+        });
+
+        btnAlcohol.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alcoholTapped();
+            }
+        });
+
+        btnNonCarbonated.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                nonCarbonatedTapped();
+            }
+        });
+
+        btnWater.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                waterTapped();
+            }
+        });
+
+        btnEnter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                enterTapped();
+            }
+        });
+
+        tvDrinkQuantity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showKeyboard();
+            }
+        });
+    }
+
     private void clearAllDrinks(){
         coffeeTapped = false;
         teaTapped = false;
@@ -93,59 +188,55 @@ public class AddDrink extends AppCompatActivity {
             viewTapped.setBackgroundColor(Color.WHITE);
         }
         InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.hideSoftInputFromWindow(drinkQuantity.getWindowToken(), 0);
+        imm.hideSoftInputFromWindow(tvDrinkQuantity.getWindowToken(), 0);
     }
 
-    public void coffeeTapped(View view) {
+    public void coffeeTapped() {
         clearAllDrinks();
         coffeeTapped = true;
         drinkTapped = "Coffee";
-        view.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
-        viewTapped = view;
+        coffeeLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
+        viewTapped = coffeeLayout;
     }
-    public void teaTapped(View view) {
+    public void teaTapped() {
         clearAllDrinks();
         teaTapped = true;
         drinkTapped = "Tea";
-        view.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
-        viewTapped = view;
+        teaLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
+        viewTapped = teaLayout;
     }
-    public void carbonatedTapped(View view) {
+    public void carbonatedTapped() {
         clearAllDrinks();
         carbonatedTapped = true;
         drinkTapped = "Carbonated";
-        view.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
-        viewTapped = view;
+        carbonatedLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
+        viewTapped = carbonatedLayout;
     }
-    public void alcoholTapped(View view) {
+    public void alcoholTapped() {
         clearAllDrinks();
         alcoholTapped = true;
         drinkTapped = "Alcohol";
-        view.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
-        viewTapped = view;
+        alcoholLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
+        viewTapped = alcoholLayout;
     }
-    public void nonCarbonatedTapped(View view) {
+    public void nonCarbonatedTapped() {
         clearAllDrinks();
         nonCarbonatedTapped = true;
         drinkTapped = "NonCarbonated";
-        view.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
-        viewTapped = view;
+        nonCarbonatedLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
+        viewTapped = nonCarbonatedLayout;
     }
-    public void waterTapped(View view) {
+    public void waterTapped() {
         clearAllDrinks();
         waterTapped = true;
         drinkTapped = "Water";
-        view.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
-        viewTapped = view;
+        waterlayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
+        viewTapped = waterlayout;
     }
 
-    public void exitTapped(View view) {
-        finish();
-    }
-
-    public void enterTapped(View view) {
+    public void enterTapped() {
         String message = "";
-        String input = drinkQuantity.getText().toString();
+        String input = tvDrinkQuantity.getText().toString();
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
         boolean cycleFinished = res.first.isFinished();
         res.second.close();
@@ -184,7 +275,7 @@ public class AddDrink extends AppCompatActivity {
                 Calendar now = Calendar.getInstance();
                 TimePicker timePicker = findViewById(R.id.drinkDate);
                 int[] time = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), timePicker.getCurrentHour(), timePicker.getCurrentMinute()};
-                TextView quantityField = findViewById(R.id.drinkQuantity);
+                TextView quantityField = findViewById(R.id.tvDrinkQuantity);
                 String quantityText = quantityField.getText().toString();
                 int quantity = Integer.parseInt(quantityText);
 
@@ -234,7 +325,7 @@ public class AddDrink extends AppCompatActivity {
         startActivity(i);
     }
 
-    public void showKeyboard(View view){
+    public void showKeyboard(){
         View keyboardView = findViewById(R.id.lytKeyboard);
         LayoutInflater inflater = this.getLayoutInflater();
         inflater.inflate(getResources().getLayout(R.layout.add_drinks_keyboard), (ViewGroup) keyboardView);
@@ -242,7 +333,7 @@ public class AddDrink extends AppCompatActivity {
     }
 
     public void numberTapped(View view){
-        TextView quantity = findViewById(R.id.drinkQuantity);
+        TextView quantity = findViewById(R.id.tvDrinkQuantity);
         String viewId = getResources().getResourceName(view.getId());
         try {
             int number = Integer.valueOf(viewId.substring(viewId.length() - 1));
@@ -255,7 +346,7 @@ public class AddDrink extends AppCompatActivity {
     }
 
     public void specialKeyTapped(View view){
-        TextView quantity = findViewById(R.id.drinkQuantity);
+        TextView quantity = findViewById(R.id.tvDrinkQuantity);
         switch (view.getId()){
             case R.id.keyboardDelete:
                 if(quantity.getText().length() > 0)

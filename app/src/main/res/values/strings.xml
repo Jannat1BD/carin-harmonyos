@@ -295,5 +295,7 @@
     <string name="exercising">exercising</string>
     <string name="staying_still">staying still</string>
     <string name="tutorialTitle">Tutorial</string>
+    <string name="not_yet">Not yet!</string>
+    <string name="log_drinks_while_measuring">Log the drinks while you\'re measuring</string>
 
 </resources>
