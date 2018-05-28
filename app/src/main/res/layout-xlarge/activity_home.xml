@@ -177,11 +177,10 @@
             android:id="@+id/buttonsLayout"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginBottom="32dp"
             android:layout_marginEnd="8dp"
             android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
             android:orientation="vertical"
+            app:layout_constraintVertical_bias="0.4"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintLeft_toRightOf="@+id/glVer1"
@@ -312,7 +311,7 @@
             <LinearLayout
                 android:id="@+id/fabtoolbar_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="120dp"
+                android:layout_height="100dp"
                 android:layout_alignParentBottom="true"
                 android:orientation="horizontal"
                 android:paddingEnd="8dp"
@@ -329,7 +328,7 @@
                     android:text="@string/start_measure"
                     android:fontFamily="@font/futura_std_heavy"
                     android:textAlignment="center"
-                    android:textSize="24sp" />
+                    android:textSize="20sp" />
 
                 <android.support.v7.widget.AppCompatTextView
                     android:layout_width="wrap_content"
@@ -345,7 +344,7 @@
                     android:fontFamily="@font/futura_std_heavy"
                     android:textAlignment="center"
                     android:textColor="@android:color/white"
-                    android:textSize="24sp" />
+                    android:textSize="20sp" />
 
                 <android.support.v7.widget.AppCompatTextView
                     android:layout_width="wrap_content"
@@ -361,7 +360,7 @@
                     android:fontFamily="@font/futura_std_bold"
                     android:textAlignment="center"
                     android:textColor="@android:color/white"
-                    android:textSize="24sp" />
+                    android:textSize="20sp" />
 
             </LinearLayout>
 
