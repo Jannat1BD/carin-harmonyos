@@ -19,7 +19,6 @@
             android:layout_height="0dp"
             android:adjustViewBounds="true"
             android:background="@drawable/ripple_effect_white"
-            android:onClick="exitTapped"
             android:padding="14dp"
             android:scaleType="fitXY"
             android:tint="@color/lifesense_light_purple"
@@ -216,8 +215,7 @@
                     android:backgroundTint="@color/grey226"
                     app:layout_constraintTop_toBottomOf="@+id/tvSensorMacAddress"
                     app:layout_constraintLeft_toLeftOf="@+id/spacer"
-                    android:layout_marginTop="16dp"
-                    android:onClick="connectNewSensor"/>
+                    android:layout_marginTop="16dp"/>
 
                 <FrameLayout
                     android:id="@+id/frame2"
@@ -280,73 +278,6 @@
                             android:textSize="14sp" />
 
                     </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/fabToolbarLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvFABToolbar"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/fab_toolbar"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvFABToolbarCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/fab_toolbar_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvFABToolbarLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/mit_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
-                    <!-- FRA: FitChart not used anymore. Left it here just in case I will use it again. -->
-                    <!--
-                    <LinearLayout
-                        android:id="@+id/fitChartLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvFitChart"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/fit_chart"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvFitChartCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/fit_chart_copyright"
-                            android:textSize="14sp"/>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvFitChartLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp"/>
-
-                    </LinearLayout>
-                    -->
 
                     <LinearLayout
                         android:id="@+id/materialCalendarViewLibrary"
@@ -477,6 +408,8 @@
                         android:text="@string/apache_license"
                         android:textStyle="bold"
                         android:textSize="16sp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:onClick="apacheLicenseClicked"/>
 
                     <android.support.v7.widget.AppCompatTextView

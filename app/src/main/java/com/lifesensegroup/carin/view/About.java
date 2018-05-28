@@ -7,6 +7,9 @@ import android.graphics.Paint;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.AppCompatButton;
+import android.support.v7.widget.AppCompatImageButton;
+import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
@@ -24,10 +27,12 @@ public class About extends AppCompatActivity {
     private static final int REQUEST_ENABLE_BT = 0;
     private static final int REQUEST_CONNECT_DEVICE_BT = 1;
 
-    @BindView(R.id.tvAppVersion) TextView appVersion;
-    @BindView(R.id.tvApacheLicense) TextView apacheLicense;
-    @BindView(R.id.tvMITLicense) TextView mitLicense;
-    @BindView(R.id.tvSensorMacAddress) TextView sensorMacAddress;
+    @BindView(R.id.tvAppVersion) AppCompatTextView tvAppVersion;
+    @BindView(R.id.tvApacheLicense) AppCompatTextView tvApacheLicense;
+    @BindView(R.id.tvMITLicense) AppCompatTextView tvMitLicense;
+    @BindView(R.id.tvSensorMacAddress) AppCompatTextView tvSensorMacAddress;
+    @BindView(R.id.btnClose) AppCompatImageButton btnClose;
+    @BindView(R.id.btnConnectNewSensor) AppCompatButton btnConnectNewSensor;
 
     private BluetoothAdapter bluetoothAdapter;
 
@@ -37,10 +42,12 @@ public class About extends AppCompatActivity {
         setContentView(R.layout.activity_about);
         ButterKnife.bind(this);
 
-        apacheLicense.setPaintFlags(apacheLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-        mitLicense.setPaintFlags(mitLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+        tvApacheLicense.setPaintFlags(tvApacheLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+        tvMitLicense.setPaintFlags(tvMitLicense.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
 
-        appVersion.setText(BuildConfig.VERSION_NAME);
+        tvAppVersion.setText(BuildConfig.VERSION_NAME);
+
+        setButtonsListeners();
     }
 
     @Override
@@ -50,35 +57,49 @@ public class About extends AppCompatActivity {
         setSensorMacAddress();
     }
 
+    private void setButtonsListeners(){
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnConnectNewSensor.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                connectNewSensor();
+            }
+        });
+
+        tvApacheLicense.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(About.this, ApacheLicense.class);
+                startActivity(i);
+            }
+        });
+
+        tvMitLicense.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(About.this, MITLicense.class);
+                startActivity(i);
+            }
+        });
+
+    }
+
     public void setSensorMacAddress(){
         String sensorAddress = SettingsManager.getInstance().getSensorAddress();
         if(!sensorAddress.equals("")) {
-            sensorMacAddress.setText(sensorAddress);
+            tvSensorMacAddress.setText(sensorAddress);
         } else {
-            sensorMacAddress.setText(R.string.None);
+            tvSensorMacAddress.setText(R.string.None);
         }
     }
 
-    public void exitTapped(View view) {
-        finish();
-    }
-
-    public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Settings.class);
-        startActivity(i);
-    }
-
-    public void apacheLicenseClicked(View view){
-        Intent i = new Intent(About.this, ApacheLicense.class);
-        startActivity(i);
-    }
-
-    public void mitLicenseClicked(View view){
-        Intent i = new Intent(About.this, MITLicense.class);
-        startActivity(i);
-    }
-
-    public void connectNewSensor(View view) {
+    public void connectNewSensor(){
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
         if(bluetoothAdapter == null){
             new AlertDialog.Builder(this)

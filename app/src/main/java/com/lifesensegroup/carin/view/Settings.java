@@ -19,6 +19,8 @@ import android.support.v4.content.ContextCompat;
 import android.support.v4.content.FileProvider;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatButton;
+import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
@@ -56,6 +58,13 @@ public class Settings extends AppCompatActivity {
     @BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
     @BindView(R.id.stopMeasureMask) FrameLayout stopMeasureMask;
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
+    @BindView(R.id.btnClose) AppCompatImageButton btnClose;
+    @BindView(R.id.btnAbout) AppCompatButton btnAbout;
+    @BindView(R.id.btnStopMeasure) AppCompatButton btnStopMeasure;
+    @BindView(R.id.btnSendSummary) AppCompatButton btnSendSummary;
+    @BindView(R.id.btnSendAllNotifs) AppCompatButton btnSendAllNotifs;
+    @BindView(R.id.btnSendMeasureDayNotifs) AppCompatButton btnSendMeasureDayNotifs;
+    @BindView(R.id.btnKeepItQuiet) AppCompatButton btnKeepItQuiet;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +86,8 @@ public class Settings extends AppCompatActivity {
                 Log.d("Notifications", "Unknown notifications filter!");
                 break;
         }
+
+        setButtonsListeners();
     }
 
     @Override
@@ -103,13 +114,8 @@ public class Settings extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
-    public void exitTapped(View view) {
-        finish();
-    }
-
-    public void sendSummaryTapped(View view){
+    private void sendSummary(){
         if((ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) && Build.VERSION.SDK_INT >= 23) {
-            //Utils.askForWriteExternalStoragePermission(this);
             Utils.INSTANCE.askForWriteExternalStoragePermission(this);
         } else {
             try {
@@ -134,6 +140,58 @@ public class Settings extends AppCompatActivity {
                 }
             }
         }
+    }
+
+    private void setButtonsListeners(){
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnAbout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Settings.this, About.class);
+                startActivity(i);
+            }
+        });
+
+        btnStopMeasure.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stopMeasure();
+            }
+        });
+
+        btnSendSummary.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                sendSummary();
+            }
+        });
+
+        btnSendAllNotifs.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setAllNotifs();
+            }
+        });
+
+        btnSendMeasureDayNotifs.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setMeasureDayNotifs();
+            }
+        });
+
+        btnKeepItQuiet.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setKeepItQuiet();
+            }
+        });
     }
 
     private void saveAndSendSummary() throws IOException {
@@ -180,7 +238,7 @@ public class Settings extends AppCompatActivity {
         findViewById(R.id.chkReminders).setVisibility(View.INVISIBLE);
     }
 
-    public void allNotifsTapped(View view){
+    public void setAllNotifs(){
         ImageView checkBox = findViewById(R.id.chkAllNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
@@ -189,7 +247,7 @@ public class Settings extends AppCompatActivity {
         }
     }
 
-    public void remindersTapped(View view){
+    public void setMeasureDayNotifs(){
         ImageView checkBox = findViewById(R.id.chkReminders);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
@@ -198,7 +256,7 @@ public class Settings extends AppCompatActivity {
         }
     }
 
-    public void noNotifsTapped(View view){
+    public void setKeepItQuiet(){
         ImageView checkBox = findViewById(R.id.chkNoNotifs);
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
@@ -207,7 +265,7 @@ public class Settings extends AppCompatActivity {
         }
     }
 
-    public void stopMeasure(View view){
+    private void stopMeasure(){
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
         if(res.first != null) {
             if (res.first.isFinished()) {
@@ -220,15 +278,6 @@ public class Settings extends AppCompatActivity {
 
                                 int currentCycleNumber = SettingsManager.getInstance().getLastCycleNumber();
                                 DBManager.getInstance().removeCycle(currentCycleNumber, getApplicationContext());
-                                /*
-                                int currentCycleNumber = SettingsManager.getInstance().getCurrentCycle();
-                                Realm realm = Realm.getInstance(getApplicationContext());
-                                realm.beginTransaction();
-                                Cycle currentCycle = realm.where(Cycle.class).equalTo("number", currentCycleNumber).findFirst();
-                                currentCycle.removeFromRealm();
-                                realm.commitTransaction();
-                                SettingsManager.getInstance().decreaseCurrentCycle();
-                                */
 
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together

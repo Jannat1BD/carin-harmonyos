@@ -47,7 +47,6 @@
             android:layout_height="0dp"
             android:adjustViewBounds="true"
             android:background="@drawable/ripple_effect_white"
-            android:onClick="exitTapped"
             android:padding="14dp"
             android:scaleType="fitXY"
             android:tint="@color/lifesense_light_purple"
@@ -154,8 +153,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="60"
-                android:onClick="allNotifsTapped">
+                android:layout_weight="60">
 
                 <FrameLayout
                     android:id="@+id/frameLayout17"
@@ -163,7 +161,7 @@
                     android:layout_height="match_parent"
                     android:background="#907d8f" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvSendAllNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -181,7 +179,7 @@
                     android:layout_marginEnd="20dp"
                     android:background="#EFEFF4">
 
-                    <ImageView
+                    <android.support.v7.widget.AppCompatImageView
                         android:id="@+id/chkAllNotifs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -190,15 +188,22 @@
                         android:layout_margin="2dp"
                         android:src="@mipmap/check"
                         android:visibility="invisible" />
+
+
                 </FrameLayout>
+
+                <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnSendAllNotifs"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?android:selectableItemBackground"/>
 
             </RelativeLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="60"
-                android:onClick="remindersTapped">
+                android:layout_weight="60">
 
                 <FrameLayout
                     android:id="@+id/frameLayout18"
@@ -206,7 +211,7 @@
                     android:layout_height="match_parent"
                     android:background="#d4d4d4" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvSendMeasureDayNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -224,7 +229,7 @@
                     android:layout_marginEnd="20dp"
                     android:background="#EFEFF4">
 
-                    <ImageView
+                    <android.support.v7.widget.AppCompatImageView
                         android:id="@+id/chkReminders"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -235,13 +240,18 @@
                         android:visibility="invisible" />
                 </FrameLayout>
 
+                <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnSendMeasureDayNotifs"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?android:selectableItemBackground"/>
+
             </RelativeLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="60"
-                android:onClick="noNotifsTapped">
+                android:layout_weight="60">
 
                 <FrameLayout
                     android:id="@+id/frameLayout19"
@@ -249,7 +259,7 @@
                     android:layout_height="match_parent"
                     android:background="#d47dbe" />
 
-                <TextView
+                <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvKeepItQuiet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -267,7 +277,7 @@
                     android:layout_marginEnd="20dp"
                     android:background="#EFEFF4">
 
-                    <ImageView
+                    <android.support.v7.widget.AppCompatImageView
                         android:id="@+id/chkNoNotifs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -277,6 +287,12 @@
                         android:src="@mipmap/check"
                         android:visibility="invisible" />
                 </FrameLayout>
+
+                <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnKeepItQuiet"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?android:selectableItemBackground"/>
 
             </RelativeLayout>
         </LinearLayout>
@@ -307,8 +323,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="60"
-                android:onClick="sendSummaryTapped">
+                android:layout_weight="60">
 
                 <FrameLayout
                     android:id="@+id/downloadSummaryBand"
@@ -326,6 +341,11 @@
                     android:text="@string/sendSummary"
                     style="@style/Settings_Normal_Row" />
 
+                <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnSendSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?android:selectableItemBackground"/>
 
             </RelativeLayout>
         </LinearLayout>
@@ -356,8 +376,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="60"
-                android:onClick="stopMeasure">
+                android:layout_weight="60">
 
                 <FrameLayout
                     android:layout_width="5dp"
@@ -375,6 +394,12 @@
                     android:text="@string/stop_measure"
                     style="@style/Settings_Normal_Row" />
 
+                <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnStopMeasure"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?android:selectableItemBackground"/>
+
                 <FrameLayout
                     android:id="@+id/stopMeasureMask"
                     android:layout_width="match_parent"
@@ -384,6 +409,7 @@
                     android:visibility="invisible">
 
                 </FrameLayout>
+
             </RelativeLayout>
         </LinearLayout>
 
@@ -413,8 +439,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="60"
-                android:onClick="aboutTapped">
+                android:layout_weight="60">
 
                 <FrameLayout
                     android:layout_width="5dp"
@@ -431,6 +456,13 @@
                     android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
                     style="@style/Settings_Normal_Row" />
+
+                <android.support.v7.widget.AppCompatButton
+                    android:id="@+id/btnAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?android:selectableItemBackground"
+                    />
             </RelativeLayout>
         </LinearLayout>
 
