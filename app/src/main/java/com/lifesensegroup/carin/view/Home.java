@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.view;
 
 import android.Manifest;
+import android.app.Dialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -13,6 +14,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.ContactsContract;
+import android.support.design.widget.FloatingActionButton;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AlertDialog;
@@ -65,8 +67,11 @@ public class Home extends AppCompatActivity{
     @BindView(R.id.btnCalendar) AppCompatImageButton calendarButton;
     @BindView(R.id.btnExercise) AppCompatImageButton exerciseButton;
     @BindView(R.id.btnAddDrink) AppCompatImageButton addDrinkButton;
+    @BindView(R.id.btnSettings) AppCompatImageButton btnSettings;
+    @BindView(R.id.btnTutorial) AppCompatImageButton btnTutorial;
 
-    @BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
+    //@BindView(R.id.fabToolbarLayout) FABToolbarLayout fabLayout;
+    @BindView(R.id.fabStartMeasure) FloatingActionButton fabStartMeasure;
     @BindView(R.id.tvProgressInfoPercentage) TextView progressPercentage;
     @BindView(R.id.mask) View mask;
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
@@ -95,8 +100,61 @@ public class Home extends AppCompatActivity{
             showDoFirstConfigurationAlert();
         }
 
+        setButtonsListeners();
+
         // TODO Enable when database ready
         //isPermissionGranted();
+    }
+
+    private void setButtonsListeners(){
+        btnSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Home.this, Settings.class);
+                startActivity(i);
+            }
+        });
+
+        btnTutorial.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Home.this, VideoTutorials.class);
+                startActivity(i);
+            }
+        });
+
+        addDrinkButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Home.this, AddDrink.class);
+                startActivity(i);
+            }
+        });
+
+        measureButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Home.this, Measure.class);
+                startActivity(i);
+            }
+        });
+
+        calendarButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Home.this, Calendar.class);
+                startActivity(i);
+            }
+        });
+
+        exerciseButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Home.this, Exercise.class);
+                startActivity(i);
+            }
+        });
+
     }
 
     private void showDoFirstConfigurationAlert(){
@@ -118,7 +176,7 @@ public class Home extends AppCompatActivity{
     protected void onStart() {
         super.onStart();
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.getInstance().shouldSendLogsToDB();
+        //DataManager.getInstance().shouldSendLogsToDB();
     }
 
     @Override
@@ -148,9 +206,10 @@ public class Home extends AppCompatActivity{
     protected void onPause() {
         super.onPause();
 
+        /*
         if(fabLayout.isToolbar()){
             fabLayout.hide();
-        }
+        }*/
 
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
@@ -172,12 +231,15 @@ public class Home extends AppCompatActivity{
 
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
-                fabLayout.setVisibility(View.GONE);
+                //fabStartMeasure.setVisibility(View.GONE);
+                fabStartMeasure.hide();
             } else {
-                fabLayout.setVisibility(View.VISIBLE);
+                fabStartMeasure.show();
+                //fabStartMeasure.setVisibility(View.VISIBLE);
             }
         } else {
-            fabLayout.setVisibility(View.VISIBLE);
+            fabStartMeasure.show();
+            //fabStartMeasure.setVisibility(View.VISIBLE);
         }
     }
 
@@ -240,28 +302,7 @@ public class Home extends AppCompatActivity{
         }
     }
 
-    public void tutorialTapped(View view){
-        Intent i = new Intent(Home.this, VideoTutorials.class);
-        startActivity(i);
-    }
-
-    public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Settings.class);
-        startActivity(i);
-    }
-
-    public void measureTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Measure.class);
-        startActivity(i);
-    }
-
-    public void addDrinkTapped(View view) {
-        Intent i = new Intent(getBaseContext(), AddDrink.class);
-        //i.putExtra("row", position);
-        startActivity(i);
-    }
-
-    public void startMeasure(View view){
+    public void startMeasure(){
         Calendar now = Calendar.getInstance();
         int time[] = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE)};
         long dateNowLong = new Date().getTime();
@@ -279,29 +320,16 @@ public class Home extends AppCompatActivity{
             mask.setVisibility(View.INVISIBLE);
         }
 
-        fabLayout.hide();
-        fabLayout.setVisibility(View.GONE);
+        fabStartMeasure.hide();
+        //fabLayout.setVisibility(View.GONE);
 
         setProgressChart();
 
         SensorManager.getInstance().setSensorCommunication(this);
     }
 
-    public void coachTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Coach.class);
-        startActivity(i);
-    }
-
-    public void showToolbar(View view){
-        fabLayout.show();
-    }
-
-    public void hideToolbar(View view) {
-        fabLayout.hide();
-    }
-
     public void calendarTapped(View view) {
-        Intent i = new Intent(getBaseContext(), CycleCalendar.class);
+        Intent i = new Intent(this, CycleCalendar.class);
         startActivity(i);
     }
 
@@ -360,5 +388,24 @@ public class Home extends AppCompatActivity{
         } else {
             imgConnected.setVisibility(View.INVISIBLE);
         }
+    }
+
+    public void fabTapped(View view) {
+        AlertDialog dialog = new AlertDialog.Builder(this).create();
+        dialog.setMessage(getResources().getText(R.string.start_measuring));
+        dialog.setButton(DialogInterface.BUTTON_POSITIVE, getResources().getText(R.string.start), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                startMeasure();
+            }
+        });
+        dialog.setButton(DialogInterface.BUTTON_NEGATIVE, getResources().getText(R.string.cancel), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+        dialog.setCancelable(false);
+        dialog.show();
     }
 }

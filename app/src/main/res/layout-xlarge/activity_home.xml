@@ -272,7 +272,7 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-
+<!--
         <com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout
             android:id="@+id/fabToolbarLayout"
             android:layout_width="0dp"
@@ -365,7 +365,7 @@
             </LinearLayout>
 
         </com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout>
-
+-->
 
     </android.support.constraint.ConstraintLayout>
 

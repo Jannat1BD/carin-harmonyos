@@ -26,15 +26,13 @@
             app:layout_constraintDimensionRatio="h,1:1"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_question_mark"
-            android:onClick="tutorialTapped"/>
+            app:srcCompat="@drawable/ic_question_mark"/>
 
         <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnSettings"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/ripple_effect_white"
-            android:onClick="settingsTapped"
             android:padding="14dp"
             android:scaleType="fitXY"
             android:tint="@color/lifesense_light_purple"
@@ -201,7 +199,6 @@
                     android:layout_margin="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/ripple_effect_white"
-                    android:onClick="addDrinkTapped"
                     android:padding="14dp"
                     android:scaleType="fitXY"
                     android:tint="@color/violet"
@@ -215,7 +212,6 @@
                     android:layout_margin="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/ripple_effect_white"
-                    android:onClick="measureTapped"
                     android:padding="14dp"
                     android:scaleType="fitXY"
                     android:tint="@color/violet"
@@ -236,7 +232,6 @@
                     android:layout_margin="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/ripple_effect_white"
-                    android:onClick="calendarTapped"
                     android:padding="14dp"
                     android:scaleType="fitXY"
                     android:tint="@color/violet"
@@ -251,7 +246,6 @@
                     android:layout_weight="1"
                     android:background="@drawable/ripple_effect_white"
                     android:cropToPadding="false"
-                    android:onClick="exerciseTapped"
                     android:padding="14dp"
                     android:scaleType="fitXY"
                     android:tint="@color/violet"
@@ -272,7 +266,20 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <android.support.design.widget.FloatingActionButton
+            android:id="@+id/fabStartMeasure"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:srcCompat="@drawable/ic_carin_sensor_only_border_thick3"
+            android:tint="@android:color/white"
+            app:fabSize="normal"
+            android:onClick="fabTapped"
+            />
 
+        <!--
         <com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout
             android:id="@+id/fabToolbarLayout"
             android:layout_width="0dp"
@@ -362,7 +369,7 @@
             </LinearLayout>
 
         </com.github.fafaldo.fabtoolbar.widget.FABToolbarLayout>
-
+        -->
 
     </android.support.constraint.ConstraintLayout>
 
