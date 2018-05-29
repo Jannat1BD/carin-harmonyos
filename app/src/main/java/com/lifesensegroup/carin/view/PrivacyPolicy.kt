@@ -16,13 +16,10 @@ class PrivacyPolicy : AppCompatActivity() {
         loadHtml()
     }
 
-    private fun loadHtml(){
-
-        val privacyPolicyTextFile = assets.open("EN_privacy_policy.html").bufferedReader().use{
+    private fun loadHtml() {
+        val htmlString = assets.open("EN_privacy_policy.html").bufferedReader().use{
             it.readText()
         }
-
-        webView.loadData(privacyPolicyTextFile, "text/html", "UTF-8")
-
+        webView.loadData(htmlString, "text/html", "UTF-8")
     }
 }
