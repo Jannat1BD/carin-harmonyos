@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ImageView
+    <android.support.v7.widget.AppCompatImageView
         android:id="@+id/imgThumb"
         android:layout_width="125dp"
         android:layout_height="75dp"
@@ -17,7 +17,7 @@
         android:layout_marginBottom="10dp"
         app:layout_goneMarginBottom="20dp"/>
 
-    <TextView
+    <android.support.v7.widget.AppCompatTextView
         android:id="@+id/lblTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -36,7 +36,7 @@
         android:maxLines="4"
         android:textStyle="bold" />
 
-    <TextView
+    <android.support.v7.widget.AppCompatTextView
         android:id="@+id/lblDuration"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -47,12 +47,12 @@
         app:layout_constraintBottom_toBottomOf="@+id/imgThumb"
         android:textSize="12sp" />
 
-    <ImageButton
+    <android.support.v7.widget.AppCompatImageButton
         android:id="@+id/arrowDetails"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:srcCompat="@drawable/ic_keyboard_arrow_down_black_24dp"
-        android:background="@drawable/ripple_effect_white"
+        android:background="?android:attr/selectableItemBackground"
         android:padding="8dp"
         android:layout_margin="10dp"
         app:layout_constraintRight_toRightOf="parent"
@@ -60,7 +60,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/imgThumb"
         android:tint="@android:color/darker_gray"/>
 
-    <TextView
+    <android.support.v7.widget.AppCompatTextView
         android:id="@+id/lblDescription"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
