@@ -200,7 +200,7 @@ public class Home extends AppCompatActivity{
     protected void onStart() {
         super.onStart();
         // TODO disable when not testing Database! (to avoid fake logs)
-        //DataManager.getInstance().shouldSendLogsToDB();
+        DataManager.getInstance().shouldSendLogsToDB();
     }
 
     @Override
@@ -255,15 +255,12 @@ public class Home extends AppCompatActivity{
 
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
-                //fabStartMeasure.setVisibility(View.GONE);
                 fabStartMeasure.hide();
             } else {
                 fabStartMeasure.show();
-                //fabStartMeasure.setVisibility(View.VISIBLE);
             }
         } else {
             fabStartMeasure.show();
-            //fabStartMeasure.setVisibility(View.VISIBLE);
         }
     }
 

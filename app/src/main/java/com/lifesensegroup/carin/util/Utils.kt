@@ -94,7 +94,7 @@ object Utils {
         val dateDifference = dateAfterTime - dateBeforeTime
         val minimumTimeDifference = minimumDays * 1000 * 60 * 60 * 24
 
-        return if(dateDifference >= minimumTimeDifference) true else false
+        return (dateDifference >= minimumTimeDifference)
     }
 
     fun checkIfAppFirstTimeInstalled() : Boolean{
