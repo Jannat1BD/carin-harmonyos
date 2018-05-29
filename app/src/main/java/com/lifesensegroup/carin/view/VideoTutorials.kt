@@ -1,12 +1,9 @@
 package com.lifesensegroup.carin.view
 
-import android.os.AsyncTask
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.util.Log
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
 import com.lifesensegroup.carin.model.VideoTutorial

@@ -230,11 +230,6 @@ public class Home extends AppCompatActivity{
     protected void onPause() {
         super.onPause();
 
-        /*
-        if(fabLayout.isToolbar()){
-            fabLayout.hide();
-        }*/
-
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
@@ -342,7 +337,6 @@ public class Home extends AppCompatActivity{
         }
 
         fabStartMeasure.hide();
-        //fabLayout.setVisibility(View.GONE);
 
         setProgressChart();
 
