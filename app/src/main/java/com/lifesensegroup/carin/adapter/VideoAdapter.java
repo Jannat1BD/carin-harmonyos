@@ -5,7 +5,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.AsyncTask;
+import android.support.v4.widget.ImageViewCompat;
+import android.support.v7.widget.AppCompatImageView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,10 +17,13 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Video;
 import com.lifesensegroup.carin.view.Exercise;
+import com.lifesensegroup.carin.view.Home;
 import com.lifesensegroup.carin.view.VideoPlayer;
 
 import java.io.IOException;
@@ -76,7 +83,7 @@ public class VideoAdapter extends ArrayAdapter {
                 System.out.println("Malformed URL");
                 e.printStackTrace();
             }
-            ImageView image = convertView.findViewById(R.id.imgThumb);
+            AppCompatImageView image = convertView.findViewById(R.id.imgThumb);
             GetThumbParams params = new GetThumbParams(image, url, video.getLink());
             new GetThumbTask().execute(params);
             TextView description = convertView.findViewById(R.id.lblDescription);
@@ -99,11 +106,11 @@ public class VideoAdapter extends ArrayAdapter {
 
     private class GetThumbParams{
         public Bitmap bitmap;
-        public ImageView view;
+        public AppCompatImageView view;
         public URL url;
         public String link;
 
-        public GetThumbParams(ImageView view, URL url, String link) {
+        public GetThumbParams(AppCompatImageView view, URL url, String link) {
             this.view = view;
             this.url = url;
             this.link = link;
@@ -122,15 +129,21 @@ public class VideoAdapter extends ArrayAdapter {
         }
 
         protected void onPostExecute(GetThumbParams result) {
-            ImageView view = result.view;
+            AppCompatImageView view = result.view;
             final String link = result.link;
             view.setImageBitmap(result.bitmap);
             view.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View arg0) {
-                    Intent i = new Intent(context.getApplicationContext(), VideoPlayer.class);
-                    i.putExtra("uri", link);
-                    context.startActivity(i);
+                    ConnectivityManager cm = (ConnectivityManager) App.getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+                    NetworkInfo netInfo = cm.getActiveNetworkInfo();
+                    if(netInfo != null && netInfo.isConnected()) {
+                        Intent i = new Intent(context.getApplicationContext(), VideoPlayer.class);
+                        i.putExtra("uri", link);
+                        context.startActivity(i);
+                    } else {
+                        Toast.makeText(context, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
+                    }
                 }
             });
         }

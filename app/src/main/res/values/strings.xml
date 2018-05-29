@@ -81,11 +81,11 @@
     <string name="Leaks">Leaks</string>
     <string name="Exercise">Exercise</string>
     <string name="leak">leak</string>
-    <string name="serverError">Sorry, the videos can\'t be loaded.\nTry again later.</string>
+    <string name="loadVideosError">Sorry, the videos can\'t be loaded.\nTry again later.</string>
     <string name="ml">ml</string>
     <string name="Progress_and_symbol">Progress: %</string>
     <string name="Day">Day</string>
-    <string name="noInternetConnection">Internet connection is required to watch the Exercise videos</string>
+    <string name="noInternetConnection">Internet connection is required to watch the videos</string>
     <string name="COACH">COACH</string>
     <string name="no_coach">The coach is not available\nuntil you start your first measure day</string>
     <string name="no_measuring">You\'re not measuring</string>
@@ -297,5 +297,6 @@
     <string name="tutorialTitle">Tutorial</string>
     <string name="not_yet">Not yet!</string>
     <string name="log_drinks_while_measuring">Log the drinks while you\'re measuring</string>
+    <string name="loading_video">Loading video&#8230;</string>
 
 </resources>

@@ -6,6 +6,7 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 import android.widget.MediaController;
 import android.widget.VideoView;
 
@@ -45,7 +46,7 @@ public class VideoPlayer extends AppCompatActivity {
         if(show){
             progress = new ProgressDialog(this);
             progress.setTitle("");
-            progress.setMessage("Loading exercise...");
+            progress.setMessage(getResources().getText(R.string.loading_video));
             progress.show();
         }else{
             progress.dismiss();

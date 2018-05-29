@@ -163,8 +163,19 @@ public class Home extends AppCompatActivity{
         exerciseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, Exercise.class);
-                startActivity(i);
+                if(!SettingsManager.getInstance().getSensorName().equals("") || VIDEO_DEMO){
+                    ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+                    NetworkInfo netInfo = cm.getActiveNetworkInfo();
+                    //should check null because in air plane mode it will be null
+                    if(netInfo != null && netInfo.isConnected()){
+                        Intent i = new Intent(Home.this, Exercise.class);
+                        startActivity(i);
+                    }else{
+                        Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
+                    }
+                } else {
+                    Toast.makeText(Home.this, getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
+                }
             }
         });
 
