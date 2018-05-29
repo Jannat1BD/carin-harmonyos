@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.util.Log;
 import android.util.Pair;
@@ -56,6 +57,8 @@ public class Measure extends AppCompatActivity {
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
+    private AppCompatImageButton btnClose, btnSettings;
+
     // Butterknife gives error here, why?
     /*
     @BindView(R.id.chtDrinks) BarChart drinksChart;
@@ -73,11 +76,28 @@ public class Measure extends AppCompatActivity {
         leaksChart = findViewById(R.id.chtLeaks);
         activityChart = findViewById(R.id.chtActivity);
         imgConnected = findViewById(R.id.imgConnected);
+        btnClose = findViewById(R.id.btnClose);
+        btnSettings = findViewById(R.id.btnSettings);
         // Butterknife gives error here, why?
         // ButterKnife.bind(this);
         cells = new ArrayList<>();
         Utils.init(this);
         loadCharts();
+
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Measure.this, Settings.class);
+                startActivity(i);
+            }
+        });
     }
 
     @Override
@@ -91,15 +111,6 @@ public class Measure extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
-    }
-
-    public void exitTapped(View view) {
-        finish();
-    }
-
-    public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Settings.class);
-        startActivity(i);
     }
 
     protected void populateList(ArrayList<MeasureCell> cells){

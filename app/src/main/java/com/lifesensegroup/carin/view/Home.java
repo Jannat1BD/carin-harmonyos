@@ -155,7 +155,7 @@ public class Home extends AppCompatActivity{
         calendarButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, Calendar.class);
+                Intent i = new Intent(Home.this, CycleCalendar.class);
                 startActivity(i);
             }
         });

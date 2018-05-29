@@ -14,6 +14,7 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.util.JsonReader;
 import android.view.View;
@@ -44,6 +45,8 @@ public class Exercise extends AppCompatActivity {
     private IntentFilter intentFilter;
 
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
+    @BindView(R.id.btnClose) AppCompatImageButton btnClose;
+    @BindView(R.id.btnSettings) AppCompatImageButton btnSettings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +55,21 @@ public class Exercise extends AppCompatActivity {
         ButterKnife.bind(this);
 
         imgConnected = findViewById(R.id.imgConnected);
+
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Exercise.this, Settings.class);
+                startActivity(i);
+            }
+        });
 
         new ParseVideosTask().execute();
     }
@@ -79,15 +97,6 @@ public class Exercise extends AppCompatActivity {
             videoList.setVisibility(View.GONE);
             showServerErrorMessage();
         }
-    }
-
-    public void exitTapped(View view) {
-        finish();
-    }
-
-    public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Settings.class);
-        startActivity(i);
     }
 
     public void toggleArrowButton(ImageButton button, Boolean expanded){

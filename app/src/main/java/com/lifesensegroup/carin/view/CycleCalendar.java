@@ -11,6 +11,7 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.text.style.LineBackgroundSpan;
 import android.util.Log;
@@ -48,12 +49,32 @@ public class CycleCalendar extends AppCompatActivity {
 
     private AppCompatImageView imgConnected;
 
+    private AppCompatImageButton btnClose, btnSettings;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calendar);
 
         imgConnected = findViewById(R.id.imgConnected);
+
+        btnClose = findViewById(R.id.btnClose);
+        btnSettings = findViewById(R.id.btnSettings);
+
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(CycleCalendar.this, Settings.class);
+                startActivity(i);
+            }
+        });
 
         MaterialCalendarView cal = findViewById(R.id.calendarView);
         cal.setShowOtherDates(MaterialCalendarView.SHOW_ALL);
@@ -143,16 +164,6 @@ public class CycleCalendar extends AppCompatActivity {
 
         // FRA: Prepare the decorator for the cycles
         cal.addDecorators(decorators);
-    }
-
-
-    public void settingsTapped(View view) {
-        Intent i = new Intent(getBaseContext(), Settings.class);
-        startActivity(i);
-    }
-
-    public void exitTapped(View view) {
-        finish();
     }
 
     private void setConnectionStatusBroadcastReceiver(){
