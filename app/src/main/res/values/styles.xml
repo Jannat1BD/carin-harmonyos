@@ -71,4 +71,9 @@
         <item name="android:textSize">@dimen/settingsNormalRowTextSize</item>
         <item name="android:textColor">@android:color/black</item>
     </style>
+
+    <style name="custom_tab" parent="@android:style/TextAppearance.Widget.TabWidget">
+        <item name="android:fontFamily">@font/futura_std_bold</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
 </resources>

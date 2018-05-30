@@ -52,4 +52,29 @@
 
     </android.support.constraint.ConstraintLayout>
 
+    <com.lifesensegroup.carin.util.NonSwipeableViewPager
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <android.support.design.widget.TabLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabTextAppearance="@style/custom_tab"
+            app:tabSelectedTextColor="@color/persianGreen">
+
+        </android.support.design.widget.TabLayout>
+
+    </com.lifesensegroup.carin.util.NonSwipeableViewPager>
+
+
+
+
+    <!--
+    <FrameLayout
+        android:id="@+id/frameLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />-->
+
 </LinearLayout>

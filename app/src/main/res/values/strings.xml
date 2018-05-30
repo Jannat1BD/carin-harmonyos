@@ -300,5 +300,7 @@
     <string name="loading_video">Loading video&#8230;</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_and_conditions">Terms and Conditions</string>
+    <string name="purchase">Purchase</string>
+    <string name="sale">Sale</string>
 
 </resources>

@@ -33,6 +33,10 @@ class IntroActivity : AppCompatActivity() {
             startActivity(i)
         }
 
+        tvTermsAndConditions.setOnClickListener {
+            startActivity(Intent(this@IntroActivity, TermsAndConditions::class.java))
+        }
+
         tvPrivacyPolicy.setOnClickListener {
             startActivity(Intent(this@IntroActivity, PrivacyPolicy::class.java))
         }

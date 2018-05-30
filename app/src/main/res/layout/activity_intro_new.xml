@@ -59,7 +59,7 @@
         app:layout_constraintEnd_toStartOf="@+id/txtEmail"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintHorizontal_chainStyle="packed"
-        app:layout_constraintBottom_toTopOf="@+id/tvPrivacyPolicy"/>
+        app:layout_constraintBottom_toTopOf="@+id/tvTermsAndConditions"/>
 
     <android.support.v7.widget.AppCompatEditText
         android:id="@+id/txtEmail"
@@ -76,6 +76,20 @@
         app:layout_constraintTop_toTopOf="@+id/imgEmail" />
 
     <android.support.v7.widget.AppCompatTextView
+        android:id="@+id/tvTermsAndConditions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/terms_and_conditions"
+        android:fontFamily="@font/futura_std_medium"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toTopOf="@+id/tvPrivacyPolicy"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:layout_marginLeft="24dp"
+        android:layout_marginBottom="20dp"
+        />
+
+    <android.support.v7.widget.AppCompatTextView
         android:id="@+id/tvPrivacyPolicy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -83,6 +97,7 @@
         android:layout_marginEnd="8dp"
         android:layout_marginStart="24dp"
         android:text="@string/privacy_policy"
+        android:fontFamily="@font/futura_std_medium"
         app:layout_constraintBottom_toTopOf="@id/btnStart"
         app:layout_constraintStart_toStartOf="parent"
         android:clickable="true"
