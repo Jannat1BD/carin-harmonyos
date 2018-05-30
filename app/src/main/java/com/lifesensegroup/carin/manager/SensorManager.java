@@ -414,7 +414,7 @@ public class SensorManager {
                     leakType = 10;
                 }
 
-                DBManager.getInstance().createLog("leak", leakType, new Date(), "Activity: " + leakParams.get(4));
+                DBManager.getInstance().createLog("leak", leakType, new Date(), "Activity: " + leakParams.get(4) + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
 
                 SettingsManager.getInstance().setBuildingLeak(false);
                 SettingsManager.getInstance().setExpectingDry(true);

@@ -32,7 +32,7 @@ class TermsAndConditions : AppCompatActivity() {
             it.readText()
         }
         termsSale.htmlString = htmlStringTermsSale
-
+        
         viewPager.adapter = TermsAndConditionsAdapter(supportFragmentManager, arrayListOf(termsPurchase, termsSale), arrayListOf(resources.getString(R.string.purchase), resources.getString(R.string.sale)))
     }
 }

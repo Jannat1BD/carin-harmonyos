@@ -33,6 +33,7 @@ import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
 
@@ -285,7 +286,7 @@ public class AddDrink extends AppCompatActivity {
                 if(now.getTimeInMillis() > CycleManager.getInstance().getCurrentCycleDate(getApplicationContext(), false).getTimeInMillis()) {
                     //Date date = new Date(now.getTimeInMillis());
                     DBManager.getInstance().addDrinkToLastCycle(getApplicationContext(), drinkTapped, time, quantity);
-                    DBManager.getInstance().createLog("drink", quantity, new Date(), drinkTapped);
+                    DBManager.getInstance().createLog("drink", quantity, new Date(), "Type: " + drinkTapped + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
                     /*
                     DBManager.getInstance().createPost(postQuantity, date, "drink_quant", getApplicationContext());
                     switch(drinkTapped){
