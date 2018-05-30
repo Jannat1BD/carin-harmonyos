@@ -49,6 +49,12 @@ class Question2 : Fragment(), QuestionDelegate {
                 }
         )
 
+        txtWeight.onFocusChangeListener = View.OnFocusChangeListener{ v, hasFocus ->
+            if (!hasFocus){
+                Utils.hideKeyboard(v)
+            }
+        }
+
         setNextButton()
 
         val arrayAdapter = ArrayAdapter.createFromResource(this.context,

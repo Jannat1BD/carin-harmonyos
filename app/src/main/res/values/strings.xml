@@ -302,5 +302,6 @@
     <string name="terms_and_conditions">Terms and Conditions</string>
     <string name="purchase">Purchase</string>
     <string name="sale">Sale</string>
+    <string name="i_agree_to_the">I agree to the:</string>
 
 </resources>

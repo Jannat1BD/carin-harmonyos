@@ -9,10 +9,13 @@ import android.provider.CalendarContract
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.util.Log
+import android.view.View
+import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.model.App
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.ParseException
@@ -120,5 +123,10 @@ object Utils {
         val timeDifference: Long = dateAfter.time - dateBefore.time
         val years: Long = timeDifference / (1000L * 60L * 60L * 24L * 365L)
         return years.toInt()
+    }
+
+    fun hideKeyboard(view: View){
+        val inputMethodManager = App.getContext().getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+        inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
     }
 }
