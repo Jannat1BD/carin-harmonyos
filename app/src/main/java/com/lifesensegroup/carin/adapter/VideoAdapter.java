@@ -9,7 +9,10 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.support.v4.widget.ImageViewCompat;
+import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
+import android.support.v7.widget.AppCompatTextView;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -80,19 +83,20 @@ public class VideoAdapter extends ArrayAdapter {
             try {
                 url = new URL(video.getThumb());
             } catch (MalformedURLException e) {
-                System.out.println("Malformed URL");
+                Log.e("Error","Malformed URL");
                 e.printStackTrace();
             }
             AppCompatImageView image = convertView.findViewById(R.id.imgThumb);
-            GetThumbParams params = new GetThumbParams(image, url, video.getLink());
+            AppCompatImageButton btnPlay = convertView.findViewById(R.id.btnPlay);
+            GetThumbParams params = new GetThumbParams(image, url, video.getLink(), btnPlay);
             new GetThumbTask().execute(params);
-            TextView description = convertView.findViewById(R.id.lblDescription);
+            AppCompatTextView description = convertView.findViewById(R.id.lblDescription);
             description.setText(video.getDescription());
-            TextView duration = convertView.findViewById(R.id.lblDuration);
+            AppCompatTextView duration = convertView.findViewById(R.id.lblDuration);
             duration.setText(video.getDuration());
-            TextView title = convertView.findViewById(R.id.lblTitle);
+            AppCompatTextView title = convertView.findViewById(R.id.lblTitle);
             title.setText(video.getTitle());
-            ImageButton seeMore = convertView.findViewById(R.id.arrowDetails);
+            AppCompatImageButton seeMore = convertView.findViewById(R.id.arrowDetails);
             seeMore.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View arg0) {
@@ -109,11 +113,13 @@ public class VideoAdapter extends ArrayAdapter {
         public AppCompatImageView view;
         public URL url;
         public String link;
+        public AppCompatImageButton btnPlay;
 
-        public GetThumbParams(AppCompatImageView view, URL url, String link) {
+        public GetThumbParams(AppCompatImageView view, URL url, String link, AppCompatImageButton btnPlay) {
             this.view = view;
             this.url = url;
             this.link = link;
+            this.btnPlay = btnPlay;
         }
     }
 
@@ -132,7 +138,7 @@ public class VideoAdapter extends ArrayAdapter {
             AppCompatImageView view = result.view;
             final String link = result.link;
             view.setImageBitmap(result.bitmap);
-            view.setOnClickListener(new View.OnClickListener() {
+            result.btnPlay.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View arg0) {
                     ConnectivityManager cm = (ConnectivityManager) App.getContext().getSystemService(Context.CONNECTIVITY_SERVICE);

@@ -131,7 +131,7 @@ public class Exercise extends AppCompatActivity {
         if(show){
             progress = new ProgressDialog(this);
             progress.setTitle("");
-            progress.setMessage("Retrieving exercises...");
+            progress.setMessage(getResources().getText(R.string.retrieving_exercises));
             progress.show();
         }else{
             progress.dismiss();

@@ -17,6 +17,22 @@
         android:layout_marginBottom="10dp"
         app:layout_goneMarginBottom="20dp"/>
 
+    <android.support.v7.widget.AppCompatImageButton
+        android:id="@+id/btnPlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:srcCompat="@drawable/ic_play_arrow_black_24dp"
+        app:tint="@android:color/white"
+        android:alpha="0.7"
+        android:scaleType="fitCenter"
+        android:padding="12dp"
+        app:layout_constraintLeft_toLeftOf="@+id/imgThumb"
+        app:layout_constraintRight_toRightOf="@+id/imgThumb"
+        app:layout_constraintTop_toTopOf="@+id/imgThumb"
+        app:layout_constraintBottom_toBottomOf="@+id/imgThumb"
+        android:background="?android:selectableItemBackground"
+        />
+
     <android.support.v7.widget.AppCompatTextView
         android:id="@+id/lblTitle"
         android:layout_width="0dp"
@@ -31,10 +47,11 @@
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="6dp"
-        android:textColor="#000000"
-        android:textSize="14sp"
+        android:textColor="@android:color/black"
+        android:textSize="15sp"
         android:maxLines="4"
-        android:textStyle="bold" />
+        android:fontFamily="@font/futura_std_heavy"
+        android:lineSpacingExtra="3dp"/>
 
     <android.support.v7.widget.AppCompatTextView
         android:id="@+id/lblDuration"
@@ -45,7 +62,8 @@
         app:layout_constraintTop_toBottomOf="@+id/lblTitle"
         app:layout_constraintLeft_toLeftOf="@+id/lblTitle"
         app:layout_constraintBottom_toBottomOf="@+id/imgThumb"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        android:fontFamily="@font/futura_std_medium"/>
 
     <android.support.v7.widget.AppCompatImageButton
         android:id="@+id/arrowDetails"
