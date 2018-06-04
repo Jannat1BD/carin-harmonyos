@@ -33,6 +33,8 @@ public class About extends AppCompatActivity {
     @BindView(R.id.tvSensorMacAddress) AppCompatTextView tvSensorMacAddress;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
     @BindView(R.id.btnConnectNewSensor) AppCompatButton btnConnectNewSensor;
+    @BindView(R.id.tvTermsAndConditions) AppCompatTextView tvTermsAndConditions;
+    @BindView(R.id.tvPrivacyPolicy) AppCompatTextView tvPrivacyPolicy;
 
     private BluetoothAdapter bluetoothAdapter;
 
@@ -69,6 +71,20 @@ public class About extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 connectNewSensor();
+            }
+        });
+
+        tvTermsAndConditions.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(About.this, TermsAndConditions.class));
+            }
+        });
+
+        tvPrivacyPolicy.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(About.this, PrivacyPolicy.class));
             }
         });
 
