@@ -275,7 +275,7 @@
                     android:orientation="vertical"
                     android:layout_marginTop="28dp"
                     android:showDividers="middle"
-                    android:divider="@drawable/linear_spacing_thick">
+                    android:divider="@drawable/linear_vertical_spacing_thick">
 
                     <android.support.v7.widget.AppCompatTextView
                         android:id="@+id/tvAppUsesLibraries"
@@ -291,7 +291,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
+                        android:divider="@drawable/linear_vertical_spacing_thin">
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvButterKnife"
@@ -323,7 +323,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
+                        android:divider="@drawable/linear_vertical_spacing_thin">
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMaterialCalendarView"
@@ -355,7 +355,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
+                        android:divider="@drawable/linear_vertical_spacing_thin">
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMPAndroidChart"
@@ -387,7 +387,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:showDividers="middle"
-                        android:divider="@drawable/linear_spacing_thin">
+                        android:divider="@drawable/linear_vertical_spacing_thin">
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvRealm"
@@ -437,7 +437,7 @@
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="12dp"
                     android:showDividers="middle"
-                    android:divider="@drawable/linear_spacing_thin">
+                    android:divider="@drawable/linear_vertical_spacing_thin">
 
                     <android.support.v7.widget.AppCompatTextView
                         android:id="@+id/tvApacheLicense"
