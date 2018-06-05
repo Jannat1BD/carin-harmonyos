@@ -5,6 +5,7 @@ import android.content.Context;
 import android.util.Pair;
 
 import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -34,37 +35,7 @@ public class CycleManager {
         return ourInstance;
     }
 
-   /* public <Cycle, Realm> getLastCycle() {
-        return currentCycle;
-    }
-
-    public void setCurrentCycle(int currentCycleNumber) {
-        this.currentCycleNumber = currentCycleNumber;
-    }*/
-
-    private CycleManager() {
-        //currentCycleNumber = 0;
-
-        /* Code to calculate current cycle given a list of cycles
-        //Get current cycle
-        Pair<RealmResults<Cycle>, Realm> results = DBManager.getInstance().getCycles(true, applicationContext);
-        Realm realm = results.second;
-        RealmResults<Cycle> cycles = results.first;
-        Calendar now = Calendar.getInstance();
-        long nowMillis = now.getTimeInMillis();
-        for (Cycle cycle : cycles){
-            Calendar cycleStart = Calendar.getInstance();
-            cycleStart.set(Calendar.YEAR, cycle.getYear());
-            cycleStart.set(Calendar.MONTH, cycle.getMonth());
-            cycleStart.set(Calendar.DAY_OF_MONTH, cycle.getDay());
-            cycleStart.set(Calendar.HOUR_OF_DAY, cycle.getHour());
-            cycleStart.set(Calendar.MINUTE, cycle.getMinute());
-            if(nowMillis > cycleStart.getTimeInMillis()){
-                currentCycle = cycle;
-            }
-        }
-        realm.close();*/
-    }
+    private CycleManager() { }
 
     public Calendar getCurrentCycleDate(Context applicationContext, boolean endDate){
         Pair<Cycle,Realm> res = DBManager.getInstance().getLastCycle(applicationContext);
@@ -77,9 +48,24 @@ public class CycleManager {
         cycleDate.set(Calendar.HOUR_OF_DAY, currentCycle.getHour());
         cycleDate.set(Calendar.MINUTE, currentCycle.getMinute());
         // FRA: Changed the number from 3 to variable
-        if(endDate) cycleDate.add(Calendar.DAY_OF_MONTH, NUM_DAYS_CYCLE);
+        if(endDate){
+            cycleDate.add(Calendar.DAY_OF_MONTH, NUM_DAYS_CYCLE);
+        }
         realm.close();
         return cycleDate;
+    }
+
+    public Long getLastCycleDateLong(Context applicationContext, boolean endDate){
+        long time;
+        Pair<Cycle,Realm> res = DBManager.getInstance().getLastCycle(applicationContext);
+        Realm realm = res.second;
+        Cycle currentCycle = res.first;
+        time = currentCycle.getDateLong();
+        if(endDate){
+            time += MILLIS_IN_A_DAY * NUM_DAYS_CYCLE;
+        }
+        realm.close();
+        return time;
     }
 
     public boolean isCurrentCycleFinished(Context applicationContext){

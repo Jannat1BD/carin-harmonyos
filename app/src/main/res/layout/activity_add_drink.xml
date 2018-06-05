@@ -7,13 +7,6 @@
     android:background="#ffffff"
     tools:context=".view.AddDrink">
 
-    <!-- The primary full-screen view. This can be replaced with whatever view
-         is needed to present your content, e.g. VideoView, SurfaceView,
-         TextureView, etc. -->
-
-    <!-- This FrameLayout insets its children based on system windows using
-         android:fitsSystemWindows. -->
-
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
