@@ -552,46 +552,33 @@
                             android:fontFamily="@font/futura_std_medium"
                             android:text="@string/enterAmount"
                             android:id="@+id/textView15"
-                            android:layout_weight="2"
+                            android:layout_weight="1"
                             android:gravity="left"
                             android:layout_marginLeft="20dp"
                             android:textColor="@color/grey" />
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <android.support.v7.widget.AppCompatEditText
+                            android:id="@+id/txtDrinkQuantity"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="?android:attr/textAppearanceMedium"
-                            android:fontFamily="@font/futura_std_medium"
-                            android:id="@+id/tvDrinkQuantity"
-                            android:layout_weight="1.25"
-                            android:drawableTint="#000000"
-                            android:editable="true"
-                            android:enabled="true"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="8dp"
+                            android:layout_weight="0.8"
+                            android:ems="5"
+                            android:maxLength="4"
                             android:inputType="number"
-                            android:numeric="integer"
-                            android:singleLine="true"
-                            android:textAlignment="textEnd"
-                            android:background="@drawable/grey_underline"
-                            android:maxLength="5"/>
+                            android:textAlignment="center"
+                            android:windowSoftInputMode="stateHidden" />
 
-<!--
-                        <android.support.v7.widget.AppCompatTextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="?android:attr/textAppearanceMedium"
-                            android:fontFamily="@font/futura_std_medium"
-                            android:text="ml"
-                            android:layout_weight="0.75"
-                            android:gravity="center"
-                            android:textColor="@android:color/black" />
--->
                         <Spinner
                             android:id="@+id/spinnerVolumeUnit"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="0.45"
-                            android:layout_marginLeft="6dp"
-                            android:layout_marginRight="6dp"/>
+                            android:layout_weight="1"
+                            android:layout_marginLeft="2dp"
+                            android:layout_marginRight="2dp"
+                            android:gravity="center_vertical|right"
+                            android:textAlignment="gravity"/>
 
                     </LinearLayout>
 

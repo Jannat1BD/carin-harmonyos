@@ -22,6 +22,7 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.collections.HashMap
+import kotlin.math.roundToInt
 
 object Utils {
 
@@ -146,14 +147,14 @@ object Utils {
 
     fun convertLiquidVolumeFromMlTo(unit: LiquidVolumeUnit, quantity: Int) : Int {
         mlUnitConversion[unit]?.let {
-            return(quantity / it).toInt()
+            return(quantity / it).roundToInt()
         }
         return quantity
     }
 
     fun convertLiquidVolumeToMlFrom(unit: LiquidVolumeUnit, quantity: Int) : Int {
         mlUnitConversion[unit]?.let {
-            return (quantity * it).toInt()
+            return (quantity * it).roundToInt()
         }
         return quantity
     }

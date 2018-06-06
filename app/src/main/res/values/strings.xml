@@ -306,8 +306,8 @@
     <string name="retrieving_exercises">Retrieving exercises&#8230;</string>
     <array name="liquid_volume_units_spinner">
         <item name="ml">ml</item>
-        <item name="fl_oz_US">fl&#160;oz&#160;(US)</item>
-        <item name="fl_oz_IU">fl&#160;oz&#160;(IU)</item>
+        <item name="fl_oz_US">fl&#160;oz (US)</item>
+        <item name="fl_oz_IU">fl&#160;oz (IU)</item>
     </array>
     <array name="liquid_volume_units_chart">
         <item name="ml">ml</item>

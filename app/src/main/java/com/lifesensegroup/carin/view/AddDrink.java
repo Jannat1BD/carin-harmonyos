@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatButton;
+import android.support.v7.widget.AppCompatEditText;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.support.v7.widget.AppCompatTextView;
@@ -52,7 +53,7 @@ public class AddDrink extends AppCompatActivity {
 
     private View viewTapped;
 
-    private AppCompatTextView tvDrinkQuantity;
+    //private AppCompatTextView tvDrinkQuantity;
 
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
@@ -68,6 +69,7 @@ public class AddDrink extends AppCompatActivity {
 
     private TimePicker datePicker;
     private Spinner spinnerVolumeUnit;
+    private AppCompatEditText txtDrinkQuantity;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,7 +77,8 @@ public class AddDrink extends AppCompatActivity {
         setContentView(R.layout.activity_add_drink);
 
         datePicker = findViewById(R.id.drinkDate);
-        tvDrinkQuantity = findViewById(R.id.tvDrinkQuantity);
+        //tvDrinkQuantity = findViewById(R.id.tvDrinkQuantity);
+        txtDrinkQuantity = findViewById(R.id.txtDrinkQuantity);
         imgConnected = findViewById(R.id.imgConnected);
 
         btnClose = findViewById(R.id.btnClose);
@@ -173,12 +176,15 @@ public class AddDrink extends AppCompatActivity {
                 enterTapped();
             }
         });
+
+        /*
         tvDrinkQuantity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 showKeyboard();
             }
         });
+        */
     }
 
     private void clearAllDrinks(){
@@ -186,8 +192,8 @@ public class AddDrink extends AppCompatActivity {
         if(viewTapped != null) {
             viewTapped.setBackgroundColor(Color.WHITE);
         }
-        InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.hideSoftInputFromWindow(tvDrinkQuantity.getWindowToken(), 0);
+        //InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
+        //imm.hideSoftInputFromWindow(tvDrinkQuantity.getWindowToken(), 0);
     }
 
     public void coffeeTapped() {
@@ -229,7 +235,7 @@ public class AddDrink extends AppCompatActivity {
 
     public void enterTapped() {
         String message = "";
-        String input = tvDrinkQuantity.getText().toString();
+        String input = txtDrinkQuantity.getText().toString();
         Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
         boolean cycleFinished = res.first.isFinished();
         res.second.close();
@@ -267,7 +273,7 @@ public class AddDrink extends AppCompatActivity {
             if(currentCycle != 0){
                 Calendar date = Calendar.getInstance();
                 int[] time = {date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH), datePicker.getCurrentHour(), datePicker.getCurrentMinute()};
-                String quantityText = tvDrinkQuantity.getText().toString();
+                String quantityText = txtDrinkQuantity.getText().toString();
 
                 int quantity = Integer.parseInt(quantityText);
 
@@ -307,8 +313,8 @@ public class AddDrink extends AppCompatActivity {
         String viewId = getResources().getResourceName(view.getId());
         try {
             int number = Integer.valueOf(viewId.substring(viewId.length() - 1));
-            String textToDisplay = tvDrinkQuantity.getText().toString() + number;
-            tvDrinkQuantity.setText(textToDisplay);
+            String textToDisplay = txtDrinkQuantity.getText().toString() + number;
+            txtDrinkQuantity.setText(textToDisplay);
         } catch (Exception e){
             e.printStackTrace();
             Log.d("Key number", "Key's id must have a digit at the end");
@@ -318,8 +324,8 @@ public class AddDrink extends AppCompatActivity {
     public void specialKeyTapped(View view){
         switch (view.getId()){
             case R.id.keyboardDelete:
-                if(tvDrinkQuantity.getText().length() > 0)
-                    tvDrinkQuantity.setText(tvDrinkQuantity.getText().subSequence(0, tvDrinkQuantity.getText().length()-1));
+                if(txtDrinkQuantity.getText().length() > 0)
+                    txtDrinkQuantity.setText(txtDrinkQuantity.getText().subSequence(0, txtDrinkQuantity.getText().length()-1));
                 break;
             case R.id.keyboardDone:
                 findViewById(R.id.lytKeyboard).setVisibility(View.GONE);
