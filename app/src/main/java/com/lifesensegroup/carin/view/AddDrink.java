@@ -271,11 +271,9 @@ public class AddDrink extends AppCompatActivity {
 
                 int quantity = Integer.parseInt(quantityText);
 
-                switch (Utils.LiquidVolumeUnit.values()[spinnerVolumeUnit.getSelectedItemPosition()]){
-                    case Ml: break;
-                    case FlOzUS: quantity = Utils.INSTANCE.convertFlOzUSToMl(quantity); break;
-                    case FlOzUK: quantity = Utils.INSTANCE.convertFlOzUKToMl(quantity); break;
-                }
+                // I convert the quantity to ML unit
+                // IMPORTANT: Keep the same order in the array string for the spinner and in the LiquidVolumeUnit map
+                quantity = Utils.INSTANCE.converLiquidVolumeToMlFrom(Utils.LiquidVolumeUnit.values()[spinnerVolumeUnit.getSelectedItemPosition()], quantity);
 
                 date.set(Calendar.HOUR_OF_DAY, datePicker.getCurrentHour());
                 date.set(Calendar.MINUTE, datePicker.getCurrentMinute());

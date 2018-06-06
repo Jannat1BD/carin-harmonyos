@@ -21,6 +21,7 @@ import org.json.JSONObject
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
+import kotlin.collections.HashMap
 
 object Utils {
 
@@ -66,6 +67,12 @@ object Utils {
     enum class LiquidVolumeUnit {
         Ml, FlOzUS, FlOzUK
     }
+
+    private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
+            Pair(LiquidVolumeUnit.Ml, 1.0),
+            Pair(LiquidVolumeUnit.FlOzUS, mlFlOzUSConversion),
+            Pair(LiquidVolumeUnit.FlOzUK, mlFzOnUKConversion)
+    )
 
     private const val kgLbsConversion: Double = 0.45359237
 
@@ -137,18 +144,17 @@ object Utils {
         inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
     }
 
-    fun convertFlOzUSToMl(flOzUS: Int) : Int {
-        return (flOzUS * mlFlOzUSConversion).toInt()
+    fun convertLiquidVolumeFromMlTo(unit: LiquidVolumeUnit, quantity: Int) : Int {
+        mlUnitConversion[unit]?.let {
+            return(quantity / it).toInt()
+        }
+        return quantity
     }
 
-    fun convertFlOzUKToMl(flOzUK: Int) : Int {
-        return (flOzUK * mlFzOnUKConversion).toInt()
-    }
-
-    fun convertLiquidVolume(fromUnit: LiquidVolumeUnit, toUnit: LiquidVolumeUnit) : Int {
-
-        
-
-        return 0
+    fun converLiquidVolumeToMlFrom(unit: LiquidVolumeUnit, quantity: Int) : Int {
+        mlUnitConversion[unit]?.let {
+            return (quantity * it).toInt()
+        }
+        return quantity
     }
 }
