@@ -31,6 +31,9 @@ object Utils {
     val dateFormatYMDhms = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault())
     val dateFormatYMDhmz = SimpleDateFormat("yyyy-MM-dd'T'HH:mmZZZZZ", Locale.getDefault())
 
+    private const val mlFlOzUSConversion: Double = 29.5735295625
+    private const val mlFzOnUKConversion: Double = 28.4130625
+
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {
@@ -56,8 +59,12 @@ object Utils {
         }
     }
 
-    enum class WeightUnit{
+    enum class WeightUnit {
         Kg, Lbs
+    }
+
+    enum class LiquidVolumeUnit {
+        Ml, FlOzUS, FlOzUK
     }
 
     private const val kgLbsConversion: Double = 0.45359237
@@ -128,5 +135,20 @@ object Utils {
     fun hideKeyboard(view: View){
         val inputMethodManager = App.getContext().getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
         inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
+    }
+
+    fun convertFlOzUSToMl(flOzUS: Int) : Int {
+        return (flOzUS * mlFlOzUSConversion).toInt()
+    }
+
+    fun convertFlOzUKToMl(flOzUK: Int) : Int {
+        return (flOzUK * mlFzOnUKConversion).toInt()
+    }
+
+    fun convertLiquidVolume(fromUnit: LiquidVolumeUnit, toUnit: LiquidVolumeUnit) : Int {
+
+        
+
+        return 0
     }
 }

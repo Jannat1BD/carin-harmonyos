@@ -223,4 +223,13 @@ public class SettingsManager {
         return prefs.getInt("lastSavedAppBuild", 0);
     }
 
+    public void setFavouriteLiquidVolumeUnit(int volumeUnit){
+        editor.putInt("favouriteVolumeUnit", volumeUnit);
+        editor.commit();
+    }
+
+    public int getFavouriteLiquidVolumeUnit(){
+        return prefs.getInt("favouriteVolumeUnit", 0);
+    }
+
 }

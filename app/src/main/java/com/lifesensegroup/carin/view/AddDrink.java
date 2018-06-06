@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
@@ -23,7 +24,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.RelativeLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
@@ -36,6 +39,7 @@ import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -63,6 +67,7 @@ public class AddDrink extends AppCompatActivity {
     private RelativeLayout coffeeLayout, teaLayout, carbonatedLayout, alcoholLayout, nonCarbonatedLayout, waterlayout;
 
     private TimePicker datePicker;
+    private Spinner spinnerVolumeUnit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,6 +98,10 @@ public class AddDrink extends AppCompatActivity {
         datePicker.setIs24HourView(true);
         datePicker.setDescendantFocusability(TimePicker.FOCUS_BLOCK_DESCENDANTS);
 
+        spinnerVolumeUnit = findViewById(R.id.spinnerVolumeUnit);
+
+        setSpinnerVolumeUnit();
+
         setButtonsListeners();
     }
 
@@ -107,6 +116,12 @@ public class AddDrink extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+    }
+
+    private void setSpinnerVolumeUnit(){
+        ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units, R.layout.custom_spinner);
+        spinnerVolumeUnit.setAdapter(arrayAdapter);
+        spinnerVolumeUnit.setSelection(SettingsManager.getInstance().getFavouriteLiquidVolumeUnit());
     }
 
     private void setButtonsListeners(){
@@ -253,7 +268,14 @@ public class AddDrink extends AppCompatActivity {
                 Calendar date = Calendar.getInstance();
                 int[] time = {date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH), datePicker.getCurrentHour(), datePicker.getCurrentMinute()};
                 String quantityText = tvDrinkQuantity.getText().toString();
+
                 int quantity = Integer.parseInt(quantityText);
+
+                switch (Utils.LiquidVolumeUnit.values()[spinnerVolumeUnit.getSelectedItemPosition()]){
+                    case Ml: break;
+                    case FlOzUS: quantity = Utils.INSTANCE.convertFlOzUSToMl(quantity); break;
+                    case FlOzUK: quantity = Utils.INSTANCE.convertFlOzUKToMl(quantity); break;
+                }
 
                 date.set(Calendar.HOUR_OF_DAY, datePicker.getCurrentHour());
                 date.set(Calendar.MINUTE, datePicker.getCurrentMinute());
@@ -263,6 +285,9 @@ public class AddDrink extends AppCompatActivity {
                     DBManager.getInstance().addDrinkToLastCycle(getApplicationContext(), drinkTapped, time, quantity);
                     DBManager.getInstance().createLog("drink", quantity, new Date(), "Type: " + drinkTapped + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
                 }
+
+                SettingsManager.getInstance().setFavouriteLiquidVolumeUnit(spinnerVolumeUnit.getSelectedItemPosition());
+
                 finish();
             }
         }

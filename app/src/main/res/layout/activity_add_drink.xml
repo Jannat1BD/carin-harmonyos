@@ -574,7 +574,7 @@
                             android:background="@drawable/grey_underline"
                             android:maxLength="5"/>
 
-
+<!--
                         <android.support.v7.widget.AppCompatTextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -584,6 +584,14 @@
                             android:layout_weight="0.75"
                             android:gravity="center"
                             android:textColor="@android:color/black" />
+-->
+                        <Spinner
+                            android:id="@+id/spinnerVolumeUnit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.45"
+                            android:layout_marginLeft="6dp"
+                            android:layout_marginRight="6dp"/>
 
                     </LinearLayout>
 

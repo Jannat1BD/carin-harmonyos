@@ -304,5 +304,10 @@
     <string name="sale">Sale</string>
     <string name="i_agree_to_the">I agree to the:</string>
     <string name="retrieving_exercises">Retrieving exercises&#8230;</string>
+    <array name="liquid_volume_units">
+        <item name="ml">ml</item>
+        <item name="fl_oz_US">fl oz (US)</item>
+        <item name="fl_oz_UK">fl oz (UK)</item>
+    </array>
 
 </resources>
