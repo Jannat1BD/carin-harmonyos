@@ -119,7 +119,7 @@ public class AddDrink extends AppCompatActivity {
     }
 
     private void setSpinnerVolumeUnit(){
-        ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units, R.layout.custom_spinner);
+        ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units_spinner, R.layout.custom_spinner);
         spinnerVolumeUnit.setAdapter(arrayAdapter);
         spinnerVolumeUnit.setSelection(SettingsManager.getInstance().getFavouriteLiquidVolumeUnit());
     }

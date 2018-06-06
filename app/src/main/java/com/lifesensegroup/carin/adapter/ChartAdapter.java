@@ -23,6 +23,7 @@ import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.MeasureCell;
+import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.CustomAxisFormatter;
 
 import java.util.ArrayList;
@@ -102,25 +103,56 @@ public class ChartAdapter extends ArrayAdapter {
         ((TextView) row.findViewById(R.id.txtTrickleCount)).setText(String.valueOf(cell.getNumTrickles()));
         ((TextView) row.findViewById(R.id.lblCycleNumber)).setText(String.valueOf(cell.getCycleNumber()));
 
-        ((TextView) row.findViewById(R.id.tvLblCoffee)).setText(String.valueOf(cell.getCycleDays().get(0).getNumCoffee()));
-        if(cell.getCycleDays().get(0).getCoffeeQuantity() > 0)
-            ((TextView) row.findViewById(R.id.tvCoffeeQuantity)).setText(String.valueOf(cell.getCycleDays().get(0).getCoffeeQuantity()) + "ml");
-        ((TextView) row.findViewById(R.id.tvLblTea)).setText(String.valueOf(cell.getCycleDays().get(0).getNumTea()));
-        if(cell.getCycleDays().get(0).getTeaQuantity() > 0)
-            ((TextView) row.findViewById(R.id.tvTeaQuantity)).setText(String.valueOf(cell.getCycleDays().get(0).getTeaQuantity()) + "ml");
-        ((TextView) row.findViewById(R.id.tvLblCarbonated)).setText(String.valueOf(cell.getCycleDays().get(0).getNumCarbonated()));
-        if(cell.getCycleDays().get(0).getCarbonatedQuantity() > 0)
-            ((TextView) row.findViewById(R.id.tvCarbonatedQuantity)).setText(String.valueOf(cell.getCycleDays().get(0).getCarbonatedQuantity()) + "ml");
-        ((TextView) row.findViewById(R.id.tvLblAlcohol)).setText(String.valueOf(cell.getCycleDays().get(0).getNumAlcohol()));
-        if(cell.getCycleDays().get(0).getAlcoholQuantity() > 0)
-            ((TextView) row.findViewById(R.id.tvAlcoholQuantity)).setText(String.valueOf(cell.getCycleDays().get(0).getAlcoholQuantity()) + "ml");
-        ((TextView) row.findViewById(R.id.tvLblNonCarbonated)).setText(String.valueOf(cell.getCycleDays().get(0).getNumNonCarbonated()));
-        if(cell.getCycleDays().get(0).getNonCarbonatedQuantity() > 0)
-            ((TextView) row.findViewById(R.id.tvNonCarbonatedQuantity)).setText(String.valueOf(cell.getCycleDays().get(0).getNonCarbonatedQuantity()) + "ml");
-        ((TextView) row.findViewById(R.id.tvLblWater)).setText(String.valueOf(cell.getCycleDays().get(0).getNumWater()));
-        if(cell.getCycleDays().get(0).getWaterQuantity() > 0)
-            ((TextView) row.findViewById(R.id.tvWaterQuantity)).setText(String.valueOf(cell.getCycleDays().get(0).getWaterQuantity()) + "ml");
+        Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[SettingsManager.getInstance().getFavouriteLiquidVolumeUnit()];
+        String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units_chart)[myFavouriteUnit.ordinal()];
 
+        // COFFEE
+        ((TextView) row.findViewById(R.id.tvLblCoffee)).setText(String.valueOf(cell.getCycleDays().get(0).getNumCoffee()));
+        if(cell.getCycleDays().get(0).getCoffeeQuantity() > 0){
+            int coffeQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getCoffeeQuantity());
+            String quantityText = coffeQuantity + " " + myFavouriteUnitText;
+            ((TextView) row.findViewById(R.id.tvCoffeeQuantity)).setText(quantityText);
+        }
+
+        // TEA
+        ((TextView) row.findViewById(R.id.tvLblTea)).setText(String.valueOf(cell.getCycleDays().get(0).getNumTea()));
+        if(cell.getCycleDays().get(0).getTeaQuantity() > 0) {
+            int teaQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getTeaQuantity());
+            String quantityText = teaQuantity + " " + myFavouriteUnitText;
+            ((TextView) row.findViewById(R.id.tvTeaQuantity)).setText(quantityText);
+        }
+
+        // CARBONATED
+        ((TextView) row.findViewById(R.id.tvLblCarbonated)).setText(String.valueOf(cell.getCycleDays().get(0).getNumCarbonated()));
+        if(cell.getCycleDays().get(0).getCarbonatedQuantity() > 0){
+            int carbonatedQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getCarbonatedQuantity());
+            String quantityText = carbonatedQuantity + " " + myFavouriteUnitText;
+            ((TextView) row.findViewById(R.id.tvCarbonatedQuantity)).setText(quantityText);
+        }
+
+        // ALCOHOL
+        ((TextView) row.findViewById(R.id.tvLblAlcohol)).setText(String.valueOf(cell.getCycleDays().get(0).getNumAlcohol()));
+        if(cell.getCycleDays().get(0).getAlcoholQuantity() > 0){
+            int alcoholQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getAlcoholQuantity());
+            String quantityText = alcoholQuantity + " " + myFavouriteUnitText;
+            ((TextView) row.findViewById(R.id.tvAlcoholQuantity)).setText(quantityText);
+        }
+
+        // NON CARBONATED
+        ((TextView) row.findViewById(R.id.tvLblNonCarbonated)).setText(String.valueOf(cell.getCycleDays().get(0).getNumNonCarbonated()));
+        if(cell.getCycleDays().get(0).getNonCarbonatedQuantity() > 0){
+            int nonCarbonatedQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getNonCarbonatedQuantity());
+            String quantityText = nonCarbonatedQuantity + " " + myFavouriteUnitText;
+            ((TextView) row.findViewById(R.id.tvNonCarbonatedQuantity)).setText(quantityText);
+        }
+
+        // WATER
+        ((TextView) row.findViewById(R.id.tvLblWater)).setText(String.valueOf(cell.getCycleDays().get(0).getNumWater()));
+        if(cell.getCycleDays().get(0).getWaterQuantity() > 0){
+            int waterCarbonatedQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getWaterQuantity());
+            String quantityText = waterCarbonatedQuantity + " " + myFavouriteUnitText;
+            ((TextView) row.findViewById(R.id.tvWaterQuantity)).setText(quantityText);
+        }
 
         row.findViewById(R.id.Header).setOnClickListener(new View.OnClickListener() {
             @Override
