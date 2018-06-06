@@ -33,7 +33,7 @@ object Utils {
     val dateFormatYMDhmz = SimpleDateFormat("yyyy-MM-dd'T'HH:mmZZZZZ", Locale.getDefault())
 
     private const val mlFlOzUSConversion: Double = 29.5735295625
-    private const val mlFzOnUKConversion: Double = 28.4130625
+    private const val mlFlOzIUConversion: Double = 28.4130625
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
@@ -65,13 +65,13 @@ object Utils {
     }
 
     enum class LiquidVolumeUnit {
-        Ml, FlOzUS, FlOzUK
+        Ml, FlOzUS, FlOzIU
     }
 
     private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
             Pair(LiquidVolumeUnit.Ml, 1.0),
             Pair(LiquidVolumeUnit.FlOzUS, mlFlOzUSConversion),
-            Pair(LiquidVolumeUnit.FlOzUK, mlFzOnUKConversion)
+            Pair(LiquidVolumeUnit.FlOzIU, mlFlOzIUConversion)
     )
 
     private const val kgLbsConversion: Double = 0.45359237
@@ -151,7 +151,7 @@ object Utils {
         return quantity
     }
 
-    fun converLiquidVolumeToMlFrom(unit: LiquidVolumeUnit, quantity: Int) : Int {
+    fun convertLiquidVolumeToMlFrom(unit: LiquidVolumeUnit, quantity: Int) : Int {
         mlUnitConversion[unit]?.let {
             return (quantity * it).toInt()
         }

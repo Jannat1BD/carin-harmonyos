@@ -307,12 +307,12 @@
     <array name="liquid_volume_units_spinner">
         <item name="ml">ml</item>
         <item name="fl_oz_US">fl&#160;oz&#160;(US)</item>
-        <item name="fl_oz_UK">fl&#160;oz&#160;(UK)</item>
+        <item name="fl_oz_IU">fl&#160;oz&#160;(IU)</item>
     </array>
     <array name="liquid_volume_units_chart">
         <item name="ml">ml</item>
         <item name="fl_oz_US">fl&#160;oz</item>
-        <item name="fl_oz_UK">fl&#160;oz</item>
+        <item name="fl_oz_IU">fl&#160;oz</item>
     </array>
 
 </resources>
