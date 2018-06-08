@@ -30,7 +30,7 @@ class VideoTutorialsAdapter(val context: Context, val videoTutorialsList: List<V
 
         holder.tvTitle.text = video.title
         holder.btnPlay.setOnClickListener {
-            val cm = App.getContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
             val netInfo = cm.activeNetworkInfo
             if(netInfo != null && netInfo.isConnected) {
                 val i = Intent(context.applicationContext, VideoPlayer::class.java)

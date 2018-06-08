@@ -138,7 +138,7 @@ public class VideoAdapter extends ArrayAdapter {
             result.btnPlay.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View arg0) {
-                    ConnectivityManager cm = (ConnectivityManager) App.getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+                    ConnectivityManager cm = (ConnectivityManager) App.Companion.context().getSystemService(Context.CONNECTIVITY_SERVICE);
                     NetworkInfo netInfo = cm.getActiveNetworkInfo();
                     if(netInfo != null && netInfo.isConnected()) {
                         Intent i = new Intent(context.getApplicationContext(), VideoPlayer.class);

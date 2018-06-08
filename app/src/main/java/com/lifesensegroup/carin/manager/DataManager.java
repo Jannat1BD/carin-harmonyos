@@ -204,7 +204,7 @@ public class DataManager {
             jsonObject.put("email", SettingsManager.getInstance().getEmail());
             jsonObject.put("name", null);
             jsonObject.put("surname", null);
-            jsonObject.put("country", App.getContext().getResources().getConfiguration().locale.getCountry());
+            jsonObject.put("country", App.Companion.context().getResources().getConfiguration().locale.getCountry());
             jsonObject.put("age", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Age));
             jsonObject.put("weight", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Weight));
             jsonObject.put("length", null);
