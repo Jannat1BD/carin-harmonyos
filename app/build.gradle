@@ -45,7 +45,7 @@ dependencies {
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'
     testImplementation 'junit:junit:4.12'
     kapt 'com.jakewharton:butterknife-compiler:8.8.1'
-    kapt 'io.realm:realm-gradle-plugin:5.1.0'
+    kapt "io.realm:realm-gradle-plugin:5.2.0"
 }
 repositories {
     mavenCentral()
