@@ -1,7 +1,7 @@
 package com.lifesensegroup.carin.util;
 
 /**
- * Created by m_lif on 18/05/2018.
+ * Created by Marc on 18/05/2018.
  */
 
 import io.realm.DynamicRealm;
@@ -10,16 +10,16 @@ import io.realm.RealmObjectSchema;
 import io.realm.RealmSchema;
 
 /**
- * @author Budi Oktaviyan Suryanto (budioktaviyans@gmail.com)
+ * The modifications to the Realm DB are progressive
  */
+
 public class RealmMigrations implements RealmMigration {
 
     @Override
     public void migrate(DynamicRealm realm, long oldVersion, long newVersion) {
         final RealmSchema schema = realm.getSchema();
 
-        if ((oldVersion == 0) && (newVersion > 0))
-        {
+        if (newVersion >= 1){
             if (schema.contains("Logs")) {
                 schema.rename("Logs", "DBLog");
                 final RealmObjectSchema ldbLogSchema = schema.get("DBLog");
@@ -33,11 +33,6 @@ public class RealmMigrations implements RealmMigration {
                             .addField("extraInfo", String.class);
                 }
             }
-            if(!schema.contains("DataTransfer")){
-                schema.create("DataTransfer")
-                        .addField("date", String.class)
-                        .addField("logs", String.class);
-            }
             if(!schema.contains("VersionSystem")){
                 schema.create("VersionSystem")
                         .addField("app_version_code", int.class)
@@ -46,5 +41,10 @@ public class RealmMigrations implements RealmMigration {
             }
         }
 
+        if (newVersion >= 2){
+            if(schema.contains("DataTransfer")){
+                schema.remove("DataTransfer");
+            }
+        }
     }
 }
