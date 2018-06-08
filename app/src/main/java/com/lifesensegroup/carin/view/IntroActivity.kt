@@ -16,6 +16,12 @@ import kotlinx.android.synthetic.main.activity_intro_new.*
 import java.util.Timer
 import java.util.TimerTask
 
+/**
+ * Use only for debug
+ * (especially to test if the app works without data added through the first questions)
+ */
+private const val SKIP_QUESTIONS = false
+
 class IntroActivity : AppCompatActivity() {
 
     internal var introSwipeAdapter: IntroSwipeAdapterNew? = null
@@ -39,7 +45,12 @@ class IntroActivity : AppCompatActivity() {
 
         btnStart.setOnClickListener {
             SettingsManager.getInstance().email = txtEmail.text.toString()
-            val i = Intent(this, QuestionsActivity::class.java)
+
+            val i = if (!SKIP_QUESTIONS)
+                Intent(this, QuestionsActivity::class.java)
+            else
+                Intent(this, Home::class.java)
+
             startActivity(i)
         }
 

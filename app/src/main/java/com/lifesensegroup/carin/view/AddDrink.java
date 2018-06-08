@@ -106,6 +106,15 @@ public class AddDrink extends AppCompatActivity {
         setSpinnerVolumeUnit();
 
         setButtonsListeners();
+
+        txtDrinkQuantity.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if(!hasFocus){
+                    Utils.INSTANCE.hideKeyboard(v);
+                }
+            }
+        });
     }
 
     @Override
