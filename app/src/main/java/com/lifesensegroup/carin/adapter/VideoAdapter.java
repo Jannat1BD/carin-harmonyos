@@ -8,7 +8,6 @@ import android.graphics.BitmapFactory;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.AsyncTask;
-import android.support.v4.widget.ImageViewCompat;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.support.v7.widget.AppCompatTextView;
@@ -18,7 +17,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,7 +24,6 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Video;
 import com.lifesensegroup.carin.view.Exercise;
-import com.lifesensegroup.carin.view.Home;
 import com.lifesensegroup.carin.view.VideoPlayer;
 
 import java.io.IOException;

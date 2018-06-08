@@ -194,8 +194,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
             if (sensor.isSelected()){
-                SettingsManager.getInstance().setSensorName(sensor.getSensorName());
-                SettingsManager.getInstance().setSensorAddress(sensor.getSensorMacAddress());
+                SettingsManager.getInstance().setSensorName(sensor.getName());
+                SettingsManager.getInstance().setSensorAddress(sensor.getMacAddress());
                 break;
             }
         }

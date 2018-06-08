@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SensorManager;
-import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
 import com.lifesensegroup.carin.view.ConnectNewSensor;
@@ -52,8 +51,8 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
     @Override
     public void onBindViewHolder(final SensorItemViewHolder holder, int position) {
         final SensorItem sensorItem = sensorsList.get(position);
-        holder.tvName.setText(sensorItem.getSensorName());
-        holder.tvAddress.setText(sensorItem.getSensorMacAddress());
+        holder.tvName.setText(sensorItem.getName());
+        holder.tvAddress.setText(sensorItem.getMacAddress());
 
         if (sensorsList.get(position).isSelected()){
             holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.grey226));
@@ -68,7 +67,7 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
             public void onClick(View v) {
                 SensorManager.getInstance().setSensorAction(SensorAction.BLINK);
                 SensorManager.getInstance().init(context);
-                SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.getSensorMacAddress()));
+                SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.getMacAddress()));
             }
         });
 

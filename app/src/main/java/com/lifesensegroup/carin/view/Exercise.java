@@ -28,12 +28,8 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.Video;
 import com.lifesensegroup.carin.util.Broadcast;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.Reader;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;

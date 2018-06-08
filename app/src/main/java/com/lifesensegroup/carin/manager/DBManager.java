@@ -7,13 +7,11 @@ import android.util.Log;
 import android.util.Pair;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.DBLog;
 import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.Notification;
-import com.lifesensegroup.carin.model.Post;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.ArrayList;
@@ -25,7 +23,6 @@ import java.util.concurrent.TimeUnit;
 import io.realm.Realm;
 import io.realm.RealmResults;
 import io.realm.Sort;
-import io.realm.internal.Util;
 
 /**
  * Created by Enric Mayas Márquez on 14/01/16.
