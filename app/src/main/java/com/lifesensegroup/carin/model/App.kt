@@ -48,4 +48,9 @@ class App : Application() {
         config.setLocale(Locale.ENGLISH)
         createConfigurationContext(config)
     }
+
+    override fun onTerminate() {
+        super.onTerminate()
+        Realm.getDefaultInstance().close()
+    }
 }

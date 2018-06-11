@@ -1,10 +1,10 @@
-package com.lifesensegroup.carin.util;
+package com.lifesensegroup.carin.util
 
 /**
  * Created by Francesco on 07/03/2018.
  */
 
-public enum SensorAction {
+enum class SensorAction {
 
     BLINK, // I blink the sensor
     SAVE, // I save the sensor infos in the SettingsManager
