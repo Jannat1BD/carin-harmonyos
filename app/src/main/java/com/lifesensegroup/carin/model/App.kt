@@ -27,7 +27,7 @@ class App : Application() {
         private lateinit var instance: App
 
         fun context() : Context {
-            return instance.applicationContext
+            return instance
         }
     }
 

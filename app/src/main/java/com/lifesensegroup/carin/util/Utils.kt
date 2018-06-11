@@ -31,6 +31,19 @@ object Utils {
     private const val mlFlOzUSConversion: Double = 29.5735295625
     private const val mlFlOzIUConversion: Double = 28.4130625
 
+    enum class DrinkType {
+        Water,
+        Alcohol,
+        Coffee,
+        Tea,
+        Carbonated,
+        NonCarbonated,
+    }
+
+    enum class LeakType {
+        Droplet, Trickle
+    }
+
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {
