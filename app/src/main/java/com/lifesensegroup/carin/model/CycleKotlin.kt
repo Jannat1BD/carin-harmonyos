@@ -14,7 +14,6 @@ import java.util.*
 
 open class CycleKotlin (@PrimaryKey var number: Int? = null) : RealmObject() {
     var startDate: Date? = null
-    var endDate: Date? = null
     var dropletWetTime: Int? = null
     var trickleWetTime: Int? = null
     var progress: Int? = null

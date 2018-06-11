@@ -8,9 +8,8 @@
 package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.util.Utils
-import io.realm.RealmObject
 
-open class CycleDayKotlin : RealmObject() {
+class CycleDayKotlin {
 
     var numCoffee = 0
     var numAlcohol = 0
