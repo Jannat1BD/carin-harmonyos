@@ -10,7 +10,7 @@ package com.lifesensegroup.carin.model
 import com.lifesensegroup.carin.util.Utils
 import io.realm.RealmObject
 
-class CycleDayKotlin : RealmObject() {
+open class CycleDayKotlin : RealmObject() {
 
     var numCoffee = 0
     var numAlcohol = 0

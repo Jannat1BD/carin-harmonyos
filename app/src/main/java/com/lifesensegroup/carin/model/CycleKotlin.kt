@@ -12,7 +12,7 @@ import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
 import java.util.*
 
-class CycleKotlin (@PrimaryKey var number: Int? = null) : RealmObject() {
+open class CycleKotlin (@PrimaryKey var number: Int? = null) : RealmObject() {
     var startDate: Date? = null
     var endDate: Date? = null
     var dropletWetTime: Int? = null
