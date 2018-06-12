@@ -82,6 +82,20 @@ class MyRealmMigration : RealmMigration {
                     .removeField("millisEnd")
             }
 
+            schema.get("Cycle").let {
+                it!!.addField("startDate", Date::class.java)
+                    .transform { obj ->
+                        val startDate = Date(obj.getLong("dateLong"))
+                        obj.set("startDate", startDate)
+                    }
+                    .removeField("dateLong")
+                    .removeField("notifications")
+                    .removeField("hour")
+                    .removeField("minute")
+                    .removeField("day")
+                    .removeField("month")
+                    .removeField("year")
+            }
 
         }
     }
