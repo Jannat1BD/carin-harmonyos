@@ -10,12 +10,12 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-open class Leak : RealmObject() {
-
-    var activity: Int? = null
-    var droplet: Boolean? = null
-    var cycle: Cycle? = null
-    var cycleDay: Int? = null
-    var startDate: Date? = null
+open class Leak  (
+    var activity: Int,
+    var droplet: Boolean = true,
+    var cycle: Cycle,
+    var cycleDay: Int,
+    var startDate: Date
+) : RealmObject() {
     var endDate: Date? = null
 }

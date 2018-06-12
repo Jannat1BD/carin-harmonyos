@@ -7,18 +7,29 @@
 
 package com.lifesensegroup.carin.model
 
+import com.lifesensegroup.carin.manager.CycleManager
 import io.realm.RealmList
 import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
 import java.util.*
 
-open class Cycle (@PrimaryKey var number: Int? = null) : RealmObject() {
-    var startDate: Date? = null
-    var dropletWetTime: Int? = null
-    var trickleWetTime: Int? = null
-    var progress: Int? = null
-    var finished: Boolean? = null
+open class Cycle (
+        @PrimaryKey var number: Int,
+        var startDate: Date
+        ) : RealmObject() {
+    var dropletWetTime = 0
+    var trickleWetTime = 0
+    var progress = 0
+    var finished = false
+    var endDate = getEndDate(startDate)
 
-    var drinks: RealmList<Drink>? = null
-    var leaks: RealmList<Leak>? = null
+    var drinks = RealmList<Drink>()
+    var leaks = RealmList<Leak>()
+
+    private fun getEndDate(startDate: Date) : Date {
+        val date = Calendar.getInstance()
+        date.time = startDate
+        date.add(Calendar.DATE, CycleManager.getInstance().daysPerCycle)
+        return date.time
+    }
 }

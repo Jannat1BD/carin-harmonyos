@@ -26,6 +26,7 @@ object Utils {
 
     val dateFormatYMD = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     val dateFormatYMDhms = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault())
+    val dateFormatYMDhm = SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.getDefault())
     val dateFormatYMDhmz = SimpleDateFormat("yyyy-MM-dd'T'HH:mmZZZZZ", Locale.getDefault())
 
     private const val mlFlOzUSConversion: Double = 29.5735295625

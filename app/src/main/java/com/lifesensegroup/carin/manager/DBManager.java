@@ -11,8 +11,6 @@ import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.DBLog;
 import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
-import com.lifesensegroup.carin.model.Notification;
-import com.lifesensegroup.carin.util.Utils;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -187,7 +185,7 @@ public class DBManager {
 
     public int getWetTimeForLeak(Leak leak){
         long oneMinute = 60*1000;
-        long leakDuration = leak.getMillisEnd() - leak.getMillis();
+        long leakDuration = leak.getEndDate().getTime() - leak.getStartDate().getTime();
         if (leakDuration < oneMinute){
             leakDuration = oneMinute;
         }
