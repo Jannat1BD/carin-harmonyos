@@ -9,6 +9,7 @@ package com.lifesensegroup.carin.util
 
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
+import java.util.*
 
 class MyRealmMigration : RealmMigration {
     override fun migrate(realm: DynamicRealm?, oldVersion: Long, newVersion: Long) {
@@ -44,6 +45,44 @@ class MyRealmMigration : RealmMigration {
             if (schema.contains("DataTransfer")){
                 schema.remove("DataTransfer")
             }
+
+            schema.get("VersionSystem").let {
+                it!!.renameField("app_version_code", "appVersionCode")
+                        .renameField("sensor_fw_version", "sensorFWVersion")
+                        .renameField("app_version_name", "appVersionName")
+            }
+
+            schema.get("Drink").let {
+                it!!.addField("date", Date::class.java)
+                    .transform { obj ->
+                    val date = Calendar.getInstance()
+                    date.set(obj.getInt("year"), obj.getInt("month"), obj.getInt("day"))
+                    obj.set("date", date.time)
+                    }
+                    .removeField("year")
+                        .removeField("month")
+                        .removeField("day")
+            }
+
+            schema.get("Leak").let {
+                it!!.addField("startDate", Date::class.java)
+                    .addField("endDate", Date::class.java)
+                    .transform { obj ->
+                        val startDate = Date(obj.getLong("millis"))
+                        obj.set("startDate", startDate)
+                        val endDate = Date(obj.getLong("millisEnd"))
+                        obj.set("endDate", endDate)
+                    }
+                    .removeField("hour")
+                    .removeField("minute")
+                    .removeField("day")
+                    .removeField("month")
+                    .removeField("year")
+                    .removeField("millis")
+                    .removeField("millisEnd")
+            }
+
+
         }
     }
 }

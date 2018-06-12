@@ -14,8 +14,8 @@ open class LeakKotlin : RealmObject() {
 
     var activity: Int? = null
     var droplet: Boolean? = null
-    var date: Date? = null
     var cycle: Cycle? = null
     var cycleDay: Int? = null
-    // TODO millis?? do we need them?
+    var startDate: Date? = null
+    var endDate: Date? = null
 }
