@@ -11,6 +11,10 @@ import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
 
+/**
+ * The modifications to the Realm DB are progressive
+ */
+
 class MyRealmMigration : RealmMigration {
     override fun migrate(realm: DynamicRealm?, oldVersion: Long, newVersion: Long) {
 

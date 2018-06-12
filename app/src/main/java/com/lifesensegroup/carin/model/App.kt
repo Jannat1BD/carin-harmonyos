@@ -12,7 +12,7 @@ import android.content.Context
 import android.content.res.Configuration
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.util.RealmMigrations
+import com.lifesensegroup.carin.util.MyRealmMigration
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import java.util.*
@@ -37,7 +37,7 @@ class App : Application() {
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
                 .schemaVersion(2)
-                .migration(RealmMigrations())
+                .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
 
