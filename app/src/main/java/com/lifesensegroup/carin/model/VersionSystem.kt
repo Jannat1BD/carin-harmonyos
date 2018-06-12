@@ -9,7 +9,7 @@ package com.lifesensegroup.carin.model
 
 import io.realm.RealmObject
 
-open class VersionSystemKotlin : RealmObject() {
+open class VersionSystem : RealmObject() {
 
     var appVersionCode: Int? = null
     var sensorFWVersion: Int? = null

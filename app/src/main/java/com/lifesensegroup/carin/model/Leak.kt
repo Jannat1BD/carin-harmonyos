@@ -10,7 +10,7 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-open class LeakKotlin : RealmObject() {
+open class Leak : RealmObject() {
 
     var activity: Int? = null
     var droplet: Boolean? = null

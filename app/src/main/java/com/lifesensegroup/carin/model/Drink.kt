@@ -10,11 +10,11 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-class DrinkKotlin : RealmObject() {
+class Drink : RealmObject() {
 
     var type: String? = null
     var quantity: Int? = null
     var date: Date? = null
-    var cycle: CycleKotlin? = null
+    var cycle: Cycle? = null
     var cycleDay: Int? = null
 }

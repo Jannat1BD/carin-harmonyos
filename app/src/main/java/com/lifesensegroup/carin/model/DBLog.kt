@@ -10,7 +10,7 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-open class DBLogKotlin(
+open class DBLog(
         val type: String,
         val value: Int,
         val date: Date,

@@ -7,7 +7,7 @@
 
 package com.lifesensegroup.carin.model
 
-class Video {
+class VideoExercise {
     var duration: String? = null
     var title: String? = null
     var description: String? = null

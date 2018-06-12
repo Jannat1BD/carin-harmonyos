@@ -12,7 +12,7 @@ import com.github.mikephil.charting.data.ScatterData
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.util.Utils
 
-class MeasureCellKotlin {
+class MeasureCell {
 
     var cycleNumber: Int? = null
     var numDroplets: Int = 0
@@ -21,13 +21,13 @@ class MeasureCellKotlin {
     var drinksData: BarData? = null
     var leaksData: ScatterData? = null
     var activityData: ScatterData? = null
-    var cycleDays: ArrayList<CycleDayKotlin>? = null
+    var cycleDays: ArrayList<CycleDay>? = null
 
     init {
         cycleDays = ArrayList()
         val days = CycleManager.getInstance().daysPerCycle
         for (i in 1..days){
-            cycleDays!!.add(CycleDayKotlin(i))
+            cycleDays!!.add(CycleDay(i))
         }
     }
 

@@ -16,7 +16,7 @@ import android.widget.TextView;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.view.Exercise;
 import com.lifesensegroup.carin.view.VideoPlayer;
-import com.lifesensegroup.carin.model.Video;
+import com.lifesensegroup.carin.model.VideoExercise;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -32,9 +32,9 @@ import java.util.List;
 public class VideoAdapterNew extends RecyclerView.Adapter<VideoAdapterNew.ViewHolder> {
 
     private Context context;
-    private List<Video> videoList;
+    private List<VideoExercise> videoList;
 
-    public VideoAdapterNew(Context context, List<Video> videoList) {
+    public VideoAdapterNew(Context context, List<VideoExercise> videoList) {
         this.context = context;
         this.videoList = videoList;
     }
@@ -48,7 +48,7 @@ public class VideoAdapterNew extends RecyclerView.Adapter<VideoAdapterNew.ViewHo
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
 
-        Video video = videoList.get(position);
+        VideoExercise video = videoList.get(position);
 
         // FRA: Setting the texts
         holder.title.setText(video.getTitle());

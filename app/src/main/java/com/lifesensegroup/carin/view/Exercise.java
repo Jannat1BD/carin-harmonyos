@@ -25,7 +25,7 @@ import android.widget.TextView;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.manager.SensorManager;
-import com.lifesensegroup.carin.model.Video;
+import com.lifesensegroup.carin.model.VideoExercise;
 import com.lifesensegroup.carin.util.Broadcast;
 
 import java.io.IOException;
@@ -156,7 +156,7 @@ public class Exercise extends AppCompatActivity {
                 int cycleNumber = 0;
                 while(videoJsonReader.hasNext()){
                     videoJsonReader.beginObject();
-                    Video video = new Video();
+                    VideoExercise video = new VideoExercise();
                     while(videoJsonReader.hasNext()){
                         String name = videoJsonReader.nextName();
                         switch(name){

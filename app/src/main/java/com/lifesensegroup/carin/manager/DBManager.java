@@ -534,7 +534,7 @@ public class DBManager {
     }
 
     public void createLog(String type, int value, Date date, String extraInfo){
-        DBLog log = new DBLog(type, value, Utils.INSTANCE.getStringFromDate(date, Utils.INSTANCE.getDateFormatYMDhmz()), extraInfo);
+        DBLog log = new DBLog(type, value, date, extraInfo);
         Realm realm = Realm.getDefaultInstance();
         realm.beginTransaction();
         realm.copyToRealm(log);

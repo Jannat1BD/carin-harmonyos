@@ -9,7 +9,7 @@ package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.util.Utils
 
-class CycleDayKotlin(val number: Int) {
+class CycleDay(val number: Int) {
 
     var numCoffee = 0
     var numAlcohol = 0

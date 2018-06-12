@@ -22,7 +22,7 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.model.App;
-import com.lifesensegroup.carin.model.Video;
+import com.lifesensegroup.carin.model.VideoExercise;
 import com.lifesensegroup.carin.view.Exercise;
 import com.lifesensegroup.carin.view.VideoPlayer;
 
@@ -76,7 +76,7 @@ public class VideoAdapter extends ArrayAdapter {
         }else {
             convertView = inflater.inflate(resourceVideo, parent, false);
             URL url = null;
-            Video video = (Video) item;
+            VideoExercise video = (VideoExercise) item;
             try {
                 url = new URL(video.getThumb());
             } catch (MalformedURLException e) {
