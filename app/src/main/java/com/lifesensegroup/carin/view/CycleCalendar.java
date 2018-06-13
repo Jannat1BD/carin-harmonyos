@@ -19,6 +19,7 @@ import android.util.Pair;
 import android.view.View;
 
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Broadcast;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
@@ -82,13 +83,13 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
         if(SettingsManager.getInstance().getLastCycleNumber() > 0) {
-            Pair<Cycle, Realm> res = DBManager.getInstance().getCycle(getApplicationContext(), 1);
-            Calendar calendar = CycleManager.getInstance().getCycleDate(getApplicationContext(), res.first, false);
-            cal.setMinimumDate(calendar);
-            res.second.close();
-            calendar.add(Calendar.DAY_OF_MONTH, 200);
-            cal.setMaximumDate(calendar);
-            createDecorators(cal, getApplicationContext());
+            Cycle cycle = DBManager.instance.getCycle(1);
+            Calendar date = Calendar.getInstance();
+            date.setTime(cycle.getStartDate());
+            cal.setMinimumDate(date);
+            date.add(Calendar.DAY_OF_MONTH, 200);
+            cal.setMaximumDate(date);
+            createDecorators(cal, App.context());
         }
     }
 

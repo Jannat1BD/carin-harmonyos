@@ -57,9 +57,9 @@ public class ChartAdapter extends ArrayAdapter {
         ScatterChart leaksChart = row.findViewById(R.id.chtLeaks);
         ProgressBar leaksBar = row.findViewById(R.id.prgLeaks);
         ScatterChart activityChart = row.findViewById(R.id.chtActivity);
-        Pair<Cycle, Realm> res = DBManager.getInstance().getCycle(context, objects.get(position).getCycleNumber());
-        configureDrinksChart(drinksChart, res.first, objects.get(position).getDrinksData());
-        configureLeaksCharts(leaksChart, activityChart, res.first, objects.get(position).getLeaksData(), objects.get(position).getActivityData());
+        Cycle cycle = DBManager.instance.getCycle(objects.get(position).getCycleNumber());
+        configureDrinksChart(drinksChart, cycle, objects.get(position).getDrinksData());
+        configureLeaksCharts(leaksChart, activityChart, cycle, objects.get(position).getLeaksData(), objects.get(position).getActivityData());
 
         //Wet Time bars
         View dryBar = row.findViewById(R.id.dryTimeBar);
@@ -68,8 +68,7 @@ public class ChartAdapter extends ArrayAdapter {
         long dryWeight;
         long dropletWeight;
         long trickleWeight;
-        Cycle cycle = res.first;
-        long millisInCycle = 1000*60*60*24*CycleManager.getInstance().getDaysPerCycle();
+        long millisInCycle = CycleManager.MILLIS_IN_CYCLE;
         dropletWeight =  ((long) cycle.getDropletWetTime() * 100 / millisInCycle);
         trickleWeight =  ((long) cycle.getTrickleWetTime() * 100 / millisInCycle);
         dryWeight = 100 - (dropletWeight + trickleWeight);
@@ -83,9 +82,9 @@ public class ChartAdapter extends ArrayAdapter {
             progress.setVisibility(View.INVISIBLE);
         }
         if(cell.getCycleNumber() == SettingsManager.getInstance().getLastCycleNumber()){
-            progressPercentage = String.valueOf(DBManager.getInstance().getProgressForCurrentCycle(getContext()));
-            DBManager.getInstance().updateProgressForCurrentCycle(getContext());
-            if(!cycle.isFinished()){
+            progressPercentage = String.valueOf(DBManager.instance.getProgressForLastCycle());
+            DBManager.instance.updateProgressForLastCycle();
+            if(!cycle.getFinished()){
                 // FRA: Disable the line underneath in order to see the progress during the cycle. Just for test.
                 progress.setVisibility(View.INVISIBLE);
             }
@@ -170,7 +169,6 @@ public class ChartAdapter extends ArrayAdapter {
             row.findViewById(R.id.body).setVisibility(View.VISIBLE);
         }
 
-        res.second.close();
         return row;
     }
 
@@ -203,16 +201,13 @@ public class ChartAdapter extends ArrayAdapter {
         //drinksChart.setVisibleXRangeMinimum(96f);
 
         //Calculates the chart offsets in terms of time to properly draw the x labels using a custom formatter
-        Calendar calendar = Calendar.getInstance();
-        Calendar cycleStartDate = CycleManager.getInstance().getCycleDate(context,cycle,false);
-        calendar.set(Calendar.YEAR, cycleStartDate.get(Calendar.YEAR));
-        calendar.set(Calendar.MONTH, cycleStartDate.get(Calendar.MONTH));
-        calendar.set(Calendar.DAY_OF_MONTH, cycleStartDate.get(Calendar.DAY_OF_MONTH));
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
+        Calendar cycleStartDate = Calendar.getInstance();
+        cycleStartDate.setTime(cycle.getStartDate());
+        cycleStartDate.set(Calendar.HOUR_OF_DAY, 0);
+        cycleStartDate.set(Calendar.MINUTE, 0);
+        cycleStartDate.set(Calendar.SECOND, 0);
 
-        int offset = (int) ((cycleStartDate.getTimeInMillis() - calendar.getTimeInMillis()) / 1000);  // seconds
+        int offset = (int) ((cycleStartDate.getTimeInMillis() - Calendar.getInstance().getTimeInMillis()) / 1000);  // seconds
         // FRA: I think that the (offset/60/15) is to get the quarter of hour: seconds->minutes->quarters
         CustomAxisFormatter formatter = new CustomAxisFormatter((offset/60)/15);
         drinksChart.getXAxis().setValueFormatter(formatter);
@@ -281,16 +276,13 @@ public class ChartAdapter extends ArrayAdapter {
         activityChart.getAxisLeft().setSpaceTop(20f);
 
         //Calculates the chart offsets in terms of time to properly draw the x labels using a custom formatter
-        Calendar calendar = Calendar.getInstance();
-        Calendar cycleStartDate = CycleManager.getInstance().getCycleDate(context,cycle,false);
-        calendar.set(Calendar.YEAR, cycleStartDate.get(Calendar.YEAR));
-        calendar.set(Calendar.MONTH, cycleStartDate.get(Calendar.MONTH));
-        calendar.set(Calendar.DAY_OF_MONTH, cycleStartDate.get(Calendar.DAY_OF_MONTH));
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
+        Calendar cycleStartDate = Calendar.getInstance();
+        cycleStartDate.setTime(cycle.getStartDate());
+        cycleStartDate.set(Calendar.HOUR_OF_DAY, 0);
+        cycleStartDate.set(Calendar.MINUTE, 0);
+        cycleStartDate.set(Calendar.SECOND, 0);
 
-        int offset = (int) ((cycleStartDate.getTimeInMillis() - calendar.getTimeInMillis()) / 1000);  // seconds
+        int offset = (int) ((cycleStartDate.getTimeInMillis() - Calendar.getInstance().getTimeInMillis()) / 1000);  // seconds
         // FRA: I think that the (offset/60/15) is to get the quarter of hour: seconds->minutes->quarters
         CustomAxisFormatter formatter = new CustomAxisFormatter((offset/60)/15);
         activityChart.getXAxis().setValueFormatter(formatter);

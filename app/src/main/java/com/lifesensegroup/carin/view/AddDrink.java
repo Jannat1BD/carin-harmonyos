@@ -240,9 +240,9 @@ public class AddDrink extends AppCompatActivity {
     public void enterTapped() {
         String message = "";
         String input = txtDrinkQuantity.getText().toString();
-        Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
-        boolean cycleFinished = res.first.getFinished();
-        res.second.close();
+        Cycle cycle = DBManager.instance.getLastCycle();
+        if(cycle == null) return;
+        boolean cycleFinished = cycle.getFinished();
         int duration = Toast.LENGTH_SHORT;
         if(!input.equals("")){
             try {
@@ -275,23 +275,21 @@ public class AddDrink extends AppCompatActivity {
         }else{
             int currentCycle = SettingsManager.getInstance().getLastCycleNumber();
             if(currentCycle != 0){
-                Calendar date = Calendar.getInstance();
-                int[] time = {date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH), datePicker.getCurrentHour(), datePicker.getCurrentMinute()};
                 String quantityText = txtDrinkQuantity.getText().toString();
-
                 int quantity = Integer.parseInt(quantityText);
 
                 // I convert the quantity to ML unit
                 // IMPORTANT: Keep the same order in the array string for the spinner and in the LiquidVolumeUnit map
                 quantity = Utils.INSTANCE.convertLiquidVolumeToMlFrom(Utils.LiquidVolumeUnit.values()[spinnerVolumeUnit.getSelectedItemPosition()], quantity);
 
-                date.set(Calendar.HOUR_OF_DAY, datePicker.getCurrentHour());
-                date.set(Calendar.MINUTE, datePicker.getCurrentMinute());
+                Calendar now = Calendar.getInstance();
+                now.set(Calendar.HOUR_OF_DAY, datePicker.getCurrentHour());
+                now.set(Calendar.MINUTE, datePicker.getCurrentMinute());
+                Date dateNow = now.getTime();
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
-                //if(now.getTimeInMillis() > CycleManager.getInstance().getCurrentCycleDate(getApplicationContext(), false).getTimeInMillis()) {
-                if(date.getTimeInMillis() > CycleManager.getInstance().getLastCycleDateLong(getApplicationContext(), false)) {
-                    DBManager.getInstance().addDrinkToLastCycle(getApplicationContext(), drinkTapped, time, quantity);
-                    DBManager.getInstance().createLog("drink", quantity, new Date(), "Type: " + drinkTapped + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
+                if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){
+                    DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow);
+                    DBManager.instance.createDBEntry("drink", quantity, dateNow, "Type: " + drinkTapped + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
                 }
 
                 SettingsManager.getInstance().setFavouriteLiquidVolumeUnit(spinnerVolumeUnit.getSelectedItemPosition());

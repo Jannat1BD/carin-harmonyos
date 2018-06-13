@@ -57,7 +57,7 @@ public class NotificationsManager extends BroadcastReceiver {
                 launchNotification(requestCode, context);
             // FRA: I set the cycle finished if an "End of cycle notification" arrived
             if (isEndOfCycleNotification(requestCode))
-                CycleManager.getInstance().finishCurrentCycle(context);
+                CycleManager.instance.finishCurrentCycle();
         }
     }
 

@@ -135,7 +135,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        if(requestCode == Utils.INSTANCE.getREQUEST_COARSE_LOCATION_PERMISSIONS()){
+        if(requestCode == Utils.REQUEST_COARSE_LOCATION_PERMISSIONS){
             if(!(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)){
                 if(COMING_FROM_INTRO){
                     goToHome();

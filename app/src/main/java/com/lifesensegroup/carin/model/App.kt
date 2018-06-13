@@ -26,6 +26,7 @@ class App : Application() {
     companion object {
         private lateinit var instance: App
 
+        @JvmStatic
         fun context() : Context {
             return instance
         }
