@@ -37,6 +37,8 @@ object Utils {
 
     const val MILLIS_IN_A_DAY = 1000*60*60*24
 
+    data class DateInterval(val start: Date, val end: Date)
+
     enum class DrinkType {
         Water,
         Alcohol,
@@ -48,6 +50,14 @@ object Utils {
 
     enum class LeakType {
         Droplet, Trickle
+    }
+
+    enum class WeightUnit {
+        Kg, Lbs
+    }
+
+    enum class LiquidVolumeUnit {
+        Ml, FlOzUS, FlOzIU
     }
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
@@ -75,13 +85,7 @@ object Utils {
         }
     }
 
-    enum class WeightUnit {
-        Kg, Lbs
-    }
 
-    enum class LiquidVolumeUnit {
-        Ml, FlOzUS, FlOzIU
-    }
 
     private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
             Pair(LiquidVolumeUnit.Ml, 1.0),

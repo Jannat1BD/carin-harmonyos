@@ -31,8 +31,7 @@ class DBManagerKotlin {
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
-        // TODO add method to get cycleDay
-        val drink = Drink(type, quantity, date, lastCycle, 0)
+        val drink = Drink(type, quantity, date, lastCycle, CycleManagerKotlin.instance.getCycleDayFrom(date, lastCycle))
         realm.beginTransaction()
         realm.copyToRealm(drink)
         lastCycle.drinks.add(drink)
@@ -43,8 +42,7 @@ class DBManagerKotlin {
     fun addLeakToLastCycle(startDate: Date, droplet: Boolean, activity: Int){
         val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
-        // TODO add method to get cycleDay
-        val leak = Leak(activity, droplet, lastCycle, 0, startDate)
+        val leak = Leak(activity, droplet, lastCycle, CycleManagerKotlin.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         realm.beginTransaction()
         realm.copyToRealm(leak)
         lastCycle.leaks.add(leak)
