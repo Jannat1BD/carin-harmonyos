@@ -18,20 +18,20 @@ import io.realm.Sort
 import io.realm.kotlin.where
 import java.util.*
 
-class DBManagerKotlin {
+class DBManager {
 
     init {
         instance = this
     }
 
     companion object {
-        lateinit var instance: DBManagerKotlin
+        lateinit var instance: DBManager
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
-        val drink = Drink(type, quantity, date, lastCycle, CycleManagerKotlin.instance.getCycleDayFrom(date, lastCycle))
+        val drink = Drink(type, quantity, date, lastCycle, CycleManager.instance.getCycleDayFrom(date, lastCycle))
         realm.beginTransaction()
         realm.copyToRealm(drink)
         lastCycle.drinks.add(drink)
@@ -42,7 +42,7 @@ class DBManagerKotlin {
     fun addLeakToLastCycle(startDate: Date, droplet: Boolean, activity: Int){
         val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, droplet, lastCycle, CycleManagerKotlin.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity, droplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         realm.beginTransaction()
         realm.copyToRealm(leak)
         lastCycle.leaks.add(leak)
@@ -263,7 +263,7 @@ class DBManagerKotlin {
 
     fun createDBEntry(type: String, value: Int, date: Date, extraInfo: String){
         val realm = Realm.getDefaultInstance()
-        val log = DBLog(type, value, date, extraInfo)
+        val log = DBEntry(type, value, date, extraInfo)
         realm.beginTransaction()
         realm.copyToRealm(log)
         realm.commitTransaction()
@@ -308,7 +308,7 @@ class DBManagerKotlin {
 
     fun deleteAllLogs(){
         val realm = Realm.getDefaultInstance()
-        val logs = realm.where<DBLog>().findAll()
+        val logs = realm.where<DBEntry>().findAll()
         realm.beginTransaction()
         logs.deleteAllFromRealm()
         realm.commitTransaction()

@@ -101,7 +101,9 @@ class MyRealmMigration : RealmMigration {
                     .removeField("year")
             }
 
-            schema.get("DBLog").let {
+            schema.rename("DBLog", "DBEntry")
+
+            schema.get("DBEntry").let {
                 it!!.addField("newDate", Date::class.java)
                     .transform { obj ->
                         Utils.getDateFromString(obj.getString("date"), Utils.dateFormatYMDhmz).let {
@@ -112,6 +114,7 @@ class MyRealmMigration : RealmMigration {
                     .renameField("newDate", "date")
             }
 
+            schema
         }
     }
 }

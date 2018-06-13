@@ -11,22 +11,22 @@ import com.lifesensegroup.carin.model.Cycle
 import io.realm.Realm
 import java.util.*
 
-class CycleManagerKotlin {
+class CycleManager {
 
     init {
         instance = this
     }
 
     companion object {
-        lateinit var instance: CycleManagerKotlin
+        lateinit var instance: CycleManager
 
         const val DAYS_PER_CYCLE = 1
     }
 
     fun finishCurrentCycle(){
         val realm = Realm.getDefaultInstance()
-        DBManagerKotlin.instance.addDryToLastLeak(Date())
-        val lastCycle = DBManagerKotlin.instance.getLastCycle() ?: return
+        DBManager.instance.addDryToLastLeak(Date())
+        val lastCycle = DBManager.instance.getLastCycle() ?: return
         realm.beginTransaction()
         lastCycle.finished = true
         realm.commitTransaction()
@@ -34,13 +34,13 @@ class CycleManagerKotlin {
     }
 
     fun isMeasuring() : Boolean {
-        val lastCycle = DBManagerKotlin.instance.getLastCycle() ?: return false
+        val lastCycle = DBManager.instance.getLastCycle() ?: return false
         return lastCycle.finished
     }
 
     fun finishCyclesIfNeeded(){
         val realm = Realm.getDefaultInstance()
-        val cycles = DBManagerKotlin.instance.getCycles(false)
+        val cycles = DBManager.instance.getCycles(false)
         val now = Date()
 
         // TODO it can crash because of a bug of the realm, CHECK!

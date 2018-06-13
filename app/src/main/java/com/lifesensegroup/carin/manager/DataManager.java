@@ -5,7 +5,7 @@ import android.util.Log;
 
 import com.lifesensegroup.carin.BuildConfig;
 import com.lifesensegroup.carin.model.App;
-import com.lifesensegroup.carin.model.DBLog;
+import com.lifesensegroup.carin.model.DBEntry;
 import com.lifesensegroup.carin.util.Utils;
 
 import org.apache.http.HttpResponse;
@@ -177,10 +177,10 @@ public class DataManager {
     private static JSONArray getLogsData()
     {
         Realm realm = Realm.getDefaultInstance();
-        RealmResults<DBLog> logs = realm.where(DBLog.class).findAll();
+        RealmResults<DBEntry> logs = realm.where(DBEntry.class).findAll();
         Log.i("Logs",logs.toString());
         JSONArray jsonArray = new JSONArray();
-        for(DBLog log : logs){
+        for(DBEntry log : logs){
             try {
                 JSONObject jsonObject = new JSONObject();
                 jsonObject.put("type", log.getType());

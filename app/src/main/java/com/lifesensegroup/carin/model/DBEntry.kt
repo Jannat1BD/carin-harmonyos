@@ -10,7 +10,7 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-open class DBLog(
+open class DBEntry(
         val type: String,
         val value: Int,
         val date: Date,
