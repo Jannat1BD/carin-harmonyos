@@ -137,7 +137,7 @@ object Utils {
         val appFirstTimeInstalled = !SettingsManager.getInstance().didSentAppInstalledLog()
         if(appFirstTimeInstalled){
             SettingsManager.getInstance().lastSavedAppBuild = BuildConfig.VERSION_CODE
-            DBManager.getInstance().createLog("app_installed", SettingsManager.getInstance().lastSavedAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+            DBManager.instance.createDBEntry("app_installed", SettingsManager.getInstance().lastSavedAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.getInstance().didSentAppInstalledLog(true)
         }
         return appFirstTimeInstalled
@@ -147,7 +147,7 @@ object Utils {
         val lastSavedAppBuild = SettingsManager.getInstance().lastSavedAppBuild
         val currentAppBuild = BuildConfig.VERSION_CODE
         if(currentAppBuild > lastSavedAppBuild){
-            DBManager.getInstance().createLog("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+            DBManager.instance.createDBEntry("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.getInstance().lastSavedAppBuild = currentAppBuild
         }
     }

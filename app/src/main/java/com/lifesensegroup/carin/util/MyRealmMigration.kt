@@ -113,8 +113,6 @@ class MyRealmMigration : RealmMigration {
                     .removeField("date")
                     .renameField("newDate", "date")
             }
-
-            schema
         }
     }
 }

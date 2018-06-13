@@ -23,6 +23,7 @@ import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.util.Broadcast;
 import com.lifesensegroup.carin.util.SensorAction;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -331,49 +332,38 @@ public class SensorManager {
                 delay = 5;
             }
         }else if(input.contains("LEAK")){
-            if(!DBManager.getInstance().getLastCycle(context).first.isFinished()){
+            if(!DBManager.instance.getLastCycle().getFinished()){
                 SettingsManager.getInstance().setBuildingLeak(true);
             }
 
             leakParams.clear();
         }else if(input.contains("DRY")){
-            if(!DBManager.getInstance().getLastCycle(context).first.isFinished()){
+            if(!DBManager.instance.getLastCycle().getFinished()){
                 SettingsManager.getInstance().setBuildingDry(true);
                 SettingsManager.getInstance().setExpectingDry(false);
             }
             leakParams.clear();
         }else if(SettingsManager.getInstance().isBuildingDry()) {
             if(input.contains("TMR")){
-                String auxDate = input.split("\"")[3];
-                String[] dates = auxDate.split(":");
-                for (String date : dates) {
-                    leakParams.add(date);
-                }
-                DBManager.getInstance().addDryToLastLeak(context, leakParams);
+                String dateString = input.split("\"")[3];
+                Date date = Utils.INSTANCE.getDateFromString(dateString, Utils.INSTANCE.getSensorDateFormatHMS());
+                DBManager.instance.addDryToLastLeak(date);
                 SettingsManager.getInstance().setBuildingDry(false);
             }
         }else if(SettingsManager.getInstance().isBuildingLeak()) {
+            //// TODO removed some if, TEST!
             if(input.contains("TMR")){
-                String auxDate = input.split("\"")[3];
-                String[] dates = auxDate.split(":");
-                if(Integer.valueOf(dates[0]) < 24*CycleManager.getInstance().getDaysPerCycle()) {
-                    for (String date : dates) {
-                        leakParams.add(date);
-                    }
-                }else {
-                    //The leak event occurred after the cycle finished
+                String dateString = input.split("\"")[3];
+                Date date = Utils.INSTANCE.getDateFromString(dateString, Utils.INSTANCE.getSensorDateFormatHMS());
+                if(date.after(DBManager.instance.getLastCycle().getEndDate())){
                     SettingsManager.getInstance().setBuildingLeak(false);
                 }
                 if(SettingsManager.getInstance().isExpectingDry()){
-                    if(!(Integer.valueOf(dates[0]) < 24*CycleManager.getInstance().getDaysPerCycle())) {
-                        for (String date : dates) {
-                            leakParams.add(date);
-                        }
-                    }
-                    DBManager.getInstance().addDryToLastLeak(context, leakParams);
+                    DBManager.instance.addDryToLastLeak(date);
                     SettingsManager.getInstance().setBuildingDry(false);
                     SettingsManager.getInstance().setExpectingDry(false);
                 }
+            ////
             }if(input.contains("QTY")){
                 switch(input.split("\"")[3]){
                     case "1":
@@ -387,34 +377,37 @@ public class SensorManager {
                 }
             }if(input.contains("ACT")){
                 leakParams.add(input.split("\"")[3]);
-                boolean firstDrops;
+                boolean droplet;
                 switch(leakParams.get(3)) {
                     case "true":
-                        firstDrops = true;
+                        droplet = true;
                         break;
                     case "false":
-                        firstDrops = false;
+                        droplet = false;
                         break;
                     default:
-                        firstDrops = true;
+                        droplet = true;
                         break;
                 }
-                Calendar startDate = CycleManager.getInstance().getCurrentCycleDate(context, false);
+
+                int activity = Integer.valueOf(leakParams.get(4));
+
+                Calendar startDate = Calendar.getInstance();
+                startDate.setTime(DBManager.instance.getLastCycle().getStartDate());
                 startDate.add(Calendar.HOUR_OF_DAY, Integer.valueOf(leakParams.get(0)));
                 startDate.add(Calendar.MINUTE, Integer.valueOf(leakParams.get(1)));
                 startDate.add(Calendar.SECOND, Integer.valueOf(leakParams.get(2)));
-                long millis = startDate.getTimeInMillis();
-                int[] time = {startDate.get(Calendar.YEAR), startDate.get(Calendar.MONTH), startDate.get(Calendar.DAY_OF_MONTH), startDate.get(Calendar.HOUR_OF_DAY), startDate.get(Calendar.MINUTE)};
-                DBManager.getInstance().addLeakToLastCycle(context, time, millis, firstDrops, Integer.valueOf(leakParams.get(4)));
 
+                DBManager.instance.addLeakToLastCycle(startDate.getTime(), droplet, activity);
+                
                 int leakType;
-                if(firstDrops){
+                if(droplet){
                     leakType = 1;
                 }else{
                     leakType = 10;
                 }
 
-                DBManager.getInstance().createLog("leak", leakType, new Date(), "Activity: " + leakParams.get(4) + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
+                DBManager.instance.createDBEntry("leak", leakType, new Date(), "Activity: " + leakParams.get(4) + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
 
                 SettingsManager.getInstance().setBuildingLeak(false);
                 SettingsManager.getInstance().setExpectingDry(true);
@@ -509,7 +502,7 @@ public class SensorManager {
     public void setSensorCommunication(Context context){
         if(!SettingsManager.getInstance().getSensorName().equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
-            if(CycleManager.getInstance().isMeasuring(context)){
+            if(CycleManager.instance.isMeasuring()){
                 if(!isConnected()){
                     sensorAction = SensorAction.READ;
                     connectToMySensor();
