@@ -8,6 +8,7 @@
 package com.lifesensegroup.carin.manager
 
 import android.text.format.DateUtils
+import android.util.Log
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
@@ -169,9 +170,11 @@ class DBManagerKotlin {
             val cycleValues = StringBuilder()
                     .append(cycle.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.startDate, Utils.dateFormatYMDhm))
+                    .append(Utils.getStringFromDate(cycle.startDate, Utils.csvDateFormatYMD))
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.endDate, Utils.dateFormatYMDhm))
+                    .append(Utils.getStringFromDate(cycle.startDate, Utils.csvHourFormatHM))
+                    .append(";")
+                    .append(Utils.getStringFromDate(cycle.endDate, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(cycle.finished)
                     .append(";")
@@ -197,7 +200,7 @@ class DBManagerKotlin {
                     .append(";")
                     .append(leak.cycle.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(leak.startDate, Utils.dateFormatYMDhm))
+                    .append(Utils.getStringFromDate(leak.startDate, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(leak.activity)
                     .append(";")
@@ -218,7 +221,7 @@ class DBManagerKotlin {
                     .append(";")
                     .append(drink.cycle.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(drink.date, Utils.dateFormatYMDhm))
+                    .append(Utils.getStringFromDate(drink.date, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(drink.quantity)
                     .append(";")
@@ -257,10 +260,10 @@ class DBManagerKotlin {
         realm.commitTransaction()
         realm.close()
 
-        createLog("dry", 0, date, "")
+        createDBEntry("dry", 0, date, "")
     }
 
-    fun createLog(type: String, value: Int, date: Date, extraInfo: String){
+    fun createDBEntry(type: String, value: Int, date: Date, extraInfo: String){
         val realm = Realm.getDefaultInstance()
         val log = DBLog(type, value, date, extraInfo)
         realm.beginTransaction()
@@ -270,16 +273,39 @@ class DBManagerKotlin {
     }
 
     fun updateProgressForLastCycle(){
-
+        val realm = Realm.getDefaultInstance()
+        val lastCycle = getLastCycle() ?: return
+        realm.beginTransaction()
+        lastCycle.progress = getProgressForLastCycle()
+        realm.commitTransaction()
+        realm.close()
     }
 
     fun getProgressForLastCycle() : Int {
+        val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return 0
         var totalWetTime = 0
         val currentWetTime = lastCycle.dropletWetTime + lastCycle.trickleWetTime
+        Log.d("Droplet wet time", lastCycle.dropletWetTime.toString())
+        Log.d("Trickle wet time", lastCycle.trickleWetTime.toString())
+        Log.d("Current wet time", currentWetTime.toString())
 
+        // Get previous cycles
+        val previousCycles = realm.where<Cycle>().lessThan("number", SettingsManager.getInstance().lastCycleNumber).findAll()
+                .takeIf { it.size > 0 } ?: return 0
+        for (cycle in previousCycles){
+            totalWetTime += cycle.dropletWetTime
+            totalWetTime += cycle.trickleWetTime
+        }
+        totalWetTime /= previousCycles.size
+        if (totalWetTime == 0){
+            totalWetTime = 1
+        }
 
-        return 0
+        val progressPercentage = (100 - (currentWetTime * 100 / totalWetTime)).takeIf { it > 0 } ?: 0
+        realm.close()
+
+        return progressPercentage
     }
 
     fun deleteAllLogs(){

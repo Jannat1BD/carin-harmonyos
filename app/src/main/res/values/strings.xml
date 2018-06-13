@@ -121,9 +121,9 @@
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="email_attachment_name">carin_data_</string>
-    <string name="csv_labels_cycles">CYCLE;START DATE;START TIME;END DATE;FINISHED;NUM LEAKS;NUM DRINKS\n</string>
-    <string name="csv_labels_leaks">LEAK;CYCLE;DATE;TIME;ACTIVITY;FIRST DROPS;LEAK DURATION\n</string>
-    <string name="csv_labels_drinks">DRINK;CYCLE;DATE;TIME;QUANTITY;TYPE\n</string>
+    <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE(Y/M/D);START TIME;END DATE;FINISHED;NUM LEAKS;NUM DRINKS\n</string>
+    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;FIRST DROPS;LEAK DURATION\n</string>
+    <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE(Y/M/D);TIME;QUANTITY;TYPE\n</string>
     <string name="progress_not_available">The progress will be available\nafter the 2° measuring day</string>
     <string name="send_all">Send all the notifications</string>
     <string name="measureDayNotifsOnly">Send only notifications of measure day </string>

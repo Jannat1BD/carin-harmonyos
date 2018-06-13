@@ -21,16 +21,21 @@ import kotlin.math.roundToInt
 
 object Utils {
 
-    val REQUEST_COARSE_LOCATION_PERMISSIONS = 1
-    val REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 2
+    const val REQUEST_COARSE_LOCATION_PERMISSIONS = 1
+    const val REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 2
 
     val dateFormatYMD = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     val dateFormatYMDhms = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault())
     val dateFormatYMDhm = SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.getDefault())
     val dateFormatYMDhmz = SimpleDateFormat("yyyy-MM-dd'T'HH:mmZZZZZ", Locale.getDefault())
+    val sensorDateFormatHMS = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
+    val csvDateFormatYMD = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
+    val csvHourFormatHM = SimpleDateFormat("HH:mm", Locale.getDefault())
 
     private const val mlFlOzUSConversion: Double = 29.5735295625
     private const val mlFlOzIUConversion: Double = 28.4130625
+
+    const val MILLIS_IN_A_DAY = 1000*60*60*24
 
     enum class DrinkType {
         Water,
