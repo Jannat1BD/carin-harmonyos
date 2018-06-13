@@ -11,11 +11,11 @@ import io.realm.RealmObject
 import java.util.*
 
 open class Leak  (
-    var activity: Int,
+    var activity: Int? = null,
     var droplet: Boolean = true,
-    var cycle: Cycle,
-    var cycleDay: Int,
-    var startDate: Date
+    var cycle: Cycle? = null,
+    var cycleDay: Int? = null,
+    var startDate: Date? = null
 ) : RealmObject() {
     var endDate: Date? = null
 }

@@ -11,8 +11,8 @@ import io.realm.RealmObject
 import java.util.*
 
 open class DBEntry(
-        val type: String,
-        val value: Int,
-        val date: Date,
-        val extraInfo: String
+        var type: String? = null,
+        var value: Int? = null,
+        var date: Date? = null,
+        var extraInfo: String? = null
 ) : RealmObject()

@@ -16,14 +16,15 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 open class Cycle (
-        @PrimaryKey var number: Int,
-        var startDate: Date
+        @PrimaryKey var number: Int? = null,
+        var startDate: Date? = null
         ) : RealmObject() {
+
     var dropletWetTime = 0
     var trickleWetTime = 0
     var progress = 0
     var finished = false
-    var endDate = getEndDate(startDate)
+    var endDate = startDate?.apply { getEndDate(this) }
 
     var drinks = RealmList<Drink>()
     var leaks = RealmList<Leak>()
@@ -37,12 +38,15 @@ open class Cycle (
 
     fun getDays() : List<Utils.DateInterval> {
         val days = ArrayList<Utils.DateInterval>()
-        for (day in 0..CycleManager.DAYS_PER_CYCLE){
-            var startDate = this.startDate.time
-            startDate += Utils.MILLIS_IN_A_DAY*day
-            var endDate = this.startDate.time
-            endDate += Utils.MILLIS_IN_A_DAY
-            days.add(Utils.DateInterval(Date(startDate), Date(endDate)))
+
+        startDate?.let {
+            for (day in 0..CycleManager.DAYS_PER_CYCLE) {
+                var startDate = it.time
+                startDate += Utils.MILLIS_IN_A_DAY * day
+                var endDate = it.time
+                endDate += Utils.MILLIS_IN_A_DAY
+                days.add(Utils.DateInterval(Date(startDate), Date(endDate)))
+            }
         }
         return days
     }

@@ -127,7 +127,7 @@ class DBManager {
         val leaks = getLeaks()
         realm.beginTransaction()
         for (leak in leaks){
-            if (leak.cycle.number!! == number){
+            if (leak.cycle!!.number!! == number){
                 leak.deleteFromRealm()
             }
         }
@@ -140,7 +140,7 @@ class DBManager {
         val drinks = getDrinks()
         realm.beginTransaction()
         for (drink in drinks){
-            if (drink.cycle.number!! == number){
+            if (drink.cycle!!.number!! == number){
                 drink.deleteFromRealm()
             }
         }
@@ -168,11 +168,11 @@ class DBManager {
             val cycleValues = StringBuilder()
                     .append(cycle.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.startDate, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(cycle!!.startDate!!, Utils.csvDateFormatYMD))
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.startDate, Utils.csvHourFormatHM))
+                    .append(Utils.getStringFromDate(cycle.startDate!!, Utils.csvHourFormatHM))
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.endDate, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(cycle.endDate!!, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(cycle.finished)
                     .append(";")
@@ -196,9 +196,9 @@ class DBManager {
             val leakValues = StringBuilder()
                     .append(index)
                     .append(";")
-                    .append(leak.cycle.number)
+                    .append(leak.cycle!!.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(leak.startDate, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(leak!!.startDate!!, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(leak.activity)
                     .append(";")
@@ -217,9 +217,9 @@ class DBManager {
             val drinkValues = StringBuilder()
                     .append(index)
                     .append(";")
-                    .append(drink.cycle.number)
+                    .append(drink.cycle!!.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(drink.date, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(drink!!.date!!, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(drink.quantity)
                     .append(";")
@@ -234,7 +234,7 @@ class DBManager {
     fun getWetTimeFor(leak: Leak) : Long {
         val minimumLeakDuration: Long = 60 * 1000
         var leakDuration = leak.endDate.let {
-            it!!.time - leak.startDate.time
+            it!!.time - leak.startDate!!.time
         }
         if (leakDuration < minimumLeakDuration){
             leakDuration = minimumLeakDuration

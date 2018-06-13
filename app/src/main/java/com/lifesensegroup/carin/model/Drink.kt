@@ -10,10 +10,10 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-class Drink  (
-    var type: String,
-    var quantity: Int,
-    var date: Date,
-    var cycle: Cycle,
-    var cycleDay: Int
+open class Drink  (
+    var type: String? = null,
+    var quantity: Int? = null,
+    var date: Date? = null,
+    var cycle: Cycle? = null,
+    var cycleDay: Int? = null
 ) : RealmObject()

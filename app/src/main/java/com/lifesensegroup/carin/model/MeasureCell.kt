@@ -25,7 +25,7 @@ class MeasureCell {
 
     init {
         cycleDays = ArrayList()
-        val days = CycleManager.getInstance().daysPerCycle
+        val days = CycleManager.DAYS_PER_CYCLE
         for (i in 1..days){
             cycleDays!!.add(CycleDay(i))
         }

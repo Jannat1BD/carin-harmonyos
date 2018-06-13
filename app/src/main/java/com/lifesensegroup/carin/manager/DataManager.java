@@ -154,7 +154,7 @@ public class DataManager {
                     Log.d("Log", "Sent successfully");
                     logsSent = true;
                     SettingsManager.getInstance().setLastTimeDidSendLogs(new Date());
-                    DBManager.getInstance().deleteAllLogs();
+                    DBManager.instance.deleteAllLogs();
                 }
                 else{
                     Log.d("Log", "Error sending logs");
