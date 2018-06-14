@@ -35,7 +35,8 @@ object Utils {
     private const val mlFlOzUSConversion: Double = 29.5735295625
     private const val mlFlOzIUConversion: Double = 28.4130625
 
-    const val MILLIS_IN_A_DAY = 1000*60*60*24
+    const val MILLIS_IN_A_DAY = 1000 * 60 * 60 * 24
+    const val MILLIS_IN_A_YEAR = 1000L * 60L * 60L * 24L * 365L
 
     data class DateInterval(val start: Date, val end: Date)
 
@@ -65,7 +66,7 @@ object Utils {
         {
             val dialog = AlertDialog.Builder(activity).create()
             dialog.setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
-            dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.resources.getText(R.string.got_it), { _ , _ ->
+            dialog.setButton(DialogInterface.BUTTON_POSITIVE, App.context().resources.getText(R.string.got_it), { _ , _ ->
                     ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
                 }
             )
@@ -84,9 +85,7 @@ object Utils {
             dialog.show()
         }
     }
-
-
-
+    
     private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
             Pair(LiquidVolumeUnit.Ml, 1.0),
             Pair(LiquidVolumeUnit.FlOzUS, mlFlOzUSConversion),
@@ -154,7 +153,7 @@ object Utils {
 
     fun getYearsBetween(dateBefore: Date, dateAfter: Date) : Int {
         val timeDifference: Long = dateAfter.time - dateBefore.time
-        val years: Long = timeDifference / (1000L * 60L * 60L * 24L * 365L)
+        val years: Long = timeDifference / MILLIS_IN_A_YEAR
         return years.toInt()
     }
 
