@@ -12,7 +12,7 @@ import java.util.*
 
 open class Leak  (
     var activity: Int? = null,
-    var droplet: Boolean = true,
+    var isDroplet: Boolean = true,
     var cycle: Cycle? = null,
     var cycleDay: Int? = null,
     var startDate: Date? = null

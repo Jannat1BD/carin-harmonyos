@@ -126,7 +126,7 @@ public class Home extends AppCompatActivity{
         addDrinkButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(CycleManager.getInstance().isMeasuring(Home.this)) {
+                if(CycleManager.instance.isMeasuring()) {
                     Intent i = new Intent(Home.this, AddDrink.class);
                     startActivity(i);
                 } else {
@@ -210,7 +210,7 @@ public class Home extends AppCompatActivity{
         setConnectionStatusBroadcastReceiver();
         checkSensorConnectivity();
 
-        CycleManager.getInstance().checkCyclesStatus(getApplicationContext());
+        CycleManager.instance.finishCyclesIfNeeded();
 
         // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
         if(!SettingsManager.getInstance().hasEverMeasured()) {
@@ -249,7 +249,7 @@ public class Home extends AppCompatActivity{
     private void setFabVisibility() {
 
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
-            if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
+            if (CycleManager.instance.isMeasuring()) {
                 fabStartMeasure.hide();
             } else {
                 fabStartMeasure.show();
@@ -274,7 +274,7 @@ public class Home extends AppCompatActivity{
     // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private void setProgressChart() {
         if(!PROGRESS_DEMO) {
-            Cycle lastFinishedCycle = DBManager.getInstance().getLastFinishedCycle(getApplicationContext());
+            Cycle lastFinishedCycle = DBManager.instance.getLastFinishedCycle();
             if (lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
                 int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
                 progressPercentage.setText(String.valueOf(lastFinishedCycleProgress) + "%");
@@ -319,13 +319,10 @@ public class Home extends AppCompatActivity{
     }
 
     public void startMeasure(){
-        Calendar now = Calendar.getInstance();
-        int time[] = {now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH), now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE)};
-        long dateNowLong = new Date().getTime();
         if(SettingsManager.getInstance().getLastCycleNumber() != 0)
-            DBManager.getInstance().updateProgressForCurrentCycle(getApplicationContext());
+            DBManager.instance.updateProgressForLastCycle();
         SettingsManager.getInstance().increaseCycleNumber();
-        DBManager.getInstance().createCycle(SettingsManager.getInstance().getLastCycleNumber(), time, dateNowLong, getApplicationContext()).second.close();
+        DBManager.instance.createCycle(SettingsManager.getInstance().getLastCycleNumber(), new Date());
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());

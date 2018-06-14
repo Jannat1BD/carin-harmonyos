@@ -75,10 +75,6 @@
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".view.SettingsNew"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
-        <activity
             android:name=".view.CycleCalendar"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"

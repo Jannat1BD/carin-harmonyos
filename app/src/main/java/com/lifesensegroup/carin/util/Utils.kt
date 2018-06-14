@@ -128,7 +128,7 @@ object Utils {
         val dateBeforeTime = calDateBefore.timeInMillis
         val dateAfterTime = calDateAfter.timeInMillis
         val dateDifference = dateAfterTime - dateBeforeTime
-        val minimumTimeDifference = minimumDays * 1000 * 60 * 60 * 24
+        val minimumTimeDifference = minimumDays * Utils.MILLIS_IN_A_DAY
 
         return (dateDifference >= minimumTimeDifference)
     }

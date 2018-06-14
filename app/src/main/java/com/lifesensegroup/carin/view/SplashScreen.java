@@ -29,7 +29,7 @@ public class SplashScreen extends AppCompatActivity {
 
                     // I remove all the logs, otherwise I would get tons of logs in the aws db, because they weren't deleted in the version before
                     if(SettingsManager.getInstance().getLastTimeDidSendLogs() == null){
-                        DBManager.getInstance().deleteAllLogs();
+                        DBManager.instance.deleteAllLogs();
                     }
 
                     // I create log for app_installed or app_updated, if necessary

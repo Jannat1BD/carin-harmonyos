@@ -202,7 +202,7 @@ class DBManager {
                     .append(";")
                     .append(leak.activity)
                     .append(";")
-                    .append(leak.droplet)
+                    .append(leak.isDroplet)
                     .append(";")
                     .append(duration)
                     .append("\n")
@@ -250,7 +250,7 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         realm.beginTransaction()
         lastLeak.endDate = date
-        if (lastLeak.droplet){
+        if (lastLeak.isDroplet){
             lastCycle.dropletWetTime += getWetTimeFor(lastLeak).toInt()
         } else {
             lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()

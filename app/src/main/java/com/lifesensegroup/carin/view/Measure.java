@@ -11,7 +11,6 @@ import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.util.Log;
-import android.util.Pair;
 import android.view.View;
 import android.widget.ListView;
 
@@ -37,14 +36,13 @@ import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.MeasureCell;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils.*;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 
-import io.realm.Realm;
 import io.realm.RealmList;
 import io.realm.RealmResults;
-import io.realm.Sort;
 
 public class Measure extends AppCompatActivity {
 
@@ -115,21 +113,13 @@ public class Measure extends AppCompatActivity {
 
     protected void populateList(ArrayList<MeasureCell> cells){
         ChartAdapter adapter = new ChartAdapter(this, R.layout.cell_measure, cells);
-        ListView cellList = (ListView) findViewById(R.id.cycleMeasureList);
+        ListView cellList = findViewById(R.id.cycleMeasureList);
         cellList.setAdapter(adapter);
     }
 
     //Load the charts for the 1st day of the cycle
     private void loadCharts(){
-        //chartsView.backgroundColor = UIColor(white: 0.95, alpha: 1.0)
-        //chartsView.contentSize.width = 2164 //1062
-                //chartsView.contentSize.height = 200
-                //chartsView.scrollEnabled = true
-                //drinksChart.bounds = chartsView.bounds
-                // drinksChart.frame.size.width = chartsView.frame.width
-                //chartsView.setContentOffset(CGPoint.init(x: 1062, y: 200), animated: true)
-        Pair<RealmResults<Cycle>, Realm> res = DBManager.getInstance().getCycles(false, getApplicationContext());
-        RealmResults<Cycle> cycles = res.first.sort("number", Sort.DESCENDING);
+        RealmResults<Cycle> cycles = DBManager.instance.getCycles(false);
         for(Cycle cycle: cycles) {
             MeasureCell cell = new MeasureCell();
             cell.setCycleNumber(cycle.getNumber());
@@ -138,13 +128,12 @@ public class Measure extends AppCompatActivity {
             cells.add(cell);
         }
         populateList(cells);
-        res.second.close();
     }
 
     //Loads the chart regarding the drinks
     private void loadDrinksChart(Cycle cycle, MeasureCell cell) {
         //Define the values of the x axis, ranging from 0 to the number of quarters of hour in a day
-        int numSteps = 24 * 4 * CycleManager.getInstance().getDaysPerCycle();
+        int numSteps = 24 * 4 * CycleManager.DAYS_PER_CYCLE;
         int[] xVals = new int[numSteps+1];
         for (int i = 0; i <= numSteps; i++) {
             xVals[i] = i;
@@ -168,18 +157,16 @@ public class Measure extends AppCompatActivity {
         if (cycle.getDrinks().size() > 0) {
             RealmList<Drink> drinks = cycle.getDrinks();
             Calendar drinkDate = Calendar.getInstance();
-            Calendar cycleDate = CycleManager.getInstance().getCycleDate(getApplicationContext(), cycle, false);
+            Calendar cycleDate = Calendar.getInstance();
+            cycleDate.setTime(cycle.getStartDate());
+            //Calendar cycleDate = CycleManager.getInstance().getCycleDate(getApplicationContext(), cycle, false);
             /*cycleDate.set(Calendar.YEAR, cycle.getYear());
             cycleDate.set(Calendar.MONTH, cycle.getMonth());
             cycleDate.set(Calendar.DAY_OF_MONTH, cycle.getDay());
             cycleDate.set(Calendar.HOUR_OF_DAY, cycle.getHour());
             cycleDate.set(Calendar.MINUTE, cycle.getMinute());*/
             for (Drink drink : drinks) {
-                drinkDate.set(Calendar.YEAR, drink.getYear());
-                drinkDate.set(Calendar.MONTH, drink.getMonth());
-                drinkDate.set(Calendar.DAY_OF_MONTH, drink.getDay());
-                drinkDate.set(Calendar.HOUR_OF_DAY, drink.getHour());
-                drinkDate.set(Calendar.MINUTE, drink.getMinute());
+                drinkDate.setTime(drink.getDate());
                 int interval = (int) ((drinkDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
                 interval = (interval/60)/15;
                 int drinkDay = drink.getCycleDay();
@@ -187,8 +174,8 @@ public class Measure extends AppCompatActivity {
                 switch (drink.getType()) {
                     case "Tea":
                         int quantity = drink.getQuantity();
-                        cycleDays.get(drinkDay).increaseNumTea();
-                        cycleDays.get(drinkDay).increaseTeaQuantity(quantity);
+                        cycleDays.get(drinkDay).add(DrinkType.Tea);
+                        cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Tea, quantity);
                         entry = new BarEntry(quantity, interval);
                         if (teaSet != null) {
                             teaSet.addEntry(entry);
@@ -201,8 +188,8 @@ public class Measure extends AppCompatActivity {
                         break;
                     case "Water":
                         quantity = drink.getQuantity();
-                        cycleDays.get(drinkDay).increaseNumWater();
-                        cycleDays.get(drinkDay).increaseWaterQuantity(quantity);
+                        cycleDays.get(drinkDay).add(DrinkType.Water);
+                        cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Water, quantity);
                         entry = new BarEntry(quantity, interval);
                         if (waterSet != null) {
                             waterSet.addEntry(entry);
@@ -215,8 +202,8 @@ public class Measure extends AppCompatActivity {
                         break;
                     case "Alcohol":
                         quantity = drink.getQuantity();
-                        cycleDays.get(drinkDay).increaseNumAlcohol();
-                        cycleDays.get(drinkDay).increaseAlcoholQuantity(quantity);
+                        cycleDays.get(drinkDay).add(DrinkType.Alcohol);
+                        cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Alcohol, quantity);
                         entry = new BarEntry(quantity, interval);
                         if (alcoholSet != null) {
                             alcoholSet.addEntry(entry);
@@ -229,8 +216,8 @@ public class Measure extends AppCompatActivity {
                         break;
                     case "Carbonated":
                         quantity = drink.getQuantity();
-                        cycleDays.get(drinkDay).increaseNumCarbonated();
-                        cycleDays.get(drinkDay).increaseCarbonatedQuantity(quantity);
+                        cycleDays.get(drinkDay).add(DrinkType.Carbonated);
+                        cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Carbonated, quantity);
                         entry = new BarEntry(quantity, interval);
                         if (carbonatedSet != null) {
                             carbonatedSet.addEntry(entry);
@@ -243,8 +230,8 @@ public class Measure extends AppCompatActivity {
                         break;
                     case "NonCarbonated":
                         quantity = drink.getQuantity();
-                        cycleDays.get(drinkDay).increaseNumNonCarbonated();
-                        cycleDays.get(drinkDay).increaseNonCarbonatedQuantity(quantity);
+                        cycleDays.get(drinkDay).add(DrinkType.NonCarbonated);
+                        cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.NonCarbonated, quantity);
                         entry = new BarEntry(quantity, interval);
                         if (nonCarbonatedSet != null) {
                             nonCarbonatedSet.addEntry(entry);
@@ -257,8 +244,8 @@ public class Measure extends AppCompatActivity {
                         break;
                     case "Coffee":
                         quantity = drink.getQuantity();
-                        cycleDays.get(drinkDay).increaseNumCoffee();
-                        cycleDays.get(drinkDay).increaseCoffeeQuantity(quantity);
+                        cycleDays.get(drinkDay).add(DrinkType.Coffee);
+                        cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Coffee, quantity);
                         entry = new BarEntry(quantity, interval);
                         if (coffeeSet != null) {
                             coffeeSet.addEntry(entry);
@@ -325,7 +312,7 @@ public class Measure extends AppCompatActivity {
 
     private void loadLeaksCharts(Cycle cycle, MeasureCell cell) {
         //Define the values of the x axis, ranging from 0 to the number of quarters of hour in a day
-        int numSteps = 24 * 4 * CycleManager.getInstance().getDaysPerCycle();
+        int numSteps = 24 * 4 * CycleManager.DAYS_PER_CYCLE;
         int[] xVals = new int[numSteps+1];
         for (int i = 0; i <= numSteps; i++) {
             xVals[i] = i;
@@ -353,33 +340,24 @@ public class Measure extends AppCompatActivity {
         if (cycle.getLeaks().size() > 0) {
             RealmList<Leak> leaks = cycle.getLeaks();
             Calendar leakDate = Calendar.getInstance();
-            Calendar cycleDate = CycleManager.getInstance().getCycleDate(getApplicationContext(), cycle, false);
-            /*cycleDate.set(Calendar.YEAR, cycle.getYear());
-            cycleDate.set(Calendar.MONTH, cycle.getMonth());
-            cycleDate.set(Calendar.DAY_OF_MONTH, cycle.getDay());
-            cycleDate.set(Calendar.HOUR_OF_DAY, cycle.getHour());
-            cycleDate.set(Calendar.MINUTE, cycle.getMinute());*/
+            Calendar cycleDate = Calendar.getInstance();
+            cycleDate.setTime(cycle.getStartDate());
             for (Leak leak : leaks) {
-                leakDate.set(Calendar.YEAR, leak.getYear());
-                leakDate.set(Calendar.MONTH, leak.getMonth());
-                leakDate.set(Calendar.DAY_OF_MONTH, leak.getDay());
-                leakDate.set(Calendar.HOUR_OF_DAY, leak.getHour());
-                leakDate.set(Calendar.MINUTE, leak.getMinute());
+                leakDate.setTime(leak.getStartDate());
                 CycleDay cycleDay = cycleDays.get(leak.getCycleDay());
-                cell.increaseNumLeaks();
                 //// FRA: Added this to increase the number of the specific type of leak
-                if(leak.isFirstDrops()){
-                    cell.increaseNumDroplets();
+                if(leak.isDroplet()){
+                    cell.add(LeakType.Droplet);
                 }
                 else{
-                    cell.increaseNumTrickles();
+                    cell.add(LeakType.Trickle);
                 }
                 ////
                 int interval = (int) ((leakDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
                 interval = (interval / 60) / 15;
                 Entry entry = new Entry(1.0f, interval);
-                if (leak.isFirstDrops()) {
-                    cycleDay.increaseNumFirstDrops();
+                if (leak.isDroplet()) {
+                    cycleDay.add(LeakType.Droplet);
                     if (firstDropsSet != null) {
                         firstDropsSet.addEntry(entry);
                     } else {
@@ -389,7 +367,7 @@ public class Measure extends AppCompatActivity {
                         firstDropsSet.setDrawValues(false);
                     }
                 } else {
-                    cycleDay.increaseNumFullLeaks();
+                    cycleDay.add(LeakType.Trickle);
                     if (fullLeakSet != null) {
                         fullLeakSet.addEntry(entry);
                     } else {

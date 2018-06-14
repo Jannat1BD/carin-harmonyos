@@ -29,7 +29,7 @@ class Question1 : Fragment(), QuestionDelegate {
 
         setNextButton()
 
-        val dateChangedListener = DatePicker.OnDateChangedListener { view, year, monthOfYear, dayOfMonth ->
+        val dateChangedListener = DatePicker.OnDateChangedListener { _, year, monthOfYear, dayOfMonth ->
             val selectedDate = Calendar.getInstance(Locale.getDefault())
             selectedDate.set(year, monthOfYear, dayOfMonth)
             val selectedDateTime = selectedDate.time

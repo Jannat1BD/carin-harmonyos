@@ -98,7 +98,7 @@ public class Settings extends AppCompatActivity {
         checkSensorConnectivity();
 
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
-            if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
+            if (CycleManager.instance.isMeasuring()) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
                 stopMeasureMask.setVisibility(View.VISIBLE);
@@ -131,7 +131,7 @@ public class Settings extends AppCompatActivity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
         //if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
-        if(requestCode == Utils.INSTANCE.getREQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS()){
+        if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
             if((grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
                 try {
                     saveAndSendSummary();
@@ -202,7 +202,7 @@ public class Settings extends AppCompatActivity {
         }
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("*/*");
-        String csv = DBManager.getInstance().exportDataToCsv(getApplicationContext());
+        String csv = DBManager.instance.exportDataToCSV();
         if(!SettingsManager.getInstance().getEmail().equals("")) {
             String[] recipients = {SettingsManager.getInstance().getEmail()};
             intent.putExtra(Intent.EXTRA_EMAIL, recipients);
@@ -266,9 +266,9 @@ public class Settings extends AppCompatActivity {
     }
 
     private void stopMeasure(){
-        Pair<Cycle, Realm> res = DBManager.getInstance().getLastCycle(getApplicationContext());
-        if(res.first != null) {
-            if (res.first.isFinished()) {
+        Cycle lastCycle = DBManager.instance.getLastCycle();
+        if(lastCycle != null){
+            if (lastCycle.getFinished()){
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -276,8 +276,8 @@ public class Settings extends AppCompatActivity {
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
-                                int currentCycleNumber = SettingsManager.getInstance().getLastCycleNumber();
-                                DBManager.getInstance().removeCycle(currentCycleNumber, getApplicationContext());
+                                int cycleNumber = SettingsManager.getInstance().getLastCycleNumber();
+                                DBManager.instance.removeCycle(cycleNumber);
 
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together
@@ -295,10 +295,9 @@ public class Settings extends AppCompatActivity {
                         });
                 builder.create().show();
             }
-        }else{
+        } else {
             Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
         }
-        res.second.close();
     }
 
     private String subtractTime(long previousTime){

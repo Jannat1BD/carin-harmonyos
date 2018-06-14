@@ -115,25 +115,20 @@ public class CycleCalendar extends AppCompatActivity {
         float density = this.getResources().getDisplayMetrics().density;
         boolean isPast = true;
 
-        Pair<RealmResults<Cycle>, Realm> allCycles = DBManager.getInstance().getCycles(true, getApplicationContext());
-        int cyclesStarted = allCycles.first.size();
-        int middleCycleDay = CycleManager.getInstance().getDaysPerCycle() / 2;
-        Pair<Cycle, Realm> res;
-        Calendar cycleDate;
+        RealmResults<Cycle> cycles = DBManager.instance.getCycles(true);
+        int middleCycleDay = CycleManager.DAYS_PER_CYCLE / 2;
 
-        // FRA: I cycle for every started cycle
-        for(int cycle = 1; cycle <= cyclesStarted; cycle++){
-            res = DBManager.getInstance().getCycle(getApplicationContext(), cycle);
-            cycleDate = CycleManager.getInstance().getCycleDate(getApplicationContext(), res.first, false);
-            res.second.close();
-            // FRA: I cycle for every day of the cycle
-            for(int day = 0; day <= CycleManager.getInstance().getDaysPerCycle(); day++) {
-                if(day == middleCycleDay){
+        Calendar cycleDate = Calendar.getInstance();
+
+        for (Cycle cycle : cycles){
+            cycleDate.setTime(cycle.getStartDate());
+            for (int day = 0; day <= CycleManager.DAYS_PER_CYCLE; day++){
+                if (day == middleCycleDay){
                     ArrayList<CalendarDay> labelDay = new ArrayList<>();
                     labelDay.add(new CalendarDay(cycleDate));
-                    cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle, density, applicationContext));
+                    cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle.getNumber(), density, App.context()));
                 }
-                if(isPast){
+                if (isPast){
                     int dayCycle = cycleDate.get(Calendar.DAY_OF_MONTH);
                     int dayNow = now.get(Calendar.DAY_OF_MONTH);
                     if(dayCycle == dayNow){
@@ -142,15 +137,15 @@ public class CycleCalendar extends AppCompatActivity {
                         if(monthCycle == monthNow)
                             present.add(new CalendarDay(cycleDate));
                         isPast = false;
-                    }
-                    else
+                    } else
                         past.add(new CalendarDay(cycleDate));
-                }else{
+                } else {
                     future.add(new CalendarDay(cycleDate));
                 }
                 cycleDate.add(Calendar.DAY_OF_MONTH, 1);
             }
         }
+
         ArrayList<CycleDayDecorator> decorators = new ArrayList<>();
         decorators.add(new CycleDayDecorator(CycleDayDecorator.PAST, past, density, applicationContext));
         if(!present.isEmpty()){
