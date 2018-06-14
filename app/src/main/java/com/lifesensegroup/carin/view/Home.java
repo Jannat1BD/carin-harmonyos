@@ -188,7 +188,7 @@ public class Home extends AppCompatActivity{
     protected void onStart() {
         super.onStart();
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.getInstance().shouldSendLogsToDB();
+        //DataManager.getInstance().shouldSendLogsToDB();
     }
 
     @Override
@@ -250,26 +250,28 @@ public class Home extends AppCompatActivity{
     // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
     // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private void setProgressChart() {
-        if(!PROGRESS_DEMO) {
-            Cycle lastFinishedCycle = DBManager.instance.getLastFinishedCycle();
-            if (lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
-                int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
-                progressPercentage.setText(String.valueOf(lastFinishedCycleProgress) + "%");
-                if (lastFinishedCycleProgress != 0) {
-                    progressChart.setProgress(lastFinishedCycleProgress);
-                } else {
-                    progressChart.setProgress(1);
-                }
+        /////
+        if (PROGRESS_DEMO){
+            setAnimatedProgress(0, 100);
+            return;
+        }
+        /////
+
+        Cycle lastFinishedCycle = DBManager.instance.getLastFinishedCycle();
+        if (lastFinishedCycle != null && lastFinishedCycle.getNumber() >= 2) {
+            int lastFinishedCycleProgress = lastFinishedCycle.getProgress();
+            progressPercentage.setText(String.valueOf(lastFinishedCycleProgress) + "%");
+            if (lastFinishedCycleProgress != 0) {
+                progressChart.setProgress(lastFinishedCycleProgress);
             } else {
-                progressPercentage.setVisibility(View.INVISIBLE);
-                progressString.setText(R.string.progress_not_available);
                 progressChart.setProgress(1);
             }
-
         } else {
-            // DEMO MODE
-            setAnimatedProgress(0, 100);
+            progressPercentage.setVisibility(View.INVISIBLE);
+            progressString.setText(R.string.progress_not_available);
+            progressChart.setProgress(1);
         }
+
     }
 
     public void setButtonsEnabled(){

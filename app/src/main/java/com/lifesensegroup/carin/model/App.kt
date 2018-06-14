@@ -10,6 +10,8 @@ package com.lifesensegroup.carin.model
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
+import com.lifesensegroup.carin.manager.CycleManager
+import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.MyRealmMigration
@@ -42,8 +44,12 @@ class App : Application() {
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
 
+        //// Initializations
         SettingsManager.getInstance().initPrefs(this)
-        ProfileManager.instance.initPrefs(this)
+        ProfileManager.instance.initPrefs()
+        DBManager()
+        CycleManager()
+        ////
 
         val config = Configuration()
         config.setLocale(Locale.ENGLISH)

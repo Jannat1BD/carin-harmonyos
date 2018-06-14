@@ -40,18 +40,16 @@ class CycleManager {
     }
 
     fun finishCyclesIfNeeded(){
-        val realm = Realm.getDefaultInstance()
         val cycles = DBManager.instance.getCycles(false)
         val now = Date()
-
-        // TODO it can crash because of a bug of the realm, CHECK!
-        realm.beginTransaction()
-        for (cycle in cycles){
-            if (now > cycle.endDate){
-                cycle.finished = true
+        val realm = Realm.getDefaultInstance()
+        realm.executeTransaction {
+            for (cycle in cycles){
+                if (now > cycle.endDate){
+                    cycle.finished = true
+                }
             }
         }
-        realm.commitTransaction()
         realm.close()
     }
 

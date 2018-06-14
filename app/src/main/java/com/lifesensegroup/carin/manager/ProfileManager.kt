@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.manager
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import com.lifesensegroup.carin.model.App
 import kotlin.math.abs
 
 class ProfileManager {
@@ -32,8 +33,8 @@ class ProfileManager {
     data class TargetFibers(val slow: Boolean, val fast: Boolean)
 
     @SuppressLint("CommitPrefEdits")
-    fun initPrefs(applicationContext: Context) {
-        prefs = applicationContext.getSharedPreferences(USER_INFO_PREFS, 0)
+    fun initPrefs() {
+        prefs = App.context().getSharedPreferences(USER_INFO_PREFS, 0)
         editor = prefs.edit()
         editor.apply()
     }

@@ -10,7 +10,7 @@ package com.lifesensegroup.carin.model
 import io.realm.RealmObject
 import java.util.*
 
-open class Drink  (
+open class Drink (
     var type: String? = null,
     var quantity: Int? = null,
     var date: Date? = null,
