@@ -268,7 +268,7 @@ public class Settings extends AppCompatActivity {
     private void stopMeasure(){
         Cycle lastCycle = DBManager.instance.getLastCycle();
         if(lastCycle != null){
-            if (lastCycle.getFinished()){
+            if (lastCycle.isFinished()){
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);

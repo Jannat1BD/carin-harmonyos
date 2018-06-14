@@ -43,6 +43,7 @@ import java.util.List;
 
 import io.realm.Realm;
 import io.realm.RealmResults;
+import io.realm.Sort;
 
 public class CycleCalendar extends AppCompatActivity {
 
@@ -116,7 +117,7 @@ public class CycleCalendar extends AppCompatActivity {
         float density = this.getResources().getDisplayMetrics().density;
         boolean isPast = true;
 
-        RealmResults<Cycle> cycles = DBManager.instance.getCycles(true);
+        List<Cycle> cycles = DBManager.instance.getCycles(Sort.ASCENDING);
         int middleCycleDay = CycleManager.DAYS_PER_CYCLE / 2;
 
         Calendar cycleDate = Calendar.getInstance();

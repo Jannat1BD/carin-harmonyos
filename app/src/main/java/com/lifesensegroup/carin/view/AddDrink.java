@@ -242,7 +242,7 @@ public class AddDrink extends AppCompatActivity {
         String input = txtDrinkQuantity.getText().toString();
         Cycle cycle = DBManager.instance.getLastCycle();
         if(cycle == null) return;
-        boolean cycleFinished = cycle.getFinished();
+        boolean cycleFinished = cycle.isFinished();
         int duration = Toast.LENGTH_SHORT;
         if(!input.equals("")){
             try {

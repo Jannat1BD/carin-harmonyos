@@ -332,13 +332,13 @@ public class SensorManager {
                 delay = 5;
             }
         }else if(input.contains("LEAK")){
-            if(!DBManager.instance.getLastCycle().getFinished()){
+            if(!DBManager.instance.getLastCycle().isFinished()){
                 SettingsManager.getInstance().setBuildingLeak(true);
             }
 
             leakParams.clear();
         }else if(input.contains("DRY")){
-            if(!DBManager.instance.getLastCycle().getFinished()){
+            if(!DBManager.instance.getLastCycle().isFinished()){
                 SettingsManager.getInstance().setBuildingDry(true);
                 SettingsManager.getInstance().setExpectingDry(false);
             }

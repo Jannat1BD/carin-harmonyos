@@ -23,7 +23,7 @@ open class Cycle (
     var dropletWetTime = 0
     var trickleWetTime = 0
     var progress = 0
-    var finished = false
+    var isFinished = false
     var endDate = startDate?.apply { getEndDate(this) }
 
     var drinks = RealmList<Drink>()

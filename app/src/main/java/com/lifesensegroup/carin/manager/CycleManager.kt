@@ -8,7 +8,10 @@
 package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
+import com.vicpin.krealmextensions.executeTransaction
+import com.vicpin.krealmextensions.query
 import io.realm.Realm
+import io.realm.Sort
 import java.util.*
 
 class CycleManager {
@@ -25,32 +28,49 @@ class CycleManager {
     }
 
     fun finishCurrentCycle(){
+        DBManager.instance.addDryToLastLeak(Date())
+        val lastCycle = DBManager.instance.getLastCycle() ?: return
+        executeTransaction {
+            lastCycle.isFinished = true
+        }
+        /*
         val realm = Realm.getDefaultInstance()
         DBManager.instance.addDryToLastLeak(Date())
         val lastCycle = DBManager.instance.getLastCycle() ?: return
         realm.beginTransaction()
-        lastCycle.finished = true
+        lastCycle.isFinished = true
         realm.commitTransaction()
-        realm.close()
+        realm.close()*/
     }
 
     fun isMeasuring() : Boolean {
         val lastCycle = DBManager.instance.getLastCycle() ?: return false
-        return lastCycle.finished
+        return !lastCycle.isFinished
     }
 
     fun finishCyclesIfNeeded(){
+        val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
+        val now = Date()
+        executeTransaction {
+            for (cycle in cycles){
+                if (now > cycle.endDate){
+                    cycle.isFinished = true
+                }
+            }
+        }
+        /*
         val cycles = DBManager.instance.getCycles(false)
         val now = Date()
         val realm = Realm.getDefaultInstance()
         realm.executeTransaction {
             for (cycle in cycles){
                 if (now > cycle.endDate){
-                    cycle.finished = true
+                    cycle.isFinished = true
                 }
             }
         }
         realm.close()
+        */
     }
 
     fun getCycleDayFrom(date: Date, cycle: Cycle) : Int {

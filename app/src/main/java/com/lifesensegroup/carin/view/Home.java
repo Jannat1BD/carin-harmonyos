@@ -166,7 +166,6 @@ public class Home extends AppCompatActivity{
                 }
             }
         });
-
     }
 
     private void showDoFirstConfigurationAlert(){
@@ -271,7 +270,6 @@ public class Home extends AppCompatActivity{
             progressString.setText(R.string.progress_not_available);
             progressChart.setProgress(1);
         }
-
     }
 
     public void setButtonsEnabled(){

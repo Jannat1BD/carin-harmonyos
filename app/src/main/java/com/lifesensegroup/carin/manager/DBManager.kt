@@ -12,6 +12,7 @@ import android.util.Log
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
+import com.vicpin.krealmextensions.*
 import io.realm.Realm
 import io.realm.RealmResults
 import io.realm.Sort
@@ -29,35 +30,54 @@ class DBManager {
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
-        val realm = Realm.getDefaultInstance()
+        //val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
         val drink = Drink(type, quantity, date, lastCycle, CycleManager.instance.getCycleDayFrom(date, lastCycle))
+
+        drink.save()
+        executeTransaction {
+            lastCycle.drinks.add(drink)
+        }
+        /*
         realm.beginTransaction()
         realm.copyToRealm(drink)
         lastCycle.drinks.add(drink)
         realm.commitTransaction()
         realm.close()
+        */
     }
 
     fun addLeakToLastCycle(startDate: Date, droplet: Boolean, activity: Int){
-        val realm = Realm.getDefaultInstance()
+        //val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
         val leak = Leak(activity, droplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
-        realm.beginTransaction()
+
+        leak.save()
+        executeTransaction {
+            lastCycle.leaks.add(leak)
+        }
+
+        /*realm.beginTransaction()
         realm.copyToRealm(leak)
         lastCycle.leaks.add(leak)
         realm.commitTransaction()
-        realm.close()
+        realm.close()*/
     }
 
     fun getLastCycle() : Cycle? {
+        return Cycle().query { equalTo("number", SettingsManager.getInstance().lastCycleNumber) }
+                .takeIf { it.isNotEmpty() }?.first()
+        /*
         val realm = Realm.getDefaultInstance()
         val cycle = realm.where<Cycle>().equalTo("number", SettingsManager.getInstance().lastCycleNumber).findFirst()
         realm.close()
         return cycle
+        */
     }
 
-    fun getCycles(ascending: Boolean) : RealmResults<Cycle> {
+    fun getCycles(sort: Sort) : List<Cycle> {
+        return Cycle().querySorted("number", sort)
+        /*
         val realm = Realm.getDefaultInstance()
         val cycles = realm.where<Cycle>().findAll()
         if(ascending){
@@ -67,9 +87,14 @@ class DBManager {
         }
         realm.close()
         return cycles
+        */
     }
 
     fun getLastFinishedCycle() : Cycle? {
+        //val cycles = Cycle().querySorted("number", Sort.DESCENDING)
+        return Cycle().querySorted("number", Sort.DESCENDING) { equalTo("isFinished", true) }
+                .takeIf { it.isNotEmpty() }?.first()
+/*
         val cycles = getCycles(false)
         for (cycle in cycles){
             if (cycle.finished){
@@ -77,9 +102,14 @@ class DBManager {
             }
         }
         return null
+        */
     }
 
-    fun getFinishedCycles(ascending: Boolean) : RealmResults<Cycle> {
+    fun getFinishedCycles(sort: Sort) : List<Cycle> {
+
+        return Cycle().querySorted("number", sort) { equalTo("isFinished", true) }
+
+        /*
         val realm = Realm.getDefaultInstance()
         val finishedCycles = realm.where<Cycle>().equalTo("finished", true).findAll()
         if(ascending){
@@ -88,41 +118,61 @@ class DBManager {
             finishedCycles.sort("number", Sort.DESCENDING)
         }
         realm.close()
-        return finishedCycles
+        return finishedCycles*/
     }
 
-    fun getLeaks() : RealmResults<Leak> {
+    fun getLeaks() : List<Leak> {
+        return Leak().queryAll()
+        /*
         val realm = Realm.getDefaultInstance()
         val leaks = realm.where<Leak>().findAll()
         realm.close()
-        return leaks
+        return leaks*/
     }
 
-    fun getDrinks() : RealmResults<Drink> {
+    fun getDrinks() : List<Drink> {
+        return Drink().queryAll()
+        /*
         val realm = Realm.getDefaultInstance()
         val drinks = realm.where<Drink>().findAll()
         realm.close()
-        return drinks
+        return drinks*/
     }
 
     fun getCycle(number: Int) : Cycle? {
+        return Cycle().queryFirst { equalTo("number", number) }
+        /*
         val realm = Realm.getDefaultInstance()
         val cycle = realm.where<Cycle>().equalTo("number", number).findFirst()
         realm.close()
         return cycle
+        */
     }
 
     fun createCycle(number: Int, startDate: Date) : Cycle {
+        val newCycle = Cycle(number, startDate)
+        newCycle.save()
+        return newCycle
+        /*
         val realm = Realm.getDefaultInstance()
         val newCycle = Cycle(number, startDate)
         realm.beginTransaction()
         realm.copyToRealm(newCycle)
         realm.commitTransaction()
         realm.close()
-        return newCycle
+        return newCycle*/
     }
 
     fun removeLeaksForCycle(number: Int){
+        executeTransaction {
+            for (leak in getLeaks()) {
+                if (leak.cycle!!.number == number) {
+                    leak.deleteFromRealm()
+                }
+            }
+        }
+
+        /*
         val realm = Realm.getDefaultInstance()
         val leaks = getLeaks()
         realm.beginTransaction()
@@ -133,9 +183,18 @@ class DBManager {
         }
         realm.commitTransaction()
         realm.close()
+        */
     }
 
     fun removeDrinksFromCycle(number: Int){
+        executeTransaction {
+            for (drink in getDrinks()){
+                if (drink.cycle!!.number!! == number){
+                    drink.deleteFromRealm()
+                }
+            }
+        }
+        /*
         val realm = Realm.getDefaultInstance()
         val drinks = getDrinks()
         realm.beginTransaction()
@@ -146,16 +205,19 @@ class DBManager {
         }
         realm.commitTransaction()
         realm.close()
+        */
     }
 
     fun removeCycle(number: Int){
+        Cycle().delete { equalTo("number", number) }
+        /*
         getCycle(number)?.let {
             val realm = Realm.getDefaultInstance()
             realm.beginTransaction()
             it.deleteFromRealm()
             realm.commitTransaction()
             realm.close()
-        }
+        }*/
     }
 
     fun exportDataToCSV() : String {
@@ -163,7 +225,7 @@ class DBManager {
 
         // Cycles
         csv.append(App.context().resources.getString(R.string.csv_labels_cycles))
-        val cycles = getCycles(true)
+        val cycles = getCycles(Sort.ASCENDING)
         for (cycle in cycles){
             val cycleValues = StringBuilder()
                     .append(cycle.number)
@@ -174,7 +236,7 @@ class DBManager {
                     .append(";")
                     .append(Utils.getStringFromDate(cycle.endDate!!, Utils.csvDateFormatYMD))
                     .append(";")
-                    .append(cycle.finished)
+                    .append(cycle.isFinished)
                     .append(";")
                     .append(cycle.leaks.count())
                     .append(";")
@@ -244,6 +306,20 @@ class DBManager {
     }
 
     fun addDryToLastLeak(date: Date){
+
+        val leaks = getLeaks().takeIf { it.count() > 0 } ?: return
+        val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }.takeIf { it!!.endDate != null } ?: return
+        val lastCycle = getLastCycle() ?: return
+        executeTransaction {
+            lastLeak.endDate = date
+            if (lastLeak.isDroplet){
+                lastCycle.dropletWetTime += getWetTimeFor(lastLeak).toInt()
+            } else {
+                lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()
+            }
+        }
+        createDBEntry("dry", 0, date, "")
+        /*
         val realm = Realm.getDefaultInstance()
         val leaks = getLeaks().takeIf { it.count() > 0 } ?: return
         val lastLeak = leaks.sort("startDate", Sort.DESCENDING).first().takeIf { it!!.endDate != null } ?: return
@@ -259,28 +335,36 @@ class DBManager {
         realm.close()
 
         createDBEntry("dry", 0, date, "")
+        */
     }
 
     fun createDBEntry(type: String, value: Int, date: Date, extraInfo: String){
-        val realm = Realm.getDefaultInstance()
-        val log = DBEntry(type, value, date, extraInfo)
+        //val realm = Realm.getDefaultInstance()
+        DBEntry(type, value, date, extraInfo).save()
+        /*
         realm.beginTransaction()
         realm.copyToRealm(log)
         realm.commitTransaction()
-        realm.close()
+        realm.close()*/
     }
 
     fun updateProgressForLastCycle(){
+        val lastCycle = getLastCycle() ?: return
+        executeTransaction {
+            lastCycle.progress = getProgressForLastCycle()
+        }
+        /*
         val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return
         realm.beginTransaction()
         lastCycle.progress = getProgressForLastCycle()
         realm.commitTransaction()
         realm.close()
+        */
     }
 
     fun getProgressForLastCycle() : Int {
-        val realm = Realm.getDefaultInstance()
+        //val realm = Realm.getDefaultInstance()
         val lastCycle = getLastCycle() ?: return 0
         var totalWetTime = 0
         val currentWetTime = lastCycle.dropletWetTime + lastCycle.trickleWetTime
@@ -288,6 +372,23 @@ class DBManager {
         Log.d("Trickle wet time", lastCycle.trickleWetTime.toString())
         Log.d("Current wet time", currentWetTime.toString())
 
+        // Get previous cycles
+        val previousCycles = Cycle().query { lessThan("number", SettingsManager.getInstance().lastCycleNumber) }
+                .takeIf { it.isNotEmpty() } ?: return 0
+        for (cycle in previousCycles){
+            totalWetTime += cycle.dropletWetTime
+            totalWetTime += cycle.trickleWetTime
+        }
+        totalWetTime /= previousCycles.size
+        if (totalWetTime == 0){
+            totalWetTime = 1
+        }
+
+        val progressPercentage = (100 - (currentWetTime * 100 / totalWetTime)).takeIf { it > 0 } ?: 0
+
+        return progressPercentage
+
+        /*
         // Get previous cycles
         val previousCycles = realm.where<Cycle>().lessThan("number", SettingsManager.getInstance().lastCycleNumber).findAll()
                 .takeIf { it.size > 0 } ?: return 0
@@ -303,16 +404,18 @@ class DBManager {
         val progressPercentage = (100 - (currentWetTime * 100 / totalWetTime)).takeIf { it > 0 } ?: 0
         realm.close()
 
-        return progressPercentage
+        return progressPercentage*/
     }
 
     fun deleteAllLogs(){
+        DBEntry().deleteAll()
+        /*
         val realm = Realm.getDefaultInstance()
         val logs = realm.where<DBEntry>().findAll()
         realm.beginTransaction()
         logs.deleteAllFromRealm()
         realm.commitTransaction()
-        realm.close()
+        realm.close()*/
     }
 
 }

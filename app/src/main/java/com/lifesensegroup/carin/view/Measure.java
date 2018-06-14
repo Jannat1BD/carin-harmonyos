@@ -44,6 +44,7 @@ import java.util.List;
 
 import io.realm.RealmList;
 import io.realm.RealmResults;
+import io.realm.Sort;
 
 public class Measure extends AppCompatActivity {
 
@@ -120,7 +121,7 @@ public class Measure extends AppCompatActivity {
 
     //Load the charts for the 1st day of the cycle
     private void loadCharts(){
-        RealmResults<Cycle> cycles = DBManager.instance.getCycles(false);
+        List<Cycle> cycles = DBManager.instance.getCycles(Sort.DESCENDING);
         for(Cycle cycle: cycles) {
             MeasureCell cell = new MeasureCell();
             cell.setCycleNumber(cycle.getNumber());

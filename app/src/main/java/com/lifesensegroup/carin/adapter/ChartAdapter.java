@@ -84,7 +84,7 @@ public class ChartAdapter extends ArrayAdapter {
         if(cell.getCycleNumber() == SettingsManager.getInstance().getLastCycleNumber()){
             progressPercentage = String.valueOf(DBManager.instance.getProgressForLastCycle());
             DBManager.instance.updateProgressForLastCycle();
-            if(!cycle.getFinished()){
+            if(!cycle.isFinished()){
                 // FRA: Disable the line underneath in order to see the progress during the cycle. Just for test.
                 progress.setVisibility(View.INVISIBLE);
             }
