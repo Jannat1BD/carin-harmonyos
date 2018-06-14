@@ -149,10 +149,10 @@ class DBManager {
     }
 
     fun removeCycle(number: Int){
-        getCycle(number).let {
+        getCycle(number)?.let {
             val realm = Realm.getDefaultInstance()
             realm.beginTransaction()
-            it!!.deleteFromRealm()
+            it.deleteFromRealm()
             realm.commitTransaction()
             realm.close()
         }
@@ -233,9 +233,9 @@ class DBManager {
 
     fun getWetTimeFor(leak: Leak) : Long {
         val minimumLeakDuration: Long = 60 * 1000
-        var leakDuration = leak.endDate.let {
-            it!!.time - leak.startDate!!.time
-        }
+        var leakDuration = leak.endDate?.let {
+            it.time - leak.startDate!!.time
+        } ?: return 0
         if (leakDuration < minimumLeakDuration){
             leakDuration = minimumLeakDuration
         }

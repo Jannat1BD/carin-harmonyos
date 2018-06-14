@@ -25,8 +25,8 @@ class MyRealmMigration : RealmMigration {
             if (schema.contains("Logs")){
                 schema.rename("Logs", "DBLog")
 
-                schema.get("DBLog").let {
-                    it!!.renameField("extra_info", "extraInfo")
+                schema.get("DBLog")?.let {
+                    it.renameField("extra_info", "extraInfo")
                 }
             } else {
                 if (!schema.contains("DBLog")){
@@ -50,14 +50,14 @@ class MyRealmMigration : RealmMigration {
                 schema.remove("DataTransfer")
             }
 
-            schema.get("VersionSystem").let {
-                it!!.renameField("app_version_code", "appVersionCode")
+            schema.get("VersionSystem")?.let {
+                it.renameField("app_version_code", "appVersionCode")
                         .renameField("sensor_fw_version", "sensorFWVersion")
                         .renameField("app_version_name", "appVersionName")
             }
 
-            schema.get("Drink").let {
-                it!!.addField("date", Date::class.java)
+            schema.get("Drink")?.let {
+                it.addField("date", Date::class.java)
                     .transform { obj ->
                     val date = Calendar.getInstance()
                     date.set(obj.getInt("year"), obj.getInt("month"), obj.getInt("day"))
@@ -68,8 +68,8 @@ class MyRealmMigration : RealmMigration {
                         .removeField("day")
             }
 
-            schema.get("Leak").let {
-                it!!.addField("startDate", Date::class.java)
+            schema.get("Leak")?.let {
+                it.addField("startDate", Date::class.java)
                     .addField("endDate", Date::class.java)
                     .transform { obj ->
                         val startDate = Date(obj.getLong("millis"))
@@ -86,8 +86,8 @@ class MyRealmMigration : RealmMigration {
                     .removeField("millisEnd")
             }
 
-            schema.get("Cycle").let {
-                it!!.addField("startDate", Date::class.java)
+            schema.get("Cycle")?.let {
+                it.addField("startDate", Date::class.java)
                     .transform { obj ->
                         val startDate = Date(obj.getLong("dateLong"))
                         obj.set("startDate", startDate)
@@ -103,11 +103,11 @@ class MyRealmMigration : RealmMigration {
 
             schema.rename("DBLog", "DBEntry")
 
-            schema.get("DBEntry").let {
-                it!!.addField("newDate", Date::class.java)
+            schema.get("DBEntry")?.let {
+                it.addField("newDate", Date::class.java)
                     .transform { obj ->
-                        Utils.getDateFromString(obj.getString("date"), Utils.dateFormatYMDhmz).let {
-                            obj.set("newDate", it!!)
+                        Utils.getDateFromString(obj.getString("date"), Utils.dateFormatYMDhmz)?.let {
+                            obj.set("newDate", it)
                         }
                     }
                     .removeField("date")

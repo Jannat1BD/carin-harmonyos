@@ -85,7 +85,7 @@ object Utils {
             dialog.show()
         }
     }
-    
+
     private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
             Pair(LiquidVolumeUnit.Ml, 1.0),
             Pair(LiquidVolumeUnit.FlOzUS, mlFlOzUSConversion),
