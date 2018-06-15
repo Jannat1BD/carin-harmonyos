@@ -27,11 +27,17 @@ import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.Video;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.MalformedURLException;
@@ -46,6 +52,8 @@ public class Exercise extends AppCompatActivity {
     private ProgressDialog progress;
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
+
+    private String exerciseVideosUri = "exercise_videos.json";
 
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
@@ -145,18 +153,18 @@ public class Exercise extends AppCompatActivity {
         }
         protected ArrayList doInBackground(Void... params){
             ArrayList videoList = new ArrayList<>();
-            URL url = null;
+
+            InputStream inputStream = null;
             try {
-                url = new URL(getString(R.string.videoSource));
-            } catch (MalformedURLException e) {
+                inputStream = getAssets().open(exerciseVideosUri);
+            } catch (IOException e) {
                 e.printStackTrace();
             }
             try {
-                InputStreamReader videoReader = new InputStreamReader(url.openStream(), "UTF-8");
+                InputStreamReader videoReader = new InputStreamReader(inputStream, "UTF-8");
                 JsonReader videoJsonReader = new JsonReader(videoReader);
                 videoJsonReader.beginArray();
                 // FRA: Removed video limitation due to the current user cycle
-                //int currentCycle = SettingsManager.getInstance().getLastCycle();
                 int cycleNumber = 0;
                 while(videoJsonReader.hasNext()){
                     videoJsonReader.beginObject();

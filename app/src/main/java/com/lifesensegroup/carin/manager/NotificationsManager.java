@@ -13,6 +13,7 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.Home;
 
 import org.json.JSONArray;
@@ -69,7 +70,7 @@ public class NotificationsManager extends BroadcastReceiver {
         time.set(Calendar.MINUTE, 0);
         String week = "week" + SettingsManager.getInstance().getLastCycleNumber();
         try {
-            JSONObject dailyNotifsJsonObj = getJsonObjectByAssetUri(dailyNotifsUri, context);
+            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(dailyNotifsUri);
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
@@ -87,7 +88,7 @@ public class NotificationsManager extends BroadcastReceiver {
         Calendar time = Calendar.getInstance();
         String day = "day" + SettingsManager.getInstance().getLastCycleNumber();
         try {
-            JSONObject measureDayNotifsJsonObj = getJsonObjectByAssetUri(measureDayNotifsUri, context);
+            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(measureDayNotifsUri);
             JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
@@ -100,27 +101,7 @@ public class NotificationsManager extends BroadcastReceiver {
         }
     }
 
-    public String loadJSONFromAsset(Context context, String uri){
-        String json;
-        try {
-            InputStream is = context.getAssets().open(uri);
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, "UTF-8");
-        } catch (IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
-        return json;
-    }
 
-    private JSONObject getJsonObjectByAssetUri(String uri, Context context) throws JSONException {
-        String jsonString = loadJSONFromAsset(context, uri);
-        JSONObject jsonObj = new JSONObject(jsonString);
-        return jsonObj;
-    }
 
     public void setDailyAlarm(int requestCode, int daysToAdd, Calendar time, AlarmManager alarmManager, Context context) {
         Intent i = new Intent(context, NotificationsManager.class);
@@ -195,7 +176,7 @@ public class NotificationsManager extends BroadcastReceiver {
         }
 
         try {
-            String json = loadJSONFromAsset(context, jsonUri);
+            String json = Utils.INSTANCE.loadJSONFromAsset(jsonUri);
             JSONObject obj = new JSONObject(json);
             int number = requestCodeAsString.charAt(1)-48;
             JSONArray array = obj.getJSONArray(arrayType + number);
@@ -222,7 +203,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllDailyNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject dailyNotifsJsonObj = getJsonObjectByAssetUri(dailyNotifsUri, context);
+            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(dailyNotifsUri);
             int objLength = dailyNotifsJsonObj.length();
             for(int i=1; i<=objLength; i++) {
                 JSONArray array = dailyNotifsJsonObj.getJSONArray("week"+i);
@@ -240,7 +221,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllMeasureDaysNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject measureDayNotifsJsonObj = getJsonObjectByAssetUri(measureDayNotifsUri, context);
+            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(measureDayNotifsUri);
             int objLength = measureDayNotifsJsonObj.length();
             for(int i=1; i<=objLength; i++) {
                 JSONArray array = measureDayNotifsJsonObj.getJSONArray("day"+i);

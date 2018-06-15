@@ -3,12 +3,11 @@ package com.lifesensegroup.carin.util
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Context
 import android.content.DialogInterface
 import android.content.pm.PackageManager
-import android.provider.CalendarContract
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
-import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
@@ -16,12 +15,13 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
-import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
+import java.io.IOException
+import java.nio.charset.Charset
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
-import kotlin.collections.HashMap
 import kotlin.math.roundToInt
 
 object Utils {
@@ -157,5 +157,28 @@ object Utils {
             return (quantity * it).roundToInt()
         }
         return quantity
+    }
+
+    @Throws(JSONException::class)
+    fun getJsonObjectByAssetUri(uri: String): JSONObject {
+        val jsonString = loadJSONFromAsset(uri)
+        return JSONObject(jsonString)
+    }
+
+    fun loadJSONFromAsset(uri: String): String? {
+        val json: String
+        try {
+            val inputStream = App.getContext().assets.open(uri)
+            val size = inputStream.available()
+            val buffer = ByteArray(size)
+            inputStream.read(buffer)
+            inputStream.close()
+            json = String(buffer, Charset.forName("UTF-8"))
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            return null
+        }
+
+        return json
     }
 }
