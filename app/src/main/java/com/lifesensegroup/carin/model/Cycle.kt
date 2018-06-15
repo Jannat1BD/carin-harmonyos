@@ -24,10 +24,14 @@ open class Cycle (
     var trickleWetTime = 0
     var progress = 0
     var isFinished = false
-    var endDate = startDate?.apply { getEndDate(this) }
+    var endDate: Date? = null
 
     var drinks = RealmList<Drink>()
     var leaks = RealmList<Leak>()
+
+    init {
+        endDate = startDate?.apply { getEndDate(this) }
+    }
 
     private fun getEndDate(startDate: Date) : Date {
         val date = Calendar.getInstance()
