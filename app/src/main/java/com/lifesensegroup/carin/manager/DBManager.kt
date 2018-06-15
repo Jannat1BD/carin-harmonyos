@@ -33,8 +33,8 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         val drink = Drink(type, quantity, date, lastCycle, CycleManager.instance.getCycleDayFrom(date, lastCycle))
 
-        drink.save()
         executeTransaction {
+            drink.save()
             lastCycle.drinks.add(drink)
         }
     }
@@ -43,8 +43,8 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         val leak = Leak(activity, droplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
 
-        leak.save()
         executeTransaction {
+            leak.save()
             lastCycle.leaks.add(leak)
         }
     }
