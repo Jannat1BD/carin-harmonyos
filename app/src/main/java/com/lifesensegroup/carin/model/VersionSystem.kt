@@ -8,7 +8,9 @@
 package com.lifesensegroup.carin.model
 
 import io.realm.RealmObject
+import io.realm.annotations.RealmClass
 
+@RealmClass
 open class VersionSystem : RealmObject() {
 
     var appVersionCode: Int? = null

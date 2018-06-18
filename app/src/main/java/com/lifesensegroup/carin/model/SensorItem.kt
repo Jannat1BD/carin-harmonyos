@@ -8,7 +8,5 @@
 package com.lifesensegroup.carin.model
 
 data class SensorItem(val name: String, val macAddress: String) {
-
     var isSelected: Boolean = false
-
 }

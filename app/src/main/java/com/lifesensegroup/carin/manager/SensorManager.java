@@ -377,16 +377,16 @@ public class SensorManager {
                 }
             }if(input.contains("ACT")){
                 leakParams.add(input.split("\"")[3]);
-                boolean droplet;
+                boolean isDroplet;
                 switch(leakParams.get(3)) {
                     case "true":
-                        droplet = true;
+                        isDroplet = true;
                         break;
                     case "false":
-                        droplet = false;
+                        isDroplet = false;
                         break;
                     default:
-                        droplet = true;
+                        isDroplet = true;
                         break;
                 }
 
@@ -398,10 +398,10 @@ public class SensorManager {
                 startDate.add(Calendar.MINUTE, Integer.valueOf(leakParams.get(1)));
                 startDate.add(Calendar.SECOND, Integer.valueOf(leakParams.get(2)));
 
-                DBManager.instance.addLeakToLastCycle(startDate.getTime(), droplet, activity);
+                DBManager.instance.addLeakToLastCycle(startDate.getTime(), isDroplet, activity);
                 
                 int leakType;
-                if(droplet){
+                if(isDroplet){
                     leakType = 1;
                 }else{
                     leakType = 10;

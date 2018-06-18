@@ -7,13 +7,20 @@
 
 package com.lifesensegroup.carin.model
 
+import com.vicpin.krealmextensions.AutoIncrementPK
 import io.realm.RealmObject
+import io.realm.annotations.PrimaryKey
+import io.realm.annotations.RealmClass
 import java.util.*
 
+@RealmClass
+@AutoIncrementPK
 open class Drink (
     var type: String? = null,
     var quantity: Int? = null,
     var date: Date? = null,
     var cycle: Cycle? = null,
     var cycleDay: Int? = null
-) : RealmObject()
+) : RealmObject(){
+    @PrimaryKey var id: Long? = null
+}

@@ -7,9 +7,14 @@
 
 package com.lifesensegroup.carin.model
 
+import com.vicpin.krealmextensions.AutoIncrementPK
 import io.realm.RealmObject
+import io.realm.annotations.PrimaryKey
+import io.realm.annotations.RealmClass
 import java.util.*
 
+@RealmClass
+@AutoIncrementPK
 open class Leak  (
     var activity: Int? = null,
     var isDroplet: Boolean = true,
@@ -17,5 +22,6 @@ open class Leak  (
     var cycleDay: Int? = null,
     var startDate: Date? = null
 ) : RealmObject() {
+    @PrimaryKey var id: Long? = null
     var endDate: Date? = null
 }

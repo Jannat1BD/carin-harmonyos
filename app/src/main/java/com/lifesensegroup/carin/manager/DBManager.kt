@@ -13,10 +13,8 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
 import com.vicpin.krealmextensions.*
-import io.realm.Realm
-import io.realm.RealmResults
+import io.realm.RealmObject
 import io.realm.Sort
-import io.realm.kotlin.where
 import java.util.*
 
 class DBManager {
@@ -30,6 +28,7 @@ class DBManager {
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
+
         val lastCycle = getLastCycle() ?: return
         val drink = Drink(type, quantity, date, lastCycle, CycleManager.instance.getCycleDayFrom(date, lastCycle))
 
@@ -39,9 +38,9 @@ class DBManager {
         }
     }
 
-    fun addLeakToLastCycle(startDate: Date, droplet: Boolean, activity: Int){
+    fun addLeakToLastCycle(startDate: Date, isDroplet: Boolean, activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, droplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity, isDroplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
 
         executeTransaction {
             leak.save()
@@ -120,7 +119,7 @@ class DBManager {
             val cycleValues = StringBuilder()
                     .append(cycle.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle!!.startDate!!, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(cycle.startDate!!, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(Utils.getStringFromDate(cycle.startDate!!, Utils.csvHourFormatHM))
                     .append(";")
@@ -150,7 +149,7 @@ class DBManager {
                     .append(";")
                     .append(leak.cycle!!.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(leak!!.startDate!!, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(leak.startDate!!, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(leak.activity)
                     .append(";")
@@ -171,7 +170,7 @@ class DBManager {
                     .append(";")
                     .append(drink.cycle!!.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(drink!!.date!!, Utils.csvDateFormatYMD))
+                    .append(Utils.getStringFromDate(drink.date!!, Utils.csvDateFormatYMD))
                     .append(";")
                     .append(drink.quantity)
                     .append(";")
@@ -248,5 +247,9 @@ class DBManager {
     fun deleteAllLogs(){
         DBEntry().deleteAll()
     }
-
+/*
+    fun getNextPrimaryKeyFor(Class: RealmObject) : Int {
+        val maxPK = Class.query { max("id") }.first().
+    }
+*/
 }
