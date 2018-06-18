@@ -56,6 +56,11 @@ public class SettingsManager {
         editor.commit();
     }
 
+    public void setExpectedEvent(int expectedEvent){
+        editor.putInt("expectedEvent", expectedEvent);
+        editor.commit();
+    }
+
     public void setSensorName(String sensorName){
         editor.putString("sensorName", sensorName);
         editor.commit();

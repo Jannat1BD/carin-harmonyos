@@ -48,11 +48,20 @@ import butterknife.ButterKnife;
 
 public class Home extends AppCompatActivity{
 
-    // PROGRESS DEMO MODE that animates the progress at the start of the Home screen
-    private boolean PROGRESS_DEMO = false;
+    /**
+     * PROGRESS DEMO MODE that animates the progress at the start of the Home screen
+     */
+    private final static boolean PROGRESS_DEMO = false;
 
-    // VIDEO DEMO MODE that alllows you to go to video section even if you haven't the sensor
-    private boolean VIDEO_DEMO = false;
+    /**
+     * VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
+     */
+    private final static boolean VIDEO_DEMO = false;
+
+    /**
+     * FAB UNLOCKED to freely create cycles without waiting for their end
+     */
+    private final static boolean FAB_UNLOCKED = false;
 
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
@@ -248,6 +257,11 @@ public class Home extends AppCompatActivity{
     // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
     private void setFabVisibility() {
 
+        if(FAB_UNLOCKED){
+            fabStartMeasure.show();
+            return;
+        }
+
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.getInstance().isMeasuring(getApplicationContext())) {
                 fabStartMeasure.hide();
@@ -326,6 +340,7 @@ public class Home extends AppCompatActivity{
             DBManager.getInstance().updateProgressForCurrentCycle(getApplicationContext());
         SettingsManager.getInstance().increaseCycleNumber();
         DBManager.getInstance().createCycle(SettingsManager.getInstance().getLastCycleNumber(), time, dateNowLong, getApplicationContext()).second.close();
+        SettingsManager.getInstance().setExpectedEvent(1);
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
