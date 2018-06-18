@@ -298,7 +298,7 @@ public class Home extends AppCompatActivity{
     public void startMeasure(){
         if(SettingsManager.getInstance().getLastCycleNumber() != 0)
             DBManager.instance.updateProgressForLastCycle();
-        SettingsManager.getInstance().increaseCycleNumber();
+        SettingsManager.getInstance().increaseLastCycleNumber();
         DBManager.instance.createCycle(SettingsManager.getInstance().getLastCycleNumber(), new Date());
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());

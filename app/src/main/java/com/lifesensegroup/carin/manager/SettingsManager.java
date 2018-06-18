@@ -78,12 +78,12 @@ public class SettingsManager {
         return prefs.getInt("lastCycleNumber", 0);
     }
 
-    public void increaseCycleNumber(){
+    public void increaseLastCycleNumber(){
         editor.putInt("lastCycleNumber", getLastCycleNumber() + 1);
         editor.commit();
     }
 
-    public void decreaseCycleNumber(){
+    public void decreaseLastCycleNumber(){
         editor.putInt("lastCycleNumber", getLastCycleNumber() - 1);
         editor.commit();
     }

@@ -173,9 +173,9 @@ public class Measure extends AppCompatActivity {
                 interval = (interval/60)/15;
                 int drinkDay = drink.getCycleDay();
                 BarEntry entry;
+                int quantity = drink.getQuantity();
                 switch (drink.getType()) {
                     case "Tea":
-                        int quantity = drink.getQuantity();
                         cycleDays.get(drinkDay).add(DrinkType.Tea);
                         cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Tea, quantity);
                         entry = new BarEntry(quantity, interval);
@@ -189,7 +189,6 @@ public class Measure extends AppCompatActivity {
                         }
                         break;
                     case "Water":
-                        quantity = drink.getQuantity();
                         cycleDays.get(drinkDay).add(DrinkType.Water);
                         cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Water, quantity);
                         entry = new BarEntry(quantity, interval);
@@ -203,7 +202,6 @@ public class Measure extends AppCompatActivity {
                         }
                         break;
                     case "Alcohol":
-                        quantity = drink.getQuantity();
                         cycleDays.get(drinkDay).add(DrinkType.Alcohol);
                         cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Alcohol, quantity);
                         entry = new BarEntry(quantity, interval);
@@ -217,7 +215,6 @@ public class Measure extends AppCompatActivity {
                         }
                         break;
                     case "Carbonated":
-                        quantity = drink.getQuantity();
                         cycleDays.get(drinkDay).add(DrinkType.Carbonated);
                         cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Carbonated, quantity);
                         entry = new BarEntry(quantity, interval);
@@ -231,7 +228,6 @@ public class Measure extends AppCompatActivity {
                         }
                         break;
                     case "NonCarbonated":
-                        quantity = drink.getQuantity();
                         cycleDays.get(drinkDay).add(DrinkType.NonCarbonated);
                         cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.NonCarbonated, quantity);
                         entry = new BarEntry(quantity, interval);
@@ -245,7 +241,6 @@ public class Measure extends AppCompatActivity {
                         }
                         break;
                     case "Coffee":
-                        quantity = drink.getQuantity();
                         cycleDays.get(drinkDay).add(DrinkType.Coffee);
                         cycleDays.get(drinkDay).increaseQuantityOf(DrinkType.Coffee, quantity);
                         entry = new BarEntry(quantity, interval);
@@ -451,7 +446,7 @@ public class Measure extends AppCompatActivity {
                 dataSets.add(fullLeakSet);
                 fullLeakSet.setScatterShape(ScatterChart.ScatterShape.DROP);
                 //set.barSpace = barSpacing
-                int i = R.color.lifesense_dark_green;
+                //int i = R.color.lifesense_dark_green;
                 fullLeakSet.setColor(R.color.lifesense_dark_green);
                 //fullLeakSet.setBarSpacePercent(barSpacing);
             }

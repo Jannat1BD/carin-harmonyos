@@ -68,9 +68,8 @@ public class ChartAdapter extends ArrayAdapter {
         long dryWeight;
         long dropletWeight;
         long trickleWeight;
-        long millisInCycle = CycleManager.MILLIS_IN_CYCLE;
-        dropletWeight =  ((long) cycle.getDropletWetTime() * 100 / millisInCycle);
-        trickleWeight =  ((long) cycle.getTrickleWetTime() * 100 / millisInCycle);
+        dropletWeight =  ((long) cycle.getDropletWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE);
+        trickleWeight =  ((long) cycle.getTrickleWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE);
         dryWeight = 100 - (dropletWeight + trickleWeight);
         trickleBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, trickleWeight));
         dropletBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, dropletWeight));
@@ -108,8 +107,8 @@ public class ChartAdapter extends ArrayAdapter {
         // COFFEE
         ((TextView) row.findViewById(R.id.tvLblCoffee)).setText(String.valueOf(cell.getCycleDays().get(0).getNumCoffee()));
         if(cell.getCycleDays().get(0).getCoffeeQuantity() > 0){
-            int coffeQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getCoffeeQuantity());
-            String quantityText = coffeQuantity + " " + myFavouriteUnitText;
+            int coffeeQuantity = Utils.INSTANCE.convertLiquidVolumeFromMlTo(myFavouriteUnit, cell.getCycleDays().get(0).getCoffeeQuantity());
+            String quantityText = coffeeQuantity + " " + myFavouriteUnitText;
             ((TextView) row.findViewById(R.id.tvCoffeeQuantity)).setText(quantityText);
         }
 

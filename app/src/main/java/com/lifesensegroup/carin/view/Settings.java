@@ -278,6 +278,7 @@ public class Settings extends AppCompatActivity {
 
                                 int cycleNumber = SettingsManager.getInstance().getLastCycleNumber();
                                 DBManager.instance.removeCycle(cycleNumber);
+                                SettingsManager.getInstance().decreaseLastCycleNumber();
 
                                 // FRA: Canceling the notifications of the new system
                                 // I cancel them all, because with the new system the two types of notifications come together

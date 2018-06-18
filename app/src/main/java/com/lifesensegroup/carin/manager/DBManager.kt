@@ -13,7 +13,6 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
 import com.vicpin.krealmextensions.*
-import io.realm.RealmObject
 import io.realm.Sort
 import java.util.*
 
@@ -218,6 +217,7 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         executeTransaction {
             lastCycle.progress = getProgressForLastCycle()
+            lastCycle.save()
         }
     }
 
@@ -249,9 +249,4 @@ class DBManager {
     fun deleteAllLogs(){
         DBEntry().deleteAll()
     }
-/*
-    fun getNextPrimaryKeyFor(Class: RealmObject) : Int {
-        val maxPK = Class.query { max("id") }.first().
-    }
-*/
 }
