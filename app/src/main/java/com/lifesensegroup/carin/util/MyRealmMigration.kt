@@ -69,7 +69,9 @@ class MyRealmMigration : RealmMigration {
                         .removeField("day")
                         .removeField("hour")
                         .removeField("minute")
-                        .addField("id", Long::class.java)
+                if (!it.hasField("id")){
+                    it.addField("id", Long::class.java)
+                }
             }
 
             schema.get("Leak")?.let {
@@ -89,6 +91,9 @@ class MyRealmMigration : RealmMigration {
                     .removeField("year")
                     .removeField("millis")
                     .removeField("millisEnd")
+                if (!it.hasField("id")){
+                    it.addField("id", Long::class.java)
+                }
             }
 
             schema.get("Cycle")?.let {
@@ -119,6 +124,9 @@ class MyRealmMigration : RealmMigration {
                     }
                     .removeField("date")
                     .renameField("newDate", "date")
+                if (!it.hasField("id")){
+                    it.addField("id", Long::class.java)
+                }
             }
         }
     }

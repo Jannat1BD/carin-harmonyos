@@ -35,6 +35,7 @@ class DBManager {
         executeTransaction {
             drink.save()
             lastCycle.drinks.add(drink)
+            lastCycle.save()
         }
     }
 
@@ -45,6 +46,7 @@ class DBManager {
         executeTransaction {
             leak.save()
             lastCycle.leaks.add(leak)
+            lastCycle.save()
         }
     }
 
