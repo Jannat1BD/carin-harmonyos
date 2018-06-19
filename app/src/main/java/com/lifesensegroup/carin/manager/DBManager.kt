@@ -139,22 +139,24 @@ class DBManager {
         csv.append("\n\n")
         csv.append(App.context().resources.getString(R.string.csv_labels_leaks))
         val leaks = getLeaks()
-        for((index, leak) in leaks.withIndex()){
+        for(leak in leaks){
             var duration = "Unfinished"
             if (leak.endDate != null){
                 val wetTime = getWetTimeFor(leak)
                 duration = DateUtils.formatElapsedTime(wetTime)
             }
             val leakValues = StringBuilder()
-                    .append(index)
+                    .append(leak.id.toString())
                     .append(";")
                     .append(leak.cycle!!.number)
                     .append(";")
                     .append(Utils.getStringFromDate(leak.startDate!!, Utils.csvDateFormatYMD))
                     .append(";")
+                    .append(Utils.getStringFromDate(leak.startDate!!, Utils.csvHourFormatHM))
+                    .append(";")
                     .append(leak.activity)
                     .append(";")
-                    .append(leak.isDroplet)
+                    .append(if (leak.isDroplet) "droplet" else "trickle")
                     .append(";")
                     .append(duration)
                     .append("\n")
@@ -165,13 +167,15 @@ class DBManager {
         csv.append("\n\n")
         csv.append(App.context().resources.getString(R.string.csv_labels_drinks))
         val drinks = getDrinks()
-        for ((index, drink) in drinks.withIndex()){
+        for (drink in drinks){
             val drinkValues = StringBuilder()
-                    .append(index)
+                    .append(drink.id)
                     .append(";")
                     .append(drink.cycle!!.number)
                     .append(";")
                     .append(Utils.getStringFromDate(drink.date!!, Utils.csvDateFormatYMD))
+                    .append(";")
+                    .append(Utils.getStringFromDate(drink.date!!, Utils.csvHourFormatHM))
                     .append(";")
                     .append(drink.quantity)
                     .append(";")
