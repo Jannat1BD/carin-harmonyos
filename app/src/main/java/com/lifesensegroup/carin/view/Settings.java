@@ -48,6 +48,7 @@ import java.util.Date;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import io.realm.Realm;
+import io.realm.Sort;
 
 public class Settings extends AppCompatActivity {
 
@@ -200,6 +201,12 @@ public class Settings extends AppCompatActivity {
             Toast.makeText(this, "External Storage is not available, please unplug the USB cable from your smartphone", Toast.LENGTH_LONG).show();
             return;
         }
+
+        if (DBManager.instance.getCycles(Sort.ASCENDING).isEmpty()){
+            Toast.makeText(this, R.string.no_data_to_save, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("*/*");
         String csv = DBManager.instance.exportDataToCSV();

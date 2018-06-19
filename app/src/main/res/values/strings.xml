@@ -314,5 +314,6 @@
         <item name="fl_oz_US">fl&#160;oz</item>
         <item name="fl_oz_IU">fl&#160;oz</item>
     </array>
+    <string name="no_data_to_save">You have no data to save</string>
 
 </resources>

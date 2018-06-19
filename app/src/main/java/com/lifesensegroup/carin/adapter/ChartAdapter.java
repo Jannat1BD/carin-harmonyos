@@ -29,8 +29,6 @@ import com.lifesensegroup.carin.view.CustomAxisFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 
-import io.realm.Realm;
-
 /**
  * Created by Enric Mayas Márquez on 26/01/16.
  * Copyright (C) 2016 Zinc
@@ -200,13 +198,13 @@ public class ChartAdapter extends ArrayAdapter {
         //drinksChart.setVisibleXRangeMinimum(96f);
 
         //Calculates the chart offsets in terms of time to properly draw the x labels using a custom formatter
-        Calendar cycleStartDate = Calendar.getInstance();
-        cycleStartDate.setTime(cycle.getStartDate());
-        cycleStartDate.set(Calendar.HOUR_OF_DAY, 0);
-        cycleStartDate.set(Calendar.MINUTE, 0);
-        cycleStartDate.set(Calendar.SECOND, 0);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(cycle.getStartDate());
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
 
-        int offset = (int) ((cycleStartDate.getTimeInMillis() - Calendar.getInstance().getTimeInMillis()) / 1000);  // seconds
+        int offset = (int) ((cycle.getStartDate().getTime() - calendar.getTimeInMillis()) / 1000);  // seconds
         // FRA: I think that the (offset/60/15) is to get the quarter of hour: seconds->minutes->quarters
         CustomAxisFormatter formatter = new CustomAxisFormatter((offset/60)/15);
         drinksChart.getXAxis().setValueFormatter(formatter);
@@ -275,13 +273,13 @@ public class ChartAdapter extends ArrayAdapter {
         activityChart.getAxisLeft().setSpaceTop(20f);
 
         //Calculates the chart offsets in terms of time to properly draw the x labels using a custom formatter
-        Calendar cycleStartDate = Calendar.getInstance();
-        cycleStartDate.setTime(cycle.getStartDate());
-        cycleStartDate.set(Calendar.HOUR_OF_DAY, 0);
-        cycleStartDate.set(Calendar.MINUTE, 0);
-        cycleStartDate.set(Calendar.SECOND, 0);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(cycle.getStartDate());
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
 
-        int offset = (int) ((cycleStartDate.getTimeInMillis() - Calendar.getInstance().getTimeInMillis()) / 1000);  // seconds
+        int offset = (int) ((cycle.getStartDate().getTime() - calendar.getTimeInMillis()) / 1000);  // seconds
         // FRA: I think that the (offset/60/15) is to get the quarter of hour: seconds->minutes->quarters
         CustomAxisFormatter formatter = new CustomAxisFormatter((offset/60)/15);
         activityChart.getXAxis().setValueFormatter(formatter);
