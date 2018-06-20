@@ -27,9 +27,8 @@ class DBManager {
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
-
         val lastCycle = getLastCycle() ?: return
-        val drink = Drink(type, quantity, date, lastCycle, CycleManager.instance.getCycleDayFrom(date, lastCycle))
+        val drink = Drink(type, quantity, date, SettingsManager.getInstance().lastCycleNumber, CycleManager.instance.getCycleDayFrom(date, lastCycle))
 
         executeTransaction {
             drink.save()
@@ -59,7 +58,6 @@ class DBManager {
     }
 
     fun getLastFinishedCycle() : Cycle? {
-        //val cycles = Cycle().querySorted("number", Sort.DESCENDING)
         return Cycle().querySorted("number", Sort.DESCENDING) { equalTo("isFinished", true) }
                 .takeIf { it.isNotEmpty() }?.first()
     }
@@ -99,7 +97,7 @@ class DBManager {
     fun removeDrinksFromCycle(number: Int){
         executeTransaction {
             for (drink in getDrinks()){
-                if (drink.cycle!!.number!! == number){
+                if (drink.cycleNumber == number){
                     drink.deleteFromRealm()
                 }
             }
@@ -171,7 +169,7 @@ class DBManager {
             val drinkValues = StringBuilder()
                     .append(drink.id)
                     .append(";")
-                    .append(drink.cycle!!.number)
+                    .append(drink.cycleNumber)
                     .append(";")
                     .append(Utils.getStringFromDate(drink.date!!, Utils.csvDateFormatYMD))
                     .append(";")
@@ -200,7 +198,7 @@ class DBManager {
     }
 
     fun addDryToLastLeak(date: Date){
-        val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }.takeIf { it!!.endDate != null } ?: return
+        val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return
         val lastCycle = getLastCycle() ?: return
         executeTransaction {
             lastLeak.endDate = date

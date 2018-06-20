@@ -161,12 +161,7 @@ public class Measure extends AppCompatActivity {
             Calendar drinkDate = Calendar.getInstance();
             Calendar cycleDate = Calendar.getInstance();
             cycleDate.setTime(cycle.getStartDate());
-            //Calendar cycleDate = CycleManager.getInstance().getCycleDate(getApplicationContext(), cycle, false);
-            /*cycleDate.set(Calendar.YEAR, cycle.getYear());
-            cycleDate.set(Calendar.MONTH, cycle.getMonth());
-            cycleDate.set(Calendar.DAY_OF_MONTH, cycle.getDay());
-            cycleDate.set(Calendar.HOUR_OF_DAY, cycle.getHour());
-            cycleDate.set(Calendar.MINUTE, cycle.getMinute());*/
+
             for (Drink drink : drinks) {
                 drinkDate.setTime(drink.getDate());
                 int interval = (int) ((drinkDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);

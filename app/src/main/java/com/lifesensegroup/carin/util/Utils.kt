@@ -35,8 +35,11 @@ object Utils {
     private const val mlFlOzUSConversion: Double = 29.5735295625
     private const val mlFlOzIUConversion: Double = 28.4130625
 
-    const val MILLIS_IN_A_DAY = 1000 * 60 * 60 * 24
-    const val MILLIS_IN_A_YEAR = 1000L * 60L * 60L * 24L * 365L
+    const val MILLIS_IN_A_SECOND: Long = 1000
+    const val MILLIS_IN_A_MINUTE: Long = 1000 * 60
+    const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
+    const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
+    const val MILLIS_IN_A_YEAR: Long = 1000L * 60L * 60L * 24L * 365L
 
     data class DateInterval(val start: Date, val end: Date)
 
@@ -174,5 +177,14 @@ object Utils {
             return (quantity * it).roundToInt()
         }
         return quantity
+    }
+
+    fun getMillisFromDateStringHMS(dateString: String) : Long {
+        var millis: Long = 0
+        val dateComponents = dateString.split(":")
+        millis += dateComponents[0].toInt() * MILLIS_IN_A_HOUR
+        millis += dateComponents[1].toInt() * MILLIS_IN_A_MINUTE
+        millis += dateComponents[2].toInt() * MILLIS_IN_A_SECOND
+        return millis
     }
 }

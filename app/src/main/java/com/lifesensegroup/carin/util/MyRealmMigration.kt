@@ -7,6 +7,7 @@
 
 package com.lifesensegroup.carin.util
 
+import com.lifesensegroup.carin.model.Cycle
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -58,23 +59,33 @@ class MyRealmMigration : RealmMigration {
             }
 
             schema.get("Drink")?.let {
+                if (!it.hasPrimaryKey()) {
+                    it.addPrimaryKey("id")
+                }
                 it.addField("date", Date::class.java)
+                    .addField("cycleNumber", Int::class.java)
+                        .transform { obj ->
+                            (obj.get("cycle") as? Cycle)?.let {
+                                obj.set("cycleNumber", it.number!!)
+                            }
+                        }
+                    .removeField("cycle")
                     .transform { obj ->
                     val date = Calendar.getInstance()
                     date.set(obj.getInt("year"), obj.getInt("month"), obj.getInt("day"), obj.getInt("hour"), obj.getInt("minute"))
                     obj.set("date", date.time)
                     }
                     .removeField("year")
-                        .removeField("month")
-                        .removeField("day")
-                        .removeField("hour")
-                        .removeField("minute")
-                if (!it.hasField("id")){
-                    it.addField("id", Long::class.java)
-                }
+                    .removeField("month")
+                    .removeField("day")
+                    .removeField("hour")
+                    .removeField("minute")
             }
 
             schema.get("Leak")?.let {
+                if (!it.hasPrimaryKey()){
+                    it.addPrimaryKey("id")
+                }
                 it.addField("startDate", Date::class.java)
                     .addField("endDate", Date::class.java)
                     .transform { obj ->
@@ -91,9 +102,6 @@ class MyRealmMigration : RealmMigration {
                     .removeField("year")
                     .removeField("millis")
                     .removeField("millisEnd")
-                if (!it.hasField("id")){
-                    it.addField("id", Long::class.java)
-                }
             }
 
             schema.get("Cycle")?.let {
@@ -116,6 +124,9 @@ class MyRealmMigration : RealmMigration {
             schema.rename("DBLog", "DBEntry")
 
             schema.get("DBEntry")?.let {
+                if (!it.hasPrimaryKey()){
+                    it.addPrimaryKey("id")
+                }
                 it.addField("newDate", Date::class.java)
                     .transform { obj ->
                         Utils.getDateFromString(obj.getString("date"), Utils.dateFormatYMDhmz)?.let {
@@ -124,9 +135,6 @@ class MyRealmMigration : RealmMigration {
                     }
                     .removeField("date")
                     .renameField("newDate", "date")
-                if (!it.hasField("id")){
-                    it.addField("id", Long::class.java)
-                }
             }
         }
     }

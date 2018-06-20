@@ -13,8 +13,8 @@
     <string name="noQuantity">You have not entered a quantity</string>
     <string name="noType">You have not selected a drink type</string>
     <string name="videoSource" translatable="false">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
-    <string name="trickle">TRICKLE</string>
-    <string name="droplet">DROPLET</string>
+    <string name="trickles">TRICKLES</string>
+    <string name="droplets">DROPLETS</string>
     <string name="WEEK">WEEK</string>
     <string name="DAY">DAY</string>
     <string name="stopMeasureHeader">STOP MEASURING DAY</string>

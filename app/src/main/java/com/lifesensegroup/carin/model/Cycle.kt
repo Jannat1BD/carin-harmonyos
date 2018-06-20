@@ -7,7 +7,6 @@
 
 package com.lifesensegroup.carin.model
 
-import android.support.annotation.Nullable
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.util.Utils
 import io.realm.RealmList
@@ -33,14 +32,13 @@ open class Cycle (
     var leaks = RealmList<Leak>()
 
     init {
-        endDate = startDate?.apply { getEndDate(this) }
+        endDate = startDate?.let {
+            getEndDate(it)
+        }
     }
 
     private fun getEndDate(startDate: Date) : Date {
-        val date = Calendar.getInstance()
-        date.time = startDate
-        date.add(Calendar.DATE, CycleManager.instance.getCycleDayFrom(startDate, this))
-        return date.time
+        return Date(startDate.time + Utils.MILLIS_IN_A_DAY*CycleManager.DAYS_PER_CYCLE)
     }
 
     fun getDays() : List<Utils.DateInterval> {
