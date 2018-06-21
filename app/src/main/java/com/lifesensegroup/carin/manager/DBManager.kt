@@ -29,23 +29,17 @@ class DBManager {
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
         val drink = Drink(type, quantity, date, SettingsManager.getInstance().lastCycleNumber, CycleManager.instance.getCycleDayFrom(date, lastCycle))
-
-        executeTransaction {
-            drink.save()
-            lastCycle.drinks.add(drink)
-            lastCycle.save()
-        }
+        drink.save()
+        lastCycle.drinks.add(drink)
+        lastCycle.save()
     }
 
     fun addLeakToLastCycle(startDate: Date, isDroplet: Boolean, activity: Int){
         val lastCycle = getLastCycle() ?: return
         val leak = Leak(activity, isDroplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
-
-        executeTransaction {
-            leak.save()
-            lastCycle.leaks.add(leak)
-            lastCycle.save()
-        }
+        leak.save()
+        lastCycle.leaks.add(leak)
+        lastCycle.save()
     }
 
     fun getLastCycle() : Cycle? {
@@ -200,14 +194,14 @@ class DBManager {
     fun addDryToLastLeak(date: Date){
         val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return
         val lastCycle = getLastCycle() ?: return
-        executeTransaction {
-            lastLeak.endDate = date
-            if (lastLeak.isDroplet){
-                lastCycle.dropletWetTime += getWetTimeFor(lastLeak).toInt()
-            } else {
-                lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()
-            }
+        lastLeak.endDate = date
+        lastLeak.save()
+        if (lastLeak.isDroplet){
+            lastCycle.dropletWetTime += getWetTimeFor(lastLeak).toInt()
+        } else {
+            lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()
         }
+        lastCycle.save()
         createDBEntry("dry", 0, date, "")
     }
 
@@ -217,10 +211,8 @@ class DBManager {
 
     fun updateProgressForLastCycle(){
         val lastCycle = getLastCycle() ?: return
-        executeTransaction {
-            lastCycle.progress = getProgressForLastCycle()
-            lastCycle.save()
-        }
+        lastCycle.progress = getProgressForLastCycle()
+        lastCycle.save()
     }
 
     fun getProgressForLastCycle() : Int {
