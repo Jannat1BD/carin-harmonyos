@@ -337,14 +337,12 @@ public class Measure extends AppCompatActivity {
             for (Leak leak : leaks) {
                 leakDate.setTime(leak.getStartDate());
                 CycleDay cycleDay = cycleDays.get(leak.getCycleDay());
-                //// FRA: Added this to increase the number of the specific type of leak
                 if(leak.isDroplet()){
                     cell.add(LeakType.Droplet);
                 }
                 else{
                     cell.add(LeakType.Trickle);
                 }
-                ////
                 int interval = (int) ((leakDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
                 interval = (interval / 60) / 15;
                 Entry entry = new Entry(1.0f, interval);
