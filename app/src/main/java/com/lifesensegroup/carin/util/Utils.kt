@@ -14,6 +14,13 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.DBEntry
+import com.vicpin.krealmextensions.getPrimaryKeyFieldName
+import com.vicpin.krealmextensions.initPk
+import com.vicpin.krealmextensions.query
+import com.vicpin.krealmextensions.queryAll
+import io.realm.Realm
+import io.realm.RealmObject
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
@@ -186,5 +193,12 @@ object Utils {
         millis += dateComponents[1].toInt() * MILLIS_IN_A_MINUTE
         millis += dateComponents[2].toInt() * MILLIS_IN_A_SECOND
         return millis
+    }
+
+    fun getNextIdFor(realmObj: RealmObject) : Long {
+
+        val realmObjects = realmObj.query { isNotNull("id") }
+        //return (realmObjects.count() + 1).toLong()
+        return 1
     }
 }

@@ -11,8 +11,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 27
-        versionCode 29
-        versionName "2.2.9"
+        versionCode 31
+        versionName "2.2.12"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
         useLibrary 'org.apache.http.legacy'
