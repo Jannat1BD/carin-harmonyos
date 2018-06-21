@@ -7,17 +7,15 @@
 
 package com.lifesensegroup.carin.util
 
-import android.util.Log
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.DBEntry
+import com.vicpin.krealmextensions.getLastPk
 import com.vicpin.krealmextensions.getRealmInstance
-import com.vicpin.krealmextensions.initPk
-import com.vicpin.krealmextensions.setPk
+import com.vicpin.krealmextensions.isAutoIncrementPK
 import io.realm.DynamicRealm
-import io.realm.FieldAttribute
+import io.realm.Realm
 import io.realm.RealmMigration
 import java.util.*
-import javax.annotation.Nullable
 
 /**
  * The modifications to the Realm DB are progressive
@@ -71,6 +69,10 @@ class MyRealmMigration : RealmMigration {
             schema.get("Drink")?.let {
                 if (!it.hasPrimaryKey() && !it.hasField("id")) {
                     it.addField("id", Long::class.javaObjectType)
+                    .transform { obj ->
+                        val id = Utils.getNextIdFor("Drink", realm)
+                        obj.set("id", id)
+                    }
                     it.addPrimaryKey("id")
                 }
                 it.addField("date", Date::class.javaObjectType)
@@ -98,12 +100,22 @@ class MyRealmMigration : RealmMigration {
                         .addField("cycleDay", Int::class.javaObjectType)
                         obj.set("cycleDay", cycleDay)
                     }
+                    .transform { obj ->
+                        val quantity = obj.getInt("quantity")
+                        it.removeField("quantity")
+                                .addField("quantity", Int::class.javaObjectType)
+                        obj.set("quantity", quantity)
+                    }
                     //
             }
 
             schema.get("Leak")?.let {
                 if (!it.hasPrimaryKey() && !it.hasField("id")){
                     it.addField("id", Long::class.javaObjectType)
+                    .transform { obj ->
+                        val id = Utils.getNextIdFor("Leak", realm)
+                        obj.set("id", id)
+                    }
                     it.addPrimaryKey("id")
                 }
                 it.addField("cycleNumber", Int::class.javaObjectType)
@@ -151,6 +163,15 @@ class MyRealmMigration : RealmMigration {
                         val startDate = Date(obj.getLong("dateLong"))
                         obj.set("startDate", startDate)
                     }
+                    // change to optional
+                    .transform { obj ->
+                        val number = obj.getInt("number")
+                        it.removeField("number")
+                        it.addField("number", Int::class.javaObjectType)
+                        obj.set("number", number)
+                    }
+                    //
+                    .addPrimaryKey("number")
                     .addField("endDate", Date::class.javaObjectType)
                     .renameField("finished", "isFinished")
                     .removeField("dateLong")
@@ -170,7 +191,8 @@ class MyRealmMigration : RealmMigration {
                 if (!it.hasPrimaryKey() && !it.hasField("id")){
                     it.addField("id", Long::class.javaObjectType)
                     it.transform { obj ->
-                        obj.set("id", Utils.getNextIdFor(DBEntry()))
+                        val id = Utils.getNextIdFor("DBEntry", realm)
+                        obj.set("id", id)
                     }
                     it.addPrimaryKey("id")
                 }

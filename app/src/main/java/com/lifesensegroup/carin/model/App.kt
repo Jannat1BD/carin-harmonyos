@@ -15,6 +15,7 @@ import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.MyRealmMigration
+import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import java.util.*
@@ -43,6 +44,8 @@ class App : Application() {
                 .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
+
+
 
         //// Initializations
         SettingsManager.getInstance().initPrefs(this)

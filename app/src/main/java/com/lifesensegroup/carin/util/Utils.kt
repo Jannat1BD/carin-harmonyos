@@ -7,6 +7,7 @@ import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
@@ -19,6 +20,7 @@ import com.vicpin.krealmextensions.getPrimaryKeyFieldName
 import com.vicpin.krealmextensions.initPk
 import com.vicpin.krealmextensions.query
 import com.vicpin.krealmextensions.queryAll
+import io.realm.DynamicRealm
 import io.realm.Realm
 import io.realm.RealmObject
 import java.text.ParseException
@@ -195,10 +197,8 @@ object Utils {
         return millis
     }
 
-    fun getNextIdFor(realmObj: RealmObject) : Long {
-
-        val realmObjects = realmObj.query { isNotNull("id") }
-        //return (realmObjects.count() + 1).toLong()
-        return 1
+    fun getNextIdFor(className: String, realm: DynamicRealm) : Long {
+        val realmObjects = realm.where(className).isNotNull("id").findAll()
+        return (realmObjects.count() + 1).toLong()
     }
 }
