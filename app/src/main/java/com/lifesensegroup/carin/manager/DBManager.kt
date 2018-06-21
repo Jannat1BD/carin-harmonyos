@@ -30,16 +30,12 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         val drink = Drink(type, quantity, date, SettingsManager.getInstance().lastCycleNumber, CycleManager.instance.getCycleDayFrom(date, lastCycle))
         drink.save()
-        lastCycle.drinks.add(drink)
-        lastCycle.save()
     }
 
     fun addLeakToLastCycle(startDate: Date, isDroplet: Boolean, activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, isDroplet, lastCycle, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity, isDroplet, SettingsManager.getInstance().lastCycleNumber, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         leak.save()
-        lastCycle.leaks.add(leak)
-        lastCycle.save()
     }
 
     fun getLastCycle() : Cycle? {
@@ -79,27 +75,17 @@ class DBManager {
     }
 
     fun removeLeaksForCycle(number: Int){
-        executeTransaction {
-            for (leak in getLeaks()) {
-                if (leak.cycle!!.number == number) {
-                    leak.deleteFromRealm()
-                }
-            }
-        }
+        Leak().delete { equalTo("cycleNumber", number) }
     }
 
-    fun removeDrinksFromCycle(number: Int){
-        executeTransaction {
-            for (drink in getDrinks()){
-                if (drink.cycleNumber == number){
-                    drink.deleteFromRealm()
-                }
-            }
-        }
+    fun removeDrinksForCycle(number: Int){
+        Drink().delete { equalTo("cycleNumber", number) }
     }
 
     fun removeCycle(number: Int){
         Cycle().delete { equalTo("number", number) }
+        removeDrinksForCycle(number)
+        removeLeaksForCycle(number)
     }
 
     fun exportDataToCSV() : String {
@@ -120,9 +106,9 @@ class DBManager {
                     .append(";")
                     .append(cycle.isFinished)
                     .append(";")
-                    .append(cycle.leaks.count())
+                    .append(cycle.getLeaks().count())
                     .append(";")
-                    .append(cycle.drinks.count())
+                    .append(cycle.getDrinks().count())
                     .append("\n")
             csv.append(cycleValues)
         }
@@ -140,7 +126,7 @@ class DBManager {
             val leakValues = StringBuilder()
                     .append(leak.id.toString())
                     .append(";")
-                    .append(leak.cycle!!.number)
+                    .append(leak.cycleNumber)
                     .append(";")
                     .append(Utils.getStringFromDate(leak.startDate!!, Utils.csvDateFormatYMD))
                     .append(";")
@@ -212,6 +198,7 @@ class DBManager {
     fun updateProgressForLastCycle(){
         val lastCycle = getLastCycle() ?: return
         lastCycle.progress = getProgressForLastCycle()
+        lastCycle.save()
         lastCycle.save()
     }
 

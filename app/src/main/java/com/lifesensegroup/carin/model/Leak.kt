@@ -18,7 +18,7 @@ import java.util.*
 open class Leak  (
     var activity: Int? = null,
     var isDroplet: Boolean = true,
-    var cycle: Cycle? = null,
+    var cycleNumber: Int? = null,
     var cycleDay: Int? = null,
     var startDate: Date? = null
 ) : RealmObject() {

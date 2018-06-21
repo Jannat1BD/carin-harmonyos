@@ -20,7 +20,7 @@ class SettingsManagerKotlin {
         val instance = SettingsManagerKotlin
     }
 
-    enum class SettingsType(val value: String){
+    enum class SettingType(val value: String){
         BuildingLeak("buildingLeak"),
         BuildingDry("buildingDry"),
         ExpectingDry("expectingDry"),
@@ -43,18 +43,47 @@ class SettingsManagerKotlin {
         FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit")
     }
 
-    fun set(value: Int, type: SettingsType){
+    /////
+    fun set(value: Int, type: SettingType){
         editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun set(value: String, type: SettingsType){
+    fun set(value: String, type: SettingType){
         editor.putString(type.value, value)
         editor.apply()
     }
 
-    fun set(value: Boolean, type: SettingsType){
+    fun set(value: Boolean, type: SettingType){
         editor.putBoolean(type.value, value)
+        editor.apply()
+    }
+
+    fun getIntFor(type: SettingType) : Int {
+        return prefs.getInt(type.value, 0)
+    }
+
+    fun getStringFor(type: SettingType) : String {
+        return prefs.getString(type.value, "")
+    }
+
+    fun getBooleanFor(type: SettingType) : Boolean {
+        return prefs.getBoolean(type.value, false)
+    }
+    /////
+
+    fun increaseExpectedEvent(){
+        editor.putInt(SettingType.ExpectedEvent.value, getIntFor(SettingType.ExpectedEvent) + 1)
+        editor.apply()
+    }
+
+    fun increaseLastCycleNumber(){
+        editor.putInt(SettingType.LastCycleNumber.value, getIntFor(SettingType.LastCycleNumber) + 1)
+        editor.apply()
+    }
+
+    fun decreaseLastCycleNumber(){
+        editor.putInt(SettingType.LastCycleNumber.value, getIntFor(SettingType.LastCycleNumber) - 1)
         editor.apply()
     }
 

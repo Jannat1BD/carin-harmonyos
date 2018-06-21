@@ -9,7 +9,7 @@ package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.util.Utils
-import io.realm.RealmList
+import com.vicpin.krealmextensions.query
 import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
 import io.realm.annotations.RealmClass
@@ -27,9 +27,6 @@ open class Cycle (
     var progress = 0
     var isFinished = false
     var endDate: Date? = null
-
-    var drinks = RealmList<Drink>()
-    var leaks = RealmList<Leak>()
 
     init {
         endDate = startDate?.let {
@@ -54,5 +51,13 @@ open class Cycle (
             }
         }
         return days
+    }
+
+    fun getDrinks() : List<Drink> {
+        return Drink().query { equalTo("cycleNumber", number) }
+    }
+
+    fun getLeaks() : List<Leak> {
+        return Leak().query { equalTo("cycleNumber", number) }
     }
 }

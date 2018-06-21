@@ -86,6 +86,12 @@ class MyRealmMigration : RealmMigration {
                 if (!it.hasPrimaryKey()){
                     it.addPrimaryKey("id")
                 }
+                it.addField("cycleNumber", Int::class.java)
+                        .transform { obj ->
+                            (obj.get("cycle") as? Cycle)?.let {
+                                obj.set("cycleNumber", it.number!!)
+                            }
+                        }
                 it.addField("startDate", Date::class.java)
                     .addField("endDate", Date::class.java)
                     .transform { obj ->
@@ -119,6 +125,8 @@ class MyRealmMigration : RealmMigration {
                     .removeField("day")
                     .removeField("month")
                     .removeField("year")
+                    .removeField("drinks")
+                    .removeField("leaks")
             }
 
             schema.rename("DBLog", "DBEntry")

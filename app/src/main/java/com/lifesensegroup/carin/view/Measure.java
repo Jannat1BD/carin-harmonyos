@@ -157,7 +157,7 @@ public class Measure extends AppCompatActivity {
         BarDataSet nonCarbonatedSet = null;
 
         if (cycle.getDrinks().size() > 0) {
-            RealmList<Drink> drinks = cycle.getDrinks();
+            List<Drink> drinks = cycle.getDrinks();
             Calendar drinkDate = Calendar.getInstance();
             Calendar cycleDate = Calendar.getInstance();
             cycleDate.setTime(cycle.getStartDate());
@@ -330,7 +330,7 @@ public class Measure extends AppCompatActivity {
         float highValue = 3.0f;
 
         if (cycle.getLeaks().size() > 0) {
-            RealmList<Leak> leaks = cycle.getLeaks();
+            List<Leak> leaks = cycle.getLeaks();
             Calendar leakDate = Calendar.getInstance();
             Calendar cycleDate = Calendar.getInstance();
             cycleDate.setTime(cycle.getStartDate());
