@@ -70,11 +70,12 @@ class MyRealmMigration : RealmMigration {
                     }
                     it.addPrimaryKey("id")
                 }
-            it.addField("date", Date::class.javaObjectType)
+                it.addField("date", Date::class.javaObjectType)
                 .addField("cycleNumber", Int::class.javaObjectType)
                 .transform { obj ->
-                    (obj.getObject("cycle") as? Cycle)?.let {
-                        obj.set("cycleNumber", it.number!!)
+                    obj.getObject("cycle")?.let {
+                        val cycleNumber = it.getInt("number")
+                        obj.set("cycleNumber", cycleNumber)
                     }
                 }
                 .removeField("cycle")
@@ -126,11 +127,12 @@ class MyRealmMigration : RealmMigration {
                     it.addPrimaryKey("id")
                 }
                 it.addField("cycleNumber", Int::class.javaObjectType)
-                        .transform { obj ->
-                            (obj.get("cycle") as? Cycle)?.let {
-                                obj.set("cycleNumber", it.number!!)
-                            }
+                    .transform { obj ->
+                        obj.getObject("cycle")?.let {
+                            val cycleNumber = it.getInt("number")
+                            obj.set("cycleNumber", cycleNumber)
                         }
+                    }
                 .removeField("cycle")
                 it.addField("startDate", Date::class.javaObjectType)
                     .addField("endDate", Date::class.javaObjectType)
