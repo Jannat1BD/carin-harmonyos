@@ -8,12 +8,7 @@
 package com.lifesensegroup.carin.util
 
 import com.lifesensegroup.carin.model.Cycle
-import com.lifesensegroup.carin.model.DBEntry
-import com.vicpin.krealmextensions.getLastPk
-import com.vicpin.krealmextensions.getRealmInstance
-import com.vicpin.krealmextensions.isAutoIncrementPK
 import io.realm.DynamicRealm
-import io.realm.Realm
 import io.realm.RealmMigration
 import java.util.*
 
@@ -75,38 +70,50 @@ class MyRealmMigration : RealmMigration {
                     }
                     it.addPrimaryKey("id")
                 }
-                it.addField("date", Date::class.javaObjectType)
-                    .addField("cycleNumber", Int::class.javaObjectType)
-                        .transform { obj ->
-                            (obj.get("cycle") as? Cycle)?.let {
-                                obj.set("cycleNumber", it.number!!)
-                            }
-                        }
-                    .removeField("cycle")
-                    .transform { obj ->
-                        val date = Calendar.getInstance()
-                        date.set(obj.getInt("year"), obj.getInt("month"), obj.getInt("day"), obj.getInt("hour"), obj.getInt("minute"))
-                        obj.set("date", date.time)
+            it.addField("date", Date::class.javaObjectType)
+                .addField("cycleNumber", Int::class.javaObjectType)
+                .transform { obj ->
+                    (obj.getObject("cycle") as? Cycle)?.let {
+                        obj.set("cycleNumber", it.number!!)
                     }
-                    .removeField("year")
-                    .removeField("month")
-                    .removeField("day")
-                    .removeField("hour")
-                    .removeField("minute")
-                    // Change to optional
-                    .transform { obj ->
-                        val cycleDay = obj.getInt("cycleDay")
-                        it.removeField("cycleDay")
-                        .addField("cycleDay", Int::class.javaObjectType)
-                        obj.set("cycleDay", cycleDay)
-                    }
-                    .transform { obj ->
-                        val quantity = obj.getInt("quantity")
-                        it.removeField("quantity")
-                                .addField("quantity", Int::class.javaObjectType)
-                        obj.set("quantity", quantity)
-                    }
-                    //
+                }
+                .removeField("cycle")
+                .transform { obj ->
+                    val date = Calendar.getInstance()
+                    date.set(obj.getInt("year"), obj.getInt("month"), obj.getInt("day"), obj.getInt("hour"), obj.getInt("minute"))
+                    obj.set("date", date.time)
+                }
+                .removeField("year")
+                .removeField("month")
+                .removeField("day")
+                .removeField("hour")
+                .removeField("minute")
+                // CHANGE TO OPTIONAL
+                    // cycleDay
+                .addField("newCycleDay", Int::class.javaObjectType)
+                .transform { obj ->
+                    val cycleDay = obj.getInt("cycleDay")
+                    obj.set("newCycleDay", cycleDay)
+                }
+                it.removeField("cycleDay")
+                .renameField("newCycleDay", "cycleDay")
+                    // quantity
+                .addField("newQuantity", Int::class.javaObjectType)
+                .transform { obj ->
+                    val quantity = obj.getInt("quantity")
+                    obj.set("newQuantity", quantity)
+                }
+                it.removeField("quantity")
+                    .renameField("newQuantity", "quantity")
+                    // type
+                .addField("newType", String::class.javaObjectType)
+                .transform { obj ->
+                    val type = obj.getString("type")
+                    obj.set("newType", type)
+                }
+            it.removeField("type")
+                    .renameField("newType", "type")
+                //
             }
 
             schema.get("Leak")?.let {
@@ -141,20 +148,24 @@ class MyRealmMigration : RealmMigration {
                     .removeField("year")
                     .removeField("millis")
                     .removeField("millisEnd")
-                    // Change to optional
+                // CHANGE TO OPTIONAL
+                // activity
+                it.addField("newActivity", Int::class.javaObjectType)
                     .transform { obj ->
                         val activity = obj.getInt("activity")
-                        it.removeField("activity")
-                        it.addField("activity", Int::class.javaObjectType)
-                        obj.set("activity", activity)
+                        obj.set("newActivity", activity)
                     }
+                it.removeField("activity")
+                    .renameField("newActivity", "activity")
+                        // cycleDay
+                it.addField("newCycleDay", Int::class.javaObjectType)
                     .transform { obj ->
                         val cycleDay = obj.getInt("cycleDay")
-                        it.removeField("cycleDay")
-                        it.addField("cycleDay", Int::class.javaObjectType)
-                        obj.set("cycleDay", cycleDay)
+                        obj.set("newCycleDay", cycleDay)
                     }
-                    //
+            it.removeField("cycleDay")
+                    .renameField("newCycleDay", "cycleDay")
+                //
             }
 
             schema.get("Cycle")?.let {
@@ -163,16 +174,22 @@ class MyRealmMigration : RealmMigration {
                         val startDate = Date(obj.getLong("dateLong"))
                         obj.set("startDate", startDate)
                     }
-                    // change to optional
+                    .addField("endDate", Date::class.javaObjectType)
+                    .transform { obj ->
+                        val endDate = Utils.getCycleEndDate(obj.getDate("startDate"))
+                        obj.set("endDate", endDate)
+                    }
+                    // CHANGE TO OPTIONAL
+                        // number
+                    .addField("newNumber", Int::class.javaObjectType)
                     .transform { obj ->
                         val number = obj.getInt("number")
-                        it.removeField("number")
-                        it.addField("number", Int::class.javaObjectType)
-                        obj.set("number", number)
+                        obj.set("newNumber", number)
                     }
+                it.removeField("number")
+                        .renameField("newNumber", "number")
                     //
                     .addPrimaryKey("number")
-                    .addField("endDate", Date::class.javaObjectType)
                     .renameField("finished", "isFinished")
                     .removeField("dateLong")
                     .removeField("notifications")
@@ -204,13 +221,31 @@ class MyRealmMigration : RealmMigration {
                 }
                 .removeField("date")
                 .renameField("newDate", "date")
-                // Change to optional
+                // CHANGE TO OPTIONAL
+                    // value
+                .addField("newValue", Int::class.javaObjectType)
                 .transform { obj ->
                     val value = obj.getInt("value")
-                    it.removeField("value")
-                    it.addField("value", Int::class.javaObjectType)
-                    obj.set("value", value)
+                    obj.set("newValue", value)
                 }
+                .removeField("value")
+                .renameField("newValue", "value")
+                    // type
+                    .addField("newType", String::class.javaObjectType)
+                .transform { obj ->
+                    val type = obj.getString("type")
+                    obj.set("newType", type)
+                }
+                    .removeField("type")
+                    .renameField("newType", "type")
+                    // extraInfo
+                    .addField("newExtraInfo", String::class.javaObjectType)
+                .transform { obj ->
+                    val extraInfo = obj.getString("extraInfo")
+                    obj.set("newExtraInfo", extraInfo)
+                }
+                it.removeField("extraInfo")
+                        .renameField("newExtraInfo", "extraInfo")
                 //
             }
         }

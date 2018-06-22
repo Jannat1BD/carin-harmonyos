@@ -16,11 +16,11 @@ import java.util.*
 @RealmClass
 @AutoIncrementPK
 open class Leak  (
-    var activity: Int? = null,
-    var isDroplet: Boolean = true,
-    var cycleNumber: Int? = null,
-    var cycleDay: Int? = null,
-    var startDate: Date? = null
+        var activity: Int? = null,
+        var isDroplet: Boolean = true,
+        var cycleNumber: Int? = null,
+        var cycleDay: Int? = null,
+        var startDate: Date? = null
 ) : RealmObject() {
     @PrimaryKey var id: Long? = null
     var endDate: Date? = null

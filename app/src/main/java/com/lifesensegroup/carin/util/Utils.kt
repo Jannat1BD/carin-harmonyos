@@ -12,14 +12,12 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.model.DBEntry
-import com.vicpin.krealmextensions.getPrimaryKeyFieldName
-import com.vicpin.krealmextensions.initPk
-import com.vicpin.krealmextensions.query
-import com.vicpin.krealmextensions.queryAll
+import com.vicpin.krealmextensions.*
 import io.realm.DynamicRealm
 import io.realm.Realm
 import io.realm.RealmObject
@@ -200,5 +198,9 @@ object Utils {
     fun getNextIdFor(className: String, realm: DynamicRealm) : Long {
         val realmObjects = realm.where(className).isNotNull("id").findAll()
         return (realmObjects.count() + 1).toLong()
+    }
+
+    fun getCycleEndDate(startDate: Date) : Date {
+        return Date(startDate.time + Utils.MILLIS_IN_A_DAY* CycleManager.DAYS_PER_CYCLE)
     }
 }
