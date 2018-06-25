@@ -11,9 +11,11 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
+import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
@@ -204,5 +206,23 @@ object Utils {
         }
 
         return json
+    }
+
+    fun getNextIdFor(className: String, realm: DynamicRealm) : Long {
+        val realmObjects = realm.where(className).isNotNull("id").findAll()
+        return (realmObjects.count() + 1).toLong()
+    }
+
+    fun getCycleEndDate(startDate: Date) : Date {
+        return Date(startDate.time + Utils.MILLIS_IN_A_DAY* CycleManager.DAYS_PER_CYCLE)
+    }
+
+    fun getMillisFromDateStringHMS(dateString: String) : Long {
+        var millis: Long = 0
+        val dateComponents = dateString.split(":")
+        millis += dateComponents[0].toInt() * MILLIS_IN_A_HOUR
+        millis += dateComponents[1].toInt() * MILLIS_IN_A_MINUTE
+        millis += dateComponents[2].toInt() * MILLIS_IN_A_SECOND
+        return millis
     }
 }
