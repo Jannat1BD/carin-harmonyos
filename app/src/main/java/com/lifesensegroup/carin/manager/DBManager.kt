@@ -71,6 +71,15 @@ class DBManager {
     fun createCycle(number: Int, startDate: Date) : Cycle {
         val newCycle = Cycle(number, startDate)
         newCycle.save()
+
+        // When I start a new cycle, I set to finished the previous ones
+        // It's needed when the FAB is set to "unlocked" for testing/debugging
+        val previousCycles = getPreviousCycles()
+        for (cycle in previousCycles){
+            cycle.isFinished = true
+            cycle.save()
+        }
+
         return newCycle
     }
 
@@ -206,13 +215,9 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return 0
         var totalWetTime = 0
         val currentWetTime = lastCycle.dropletWetTime + lastCycle.trickleWetTime
-        Log.d("Droplet wet time", lastCycle.dropletWetTime.toString())
-        Log.d("Trickle wet time", lastCycle.trickleWetTime.toString())
-        Log.d("Current wet time", currentWetTime.toString())
 
         // Get previous cycles
-        val previousCycles = Cycle().query { lessThan("number", SettingsManager.getInstance().lastCycleNumber) }
-                .takeIf { it.isNotEmpty() } ?: return 0
+        val previousCycles = getPreviousCycles().takeIf { it.isNotEmpty() } ?: return 0
         for (cycle in previousCycles){
             totalWetTime += cycle.dropletWetTime
             totalWetTime += cycle.trickleWetTime
@@ -225,6 +230,10 @@ class DBManager {
         val progressPercentage = (100 - (currentWetTime * 100 / totalWetTime)).takeIf { it > 0 } ?: 0
 
         return progressPercentage
+    }
+
+    private fun getPreviousCycles() : List<Cycle> {
+        return Cycle().query { lessThan("number", SettingsManager.getInstance().lastCycleNumber) }
     }
 
     fun deleteAllLogs(){

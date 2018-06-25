@@ -42,8 +42,11 @@ public class Home extends AppCompatActivity{
     // PROGRESS DEMO MODE that animates the progress at the start of the Home screen
     private boolean PROGRESS_DEMO = false;
 
-    // VIDEO DEMO MODE that alllows you to go to video section even if you haven't the sensor
+    // VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
     private boolean VIDEO_DEMO = false;
+
+    // FAB UNLOCKED to make the fab always visible, to create Cycles without time limitation
+    private boolean FAB_UNLOCKED = true;
 
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
@@ -223,6 +226,12 @@ public class Home extends AppCompatActivity{
     // FRA: Floating Action Button made visible or not depending on the state of the current cycle (if a cycle is running, you can't start a new one)
     // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
     private void setFabVisibility() {
+        /////
+        if(FAB_UNLOCKED){
+            fabStartMeasure.show();
+            return;
+        }
+        /////
 
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.instance.isMeasuring()) {
