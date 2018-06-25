@@ -7,17 +7,33 @@
 
 package com.lifesensegroup.carin.manager
 
+import android.annotation.SuppressLint
 import android.content.SharedPreferences
+import android.preference.PreferenceManager
+import com.lifesensegroup.carin.model.App
 
 class SettingsManagerKotlin {
 
-    private val USER_SETTINGS = "com.lifesensegroup.carin.usersettings"
+    //private val USER_SETTINGS = "com.lifesensegroup.carin.usersettings"
 
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
 
     companion object {
-        val instance = SettingsManagerKotlin
+        val instance = SettingsManagerKotlin()
+    }
+
+    init {
+        prefs = PreferenceManager.getDefaultSharedPreferences(App.context())
+        editor = prefs.edit()
+        editor.apply()
+    }
+
+    fun migrate(){
+        if (getIntFor(SettingType.SETTINGS_VERSION) < 1){
+            set(SettingType.DidSendAppInstalledDBEntry, prefs.getBoolean("didSentAppInstalledLog", false))
+        }
+        increaseSettingsVersion()
     }
 
     enum class SettingType(val value: String){
@@ -35,26 +51,26 @@ class SettingsManagerKotlin {
         EverMeasured("hasEverMeasured"),
         HasDoneFirstConfiguration("hasDoneFirstConfiguration"),
         UUID("uuid"),
-        //todo migrate the change
-        LastTimeDidSendLog("lastTimeDidSendLog"),
-        //todo migrate the change
+        LastTimeDidSendLogs("lastTimeDidSendLogs"),
         DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry"),
         LastSavedAppBuild("lastSavedAppBuild"),
-        FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit")
+        FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit"),
+        //
+        SETTINGS_VERSION("settingsVersion")
     }
 
     /////
-    fun set(value: Int, type: SettingType){
+    fun set(type: SettingType, value: Int){
         editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun set(value: String, type: SettingType){
+    fun set(type: SettingType, value: String){
         editor.putString(type.value, value)
         editor.apply()
     }
 
-    fun set(value: Boolean, type: SettingType){
+    fun set(type: SettingType, value: Boolean){
         editor.putBoolean(type.value, value)
         editor.apply()
     }
@@ -87,5 +103,9 @@ class SettingsManagerKotlin {
         editor.apply()
     }
 
+    fun increaseSettingsVersion(){
+        editor.putInt(SettingType.SETTINGS_VERSION.value, getIntFor(SettingType.SETTINGS_VERSION) + 1)
+        editor.apply()
+    }
 
 }

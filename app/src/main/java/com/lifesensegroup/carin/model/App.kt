@@ -10,10 +10,7 @@ package com.lifesensegroup.carin.model
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
-import com.lifesensegroup.carin.manager.CycleManager
-import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
@@ -48,7 +45,10 @@ class App : Application() {
 
 
         //// Initializations
-        SettingsManager.getInstance().initPrefs(this)
+        //SettingsManager.getInstance().initPrefs(this)
+        SettingsManagerKotlin()
+        SettingsManagerKotlin.instance.migrate()
+
         ProfileManager.instance.initPrefs()
         DBManager()
         CycleManager()
