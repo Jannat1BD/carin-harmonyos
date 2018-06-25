@@ -8,7 +8,6 @@ import android.preference.PreferenceManager;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
-import java.util.UUID;
 
 /**
  * Created by Enric Mayas Márquez on 25/01/16.
@@ -53,6 +52,11 @@ public class SettingsManager {
 
     public void increaseExpectedEvent(int increase){
         editor.putInt("expectedEvent", prefs.getInt("expectedEvent", 1) + increase);
+        editor.commit();
+    }
+
+    public void setExpectedEvent(int expectedEvent){
+        editor.putInt("expectedEvent", expectedEvent);
         editor.commit();
     }
 

@@ -39,14 +39,20 @@ import butterknife.ButterKnife;
 
 public class Home extends AppCompatActivity{
 
-    // PROGRESS DEMO MODE that animates the progress at the start of the Home screen
-    private boolean PROGRESS_DEMO = false;
+    /**
+     * PROGRESS DEMO MODE that animates the progress at the start of the Home screen
+     */
+    private final static boolean PROGRESS_DEMO = false;
 
-    // VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
-    private boolean VIDEO_DEMO = false;
+    /**
+     * VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
+     */
+    private final static boolean VIDEO_DEMO = false;
 
-    // FAB UNLOCKED to make the fab always visible, to create Cycles without time limitation
-    private boolean FAB_UNLOCKED = true;
+    /**
+     * FAB UNLOCKED to freely create cycles without waiting for their end
+     */
+    private final static boolean FAB_UNLOCKED = false;
 
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
@@ -233,6 +239,11 @@ public class Home extends AppCompatActivity{
         }
         /////
 
+        if(FAB_UNLOCKED){
+            fabStartMeasure.show();
+            return;
+        }
+
         if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             if (CycleManager.instance.isMeasuring()) {
                 fabStartMeasure.hide();
@@ -305,10 +316,13 @@ public class Home extends AppCompatActivity{
     }
 
     public void startMeasure(){
-        if(SettingsManager.getInstance().getLastCycleNumber() != 0)
+        if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
             DBManager.instance.updateProgressForLastCycle();
+        }
         SettingsManager.getInstance().increaseLastCycleNumber();
         DBManager.instance.createCycle(SettingsManager.getInstance().getLastCycleNumber(), new Date());
+        SettingsManager.getInstance().setExpectedEvent(1);
+
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());

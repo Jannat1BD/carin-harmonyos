@@ -7,20 +7,17 @@ import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
-import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.model.DBEntry
-import com.vicpin.krealmextensions.*
-import io.realm.DynamicRealm
-import io.realm.Realm
-import io.realm.RealmObject
+import org.json.JSONException
+import org.json.JSONObject
+import java.io.IOException
+import java.nio.charset.Charset
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
@@ -186,21 +183,26 @@ object Utils {
         return quantity
     }
 
-    fun getMillisFromDateStringHMS(dateString: String) : Long {
-        var millis: Long = 0
-        val dateComponents = dateString.split(":")
-        millis += dateComponents[0].toInt() * MILLIS_IN_A_HOUR
-        millis += dateComponents[1].toInt() * MILLIS_IN_A_MINUTE
-        millis += dateComponents[2].toInt() * MILLIS_IN_A_SECOND
-        return millis
+    @Throws(JSONException::class)
+    fun getJsonObjectByAssetUri(uri: String): JSONObject {
+        val jsonString = loadJSONFromAsset(uri)
+        return JSONObject(jsonString)
     }
 
-    fun getNextIdFor(className: String, realm: DynamicRealm) : Long {
-        val realmObjects = realm.where(className).isNotNull("id").findAll()
-        return (realmObjects.count() + 1).toLong()
-    }
+    fun loadJSONFromAsset(uri: String): String? {
+        val json: String
+        try {
+            val inputStream = App.context().assets.open(uri)
+            val size = inputStream.available()
+            val buffer = ByteArray(size)
+            inputStream.read(buffer)
+            inputStream.close()
+            json = String(buffer, Charset.forName("UTF-8"))
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            return null
+        }
 
-    fun getCycleEndDate(startDate: Date) : Date {
-        return Date(startDate.time + Utils.MILLIS_IN_A_DAY* CycleManager.DAYS_PER_CYCLE)
+        return json
     }
 }
