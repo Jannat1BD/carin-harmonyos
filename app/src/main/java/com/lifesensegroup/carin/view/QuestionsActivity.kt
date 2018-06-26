@@ -99,8 +99,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             setBackArrowButton()
         }
         if (targetPage >= viewPager.adapter!!.count){
-            SettingsManager.getInstance().isFirstUse = false
-            SettingsManager.getInstance().hasDoneFirstConfiguration(true)
+            SettingsManager.instance.set(SettingsManager.SettingType.IsFirstUse, false)
+            SettingsManager.instance.set(SettingsManager.SettingType.HasDoneFirstConfiguration, true)
             val i = Intent(this, ConnectNewSensor::class.java)
             i.putExtra("COMING_FROM_INTRO", true)
             //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP

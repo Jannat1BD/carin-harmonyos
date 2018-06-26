@@ -84,7 +84,7 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
-        if(SettingsManager.getInstance().getLastCycleNumber() > 0) {
+        if(SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber) > 0) {
             Cycle cycle = DBManager.instance.getCycle(1);
             Calendar date = Calendar.getInstance();
             date.setTime(cycle.getStartDate());

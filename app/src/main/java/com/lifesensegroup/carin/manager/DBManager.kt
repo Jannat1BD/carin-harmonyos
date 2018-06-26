@@ -28,18 +28,18 @@ class DBManager {
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
-        val drink = Drink(type, quantity, date, SettingsManager.getInstance().lastCycleNumber, CycleManager.instance.getCycleDayFrom(date, lastCycle))
+        val drink = Drink(type, quantity, date, SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
         drink.save()
     }
 
     fun addLeakToLastCycle(startDate: Date, isDroplet: Boolean, activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, isDroplet, SettingsManager.getInstance().lastCycleNumber, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity, isDroplet, SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         leak.save()
     }
 
     fun getLastCycle() : Cycle? {
-        return Cycle().query { equalTo("number", SettingsManager.getInstance().lastCycleNumber) }
+        return Cycle().query { equalTo("number", SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastCycleNumber)) }
                 .takeIf { it.isNotEmpty() }?.first()
     }
 
@@ -233,7 +233,7 @@ class DBManager {
     }
 
     private fun getPreviousCycles() : List<Cycle> {
-        return Cycle().query { lessThan("number", SettingsManager.getInstance().lastCycleNumber) }
+        return Cycle().query { lessThan("number", SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastCycleNumber)) }
     }
 
     fun deleteAllLogs(){

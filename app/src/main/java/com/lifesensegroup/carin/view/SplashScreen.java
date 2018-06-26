@@ -6,14 +6,10 @@ import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.DBManager;
-import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.UUID;
-
-import io.realm.Realm;
-import io.realm.RealmConfiguration;
 
 public class SplashScreen extends AppCompatActivity {
 
@@ -28,7 +24,7 @@ public class SplashScreen extends AppCompatActivity {
                     createUUIDIfNecessary();
 
                     // I remove all the logs, otherwise I would get tons of logs in the aws db, because they weren't deleted in the version before
-                    if(SettingsManager.getInstance().getLastTimeDidSendLogs() == null){
+                    if(SettingsManager.getInstance().getDateFor(SettingsManager.SettingType.LastTimeDidSendLogs) == null){
                         DBManager.instance.deleteAllLogs();
                     }
 
@@ -42,10 +38,10 @@ public class SplashScreen extends AppCompatActivity {
                     e.printStackTrace();
                 }finally{
                     Intent i;
-                    if(!SettingsManager.getInstance().isFirstUse()) {
-                        i = new Intent(SplashScreen.this, Home.class);
-                    } else {
+                    if(SettingsManager.getInstance().getBooleanFor(SettingsManager.SettingType.IsFirstUse, true)) {
                         i = new Intent(SplashScreen.this, IntroActivity.class);
+                    } else {
+                        i = new Intent(SplashScreen.this, Home.class);
                     }
                     startActivity(i);
                 }
@@ -55,8 +51,8 @@ public class SplashScreen extends AppCompatActivity {
     }
 
     private void createUUIDIfNecessary(){
-        if(SettingsManager.getInstance().getUUID().equals("")) {
-            SettingsManager.getInstance().setUUID(UUID.randomUUID().toString().toUpperCase());
+        if(SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.UUID).equals("")){
+            SettingsManager.getInstance().set(SettingsManager.SettingType.UUID, UUID.randomUUID().toString().toUpperCase());
         }
     }
 

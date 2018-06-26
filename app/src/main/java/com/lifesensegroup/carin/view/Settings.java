@@ -73,7 +73,7 @@ public class Settings extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
         ButterKnife.bind(this);
 
-        switch(SettingsManager.getInstance().getNotificationsFilter()){
+        switch(SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.NotificationFilter)){
             case NotificationsManager.NO_NOTIFICATIONS:
                 findViewById(R.id.chkNoNotifs).setVisibility(View.VISIBLE);
                 break;
@@ -98,7 +98,7 @@ public class Settings extends AppCompatActivity {
         setConnectionStatusBroadcastReceiver();
         checkSensorConnectivity();
 
-        if(SettingsManager.getInstance().getLastCycleNumber() != 0) {
+        if(SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber) != 0) {
             if (CycleManager.instance.isMeasuring()) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
@@ -210,8 +210,8 @@ public class Settings extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("*/*");
         String csv = DBManager.instance.exportDataToCSV();
-        if(!SettingsManager.getInstance().getEmail().equals("")) {
-            String[] recipients = {SettingsManager.getInstance().getEmail()};
+        if(!SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.Email).equals("")) {
+            String[] recipients = {SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.Email)};
             intent.putExtra(Intent.EXTRA_EMAIL, recipients);
         }
         String emailSubject = getResources().getString(R.string.email_subject);
@@ -250,7 +250,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ALL_NOTIFICATIONS);
+            SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
         }
     }
 
@@ -259,7 +259,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.ONLY_MEASURE_DAY);
+            SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.ONLY_MEASURE_DAY);
         }
     }
 
@@ -268,7 +268,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().setNotificationsFilter(NotificationsManager.NO_NOTIFICATIONS);
+            SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.NO_NOTIFICATIONS);
         }
     }
 
@@ -283,7 +283,7 @@ public class Settings extends AppCompatActivity {
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
-                                int cycleNumber = SettingsManager.getInstance().getLastCycleNumber();
+                                int cycleNumber = SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber);
                                 DBManager.instance.removeCycle(cycleNumber);
                                 SettingsManager.getInstance().decreaseLastCycleNumber();
 

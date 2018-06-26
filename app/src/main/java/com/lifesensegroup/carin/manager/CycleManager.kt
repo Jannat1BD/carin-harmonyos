@@ -33,14 +33,6 @@ class CycleManager {
         executeTransaction {
             lastCycle.isFinished = true
         }
-        /*
-        val realm = Realm.getDefaultInstance()
-        DBManager.instance.addDryToLastLeak(Date())
-        val lastCycle = DBManager.instance.getLastCycle() ?: return
-        realm.beginTransaction()
-        lastCycle.isFinished = true
-        realm.commitTransaction()
-        realm.close()*/
     }
 
     fun isMeasuring() : Boolean {
@@ -58,19 +50,6 @@ class CycleManager {
                 }
             }
         }
-        /*
-        val cycles = DBManager.instance.getCycles(false)
-        val now = Date()
-        val realm = Realm.getDefaultInstance()
-        realm.executeTransaction {
-            for (cycle in cycles){
-                if (now > cycle.endDate){
-                    cycle.isFinished = true
-                }
-            }
-        }
-        realm.close()
-        */
     }
 
     fun getCycleDayFrom(date: Date, cycle: Cycle) : Int {

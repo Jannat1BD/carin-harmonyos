@@ -27,7 +27,6 @@ import com.lifesensegroup.carin.util.Utils;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -142,7 +141,7 @@ public class SensorManager {
                         if (deviceName.contains("LSG1") && deviceName.length() == 17) {
 
                             if(autoReconnect){
-                                if(deviceName.equals(SettingsManager.getInstance().getSensorName())){
+                                if(deviceName.equals(SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.SensorName))){
                                     autoReconnect = false;
                                     bluetoothAdapter.cancelDiscovery();
                                     try {
@@ -225,7 +224,6 @@ public class SensorManager {
     }
 
     private void blinkLed(final int times, final long intervalInMillis){
-
         writeLedStatus();
         isLedOn = true;
         alternateLed(times, intervalInMillis);
@@ -322,8 +320,8 @@ public class SensorManager {
     private void processSensorInput(String input){
         int delay = 0;
         if(input.contains("CUR_EVT")) {
-            if(SettingsManager.getInstance().isBuildingLeak()) {
-                SettingsManager.getInstance().setBuildingLeak(false);
+            if(SettingsManager.getInstance().getBooleanFor(SettingsManager.SettingType.IsBuildingLeak)) {
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingLeak, false);
             }
             String currentEvent = input.split(":")[1];
             currentEvent = currentEvent.split("\\}")[0];
@@ -333,41 +331,41 @@ public class SensorManager {
             }
         }else if(input.contains("LEAK")){
             if(!DBManager.instance.getLastCycle().isFinished()){
-                SettingsManager.getInstance().setBuildingLeak(true);
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingLeak, true);
             }
             leakParams.clear();
         }else if(input.contains("DRY")){
             if(!DBManager.instance.getLastCycle().isFinished()){
-                SettingsManager.getInstance().setBuildingDry(true);
-                SettingsManager.getInstance().setExpectingDry(false);
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingDry, true);
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsExpectingDry, false);
             }
             leakParams.clear();
-        }else if(SettingsManager.getInstance().isBuildingDry()) {
+        }else if(SettingsManager.getInstance().getBooleanFor(SettingsManager.SettingType.IsBuildingDry)) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
                 leakParams.add(sensorDateString);
                 Date dryDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString));
                 DBManager.instance.addDryToLastLeak(dryDate);
-                SettingsManager.getInstance().setBuildingDry(false);
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingDry, false);
             }
-        }else if(SettingsManager.getInstance().isBuildingLeak()) {
+        }else if(SettingsManager.getInstance().getBooleanFor(SettingsManager.SettingType.IsBuildingLeak)) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
                 Date leakDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString));
                 if (leakDate.before(DBManager.instance.getLastCycle().getEndDate())){
                     leakParams.add(sensorDateString);
                 } else {
-                    SettingsManager.getInstance().setBuildingLeak(false);
+                    SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingLeak, false);
                 }
 
-                if (SettingsManager.getInstance().isExpectingDry()){
+                if (SettingsManager.getInstance().getBooleanFor(SettingsManager.SettingType.IsExpectingDry)){
                     if (leakDate.after(DBManager.instance.getLastCycle().getEndDate())){
                         leakParams.add(sensorDateString);
                     }
                     Date dryDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString));
                     DBManager.instance.addDryToLastLeak(dryDate);
-                    SettingsManager.getInstance().setBuildingDry(false);
-                    SettingsManager.getInstance().setExpectingDry(false);
+                    SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingDry, false);
+                    SettingsManager.getInstance().set(SettingsManager.SettingType.IsExpectingDry, false);
                 }
             }
             if(input.contains("QTY")){
@@ -410,10 +408,10 @@ public class SensorManager {
                     leakType = 10;
                 }
 
-                DBManager.instance.createDBEntry("leak", leakType, leakDate, "Activity: " + activity + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
+                DBManager.instance.createDBEntry("leak", leakType, leakDate, "Activity: " + activity + " - Day: " + SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber));
 
-                SettingsManager.getInstance().setBuildingLeak(false);
-                SettingsManager.getInstance().setExpectingDry(true);
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingLeak, false);
+                SettingsManager.getInstance().set(SettingsManager.SettingType.IsExpectingDry, true);
             }
         }
         readValue(delay);
@@ -464,7 +462,7 @@ public class SensorManager {
         Set<BluetoothDevice> pairedDevices = bluetoothAdapter.getBondedDevices();
         for(BluetoothDevice device : pairedDevices){
             if(device.getName() != null){
-                if(device.getName().equals(SettingsManager.getInstance().getSensorName())){
+                if(device.getName().equals(SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.SensorName))){
                     found = true;
                     try {
                         startCommunication(device);
@@ -485,7 +483,7 @@ public class SensorManager {
         List<BluetoothDevice> connectedDevices = bluetoothManager.getConnectedDevices(BluetoothProfile.GATT);
         for(BluetoothDevice device : connectedDevices){
            if(device.getName() != null){
-               if(device.getName().equals(SettingsManager.getInstance().getSensorName())){
+               if(device.getName().equals(SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.SensorName))){
                    found = true;
                    try {
                        startCommunication(device);
@@ -503,7 +501,7 @@ public class SensorManager {
     }
 
     public void setSensorCommunication(Context context){
-        if(!SettingsManager.getInstance().getSensorName().equals("")){
+        if(!SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.SensorName).equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
             if(CycleManager.instance.isMeasuring()){
                 if(!isConnected()){

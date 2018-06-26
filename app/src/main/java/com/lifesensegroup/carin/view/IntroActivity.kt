@@ -44,7 +44,7 @@ class IntroActivity : AppCompatActivity() {
         checkSwitchStatus(false)
 
         btnStart.setOnClickListener {
-            SettingsManager.getInstance().email = txtEmail.text.toString()
+            SettingsManager.instance.set(SettingsManager.SettingType.Email, txtEmail.text.toString())
 
             val i = if (!SKIP_QUESTIONS)
                 Intent(this, QuestionsActivity::class.java)
@@ -86,5 +86,11 @@ class IntroActivity : AppCompatActivity() {
     private fun checkSwitchStatus(enabled: Boolean){
         btnStart.isEnabled = enabled
         btnStart.alpha = if (enabled) 1f else 0.3f
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        SettingsManager.instance.set(SettingsManager.SettingType.NotificationFilter, 2)
     }
 }

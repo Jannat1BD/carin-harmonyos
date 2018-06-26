@@ -52,8 +52,8 @@ public class DataManager {
     private DataManager(){}
 
     public void shouldSendLogsToDB(){
-        Date lastTimeDidSendLogs = SettingsManager.getInstance().getLastTimeDidSendLogs();
-        if(lastTimeDidSendLogs != null){
+        if (SettingsManager.getInstance().getDateFor(SettingsManager.SettingType.LastTimeDidSendLogs) != null){
+            Date lastTimeDidSendLogs = SettingsManager.getInstance().getDateFor(SettingsManager.SettingType.LastTimeDidSendLogs);
             Date now = new Date();
             // I try to send the logs to DB every day (you can change the minimumDays value)
             if(Utils.INSTANCE.elapsedDaysBetweenDate(1, lastTimeDidSendLogs, now)){
@@ -153,7 +153,7 @@ public class DataManager {
                 if(jsonArray.has("status") && jsonArray.getString("status").equals("success")){
                     Log.d("Log", "Sent successfully");
                     logsSent = true;
-                    SettingsManager.getInstance().setLastTimeDidSendLogs(new Date());
+                    SettingsManager.getInstance().set(SettingsManager.SettingType.LastTimeDidSendLogs, new Date());
                     DBManager.instance.deleteAllLogs();
                 }
                 else{
@@ -201,17 +201,17 @@ public class DataManager {
     private static JSONObject getUserData(){
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("email", SettingsManager.getInstance().getEmail());
+            jsonObject.put("email", SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.Email));
             jsonObject.put("name", null);
             jsonObject.put("surname", null);
-            jsonObject.put("country", App.Companion.context().getResources().getConfiguration().locale.getCountry());
-            jsonObject.put("age", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Age));
-            jsonObject.put("weight", ProfileManager.Companion.getInstance().getIntFor(ProfileManager.InfoType.Weight));
+            jsonObject.put("country", App.context().getResources().getConfiguration().locale.getCountry());
+            jsonObject.put("age", ProfileManager.getInstance().getIntFor(ProfileManager.InfoType.Age));
+            jsonObject.put("weight", ProfileManager.getInstance().getIntFor(ProfileManager.InfoType.Weight));
             jsonObject.put("length", null);
             jsonObject.put("children", null);
-            jsonObject.put("urine_loss_period", ProfileManager.Companion.getInstance().getStringFor(ProfileManager.InfoType.UrineLossPeriod));
+            jsonObject.put("urine_loss_period", ProfileManager.getInstance().getStringFor(ProfileManager.InfoType.UrineLossPeriod));
             jsonObject.put("life_impact", null);
-            jsonObject.put("targetFibers", ProfileManager.Companion.getInstance().getStringFor(ProfileManager.InfoType.TargetFibers));
+            jsonObject.put("targetFibers", ProfileManager.getInstance().getStringFor(ProfileManager.InfoType.TargetFibers));
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -235,7 +235,7 @@ public class DataManager {
 
     private static String getUUID() {
         // TODO fra: set this uuid for now
-        return SettingsManager.getInstance().getUUID();
+        return SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.UUID);
 
         /*
         String uuid = "";

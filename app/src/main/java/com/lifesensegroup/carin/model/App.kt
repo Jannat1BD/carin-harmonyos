@@ -12,7 +12,6 @@ import android.content.Context
 import android.content.res.Configuration
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
-import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import java.util.*
@@ -46,8 +45,8 @@ class App : Application() {
 
         //// Initializations
         //SettingsManager.getInstance().initPrefs(this)
-        SettingsManagerKotlin()
-        SettingsManagerKotlin.instance.migrate()
+        SettingsManager()
+        SettingsManager.instance.migrate()
 
         ProfileManager.instance.initPrefs()
         DBManager()

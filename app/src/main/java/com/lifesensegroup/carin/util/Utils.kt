@@ -71,7 +71,7 @@ object Utils {
     }
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
-        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+        if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {
             val dialog = AlertDialog.Builder(activity).create()
             dialog.setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
@@ -142,21 +142,21 @@ object Utils {
     }
 
     fun checkIfAppFirstTimeInstalled() : Boolean{
-        val appFirstTimeInstalled = !SettingsManager.getInstance().didSentAppInstalledLog()
+        val appFirstTimeInstalled = !SettingsManager.instance.getBooleanFor(SettingsManager.SettingType.DidSendAppInstalledDBEntry)
         if(appFirstTimeInstalled){
-            SettingsManager.getInstance().lastSavedAppBuild = BuildConfig.VERSION_CODE
-            DBManager.instance.createDBEntry("app_installed", SettingsManager.getInstance().lastSavedAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
-            SettingsManager.getInstance().didSentAppInstalledLog(true)
+            SettingsManager.instance.set(SettingsManager.SettingType.LastSavedAppBuild, BuildConfig.VERSION_CODE)
+            DBManager.instance.createDBEntry("app_installed", SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastSavedAppBuild), Date(), "android_" + BuildConfig.VERSION_NAME)
+            SettingsManager.instance.set(SettingsManager.SettingType.DidSendAppInstalledDBEntry, true)
         }
         return appFirstTimeInstalled
     }
 
     fun checkIfAppUpdated(){
-        val lastSavedAppBuild = SettingsManager.getInstance().lastSavedAppBuild
+        val lastSavedAppBuild = SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastSavedAppBuild)
         val currentAppBuild = BuildConfig.VERSION_CODE
         if(currentAppBuild > lastSavedAppBuild){
             DBManager.instance.createDBEntry("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
-            SettingsManager.getInstance().lastSavedAppBuild = currentAppBuild
+            SettingsManager.instance.set(SettingsManager.SettingType.LastSavedAppBuild, currentAppBuild)
         }
     }
 

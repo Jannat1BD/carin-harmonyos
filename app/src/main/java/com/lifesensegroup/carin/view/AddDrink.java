@@ -128,7 +128,7 @@ public class AddDrink extends AppCompatActivity {
     private void setSpinnerVolumeUnit(){
         ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units_spinner, R.layout.custom_spinner);
         spinnerVolumeUnit.setAdapter(arrayAdapter);
-        spinnerVolumeUnit.setSelection(SettingsManager.getInstance().getFavouriteLiquidVolumeUnit());
+        spinnerVolumeUnit.setSelection(SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.FavouriteLiquidVolumeUnit));
     }
 
     private void setButtonsListeners(){
@@ -273,7 +273,7 @@ public class AddDrink extends AppCompatActivity {
             Toast toast = Toast.makeText(context, text, duration);
             toast.show();
         }else{
-            int currentCycle = SettingsManager.getInstance().getLastCycleNumber();
+            int currentCycle = SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber);
             if(currentCycle != 0){
                 String quantityText = txtDrinkQuantity.getText().toString();
                 int quantity = Integer.parseInt(quantityText);
@@ -289,10 +289,9 @@ public class AddDrink extends AppCompatActivity {
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
                 if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){
                     DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow);
-                    DBManager.instance.createDBEntry("drink", quantity, dateNow, "Type: " + drinkTapped + " - Day: " + SettingsManager.getInstance().getLastCycleNumber());
+                    DBManager.instance.createDBEntry("drink", quantity, dateNow, "Type: " + drinkTapped + " - Day: " + SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber));
                 }
-
-                SettingsManager.getInstance().setFavouriteLiquidVolumeUnit(spinnerVolumeUnit.getSelectedItemPosition());
+                SettingsManager.getInstance().set(SettingsManager.SettingType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.getSelectedItemPosition());
 
                 finish();
             }
