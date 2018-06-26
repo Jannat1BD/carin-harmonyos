@@ -9,6 +9,7 @@ import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.util.Utils;
 
+import java.util.Date;
 import java.util.UUID;
 
 public class SplashScreen extends AppCompatActivity {
@@ -24,7 +25,7 @@ public class SplashScreen extends AppCompatActivity {
                     createUUIDIfNecessary();
 
                     // I remove all the logs, otherwise I would get tons of logs in the aws db, because they weren't deleted in the version before
-                    if(SettingsManager.getInstance().getDateFor(SettingsManager.SettingType.LastTimeDidSendLogs) == null){
+                    if(SettingsManager.getInstance().get(SettingsManager.SettingType.LastTimeDidSendLogs) == null){
                         DBManager.instance.deleteAllLogs();
                     }
 
@@ -38,7 +39,7 @@ public class SplashScreen extends AppCompatActivity {
                     e.printStackTrace();
                 }finally{
                     Intent i;
-                    if(SettingsManager.getInstance().getBooleanFor(SettingsManager.SettingType.IsFirstUse, true)) {
+                    if((boolean)SettingsManager.getInstance().get(SettingsManager.SettingType.IsFirstUse)) {
                         i = new Intent(SplashScreen.this, IntroActivity.class);
                     } else {
                         i = new Intent(SplashScreen.this, Home.class);
@@ -51,7 +52,7 @@ public class SplashScreen extends AppCompatActivity {
     }
 
     private void createUUIDIfNecessary(){
-        if(SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.UUID).equals("")){
+        if(SettingsManager.getInstance().get(SettingsManager.SettingType.UUID).equals("")){
             SettingsManager.getInstance().set(SettingsManager.SettingType.UUID, UUID.randomUUID().toString().toUpperCase());
         }
     }

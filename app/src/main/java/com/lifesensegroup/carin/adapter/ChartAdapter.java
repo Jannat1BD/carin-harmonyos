@@ -78,7 +78,7 @@ public class ChartAdapter extends ArrayAdapter {
         if(cell.getCycleNumber() == 1){
             progress.setVisibility(View.INVISIBLE);
         }
-        if(cell.getCycleNumber() == SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber)){
+        if(cell.getCycleNumber() == SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber)){
             progressPercentage = String.valueOf(DBManager.instance.getProgressForLastCycle());
             DBManager.instance.updateProgressForLastCycle();
             if(!cycle.isFinished()){
@@ -99,7 +99,7 @@ public class ChartAdapter extends ArrayAdapter {
         ((TextView) row.findViewById(R.id.txtTrickleCount)).setText(String.valueOf(cell.getNumTrickles()));
         ((TextView) row.findViewById(R.id.lblCycleNumber)).setText(String.valueOf(cell.getCycleNumber()));
 
-        Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.FavouriteLiquidVolumeUnit)];
+        Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[(int)SettingsManager.getInstance().get(SettingsManager.SettingType.FavouriteLiquidVolumeUnit)];
         String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units_chart)[myFavouriteUnit.ordinal()];
 
         // COFFEE

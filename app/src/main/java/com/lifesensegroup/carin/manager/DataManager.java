@@ -52,8 +52,8 @@ public class DataManager {
     private DataManager(){}
 
     public void shouldSendLogsToDB(){
-        if (SettingsManager.getInstance().getDateFor(SettingsManager.SettingType.LastTimeDidSendLogs) != null){
-            Date lastTimeDidSendLogs = SettingsManager.getInstance().getDateFor(SettingsManager.SettingType.LastTimeDidSendLogs);
+        if (SettingsManager.getInstance().get(SettingsManager.SettingType.LastTimeDidSendLogs) != null){
+            Date lastTimeDidSendLogs = (Date)SettingsManager.getInstance().get(SettingsManager.SettingType.LastTimeDidSendLogs);
             Date now = new Date();
             // I try to send the logs to DB every day (you can change the minimumDays value)
             if(Utils.INSTANCE.elapsedDaysBetweenDate(1, lastTimeDidSendLogs, now)){
@@ -201,7 +201,7 @@ public class DataManager {
     private static JSONObject getUserData(){
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("email", SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.Email));
+            jsonObject.put("email", SettingsManager.getInstance().get(SettingsManager.SettingType.Email));
             jsonObject.put("name", null);
             jsonObject.put("surname", null);
             jsonObject.put("country", App.context().getResources().getConfiguration().locale.getCountry());
@@ -235,7 +235,7 @@ public class DataManager {
 
     private static String getUUID() {
         // TODO fra: set this uuid for now
-        return SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.UUID);
+        return (String)SettingsManager.getInstance().get(SettingsManager.SettingType.UUID);
 
         /*
         String uuid = "";

@@ -142,17 +142,17 @@ object Utils {
     }
 
     fun checkIfAppFirstTimeInstalled() : Boolean{
-        val appFirstTimeInstalled = !SettingsManager.instance.getBooleanFor(SettingsManager.SettingType.DidSendAppInstalledDBEntry)
+        val appFirstTimeInstalled = !(SettingsManager.instance.get(SettingsManager.SettingType.DidSendAppInstalledDBEntry) as Boolean)
         if(appFirstTimeInstalled){
             SettingsManager.instance.set(SettingsManager.SettingType.LastSavedAppBuild, BuildConfig.VERSION_CODE)
-            DBManager.instance.createDBEntry("app_installed", SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastSavedAppBuild), Date(), "android_" + BuildConfig.VERSION_NAME)
+            DBManager.instance.createDBEntry("app_installed", SettingsManager.instance.get(SettingsManager.SettingType.LastSavedAppBuild) as Int, Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.instance.set(SettingsManager.SettingType.DidSendAppInstalledDBEntry, true)
         }
         return appFirstTimeInstalled
     }
 
     fun checkIfAppUpdated(){
-        val lastSavedAppBuild = SettingsManager.instance.getIntFor(SettingsManager.SettingType.LastSavedAppBuild)
+        val lastSavedAppBuild = SettingsManager.instance.get(SettingsManager.SettingType.LastSavedAppBuild) as Int
         val currentAppBuild = BuildConfig.VERSION_CODE
         if(currentAppBuild > lastSavedAppBuild){
             DBManager.instance.createDBEntry("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)

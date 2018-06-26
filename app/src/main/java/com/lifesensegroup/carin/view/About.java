@@ -107,7 +107,7 @@ public class About extends AppCompatActivity {
     }
 
     public void setSensorMacAddress(){
-        String sensorAddress = SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.SensorAddress);
+        String sensorAddress = (String)SettingsManager.getInstance().get(SettingsManager.SettingType.SensorAddress);
         if(!sensorAddress.equals("")) {
             tvSensorMacAddress.setText(sensorAddress);
         } else {

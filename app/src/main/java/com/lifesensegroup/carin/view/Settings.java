@@ -73,7 +73,7 @@ public class Settings extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
         ButterKnife.bind(this);
 
-        switch(SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.NotificationFilter)){
+        switch((int)SettingsManager.getInstance().get(SettingsManager.SettingType.NotificationFilter)){
             case NotificationsManager.NO_NOTIFICATIONS:
                 findViewById(R.id.chkNoNotifs).setVisibility(View.VISIBLE);
                 break;
@@ -98,7 +98,7 @@ public class Settings extends AppCompatActivity {
         setConnectionStatusBroadcastReceiver();
         checkSensorConnectivity();
 
-        if(SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber) != 0) {
+        if((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber) != 0) {
             if (CycleManager.instance.isMeasuring()) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
@@ -210,8 +210,8 @@ public class Settings extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("*/*");
         String csv = DBManager.instance.exportDataToCSV();
-        if(!SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.Email).equals("")) {
-            String[] recipients = {SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.Email)};
+        if(!SettingsManager.getInstance().get(SettingsManager.SettingType.Email).equals("")) {
+            String[] recipients = {(String)SettingsManager.getInstance().get(SettingsManager.SettingType.Email)};
             intent.putExtra(Intent.EXTRA_EMAIL, recipients);
         }
         String emailSubject = getResources().getString(R.string.email_subject);
@@ -283,7 +283,7 @@ public class Settings extends AppCompatActivity {
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
-                                int cycleNumber = SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.LastCycleNumber);
+                                int cycleNumber = (int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber);
                                 DBManager.instance.removeCycle(cycleNumber);
                                 SettingsManager.getInstance().decreaseLastCycleNumber();
 
