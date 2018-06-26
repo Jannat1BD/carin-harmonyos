@@ -139,7 +139,6 @@ public class SensorManager {
                     String deviceName = device.getName();
                     if(deviceName != null) {
                         if (deviceName.contains("LSG1") && deviceName.length() == 17) {
-
                             if(autoReconnect){
                                 if(deviceName.equals(SettingsManager.getInstance().getStringFor(SettingsManager.SettingType.SensorName))){
                                     autoReconnect = false;
@@ -424,15 +423,11 @@ public class SensorManager {
     }
 
     private void requestExpectedEvent(){
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        int expectedEvent = prefs.getInt("expectedEvent", 1);
+        int expectedEvent = SettingsManager.getInstance().getIntFor(SettingsManager.SettingType.ExpectedEvent, 1);
         characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
         Log.d(TAG, "Requesting event " + expectedEvent);
         bluetoothGattForCommunication.writeCharacteristic(characteristic);
-        expectedEvent ++;
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putInt("expectedEvent", expectedEvent);
-        editor.apply();
+        SettingsManager.getInstance().increaseExpectedEvent();
     }
 
     private void readValue(int seconds){
@@ -537,11 +532,7 @@ public class SensorManager {
     }
 
     public boolean bluetoothManagerIsInitialized(){
-        if(bluetoothManager == null){
-            return false;
-        } else {
-            return true;
-        }
+        return (bluetoothManager != null);
     }
 
     private void sendConnectionStatusBroadcast(boolean newStatus){

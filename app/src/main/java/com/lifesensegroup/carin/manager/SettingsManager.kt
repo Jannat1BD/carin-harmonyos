@@ -89,12 +89,13 @@ class SettingsManager {
         editor.putLong(type.value, value.time)
     }
 
+    //// I have to set double functions because of the Java classes (where I can't avoid the default arg defValue)
     fun getIntFor(type: SettingType) : Int {
         return prefs.getInt(type.value, 0)
     }
 
     fun getLongFor(type: SettingType) : Long {
-        return prefs.getLong(type.value, 0)
+        return prefs.getLong(type.value, 0L)
     }
 
     fun getStringFor(type: SettingType) : String {
@@ -105,12 +106,25 @@ class SettingsManager {
         return prefs.getBoolean(type.value, false)
     }
 
-    fun getBooleanFor(type: SettingType, defValue: Boolean) : Boolean {
+    ////
+    fun getIntFor(type: SettingType, defValue: Int = 0) : Int {
+        return prefs.getInt(type.value, defValue)
+    }
+
+    fun getLongFor(type: SettingType, defValue: Long = 0L) : Long {
+        return prefs.getLong(type.value, defValue)
+    }
+
+    fun getStringFor(type: SettingType, defValue: String = "") : String {
+        return prefs.getString(type.value, defValue)
+    }
+
+    fun getBooleanFor(type: SettingType, defValue: Boolean = false) : Boolean {
         return prefs.getBoolean(type.value, defValue)
     }
 
     fun getDateFor(type: SettingType) : Date? {
-        val longValue = prefs.getLong(type.value, 0)
+        val longValue = getLongFor(type)
         return if (longValue != 0L) Date(longValue) else null
     }
     /////
