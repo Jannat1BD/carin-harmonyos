@@ -11,6 +11,7 @@ import com.lifesensegroup.carin.R
 
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.util.SettingType
 import com.lifesensegroup.carin.view.fragment.Question1
 import com.lifesensegroup.carin.view.fragment.Question2
 import com.lifesensegroup.carin.view.fragment.Question3
@@ -99,8 +100,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             setBackArrowButton()
         }
         if (targetPage >= viewPager.adapter!!.count){
-            SettingsManager.instance.set(SettingsManager.SettingType.IsFirstUse, false)
-            SettingsManager.instance.set(SettingsManager.SettingType.HasDoneFirstConfiguration, true)
+            SettingsManager.instance.set(SettingType.IsFirstUse, false)
+            SettingsManager.instance.set(SettingType.HasDoneFirstConfiguration, true)
             val i = Intent(this, ConnectNewSensor::class.java)
             i.putExtra("COMING_FROM_INTRO", true)
             //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP

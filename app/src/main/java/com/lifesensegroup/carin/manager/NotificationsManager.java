@@ -13,6 +13,7 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.util.SettingType;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.Home;
 
@@ -55,7 +56,7 @@ public class NotificationsManager extends BroadcastReceiver {
         } else if (intent.hasExtra("lifesense")) {
             int requestCode = intent.getExtras().getInt("requestCode");
             int priority = (String.valueOf(requestCode)).charAt(0)-48;
-            if ((int)SettingsManager.getInstance().get(SettingsManager.SettingType.NotificationFilter) >= priority) {
+            if ((int)SettingsManager.getInstance().get(SettingType.NotificationFilter) >= priority) {
                 launchNotification(requestCode, context);
             }
             // FRA: I set the cycle finished if an "End of cycle notification" arrived
@@ -70,7 +71,7 @@ public class NotificationsManager extends BroadcastReceiver {
         // FRA: Here I set the hour when I want the daily notification to appear
         time.set(Calendar.HOUR_OF_DAY, 18);
         time.set(Calendar.MINUTE, 0);
-        String week = "week" + String.valueOf((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber));
+        String week = "week" + String.valueOf((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber));
         try {
             JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(dailyNotifsUri);
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
@@ -88,7 +89,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void scheduleMeasureDayNotifications(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Calendar time = Calendar.getInstance();
-        String day = "day" + String.valueOf((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber));
+        String day = "day" + String.valueOf((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber));
         try {
             JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(measureDayNotifsUri);
             JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);

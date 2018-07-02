@@ -29,6 +29,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.SettingType;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
@@ -91,12 +92,12 @@ public class Home extends AppCompatActivity{
 
         NotificationsManager.getInstance().init(getApplicationContext());
 
-        if((boolean)SettingsManager.getInstance().get(SettingsManager.SettingType.IsBuildingLeak)){
+        if((boolean)SettingsManager.getInstance().get(SettingType.IsBuildingLeak)){
             SettingsManager.getInstance().decreaseExpectedEvent();
-            SettingsManager.getInstance().set(SettingsManager.SettingType.IsBuildingLeak, false);
+            SettingsManager.getInstance().set(SettingType.IsBuildingLeak, false);
         }
 
-        if(!(boolean)SettingsManager.getInstance().get(SettingsManager.SettingType.HasDoneFirstConfiguration)) {
+        if(!(boolean)SettingsManager.getInstance().get(SettingType.HasDoneFirstConfiguration)) {
             showDoFirstConfigurationAlert();
         }
 
@@ -160,7 +161,7 @@ public class Home extends AppCompatActivity{
         exerciseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(!((SettingsManager.getInstance().get(SettingsManager.SettingType.SensorName)).equals("") || VIDEO_DEMO)){
+                if(!((SettingsManager.getInstance().get(SettingType.SensorName)).equals("") || VIDEO_DEMO)){
                     ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
                     NetworkInfo netInfo = cm.getActiveNetworkInfo();
                     //should check null because in air plane mode it will be null
@@ -209,7 +210,7 @@ public class Home extends AppCompatActivity{
         CycleManager.instance.finishCyclesIfNeeded();
 
         // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
-        if(!(boolean)SettingsManager.getInstance().get(SettingsManager.SettingType.HasEverMeasured)) {
+        if(!(boolean)SettingsManager.getInstance().get(SettingType.HasEverMeasured)) {
             setProgressChartDefault();
             setButtonsDisabled();
             mask.setVisibility(View.VISIBLE);
@@ -244,7 +245,7 @@ public class Home extends AppCompatActivity{
             return;
         }
 
-        if((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber) != 0) {
+        if((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber) != 0) {
             if (CycleManager.instance.isMeasuring()) {
                 fabStartMeasure.hide();
             } else {
@@ -300,7 +301,7 @@ public class Home extends AppCompatActivity{
     }
 
     public void exerciseTapped(View view) {
-        if(!((SettingsManager.getInstance().get(SettingsManager.SettingType.SensorName)).equals("") || VIDEO_DEMO)){
+        if(!((SettingsManager.getInstance().get(SettingType.SensorName)).equals("") || VIDEO_DEMO)){
             ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
             NetworkInfo netInfo = cm.getActiveNetworkInfo();
             //should check null because in air plane mode it will be null
@@ -316,19 +317,19 @@ public class Home extends AppCompatActivity{
     }
 
     public void startMeasure(){
-        if((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber) != 0) {
+        if((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber) != 0) {
             DBManager.instance.updateProgressForLastCycle();
         }
         SettingsManager.getInstance().increaseLastCycleNumber();
-        DBManager.instance.createCycle((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber), new Date());
-        SettingsManager.getInstance().set(SettingsManager.SettingType.ExpectedEvent, 1);
+        DBManager.instance.createCycle((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber), new Date());
+        SettingsManager.getInstance().set(SettingType.ExpectedEvent, 1);
 
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
 
-        if(!(boolean)SettingsManager.getInstance().get(SettingsManager.SettingType.HasEverMeasured)){
-            SettingsManager.getInstance().set(SettingsManager.SettingType.HasEverMeasured, true);
+        if(!(boolean)SettingsManager.getInstance().get(SettingType.HasEverMeasured)){
+            SettingsManager.getInstance().set(SettingType.HasEverMeasured, true);
             setButtonsEnabled();
             mask.setVisibility(View.INVISIBLE);
         }

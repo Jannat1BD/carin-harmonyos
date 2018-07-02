@@ -6,6 +6,7 @@ import android.util.Log;
 import com.lifesensegroup.carin.BuildConfig;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.DBEntry;
+import com.lifesensegroup.carin.util.SettingType;
 import com.lifesensegroup.carin.util.Utils;
 
 import org.apache.http.HttpResponse;
@@ -52,8 +53,8 @@ public class DataManager {
     private DataManager(){}
 
     public void shouldSendLogsToDB(){
-        if (SettingsManager.getInstance().get(SettingsManager.SettingType.LastTimeDidSendLogs) != null){
-            Date lastTimeDidSendLogs = (Date)SettingsManager.getInstance().get(SettingsManager.SettingType.LastTimeDidSendLogs);
+        if (SettingsManager.getInstance().get(SettingType.LastTimeDidSendLogs) != null){
+            Date lastTimeDidSendLogs = (Date)SettingsManager.getInstance().get(SettingType.LastTimeDidSendLogs);
             Date now = new Date();
             // I try to send the logs to DB every day (you can change the minimumDays value)
             if(Utils.INSTANCE.elapsedDaysBetweenDate(1, lastTimeDidSendLogs, now)){
@@ -153,7 +154,7 @@ public class DataManager {
                 if(jsonArray.has("status") && jsonArray.getString("status").equals("success")){
                     Log.d("Log", "Sent successfully");
                     logsSent = true;
-                    SettingsManager.getInstance().set(SettingsManager.SettingType.LastTimeDidSendLogs, new Date());
+                    SettingsManager.getInstance().set(SettingType.LastTimeDidSendLogs, new Date());
                     DBManager.instance.deleteAllLogs();
                 }
                 else{
@@ -201,7 +202,7 @@ public class DataManager {
     private static JSONObject getUserData(){
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("email", SettingsManager.getInstance().get(SettingsManager.SettingType.Email));
+            jsonObject.put("email", SettingsManager.getInstance().get(SettingType.Email));
             jsonObject.put("name", null);
             jsonObject.put("surname", null);
             jsonObject.put("country", App.context().getResources().getConfiguration().locale.getCountry());
@@ -235,7 +236,7 @@ public class DataManager {
 
     private static String getUUID() {
         // TODO fra: set this uuid for now
-        return (String)SettingsManager.getInstance().get(SettingsManager.SettingType.UUID);
+        return (String)SettingsManager.getInstance().get(SettingType.UUID);
 
         /*
         String uuid = "";

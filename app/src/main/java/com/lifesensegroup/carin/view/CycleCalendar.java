@@ -21,6 +21,7 @@ import android.view.View;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.SettingType;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
 import com.prolificinteractive.materialcalendarview.DayViewFacade;
@@ -84,7 +85,7 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
-        if((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber) > 0) {
+        if((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber) > 0) {
             Cycle cycle = DBManager.instance.getCycle(1);
             Calendar date = Calendar.getInstance();
             date.setTime(cycle.getStartDate());

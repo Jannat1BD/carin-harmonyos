@@ -12,6 +12,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.util.SettingType;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -34,7 +35,7 @@ public class Intro extends FragmentActivity {
     }
 
     public void startTapped(View view){
-        SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
+        SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
         Intent i = new Intent(getBaseContext(), ConnectNewSensor.class);
         i.putExtra("COMING_FROM_INTRO", true);
         // FRA: When you go to the Home, this flag clears all the activities from the stack.

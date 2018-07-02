@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import android.util.Log
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.SettingType
 import java.util.*
 
 class SettingsManager {
@@ -42,29 +43,6 @@ class SettingsManager {
         }
     }
 
-    enum class SettingType(val value: String, val type: Class<out Any>, val default: Any?){
-        IsBuildingLeak("isBuildingLeak", Boolean::class.java, false),
-        IsBuildingDry("isBuildingDry", Boolean::class.java, false),
-        IsExpectingDry("isExpectingDry", Boolean::class.java, false),
-        ExpectedEvent("expectedEvent", Int::class.java, 1),
-        SensorName("sensorName", String::class.java, ""),
-        SensorAddress("sensorAddress", String::class.java, ""),
-        LastCycleNumber("lastCycleNumber", Int::class.java, 0),
-        NotificationFilter("notificationFilter", Int::class.java, 2),
-        Email("email", String::class.java, ""),
-        Name("name", String::class.java, ""),
-        IsFirstUse("isFirstUse", Boolean::class.java, true),
-        HasEverMeasured("hasEverMeasured", Boolean::class.java, false),
-        HasDoneFirstConfiguration("hasDoneFirstConfiguration", Boolean::class.java, false),
-        UUID("uuid", String::class.java, ""),
-        LastTimeDidSendLogs("lastTimeDidSendLogs", Date::class.java, null),
-        DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry", Boolean::class.java, false),
-        LastSavedAppBuild("lastSavedAppBuild", Int::class.java, 0),
-        FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit", Int::class.java, 0),
-        /////
-        SETTINGS_VERSION("settingsVersion", Int::class.java, 0)
-    }
-
     fun set(type: SettingType, value: Any){
         when (type.type){
             Int::class.java -> editor.putInt(type.value, value as Int)
@@ -85,11 +63,11 @@ class SettingsManager {
             Int::class.java -> return prefs.getInt(type.value, type.default as Int)
             String::class.java -> return prefs.getString(type.value, type.default as String)
             Long::class.java -> return prefs.getLong(type.value, type.default as Long)
+            Boolean::class.java -> return prefs.getBoolean(type.value, type.default as Boolean)
             Date::class.java -> {
                 val longValue = prefs.getLong(type.value, 0)
                 return if (longValue != 0L) Date(longValue) else null
             }
-            Boolean::class.java -> return prefs.getBoolean(type.value, type.default as Boolean)
         }
         Log.d("Get SettingType error", "Class type not valid")
         return null

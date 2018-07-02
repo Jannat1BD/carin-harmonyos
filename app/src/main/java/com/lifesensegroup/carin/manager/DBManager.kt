@@ -8,9 +8,9 @@
 package com.lifesensegroup.carin.manager
 
 import android.text.format.DateUtils
-import android.util.Log
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
+import com.lifesensegroup.carin.util.SettingType
 import com.lifesensegroup.carin.util.Utils
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
@@ -28,18 +28,18 @@ class DBManager {
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
-        val drink = Drink(type, quantity, date, SettingsManager.instance.get(SettingsManager.SettingType.LastCycleNumber) as Int, CycleManager.instance.getCycleDayFrom(date, lastCycle))
+        val drink = Drink(type, quantity, date, SettingsManager.instance.get(SettingType.LastCycleNumber) as Int, CycleManager.instance.getCycleDayFrom(date, lastCycle))
         drink.save()
     }
 
     fun addLeakToLastCycle(startDate: Date, isDroplet: Boolean, activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, isDroplet, SettingsManager.instance.get(SettingsManager.SettingType.LastCycleNumber) as Int, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity, isDroplet, SettingsManager.instance.get(SettingType.LastCycleNumber) as Int, CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         leak.save()
     }
 
     fun getLastCycle() : Cycle? {
-        return Cycle().query { equalTo("number", SettingsManager.instance.get(SettingsManager.SettingType.LastCycleNumber) as Int) }
+        return Cycle().query { equalTo("number", SettingsManager.instance.get(SettingType.LastCycleNumber) as Int) }
                 .takeIf { it.isNotEmpty() }?.first()
     }
 
@@ -233,7 +233,7 @@ class DBManager {
     }
 
     private fun getPreviousCycles() : List<Cycle> {
-        return Cycle().query { lessThan("number", SettingsManager.instance.get(SettingsManager.SettingType.LastCycleNumber) as Int) }
+        return Cycle().query { lessThan("number", SettingsManager.instance.get(SettingType.LastCycleNumber) as Int) }
     }
 
     fun deleteAllLogs(){

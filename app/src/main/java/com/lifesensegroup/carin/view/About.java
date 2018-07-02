@@ -18,6 +18,7 @@ import com.lifesensegroup.carin.BuildConfig;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.util.SettingType;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -107,7 +108,7 @@ public class About extends AppCompatActivity {
     }
 
     public void setSensorMacAddress(){
-        String sensorAddress = (String)SettingsManager.getInstance().get(SettingsManager.SettingType.SensorAddress);
+        String sensorAddress = (String)SettingsManager.getInstance().get(SettingType.SensorAddress);
         if(!sensorAddress.equals("")) {
             tvSensorMacAddress.setText(sensorAddress);
         } else {

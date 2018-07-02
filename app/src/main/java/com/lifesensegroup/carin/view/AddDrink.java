@@ -35,6 +35,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.SettingType;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Calendar;
@@ -128,7 +129,7 @@ public class AddDrink extends AppCompatActivity {
     private void setSpinnerVolumeUnit(){
         ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units_spinner, R.layout.custom_spinner);
         spinnerVolumeUnit.setAdapter(arrayAdapter);
-        spinnerVolumeUnit.setSelection((int)SettingsManager.getInstance().get(SettingsManager.SettingType.FavouriteLiquidVolumeUnit));
+        spinnerVolumeUnit.setSelection((int)SettingsManager.getInstance().get(SettingType.FavouriteLiquidVolumeUnit));
     }
 
     private void setButtonsListeners(){
@@ -273,7 +274,7 @@ public class AddDrink extends AppCompatActivity {
             Toast toast = Toast.makeText(context, text, duration);
             toast.show();
         }else{
-            int currentCycle = (int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber);
+            int currentCycle = (int)SettingsManager.getInstance().get(SettingType.LastCycleNumber);
             if(currentCycle != 0){
                 String quantityText = txtDrinkQuantity.getText().toString();
                 int quantity = Integer.parseInt(quantityText);
@@ -289,9 +290,9 @@ public class AddDrink extends AppCompatActivity {
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
                 if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){
                     DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow);
-                    DBManager.instance.createDBEntry("drink", quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber)));
+                    DBManager.instance.createDBEntry("drink", quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber)));
                 }
-                SettingsManager.getInstance().set(SettingsManager.SettingType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.getSelectedItemPosition());
+                SettingsManager.getInstance().set(SettingType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.getSelectedItemPosition());
 
                 finish();
             }

@@ -24,7 +24,6 @@ import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
-import android.util.Pair;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -38,6 +37,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.SettingType;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.io.File;
@@ -47,7 +47,6 @@ import java.util.Date;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
-import io.realm.Realm;
 import io.realm.Sort;
 
 public class Settings extends AppCompatActivity {
@@ -73,7 +72,7 @@ public class Settings extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
         ButterKnife.bind(this);
 
-        switch((int)SettingsManager.getInstance().get(SettingsManager.SettingType.NotificationFilter)){
+        switch((int)SettingsManager.getInstance().get(SettingType.NotificationFilter)){
             case NotificationsManager.NO_NOTIFICATIONS:
                 findViewById(R.id.chkNoNotifs).setVisibility(View.VISIBLE);
                 break;
@@ -98,7 +97,7 @@ public class Settings extends AppCompatActivity {
         setConnectionStatusBroadcastReceiver();
         checkSensorConnectivity();
 
-        if((int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber) != 0) {
+        if((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber) != 0) {
             if (CycleManager.instance.isMeasuring()) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
@@ -210,8 +209,8 @@ public class Settings extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("*/*");
         String csv = DBManager.instance.exportDataToCSV();
-        if(!SettingsManager.getInstance().get(SettingsManager.SettingType.Email).equals("")) {
-            String[] recipients = {(String)SettingsManager.getInstance().get(SettingsManager.SettingType.Email)};
+        if(!SettingsManager.getInstance().get(SettingType.Email).equals("")) {
+            String[] recipients = {(String)SettingsManager.getInstance().get(SettingType.Email)};
             intent.putExtra(Intent.EXTRA_EMAIL, recipients);
         }
         String emailSubject = getResources().getString(R.string.email_subject);
@@ -250,7 +249,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
+            SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
         }
     }
 
@@ -259,7 +258,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.ONLY_MEASURE_DAY);
+            SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.ONLY_MEASURE_DAY);
         }
     }
 
@@ -268,7 +267,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().set(SettingsManager.SettingType.NotificationFilter, NotificationsManager.NO_NOTIFICATIONS);
+            SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.NO_NOTIFICATIONS);
         }
     }
 
@@ -283,7 +282,7 @@ public class Settings extends AppCompatActivity {
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
-                                int cycleNumber = (int)SettingsManager.getInstance().get(SettingsManager.SettingType.LastCycleNumber);
+                                int cycleNumber = (int)SettingsManager.getInstance().get(SettingType.LastCycleNumber);
                                 DBManager.instance.removeCycle(cycleNumber);
                                 SettingsManager.getInstance().decreaseLastCycleNumber();
 
