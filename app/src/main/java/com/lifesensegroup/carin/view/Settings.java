@@ -37,7 +37,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.SettingType;
+import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.io.File;
@@ -72,7 +72,7 @@ public class Settings extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
         ButterKnife.bind(this);
 
-        switch((int)SettingsManager.getInstance().get(SettingType.NotificationFilter)){
+        switch(SettingsManager.getInstance().get(Setting.IntType.NotificationFilter)){
             case NotificationsManager.NO_NOTIFICATIONS:
                 findViewById(R.id.chkNoNotifs).setVisibility(View.VISIBLE);
                 break;
@@ -97,7 +97,7 @@ public class Settings extends AppCompatActivity {
         setConnectionStatusBroadcastReceiver();
         checkSensorConnectivity();
 
-        if((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber) != 0) {
+        if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
             if (CycleManager.instance.isMeasuring()) {
                 stopMeasureMask.setVisibility(View.GONE);
             } else {
@@ -209,8 +209,8 @@ public class Settings extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("*/*");
         String csv = DBManager.instance.exportDataToCSV();
-        if(!SettingsManager.getInstance().get(SettingType.Email).equals("")) {
-            String[] recipients = {(String)SettingsManager.getInstance().get(SettingType.Email)};
+        if(!SettingsManager.getInstance().get(Setting.StringType.Email).equals("")) {
+            String[] recipients = {SettingsManager.getInstance().get(Setting.StringType.Email)};
             intent.putExtra(Intent.EXTRA_EMAIL, recipients);
         }
         String emailSubject = getResources().getString(R.string.email_subject);
@@ -249,7 +249,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
+            SettingsManager.getInstance().set(Setting.IntType.NotificationFilter, NotificationsManager.ALL_NOTIFICATIONS);
         }
     }
 
@@ -258,7 +258,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.ONLY_MEASURE_DAY);
+            SettingsManager.getInstance().set(Setting.IntType.NotificationFilter, NotificationsManager.ONLY_MEASURE_DAY);
         }
     }
 
@@ -267,7 +267,7 @@ public class Settings extends AppCompatActivity {
         if (!(checkBox.getVisibility() == View.VISIBLE)) {
             clearCheckBoxes();
             checkBox.setVisibility(View.VISIBLE);
-            SettingsManager.getInstance().set(SettingType.NotificationFilter, NotificationsManager.NO_NOTIFICATIONS);
+            SettingsManager.getInstance().set(Setting.IntType.NotificationFilter, NotificationsManager.NO_NOTIFICATIONS);
         }
     }
 
@@ -282,7 +282,7 @@ public class Settings extends AppCompatActivity {
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
-                                int cycleNumber = (int)SettingsManager.getInstance().get(SettingType.LastCycleNumber);
+                                int cycleNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
                                 DBManager.instance.removeCycle(cycleNumber);
                                 SettingsManager.getInstance().decreaseLastCycleNumber();
 

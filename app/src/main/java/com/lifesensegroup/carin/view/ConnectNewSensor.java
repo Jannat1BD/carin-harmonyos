@@ -27,7 +27,7 @@ import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.util.SensorAction;
-import com.lifesensegroup.carin.util.SettingType;
+import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
@@ -195,8 +195,8 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
         for (SensorItem sensor : sensorsRecyclerViewAdapter.getSensorsList()){
             if (sensor.isSelected()){
-                SettingsManager.getInstance().set(SettingType.SensorName, sensor.getName());
-                SettingsManager.getInstance().set(SettingType.SensorAddress, sensor.getMacAddress());
+                SettingsManager.getInstance().set(Setting.StringType.SensorName, sensor.getName());
+                SettingsManager.getInstance().set(Setting.StringType.SensorAddress, sensor.getMacAddress());
                 break;
             }
         }

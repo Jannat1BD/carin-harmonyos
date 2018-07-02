@@ -3,7 +3,6 @@ package com.lifesensegroup.carin.adapter;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Color;
-import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,7 +22,7 @@ import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.MeasureCell;
-import com.lifesensegroup.carin.util.SettingType;
+import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.CustomAxisFormatter;
 
@@ -79,7 +78,7 @@ public class ChartAdapter extends ArrayAdapter {
         if(cell.getCycleNumber() == 1){
             progress.setVisibility(View.INVISIBLE);
         }
-        if(cell.getCycleNumber() == SettingsManager.getInstance().get(SettingType.LastCycleNumber)){
+        if(cell.getCycleNumber() == SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)){
             progressPercentage = String.valueOf(DBManager.instance.getProgressForLastCycle());
             DBManager.instance.updateProgressForLastCycle();
             if(!cycle.isFinished()){
@@ -100,7 +99,7 @@ public class ChartAdapter extends ArrayAdapter {
         ((TextView) row.findViewById(R.id.txtTrickleCount)).setText(String.valueOf(cell.getNumTrickles()));
         ((TextView) row.findViewById(R.id.lblCycleNumber)).setText(String.valueOf(cell.getCycleNumber()));
 
-        Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[(int)SettingsManager.getInstance().get(SettingType.FavouriteLiquidVolumeUnit)];
+        Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[SettingsManager.getInstance().get(Setting.IntType.FavouriteLiquidVolumeUnit)];
         String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units_chart)[myFavouriteUnit.ordinal()];
 
         // COFFEE

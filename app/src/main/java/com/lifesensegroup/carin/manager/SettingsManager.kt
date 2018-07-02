@@ -9,9 +9,8 @@ package com.lifesensegroup.carin.manager
 
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
-import android.util.Log
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.util.SettingType
+import com.lifesensegroup.carin.util.Setting
 import java.util.*
 
 class SettingsManager {
@@ -33,63 +32,73 @@ class SettingsManager {
     }
 
     fun migrate(){
-        if ((get(SettingType.SETTINGS_VERSION) as Int) < 1 ){
-            set(SettingType.DidSendAppInstalledDBEntry, prefs.getBoolean("didSentAppInstalledLog", false))
-            set(SettingType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
-            set(SettingType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
-            set(SettingType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
-            set(SettingType.IsFirstUse, prefs.getBoolean("firstUse", true))
+        if (get(Setting.IntType.SETTINGS_VERSION) < 1 ){
+            set(Setting.BooleanType.DidSendAppInstalledDBEntry, prefs.getBoolean("didSentAppInstalledLog", false))
+            set(Setting.BooleanType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
+            set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
+            set(Setting.BooleanType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
+            set(Setting.BooleanType.IsFirstUse, prefs.getBoolean("firstUse", true))
             increaseSettingsVersion()
         }
     }
 
-    fun set(type: SettingType, value: Any){
-        when (type.type){
-            Int::class.java -> editor.putInt(type.value, value as Int)
-            String::class.java -> editor.putString(type.value, value as String)
-            Long::class.java -> editor.putLong(type.value, value as Long)
-            Date::class.java -> editor.putLong(type.value, (value as Date).time)
-            Boolean::class.java -> editor.putBoolean(type.value, value as Boolean)
-            else -> {
-                Log.d("Set SettingType error", "Class type not valid")
-                return
-            }
-        }
+    //// SET
+    fun set(type: Setting.IntType, value: Int){
+        editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun get(type: SettingType) : Any? {
-        when (type.type){
-            Int::class.java -> return prefs.getInt(type.value, type.default as Int)
-            String::class.java -> return prefs.getString(type.value, type.default as String)
-            Long::class.java -> return prefs.getLong(type.value, type.default as Long)
-            Boolean::class.java -> return prefs.getBoolean(type.value, type.default as Boolean)
-            Date::class.java -> {
-                val longValue = prefs.getLong(type.value, 0)
-                return if (longValue != 0L) Date(longValue) else null
-            }
-        }
-        Log.d("Get SettingType error", "Class type not valid")
-        return null
+    fun set(type: Setting.StringType, value: String){
+        editor.putString(type.value, value)
+        editor.apply()
     }
 
+    fun set(type: Setting.BooleanType, value: Boolean){
+        editor.putBoolean(type.value, value)
+        editor.apply()
+    }
+
+    fun set(type: Setting.DateType, value: Date){
+        editor.putLong(type.value, value.time)
+        editor.apply()
+    }
+
+    //// GET
+    fun get(setting: Setting.IntType) : Int {
+        return prefs.getInt(setting.value, setting.default)
+    }
+
+    fun get(setting: Setting.StringType) : String {
+        return prefs.getString(setting.value, setting.default)
+    }
+
+    fun get(setting: Setting.BooleanType) : Boolean {
+        return prefs.getBoolean(setting.value, setting.default)
+    }
+
+    fun get(setting: Setting.DateType) : Date? {
+        val longValue = prefs.getLong(setting.value, 0)
+        return if (longValue != 0L) Date(longValue) else null
+    }
+
+    // ADDITIONAL METHODS
     fun increaseExpectedEvent(){
-        set(SettingType.ExpectedEvent, get(SettingType.ExpectedEvent) as Int + 1)
+        set(Setting.IntType.ExpectedEvent, get(Setting.IntType.ExpectedEvent) + 1)
     }
 
     fun decreaseExpectedEvent(){
-        set(SettingType.ExpectedEvent, get(SettingType.ExpectedEvent) as Int - 1)
+        set(Setting.IntType.ExpectedEvent, get(Setting.IntType.ExpectedEvent) - 1)
     }
 
     fun increaseLastCycleNumber(){
-        set(SettingType.LastCycleNumber, get(SettingType.LastCycleNumber) as Int + 1)
+        set(Setting.IntType.LastCycleNumber, get(Setting.IntType.LastCycleNumber) + 1)
     }
 
     fun decreaseLastCycleNumber(){
-        set(SettingType.LastCycleNumber, get(SettingType.LastCycleNumber) as Int - 1)
+        set(Setting.IntType.LastCycleNumber, get(Setting.IntType.LastCycleNumber) - 1)
     }
 
     private fun increaseSettingsVersion(){
-        set(SettingType.SETTINGS_VERSION, get(SettingType.SETTINGS_VERSION) as Int + 1)
+        set(Setting.IntType.SETTINGS_VERSION, get(Setting.IntType.SETTINGS_VERSION) + 1)
     }
 }

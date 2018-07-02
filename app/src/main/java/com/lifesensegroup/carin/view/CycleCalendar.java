@@ -15,13 +15,12 @@ import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.text.style.LineBackgroundSpan;
 import android.util.Log;
-import android.util.Pair;
 import android.view.View;
 
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.SettingType;
+import com.lifesensegroup.carin.util.Setting;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
 import com.prolificinteractive.materialcalendarview.DayViewFacade;
@@ -42,8 +41,6 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 
-import io.realm.Realm;
-import io.realm.RealmResults;
 import io.realm.Sort;
 
 public class CycleCalendar extends AppCompatActivity {
@@ -85,7 +82,7 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
-        if((int)SettingsManager.getInstance().get(SettingType.LastCycleNumber) > 0) {
+        if((int)SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) > 0) {
             Cycle cycle = DBManager.instance.getCycle(1);
             Calendar date = Calendar.getInstance();
             date.setTime(cycle.getStartDate());

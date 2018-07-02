@@ -12,13 +12,12 @@ import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatTextView;
 import android.util.Log;
 import android.view.View;
-import android.widget.TextView;
 
 import com.lifesensegroup.carin.BuildConfig;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SettingsManager;
-import com.lifesensegroup.carin.util.SettingType;
+import com.lifesensegroup.carin.util.Setting;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -108,7 +107,7 @@ public class About extends AppCompatActivity {
     }
 
     public void setSensorMacAddress(){
-        String sensorAddress = (String)SettingsManager.getInstance().get(SettingType.SensorAddress);
+        String sensorAddress = SettingsManager.getInstance().get(Setting.StringType.SensorAddress);
         if(!sensorAddress.equals("")) {
             tvSensorMacAddress.setText(sensorAddress);
         } else {

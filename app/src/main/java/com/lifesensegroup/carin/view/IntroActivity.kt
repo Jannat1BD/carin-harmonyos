@@ -10,7 +10,7 @@ import android.widget.CompoundButton
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapterNew
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.util.SettingType
+import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_intro_new.*
 
@@ -45,7 +45,7 @@ class IntroActivity : AppCompatActivity() {
         checkSwitchStatus(false)
 
         btnStart.setOnClickListener {
-            SettingsManager.instance.set(SettingType.Email, txtEmail.text.toString())
+            SettingsManager.instance.set(Setting.StringType.Email, txtEmail.text.toString())
 
             val i = if (!SKIP_QUESTIONS)
                 Intent(this, QuestionsActivity::class.java)
@@ -92,6 +92,6 @@ class IntroActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
 
-        SettingsManager.instance.set(SettingType.NotificationFilter, 2)
+        SettingsManager.instance.set(Setting.IntType.NotificationFilter, 2)
     }
 }
