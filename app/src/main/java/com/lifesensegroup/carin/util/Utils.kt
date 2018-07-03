@@ -220,4 +220,10 @@ object Utils {
         millis += dateComponents[2].toInt() * MILLIS_IN_A_SECOND
         return millis
     }
+
+    fun createUUIDIfNecessary(){
+        if (SettingsManager.instance.get(Setting.StringType.UUID) == ""){
+            SettingsManager.instance.set(Setting.StringType.UUID, UUID.randomUUID().toString().toUpperCase())
+        }
+    }
 }

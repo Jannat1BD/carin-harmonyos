@@ -40,10 +40,12 @@ dependencies {
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.2'
     implementation 'com.github.fafaldo:fab-toolbar:1.2.0'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.2.50"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'com.jakewharton:butterknife:8.8.1'
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'
     implementation "com.github.vicpinm:krealmextensions:2.2.0"
+    implementation "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
+    implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
     testImplementation 'junit:junit:4.12'
     kapt 'com.jakewharton:butterknife-compiler:8.8.1'
     kapt 'io.realm:realm-gradle-plugin:5.3.1'

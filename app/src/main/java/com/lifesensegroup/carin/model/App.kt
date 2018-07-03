@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.res.Configuration
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
+import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import java.util.*
@@ -51,7 +52,10 @@ class App : Application() {
         ProfileManager.instance.initPrefs()
         DBManager()
         CycleManager()
+        DataManagerNew()
         ////
+
+        Utils.createUUIDIfNecessary()
 
         val config = Configuration()
         config.setLocale(Locale.ENGLISH)

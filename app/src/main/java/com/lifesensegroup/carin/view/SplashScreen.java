@@ -21,9 +21,7 @@ public class SplashScreen extends AppCompatActivity {
 
         Thread timerThread = new Thread(){
             public void run(){
-                try{
-                    createUUIDIfNecessary();
-
+                try {
                     // I remove all the logs, otherwise I would get tons of logs in the aws db, because they weren't deleted in the version before
                     if(SettingsManager.getInstance().get(Setting.DateType.LastTimeDidSendLogs) == null){
                         DBManager.instance.deleteAllLogs();
@@ -35,9 +33,9 @@ public class SplashScreen extends AppCompatActivity {
                     }
 
                     sleep(2000);
-                }catch(InterruptedException e){
+                } catch(InterruptedException e){
                     e.printStackTrace();
-                }finally{
+                } finally {
                     Intent i;
                     if(SettingsManager.getInstance().get(Setting.BooleanType.IsFirstUse)) {
                         i = new Intent(SplashScreen.this, IntroActivity.class);
@@ -49,12 +47,6 @@ public class SplashScreen extends AppCompatActivity {
             }
         };
         timerThread.start();
-    }
-
-    private void createUUIDIfNecessary(){
-        if(SettingsManager.getInstance().get(Setting.StringType.UUID).equals("")){
-            SettingsManager.getInstance().set(Setting.StringType.UUID, UUID.randomUUID().toString().toUpperCase());
-        }
     }
 
     @Override
