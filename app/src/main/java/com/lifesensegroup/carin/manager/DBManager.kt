@@ -239,4 +239,8 @@ class DBManager {
     fun deleteAllLogs(){
         DBEntry().deleteAll()
     }
+
+    fun getDBEntries() : List<DBEntry> {
+        return DBEntry().queryAll()
+    }
 }
