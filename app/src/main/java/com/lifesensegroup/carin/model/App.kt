@@ -52,7 +52,7 @@ class App : Application() {
         ProfileManager.instance.initPrefs()
         DBManager()
         CycleManager()
-        DataManagerNew()
+        DataManager()
         ////
 
         Utils.createUUIDIfNecessary()

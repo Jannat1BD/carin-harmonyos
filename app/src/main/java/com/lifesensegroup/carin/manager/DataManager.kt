@@ -10,32 +10,25 @@ package com.lifesensegroup.carin.manager
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.model.DBEntry
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
-import org.apache.http.client.methods.HttpPost
-import org.apache.http.entity.StringEntity
-import org.apache.http.impl.client.DefaultHttpClient
-import org.apache.http.message.BasicHeader
-import org.apache.http.protocol.HTTP
+import okhttp3.*
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.io.BufferedReader
-import java.io.IOException
-import java.io.InputStream
-import java.io.InputStreamReader
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import java.util.*
 import javax.net.ssl.*
 
-class DataManagerNew {
+class DataManager {
+
+    private val apiUrl = "https://dashboard.carinwear.com/api/v1/logs"
 
     companion object {
-        lateinit var instance: DataManagerNew
+        lateinit var instance: DataManager
     }
 
     init {
@@ -61,7 +54,7 @@ class DataManagerNew {
                 put("logs", getLogsData())
             }
             trustAllCertificates()
-            callDatabase("https://dashboard.carinwear.com/api/v1/logs", jsonObject.toString())
+            callDatabase(apiUrl, jsonObject.toString())
         } catch (e: JSONException){
             e.printStackTrace()
         }
@@ -109,7 +102,7 @@ class DataManagerNew {
 
     private fun getLogsData() : JSONArray {
         val jsonArray = JSONArray()
-        for (entry : DBEntry in DBManager.instance.getDBEntries()){
+        for (entry in DBManager.instance.getDBEntries()){
             try {
                 val jsonObject = JSONObject()
                 with(jsonObject){
@@ -126,60 +119,38 @@ class DataManagerNew {
         return jsonArray
     }
 
-    @Throws(IOException::class)
-    private fun convertInputStreamToString(inputStream: InputStream) : String {
-        val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-        var result = ""
-
-        var line : String?
-        do {
-            line = bufferedReader.readLine()?.apply { result += this }
-        } while (line != null)
-        /*
-        var line = bufferedReader.readLine()
-        while (line != null){
-            result += line
-            line = bufferedReader.readLine()
-        }*/
-        inputStream.close()
-
-        return result
-    }
-
-    private fun callDatabase(url: String, json: String) {
+    private fun callDatabase(url: String, json: String){
+        var response: Response
+        var result: String
+        val client = OkHttpClient()
+        val mediaType = MediaType.parse("application/json; charset=utf-8")
+        val requestBody = RequestBody.create(mediaType, json)
         doAsync {
-            val result: String
             try {
-                val httpClient = DefaultHttpClient()
-                val httpPost = HttpPost(url)
-                val stringEntity = StringEntity(json)
-                stringEntity.contentType = BasicHeader(HTTP.CONTENT_TYPE, "application/json")
-                with(httpPost){
-                    setHeader("Accept", "application/json")
-                    setHeader("Content-type", "application/json")
-                    setHeader("Authorization", "Basic YXBpQGxpZmVzZW5zZS1ncm91cC5jb206Y0ByaW5Jc09uVGhlQ2xvdWQk")
+                val request = Request.Builder()
+                    .url(url)
+                    .addHeader("Accept", "application/json")
+                    .addHeader("Content-type", "application/json")
+                    .addHeader("Authorization", "Basic YXBpQGxpZmVzZW5zZS1ncm91cC5jb206Y0ByaW5Jc09uVGhlQ2xvdWQk")
+                    .post(requestBody)
+                    .build()
+                response = client.newCall(request).execute()
+                result = response.body().toString()
+
+                if (response.message() != "OK"){
+                    Log.d("Server response", result)
+                    println("Error sending json")
+                    return@doAsync
                 }
-                val httpResponse = httpClient.execute(httpPost)
-                result = httpResponse.entity.content?.let{convertInputStreamToString(it)}
-                        ?: "{\"status\":\"error\",\"data \":\"Couldn't convert response to string\"}"
             } catch (e: Exception){
                 e.printStackTrace()
                 return@doAsync
             }
             uiThread {
                 Log.d("Server response", result)
-                try {
-                    val jsonArray = JSONObject(result)
-                    if (jsonArray.has("status") && jsonArray.getString("status") == "success"){
-                        Log.d("Log", "Sent successfully")
-                        SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
-                        DBManager.instance.deleteAllLogs()
-                    } else {
-                        Log.e("Log", "Error sending logs")
-                    }
-                } catch (e: JSONException){
-                    e.printStackTrace()
-                }
+                println("Json sent successfully")
+                SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
+                DBManager.instance.deleteAllLogs()
             }
         }
     }
