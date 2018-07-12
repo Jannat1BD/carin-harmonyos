@@ -6,21 +6,33 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
-import android.util.Log;
 import android.widget.MediaController;
 import android.widget.VideoView;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.manager.DBEntryType;
+import com.lifesensegroup.carin.manager.DBManager;
+
+import java.util.Date;
 
 public class VideoPlayer extends AppCompatActivity {
 
+    final private int MINIMUM_SECS_FOR_DBENTRY = 15;
+
     private ProgressDialog progress;
+
+    private Date openedVideoDate;
+    private int videoNumber;
+    private String videoTitle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video_player);
+        openedVideoDate = new Date();
         Intent i = getIntent();
+        videoNumber = i.getIntExtra("number", 0);
+        videoTitle = i.getStringExtra("title");
         openVideo(i.getStringExtra("uri"));
     }
 
@@ -53,9 +65,15 @@ public class VideoPlayer extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
 
-
-
+        long videoWatchedTime = (new Date().getTime() - openedVideoDate.getTime())/1000;
+        if (videoWatchedTime >= MINIMUM_SECS_FOR_DBENTRY){
+            DBManager.instance.createDBEntry(DBEntryType.Video, videoNumber, openedVideoDate, videoTitle);
+        }
+    }
 
     /*@Override
     public void onBackPressed() {

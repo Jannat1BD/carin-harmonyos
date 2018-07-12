@@ -85,7 +85,7 @@ public class VideoAdapter extends ArrayAdapter {
             }
             AppCompatImageView image = convertView.findViewById(R.id.imgThumb);
             AppCompatImageButton btnPlay = convertView.findViewById(R.id.btnPlay);
-            GetThumbParams params = new GetThumbParams(image, url, video.getLink(), btnPlay);
+            GetThumbParams params = new GetThumbParams(image, url, video.getLink(), video.getTitle(), video.getNumber(), btnPlay);
             new GetThumbTask().execute(params);
             AppCompatTextView description = convertView.findViewById(R.id.lblDescription);
             description.setText(video.getDescription());
@@ -110,12 +110,17 @@ public class VideoAdapter extends ArrayAdapter {
         public AppCompatImageView view;
         public URL url;
         public String link;
+        public String title;
+        public int number;
         public AppCompatImageButton btnPlay;
 
-        public GetThumbParams(AppCompatImageView view, URL url, String link, AppCompatImageButton btnPlay) {
+
+        public GetThumbParams(AppCompatImageView view, URL url, String link, String title, int number, AppCompatImageButton btnPlay) {
             this.view = view;
             this.url = url;
             this.link = link;
+            this.title = title;
+            this.number = number;
             this.btnPlay = btnPlay;
         }
     }
@@ -134,6 +139,8 @@ public class VideoAdapter extends ArrayAdapter {
         protected void onPostExecute(GetThumbParams result) {
             AppCompatImageView view = result.view;
             final String link = result.link;
+            final int number = result.number;
+            final String title = result.title;
             view.setImageBitmap(result.bitmap);
             result.btnPlay.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -143,6 +150,8 @@ public class VideoAdapter extends ArrayAdapter {
                     if(netInfo != null && netInfo.isConnected()) {
                         Intent i = new Intent(context.getApplicationContext(), VideoPlayer.class);
                         i.putExtra("uri", link);
+                        i.putExtra("number", number);
+                        i.putExtra("title", title);
                         context.startActivity(i);
                     } else {
                         Toast.makeText(context, R.string.noInternetConnection, Toast.LENGTH_LONG).show();

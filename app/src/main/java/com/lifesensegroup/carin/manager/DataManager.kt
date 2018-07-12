@@ -38,7 +38,7 @@ class DataManager {
     fun shouldSendLogsToDB(){
         SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
             // I try to send the log to DB every @minimumDays
-            if (Utils.elapsedDaysBetweenDate(1, it, Date())){
+            if (Utils.elapsedDaysBetweenDate(0, it, Date())){
                 sendJson()
             }
         } ?: sendJson() // I've never sent the logs -> Send them without checking the date difference
