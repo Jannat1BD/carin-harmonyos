@@ -9,8 +9,6 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
 import com.vicpin.krealmextensions.executeTransaction
-import com.vicpin.krealmextensions.query
-import io.realm.Realm
 import io.realm.Sort
 import java.util.*
 
@@ -33,6 +31,7 @@ class CycleManager {
         executeTransaction {
             lastCycle.isFinished = true
         }
+        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
     }
 
     fun isMeasuring() : Boolean {

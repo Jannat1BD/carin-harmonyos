@@ -31,6 +31,7 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
+import com.lifesensegroup.carin.manager.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SensorManager;
@@ -282,8 +283,9 @@ public class Settings extends AppCompatActivity {
                         .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
 
-                                int cycleNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-                                DBManager.instance.removeCycle(cycleNumber);
+                                int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+                                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStopped, measuringDayNumber, new Date(), "");
+                                DBManager.instance.removeCycle(measuringDayNumber);
                                 SettingsManager.getInstance().decreaseLastCycleNumber();
 
                                 // FRA: Canceling the notifications of the new system

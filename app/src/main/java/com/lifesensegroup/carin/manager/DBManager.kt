@@ -16,6 +16,18 @@ import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*
 
+enum class DBEntryType(val value: String) {
+    MeasuringDayStarted("measuringDay_started"),
+    MeasuringDayFinished("measuringDay_finished"),
+    MeasuringDayStopped("measuringDay_stopped"),
+    Leak("leak"),
+    Drink("drink"),
+    Dry("dry"),
+    Video("video"),
+    AppInstalled("app_installed"),
+    AppUpdated("app_updated")
+}
+
 class DBManager {
 
     init {
@@ -197,11 +209,11 @@ class DBManager {
             lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()
         }
         lastCycle.save()
-        createDBEntry("dry", 0, date, "")
+        createDBEntry(DBEntryType.Dry, 0, date, "")
     }
 
-    fun createDBEntry(type: String, value: Int, date: Date, extraInfo: String){
-        DBEntry(type, value, date, extraInfo).save()
+    fun createDBEntry(type: DBEntryType, value: Int, date: Date, extraInfo: String){
+        DBEntry(type.value, value, date, extraInfo).save()
     }
 
     fun updateProgressForLastCycle(){

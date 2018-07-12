@@ -407,7 +407,7 @@ public class SensorManager {
                     leakType = 10;
                 }
 
-                DBManager.instance.createDBEntry("leak", leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+                DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
 
                 SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, false);
                 SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, true);

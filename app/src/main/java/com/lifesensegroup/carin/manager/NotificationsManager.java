@@ -51,7 +51,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
             // TODO check if it's right
-            new SettingsManager();
+            //new SettingsManager();
         } else if (intent.hasExtra("lifesense")) {
             int requestCode = intent.getExtras().getInt("requestCode");
             int priority = (String.valueOf(requestCode)).charAt(0)-48;
@@ -102,8 +102,6 @@ public class NotificationsManager extends BroadcastReceiver {
             e.printStackTrace();
         }
     }
-
-
 
     public void setDailyAlarm(int requestCode, int daysToAdd, Calendar time, AlarmManager alarmManager, Context context) {
         Intent i = new Intent(context, NotificationsManager.class);

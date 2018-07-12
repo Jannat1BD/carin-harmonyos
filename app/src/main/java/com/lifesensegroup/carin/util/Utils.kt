@@ -12,6 +12,7 @@ import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.CycleManager
+import com.lifesensegroup.carin.manager.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
@@ -140,7 +141,7 @@ object Utils {
         val appFirstTimeInstalled = !(SettingsManager.instance.get(Setting.BooleanType.DidSendAppInstalledDBEntry))
         if(appFirstTimeInstalled){
             SettingsManager.instance.set(Setting.IntType.LastSavedAppBuild, BuildConfig.VERSION_CODE)
-            DBManager.instance.createDBEntry("app_installed", SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild), Date(), "android_" + BuildConfig.VERSION_NAME)
+            DBManager.instance.createDBEntry(DBEntryType.AppInstalled, SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild), Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.instance.set(Setting.BooleanType.DidSendAppInstalledDBEntry, true)
         }
         return appFirstTimeInstalled
@@ -150,7 +151,7 @@ object Utils {
         val lastSavedAppBuild = SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild)
         val currentAppBuild = BuildConfig.VERSION_CODE
         if(currentAppBuild > lastSavedAppBuild){
-            DBManager.instance.createDBEntry("app_updated", currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+            DBManager.instance.createDBEntry(DBEntryType.AppUpdated, currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.instance.set(Setting.IntType.LastSavedAppBuild, currentAppBuild)
         }
     }

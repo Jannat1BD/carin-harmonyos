@@ -28,6 +28,7 @@ import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.manager.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
@@ -286,7 +287,7 @@ public class AddDrink extends AppCompatActivity {
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
                 if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){
                     DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow);
-                    DBManager.instance.createDBEntry("drink", quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+                    DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
                 }
                 SettingsManager.getInstance().set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.getSelectedItemPosition());
 

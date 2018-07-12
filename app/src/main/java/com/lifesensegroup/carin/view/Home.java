@@ -22,6 +22,7 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
+import com.lifesensegroup.carin.manager.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.DataManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
@@ -321,9 +322,10 @@ public class Home extends AppCompatActivity{
             DBManager.instance.updateProgressForLastCycle();
         }
         SettingsManager.getInstance().increaseLastCycleNumber();
-        DBManager.instance.createCycle(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber), new Date());
+        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        DBManager.instance.createCycle(measuringDayNumber, new Date());
+        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
-
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(getApplicationContext());
         NotificationsManager.getInstance().scheduleDailyNotifications(getApplicationContext());
