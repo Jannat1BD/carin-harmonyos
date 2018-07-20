@@ -38,7 +38,7 @@ class DataManager {
     fun shouldSendLogsToDB(){
         SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
             // I try to send the log to DB every @minimumDays
-            if (Utils.elapsedDaysBetweenDate(0, it, Date())){
+            if (Utils.elapsedDaysBetweenDate(1, it, Date())){
                 sendJson()
             }
         } ?: sendJson() // I've never sent the logs -> Send them without checking the date difference
@@ -93,8 +93,7 @@ class DataManager {
                 put("app_version_code", BuildConfig.VERSION_CODE)
                 put("app_version_name", BuildConfig.VERSION_NAME)
                 put("sensor_fw_version", 0)
-                // todo enable when database is ready to receive it
-                //put("sensor_mac_address", SettingsManager.instance.get(Setting.StringType.SensorAddress))
+                put("sensor_mac_address", SettingsManager.instance.get(Setting.StringType.SensorAddress))
             }
         } catch (e: JSONException){
             e.printStackTrace()

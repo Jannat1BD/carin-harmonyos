@@ -31,7 +31,7 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
-import com.lifesensegroup.carin.manager.DBEntryType;
+import com.lifesensegroup.carin.util.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SensorManager;

@@ -24,8 +24,8 @@ import com.lifesensegroup.carin.util.Broadcast;
 import com.lifesensegroup.carin.util.SensorAction;
 import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
+import com.lifesensegroup.carin.util.DBEntryType;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -143,11 +143,7 @@ public class SensorManager {
                                 if(deviceName.equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                                     autoReconnect = false;
                                     bluetoothAdapter.cancelDiscovery();
-                                    try {
-                                        startCommunication(device);
-                                    } catch (IOException e) {
-                                        e.printStackTrace();
-                                    }
+                                    startCommunication(device);
                                 }
                             }
 
@@ -268,7 +264,7 @@ public class SensorManager {
         }
     }
 
-    private void startCommunication(BluetoothDevice sensor) throws IOException {
+    private void startCommunication(BluetoothDevice sensor) {
         bluetoothAdapter.cancelDiscovery();
         BluetoothGattCallback callback = new BluetoothGattCallback() {
 
@@ -459,11 +455,7 @@ public class SensorManager {
             if(device.getName() != null){
                 if(device.getName().equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                     found = true;
-                    try {
-                        startCommunication(device);
-                    } catch (IOException e){
-                        e.printStackTrace();
-                    }
+                    startCommunication(device);
                     break;
                 }
             }
@@ -480,11 +472,7 @@ public class SensorManager {
            if(device.getName() != null){
                if(device.getName().equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                    found = true;
-                   try {
-                       startCommunication(device);
-                   } catch (IOException e) {
-                       e.printStackTrace();
-                   }
+                   startCommunication(device);
                    break;
                }
            }

@@ -22,7 +22,7 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
-import com.lifesensegroup.carin.manager.DBEntryType;
+import com.lifesensegroup.carin.util.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.DataManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
@@ -240,11 +240,6 @@ public class Home extends AppCompatActivity{
             return;
         }
         /////
-
-        if(FAB_UNLOCKED){
-            fabStartMeasure.show();
-            return;
-        }
 
         if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
             if (CycleManager.instance.isMeasuring()) {

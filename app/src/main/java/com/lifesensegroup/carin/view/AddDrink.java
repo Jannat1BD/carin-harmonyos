@@ -28,7 +28,7 @@ import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.manager.DBEntryType;
+import com.lifesensegroup.carin.util.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;

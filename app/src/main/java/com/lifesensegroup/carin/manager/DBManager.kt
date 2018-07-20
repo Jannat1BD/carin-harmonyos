@@ -12,21 +12,10 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.DBEntryType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*
-
-enum class DBEntryType(val value: String) {
-    MeasuringDayStarted("measuringDay_started"),
-    MeasuringDayFinished("measuringDay_finished"),
-    MeasuringDayStopped("measuringDay_stopped"),
-    Leak("leak"),
-    Drink("drink"),
-    Dry("dry"),
-    Video("video"),
-    AppInstalled("app_installed"),
-    AppUpdated("app_updated")
-}
 
 class DBManager {
 

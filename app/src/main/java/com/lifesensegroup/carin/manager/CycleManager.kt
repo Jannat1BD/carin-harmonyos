@@ -8,6 +8,7 @@
 package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.util.DBEntryType
 import com.vicpin.krealmextensions.executeTransaction
 import io.realm.Sort
 import java.util.*
@@ -32,6 +33,7 @@ class CycleManager {
             lastCycle.isFinished = true
         }
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
+        DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
     }
 
     fun isMeasuring() : Boolean {

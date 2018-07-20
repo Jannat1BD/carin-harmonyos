@@ -12,7 +12,7 @@ import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.CycleManager
-import com.lifesensegroup.carin.manager.DBEntryType
+import com.lifesensegroup.carin.util.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
