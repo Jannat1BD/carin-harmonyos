@@ -46,7 +46,7 @@ class SettingsManager {
                 Utils.getDateFromString(dateString, Utils.dateFormatYMDhmz)?.let { date ->
                     set(Setting.DateType.LastTimeDidSendLogs, date)
                 }
-            }
+            } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
             increaseSettingsVersion()
         }
 
