@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.util.Utils
 import java.util.*
 
 class SettingsManager {
@@ -40,6 +41,15 @@ class SettingsManager {
             set(Setting.BooleanType.IsFirstUse, prefs.getBoolean("firstUse", true))
             increaseSettingsVersion()
         }
+        if (get(Setting.IntType.SETTINGS_VERSION) < 2) {
+            prefs.getString("lastTimeDidSendLogs", null)?.let {dateString ->
+                Utils.getDateFromString(dateString, Utils.dateFormatYMDhmz)?.let { date ->
+                    set(Setting.DateType.LastTimeDidSendLogs, date)
+                }
+            }
+            increaseSettingsVersion()
+        }
+
     }
 
     //// SET

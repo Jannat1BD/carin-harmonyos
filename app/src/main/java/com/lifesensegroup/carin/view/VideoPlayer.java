@@ -25,6 +25,8 @@ public class VideoPlayer extends AppCompatActivity {
     private int videoNumber;
     private String videoTitle;
 
+    private boolean isVideoExercise;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,6 +35,7 @@ public class VideoPlayer extends AppCompatActivity {
         Intent i = getIntent();
         videoNumber = i.getIntExtra("number", 0);
         videoTitle = i.getStringExtra("title");
+        isVideoExercise = i.getBooleanExtra("exercise", false);
         openVideo(i.getStringExtra("uri"));
     }
 
@@ -69,9 +72,11 @@ public class VideoPlayer extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
 
-        long videoWatchedTime = (new Date().getTime() - openedVideoDate.getTime())/1000;
-        if (videoWatchedTime >= MINIMUM_SECS_FOR_DBENTRY){
-            DBManager.instance.createDBEntry(DBEntryType.Video, videoNumber, openedVideoDate, videoTitle);
+        if (isVideoExercise) {
+            long videoWatchedTime = (new Date().getTime() - openedVideoDate.getTime()) / 1000;
+            if (videoWatchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
+                DBManager.instance.createDBEntry(DBEntryType.Video, videoNumber, openedVideoDate, videoTitle);
+            }
         }
     }
 
