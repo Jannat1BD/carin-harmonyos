@@ -312,60 +312,54 @@ public class SensorManager {
         bluetoothGattForCommunication = sensor.connectGatt(context, true, callback);
     }
 
-    boolean IsBuildingLeak()
-    {
+    private boolean isBuildingLeak(){
         return SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingLeak);
     }
 
-    boolean IsBuildingDry() {
+    private boolean isBuildingDry(){
         return SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingDry);
     }
 
-    void SetBuildingLeak(boolean set)
-    {
-        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, set);
+    private void setBuildingLeak(boolean value){
+        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, value);
     }
 
-    void SetBuildingDry(boolean set)
-    {
-        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, set);
+    private void setBuildingDry(boolean value){
+        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, value);
     }
 
-    int GetExpectedEvent()
-    {
+    private int getExpectedEvent(){
         return PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent",1);
     }
 
-    void SetExpectingDry(boolean set) {
-        SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, set);
+    private void setExpectingDry(boolean value){
+        SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, value);
     }
 
-    boolean IsExpectingDry() {
+    private boolean isExpectingDry(){
         return SettingsManager.getInstance().get(Setting.BooleanType.IsExpectingDry);
     }
 
-    boolean isCycleFinished()
+    private boolean isCycleFinished()
     {
         return DBManager.instance.getLastCycle().isFinished();
     }
 
-    void addDryToLastLeak( Date dryDate) {
+    private void addDryToLastLeak(Date dryDate) {
         DBManager.instance.addDryToLastLeak(dryDate);
     }
 
-    Date getEndDate()
+    private Date getEndDate()
     {
         return DBManager.instance.getLastCycle().getEndDate();
     }
 
 
-    Long GetEventDate(String sensorDateString)
-    {
+    private Long getEventDate(String sensorDateString){
         return DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
     }
 
-    void createEventEntryInLocalDB()
-    {
+    private void createEventEntryInLocalDB(){
         boolean isDroplet;
         switch(leakParams.get(1)) {
             case "true":
@@ -380,7 +374,7 @@ public class SensorManager {
         }
 
         int activity = Integer.valueOf(leakParams.get(2));
-        Date leakDate = new Date(GetEventDate(leakParams.get(0)));
+        Date leakDate = new Date(getEventDate(leakParams.get(0)));
         DBManager.instance.addLeakToLastCycle(leakDate, isDroplet, activity);
 
         int leakType;
@@ -396,52 +390,52 @@ public class SensorManager {
     private void processSensorInput(String input){
         int delay = 0;
         if(input.contains("CUR_EVT")) {
-            if(IsBuildingLeak()) {
-                SetBuildingLeak(false);
+            if(isBuildingLeak()) {
+                setBuildingLeak(false);
             }
             String currentEvent = input.split(":")[1];
             currentEvent = currentEvent.split("\\}")[0];
-            if (GetExpectedEvent() <= Integer.valueOf(currentEvent)) {
+            if (getExpectedEvent() <= Integer.valueOf(currentEvent)) {
                 requestExpectedEvent();
                 delay = 5;
             }
         }else if(input.contains("LEAK")){
             if(!isCycleFinished()){
-                SetBuildingLeak(true);
+                setBuildingLeak(true);
             }
             leakParams.clear();
         }else if(input.contains("DRY")){
             if(!isCycleFinished()){
-                SetExpectingDry(false);
-                SetBuildingDry(true);
+                setExpectingDry(false);
+                setBuildingDry(true);
             }
             leakParams.clear();
-        }else if(IsBuildingDry()) {
+        }else if(isBuildingDry()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
                 leakParams.add(sensorDateString);
-                Date dryDate = new Date(GetEventDate(sensorDateString));
+                Date dryDate = new Date(getEventDate(sensorDateString));
                 addDryToLastLeak(dryDate);
-                SetBuildingDry(false);
+                setBuildingDry(false);
             }
-        }else if(IsBuildingLeak()) {
+        }else if(isBuildingLeak()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
-                Date leakDate = new Date(GetEventDate(sensorDateString));
+                Date leakDate = new Date(getEventDate(sensorDateString));
                 if (leakDate.before(getEndDate())){
                     leakParams.add(sensorDateString);
                 } else {
-                    SetBuildingLeak(false);
+                    setBuildingLeak(false);
                 }
 
-                if (IsExpectingDry()){
+                if (isExpectingDry()){
                     if (leakDate.after(getEndDate())){
                         leakParams.add(sensorDateString);
                     }
-                    Date dryDate = new Date(GetEventDate(sensorDateString));
+                    Date dryDate = new Date(getEventDate(sensorDateString));
                     addDryToLastLeak(dryDate);
-                    SetBuildingDry(false);
-                    SetExpectingDry(false);
+                    setBuildingDry(false);
+                    setExpectingDry(false);
                 }
             }
             if(input.contains("QTY")){
@@ -462,8 +456,8 @@ public class SensorManager {
 
                 createEventEntryInLocalDB();
 
-                SetExpectingDry(true);
-                SetBuildingLeak(false);
+                setExpectingDry(true);
+                setBuildingLeak(false);
             }
         }
         readValue(delay);
