@@ -312,55 +312,136 @@ public class SensorManager {
         bluetoothGattForCommunication = sensor.connectGatt(context, true, callback);
     }
 
+    boolean IsBuildingLeak()
+    {
+        return SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingLeak);
+    }
+
+    boolean IsBuildingDry() {
+        return SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingDry);
+    }
+
+    void SetBuildingLeak(boolean set)
+    {
+        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, set);
+    }
+
+    void SetBuildingDry(boolean set)
+    {
+        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, set);
+    }
+
+    int GetExpectedEvent()
+    {
+        return PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent",1);
+    }
+
+    void SetExpectingDry(boolean set) {
+        SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, set);
+    }
+
+    boolean IsExpectingDry() {
+        return SettingsManager.getInstance().get(Setting.BooleanType.IsExpectingDry);
+    }
+
+    boolean isCycleFinished()
+    {
+        return DBManager.instance.getLastCycle().isFinished();
+    }
+
+    void addDryToLastLeak( Date dryDate) {
+        DBManager.instance.addDryToLastLeak(dryDate);
+    }
+
+    Date getEndDate()
+    {
+        return DBManager.instance.getLastCycle().getEndDate();
+    }
+
+
+    Long GetEventDate(String sensorDateString)
+    {
+        return DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
+    }
+
+    void createEventEntryInLocalDB()
+    {
+        boolean isDroplet;
+        switch(leakParams.get(1)) {
+            case "true":
+                isDroplet = true;
+                break;
+            case "false":
+                isDroplet = false;
+                break;
+            default:
+                isDroplet = true;
+                break;
+        }
+
+        int activity = Integer.valueOf(leakParams.get(2));
+        Date leakDate = new Date(GetEventDate(leakParams.get(0)));
+        DBManager.instance.addLeakToLastCycle(leakDate, isDroplet, activity);
+
+        int leakType;
+        if (isDroplet) {
+            leakType = 1;
+        } else {
+            leakType = 10;
+        }
+
+        DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+    }
+
     private void processSensorInput(String input){
         int delay = 0;
         if(input.contains("CUR_EVT")) {
-            if(SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingLeak)) {
-                SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, false);
+            if(IsBuildingLeak()) {
+                SetBuildingLeak(false);
             }
             String currentEvent = input.split(":")[1];
             currentEvent = currentEvent.split("\\}")[0];
-            if (PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent", 1) <= Integer.valueOf(currentEvent)) {
+            if (GetExpectedEvent() <= Integer.valueOf(currentEvent)) {
                 requestExpectedEvent();
                 delay = 5;
             }
         }else if(input.contains("LEAK")){
-            if(!DBManager.instance.getLastCycle().isFinished()){
-                SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, true);
+            if(!isCycleFinished()){
+                SetBuildingLeak(true);
             }
             leakParams.clear();
         }else if(input.contains("DRY")){
-            if(!DBManager.instance.getLastCycle().isFinished()){
-                SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, true);
-                SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, false);
+            if(!isCycleFinished()){
+                SetExpectingDry(false);
+                SetBuildingDry(true);
             }
             leakParams.clear();
-        }else if(SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingDry)) {
+        }else if(IsBuildingDry()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
                 leakParams.add(sensorDateString);
-                Date dryDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString));
-                DBManager.instance.addDryToLastLeak(dryDate);
-                SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, false);
+                Date dryDate = new Date(GetEventDate(sensorDateString));
+                addDryToLastLeak(dryDate);
+                SetBuildingDry(false);
             }
-        }else if(SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingLeak)) {
+        }else if(IsBuildingLeak()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
-                Date leakDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString));
-                if (leakDate.before(DBManager.instance.getLastCycle().getEndDate())){
+                Date leakDate = new Date(GetEventDate(sensorDateString));
+                if (leakDate.before(getEndDate())){
                     leakParams.add(sensorDateString);
                 } else {
-                    SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, false);
+                    SetBuildingLeak(false);
                 }
 
-                if (SettingsManager.getInstance().get(Setting.BooleanType.IsExpectingDry)){
-                    if (leakDate.after(DBManager.instance.getLastCycle().getEndDate())){
+                if (IsExpectingDry()){
+                    if (leakDate.after(getEndDate())){
                         leakParams.add(sensorDateString);
                     }
-                    Date dryDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString));
-                    DBManager.instance.addDryToLastLeak(dryDate);
-                    SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, false);
-                    SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, false);
+                    Date dryDate = new Date(GetEventDate(sensorDateString));
+                    addDryToLastLeak(dryDate);
+                    SetBuildingDry(false);
+                    SetExpectingDry(false);
                 }
             }
             if(input.contains("QTY")){
@@ -378,35 +459,11 @@ public class SensorManager {
             if(input.contains("ACT")){
                 String activityString = input.split("\"")[3];
                 leakParams.add(activityString);
-                boolean isDroplet;
-                switch(leakParams.get(1)) {
-                    case "true":
-                        isDroplet = true;
-                        break;
-                    case "false":
-                        isDroplet = false;
-                        break;
-                    default:
-                        isDroplet = true;
-                        break;
-                }
 
-                int activity = Integer.valueOf(leakParams.get(2));
+                createEventEntryInLocalDB();
 
-                Date leakDate = new Date(DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(leakParams.get(0)));
-                DBManager.instance.addLeakToLastCycle(leakDate, isDroplet, activity);
-                
-                int leakType;
-                if(isDroplet){
-                    leakType = 1;
-                }else{
-                    leakType = 10;
-                }
-
-                DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
-
-                SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, false);
-                SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, true);
+                SetExpectingDry(true);
+                SetBuildingLeak(false);
             }
         }
         readValue(delay);
