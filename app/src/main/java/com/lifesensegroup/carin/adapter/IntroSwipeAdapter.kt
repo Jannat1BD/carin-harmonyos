@@ -8,7 +8,7 @@ import android.support.v4.app.FragmentPagerAdapter
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.view.fragment.FragmentIntroPage
 
-class IntroSwipeAdapterNew(fm: FragmentManager, private val context: Context) : FragmentPagerAdapter(fm) {
+class IntroSwipeAdapter(fm: FragmentManager, private val context: Context) : FragmentPagerAdapter(fm) {
 
     override fun getItem(position: Int): Fragment {
         val text = context.resources.getStringArray(R.array.intro_titles)[position]

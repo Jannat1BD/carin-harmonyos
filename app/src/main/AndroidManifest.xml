@@ -105,10 +105,6 @@
             android:name=".view.MITLicense"
             android:theme="@style/PopupLicenseWindow" />
         <activity
-            android:name=".view.Intro"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
-        <activity
             android:name=".view.ConnectNewSensor"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />

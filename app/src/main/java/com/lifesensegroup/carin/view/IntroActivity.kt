@@ -8,11 +8,11 @@ import android.view.inputmethod.EditorInfo
 import android.widget.CompoundButton
 
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.adapter.IntroSwipeAdapterNew
+import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
-import kotlinx.android.synthetic.main.activity_intro_new.*
+import kotlinx.android.synthetic.main.activity_intro.*
 
 import java.util.Timer
 import java.util.TimerTask
@@ -25,14 +25,14 @@ private const val SKIP_QUESTIONS = false
 
 class IntroActivity : AppCompatActivity() {
 
-    internal var introSwipeAdapter: IntroSwipeAdapterNew? = null
+    internal var introSwipeAdapter: IntroSwipeAdapter? = null
     private var counter = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_intro_new)
+        setContentView(R.layout.activity_intro)
 
-        introSwipeAdapter = IntroSwipeAdapterNew(supportFragmentManager, this)
+        introSwipeAdapter = IntroSwipeAdapter(supportFragmentManager, this)
         introViewPager.adapter = introSwipeAdapter
 
         txtEmail.imeOptions = EditorInfo.IME_ACTION_DONE
