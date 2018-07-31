@@ -94,7 +94,7 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".view.About"
+            android:name=".view.AboutActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />

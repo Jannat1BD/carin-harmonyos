@@ -154,7 +154,7 @@ public class Settings extends AppCompatActivity {
         btnAbout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Settings.this, About.class);
+                Intent i = new Intent(Settings.this, AboutActivity.class);
                 startActivity(i);
             }
         });
@@ -334,11 +334,6 @@ public class Settings extends AppCompatActivity {
             tvSyncTime.setText(everLinked ? R.string.lastLinked : R.string.neverLinked);
         }
         editor.apply();
-    }
-
-    public void aboutTapped(View view) {
-        Intent i = new Intent(getBaseContext(), About.class);
-        startActivity(i);
     }
 
     private void setConnectionStatusBroadcastReceiver(){
