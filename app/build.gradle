@@ -11,7 +11,7 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 27
-        versionCode 38
+        versionCode 39
         versionName "2.2.14"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
@@ -38,7 +38,6 @@ dependencies {
     implementation 'com.prolificinteractive:material-calendarview:1.2.0'
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.2'
-    implementation 'com.github.fafaldo:fab-toolbar:1.2.0'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'com.jakewharton:butterknife:8.8.1'
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'

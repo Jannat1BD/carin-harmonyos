@@ -118,6 +118,14 @@
     <string name="butter_knife" translatable="false">Butter Knife</string>
     <string name="butter_knife_copyright" translatable="false">Copyright &#169; 2013 Jake Wharton</string>
     <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
+    <string name="kotlin_realm_extensions" translatable="false">Kotlin-Realm-Extensions</string>
+    <string name="kotlin_realm_extensions_copyright" translatable="false">Copyright &#169; vicpinm</string>
+    <string name="kotlin_realm_extensions_link" translatable="false">https://github.com/vicpinm/Kotlin-Realm-Extensions</string>
+    <string name="ok_http" translatable="false">OkHttp</string>
+    <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
+    <string name="ok_http_link" translatable="false">https://github.com/square/okhttp</string>
+    <!---->
+
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="email_attachment_name">carin_data_</string>
