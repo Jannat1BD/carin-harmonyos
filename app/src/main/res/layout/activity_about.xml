@@ -274,13 +274,37 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_vertical_spacing_thin">
 
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvButterKnife"
+                        <android.support.constraint.ConstraintLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/butter_knife"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:layout_height="wrap_content">
+
+                            <android.support.v7.widget.AppCompatTextView
+                                android:id="@+id/tvButterKnife"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/butter_knife"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <android.support.v7.widget.AppCompatImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                app:srcCompat="@drawable/ic_launch_black_24dp"
+                                app:layout_constraintStart_toEndOf="@+id/tvButterKnife"
+                                android:layout_marginStart="8dp"
+                                app:tint="@color/darkGrey"/>
+
+                            <android.support.v7.widget.AppCompatButton
+                                android:id="@+id/btnButterKnife"
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:background="?android:selectableItemBackground"/>
+
+                        </android.support.constraint.ConstraintLayout>
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvButterKnifeCopyright"
@@ -306,13 +330,37 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_vertical_spacing_thin">
 
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvKotlinRealmExtensions"
+                        <android.support.constraint.ConstraintLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/kotlin_realm_extensions"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:layout_height="wrap_content">
+
+                            <android.support.v7.widget.AppCompatTextView
+                                android:id="@+id/tvKotlinRealmExtensions"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/kotlin_realm_extensions"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <android.support.v7.widget.AppCompatImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                app:srcCompat="@drawable/ic_launch_black_24dp"
+                                app:layout_constraintStart_toEndOf="@+id/tvKotlinRealmExtensions"
+                                android:layout_marginStart="8dp"
+                                app:tint="@color/darkGrey"/>
+
+                            <android.support.v7.widget.AppCompatButton
+                                android:id="@+id/btnKotlinRealmExtensions"
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:background="?android:selectableItemBackground"/>
+
+                        </android.support.constraint.ConstraintLayout>
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvKotlinRealmExtensionsCopyright"
@@ -338,13 +386,37 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_vertical_spacing_thin">
 
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvMaterialCalendarView"
+                        <android.support.constraint.ConstraintLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/material_calendar_view"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
+                            android:layout_height="wrap_content">
+
+                            <android.support.v7.widget.AppCompatTextView
+                                android:id="@+id/tvMaterialCalendarView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/material_calendar_view"
+                                android:textSize="14sp"
+                                android:textStyle="bold"/>
+
+                            <android.support.v7.widget.AppCompatImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                app:srcCompat="@drawable/ic_launch_black_24dp"
+                                app:layout_constraintStart_toEndOf="@+id/tvMaterialCalendarView"
+                                android:layout_marginStart="8dp"
+                                app:tint="@color/darkGrey"/>
+
+                            <android.support.v7.widget.AppCompatButton
+                                android:id="@+id/btnMaterialCalendarView"
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:background="?android:selectableItemBackground"/>
+
+                        </android.support.constraint.ConstraintLayout>
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMaterialCalendarViewCopyright"
@@ -370,13 +442,37 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_vertical_spacing_thin">
 
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvMPAndroidChart"
+                        <android.support.constraint.ConstraintLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/mp_android_chart"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
+                            android:layout_height="wrap_content">
+
+                            <android.support.v7.widget.AppCompatTextView
+                                android:id="@+id/tvMPAndroidChart"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mp_android_chart"
+                                android:textSize="14sp"
+                                android:textStyle="bold"/>
+
+                            <android.support.v7.widget.AppCompatImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                app:srcCompat="@drawable/ic_launch_black_24dp"
+                                app:layout_constraintStart_toEndOf="@+id/tvMPAndroidChart"
+                                android:layout_marginStart="8dp"
+                                app:tint="@color/darkGrey"/>
+
+                            <android.support.v7.widget.AppCompatButton
+                                android:id="@+id/btnMPAndroidChart"
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:background="?android:selectableItemBackground"/>
+
+                        </android.support.constraint.ConstraintLayout>
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvMPAndroidChartCopyright"
@@ -402,13 +498,37 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_vertical_spacing_thin">
 
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvOkHttp"
+                        <android.support.constraint.ConstraintLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ok_http"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:layout_height="wrap_content">
+
+                            <android.support.v7.widget.AppCompatTextView
+                                android:id="@+id/tvOkHttp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/ok_http"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <android.support.v7.widget.AppCompatImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                app:srcCompat="@drawable/ic_launch_black_24dp"
+                                app:layout_constraintStart_toEndOf="@+id/tvOkHttp"
+                                android:layout_marginStart="8dp"
+                                app:tint="@color/darkGrey"/>
+
+                            <android.support.v7.widget.AppCompatButton
+                                android:id="@+id/btnOkHttp"
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:background="?android:selectableItemBackground"/>
+
+                        </android.support.constraint.ConstraintLayout>
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvOkHttpCopyright"
@@ -434,13 +554,37 @@
                         android:showDividers="middle"
                         android:divider="@drawable/linear_vertical_spacing_thin">
 
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvRealm"
+                        <android.support.constraint.ConstraintLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/realm"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:layout_height="wrap_content">
+
+                            <android.support.v7.widget.AppCompatTextView
+                                android:id="@+id/tvRealm"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/realm"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <android.support.v7.widget.AppCompatImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                app:srcCompat="@drawable/ic_launch_black_24dp"
+                                app:layout_constraintStart_toEndOf="@+id/tvRealm"
+                                android:layout_marginStart="8dp"
+                                app:tint="@color/darkGrey"/>
+
+                            <android.support.v7.widget.AppCompatButton
+                                android:id="@+id/btnRealm"
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                android:background="?android:selectableItemBackground"/>
+
+                        </android.support.constraint.ConstraintLayout>
 
                         <android.support.v7.widget.AppCompatTextView
                             android:id="@+id/tvRealmCopyright"
