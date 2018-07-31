@@ -102,15 +102,12 @@
     <string name="app_uses_libraries">This app uses the following open-source libraries:</string>
     <string name="fit_chart" translatable="false">Fit Chart</string>
     <string name="fit_chart_copyright" translatable="false">Copyright &#169; 2015 Txus Ballesteros</string>
-    <string name="fit_chart_link" translatable="false"><a href="https://github.com/txusballesteros/fit-chart">github.com/txusballesteros/fit-chart</a></string>
-    <string name="fab_toolbar" translatable="false">FABToolbar</string>
-    <string name="fab_toolbar_link" translatable="false"><a href="https://github.com/fafaldo/FABToolbar">github.com/fafaldo/FABToolbar</a></string>
-    <string name="fab_toolbar_copyright" translatable="false">Copyright &#169; 2015 Rafał Tułaza</string>
+    <string name="fit_chart_link" translatable="false">https://github.com/txusballesteros/fit-chart</string>
     <string name="realm" translatable="false">Realm Java</string>
-    <string name="realm_link" translatable="false"><a href="https://github.com/realm/realm-java">github.com/realm/realm-java</a></string>
+    <string name="realm_link" translatable="false">https://github.com/realm/realm-java</string>
     <string name="realm_copyright" translatable="false">Copyright &#169; 2014&#8211;2017 Realm</string>
     <string name="material_calendar_view" translatable="false">Material Calendar View</string>
-    <string name="material_calendar_view_license_link" translatable="false"><a href="https://github.com/prolificinteractive/material-calendarview">github.com/prolificinteractive/material-calendarview</a></string>
+    <string name="material_calendar_view_link" translatable="false">https://github.com/prolificinteractive/material-calendarview</string>
     <string name="material_calendar_view_copyright" translatable="false">Copyright &#169; 2017 Prolific Interactive</string>
     <string name="mp_android_chart" translatable="false">MPAndroidChart</string>
     <string name="mp_android_chart_copyright" translatable="false">Copyright &#169; 2016 Philipp Jahoda</string>
@@ -123,7 +120,7 @@
     <string name="kotlin_realm_extensions_link" translatable="false">https://github.com/vicpinm/Kotlin-Realm-Extensions</string>
     <string name="ok_http" translatable="false">OkHttp</string>
     <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
-    <string name="ok_http_link" translatable="false">https://github.com/square/okhttp</string>
+    <string name="ok_http_link" translatable="false">http://square.github.io/okhttp/</string>
     <!---->
 
     <string name="close">Close</string>
