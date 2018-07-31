@@ -35,6 +35,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+// just a test line for GitHub delete in next revision
+
 /**
  * Created by Francesco on 05/03/2018.
  */
