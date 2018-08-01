@@ -10,6 +10,7 @@ package com.lifesensegroup.carin.manager
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.Question
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
 import java.util.*
@@ -49,7 +50,6 @@ class SettingsManager {
             } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
             increaseSettingsVersion()
         }
-
     }
 
     //// SET
@@ -89,6 +89,16 @@ class SettingsManager {
     fun get(setting: Setting.DateType) : Date? {
         val longValue = prefs.getLong(setting.value, 0)
         return if (longValue != 0L) Date(longValue) else null
+    }
+
+    // FIRST QUESTIONS ANSWERED
+    fun set(question: Question, value: Boolean){
+        editor.putBoolean(question.settingsValue, value)
+        editor.apply()
+    }
+
+    fun get(question: Question) : Boolean {
+        return prefs.getBoolean(question.settingsValue, false)
     }
 
     // ADDITIONAL METHODS
