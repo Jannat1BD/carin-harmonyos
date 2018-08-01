@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.view
 
+import android.support.v4.app.Fragment
 import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
@@ -7,7 +8,6 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
-import com.lifesensegroup.carin.BuildConfig
 
 import com.lifesensegroup.carin.R
 
@@ -32,6 +32,8 @@ interface NextButtonDelegate {
 
 class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
+    var questions = listOf<Fragment>()
+
     enum class Direction(val value: Int) {
         Back(-1), Next(+1)
     }
@@ -40,7 +42,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_questions)
 
-        val question1 = Question1()
+        questions = getUnansweredQuestionsFragments()
+
+        /*val question1 = Question1()
         question1.nextButtonDelegate = this@QuestionsActivity
         val question2 = Question2()
         question2.nextButtonDelegate = this@QuestionsActivity
@@ -49,7 +53,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
         val questionsArray = arrayListOf(question1, question2, question3)
 
-        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)
+        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)*/
+
+        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questions)
         viewPager.adapter = questionsPagerAdapter
 
         dotsTabLayout.setupWithViewPager(viewPager, true)
@@ -76,13 +82,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         })
 
         viewPager.addOnPageChangeListener(object: ViewPager.OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {
-
-            }
-
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-
-            }
+            override fun onPageScrollStateChanged(state: Int) {}
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
 
             override fun onPageSelected(position: Int) {
                 (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
@@ -134,5 +135,16 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         } else {
             super.onBackPressed()
         }
+    }
+
+    private fun getUnansweredQuestionsFragments() : List<Fragment> {
+        val questionsList = mutableListOf<Fragment>()
+        for (question in Question.values()){
+            val answered = SettingsManager.instance.get(question)
+            if (!answered) {
+                questionsList.add(question.getFragment())
+            }
+        }
+        return questionsList
     }
 }

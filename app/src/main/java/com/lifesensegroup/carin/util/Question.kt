@@ -6,17 +6,17 @@ import com.lifesensegroup.carin.view.fragment.Question2
 import com.lifesensegroup.carin.view.fragment.Question3
 
 enum class Question(var settingsValue: String) {
-    SensorType("sensorTypeQuestion"),
+    //SensorType("sensorTypeQuestion"),
     Birthday("birthdayQuestion"),
-    Country("countryQuestion"),
+    //Country("countryQuestion"),
     Weight("weightQuestion"),
     LeakPeriod("leakPeriodQuestion");
 
-    fun getFragment() : Fragment? {
+    fun getFragment() : Fragment {
         when (this){
-            SensorType -> return null
+            //SensorType -> return null
             Birthday -> return Question1()
-            Country -> return null
+            //Country -> return null
             Weight -> return Question2()
             LeakPeriod -> return Question3()
         }
