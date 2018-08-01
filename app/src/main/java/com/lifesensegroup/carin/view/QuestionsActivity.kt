@@ -4,8 +4,10 @@ import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import com.lifesensegroup.carin.BuildConfig
 
 import com.lifesensegroup.carin.R
 
@@ -91,7 +93,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         btnBack.visibility = if (viewPager.currentItem != 0) View.VISIBLE else View.INVISIBLE
     }
 
-    private fun changePage(direction: Direction){
+    private fun changePage(direction: Direction) {
         val currentPage = viewPager.currentItem
         val targetPage = currentPage + direction.value
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
@@ -115,5 +117,21 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     override fun setNextButtonStatus(enabled: Boolean) {
         btnNext.isEnabled = enabled
         btnNext.alpha = if (enabled) 1f else 0.3f
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_BACK && event?.repeatCount == 0){
+            onBackPressed()
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onBackPressed() {
+        if (viewPager.currentItem != 0) {
+            changePage(Direction.Back)
+        } else {
+            super.onBackPressed()
+        }
     }
 }
