@@ -45,9 +45,7 @@ class Question1 : Fragment(), QuestionDelegate {
     }
 
     override fun setNextButton() {
-        nextButtonDelegate?.let{
-            it.setNextButtonStatus(age >= 13)
-        }
+        nextButtonDelegate?.setNextButtonStatus(age >= 13)
     }
 
     override fun saveSetting(){

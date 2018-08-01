@@ -79,8 +79,6 @@ class Question2 : Fragment(), QuestionDelegate {
     }
 
     override fun setNextButton() {
-        nextButtonDelegate?.let{
-            it.setNextButtonStatus(weightFieldFilled)
-        }
+        nextButtonDelegate?.setNextButtonStatus(weightFieldFilled)
     }
 }

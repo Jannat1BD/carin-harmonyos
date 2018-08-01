@@ -81,9 +81,7 @@ class Question3 : Fragment(), QuestionDelegate {
     }
 
     override fun setNextButton() {
-        nextButtonDelegate?.let{
-            it.setNextButtonStatus(choiceMade)
-        }
+        nextButtonDelegate?.setNextButtonStatus(choiceMade)
     }
 
     override fun saveSetting() {
