@@ -41,6 +41,12 @@ import java.util.concurrent.TimeUnit;
  * Created by Francesco on 05/03/2018.
  */
 
+
+enum Event
+{
+    NO_EVENT, START_EVENT, STOP_EVENT, LEAKAGE_EVENT, DRY_EVENT ;
+}
+
 public class SensorManager {
 
     private static SensorManager ourInstance = new SensorManager();
@@ -103,6 +109,12 @@ public class SensorManager {
             "com.example.bluetooth.le.EXTRA_DATA";
 
     private static final String TAG = "Bluetooth";
+
+    private int sendStart = 0;
+    private int sendStop  = 0;
+    private int sendTimer = 0;
+    private int sendClrF  = 0;
+
 
     public BluetoothManager bluetoothManager;
     public BluetoothAdapter bluetoothAdapter;
@@ -265,6 +277,7 @@ public class SensorManager {
             bluetoothGattForBlink.writeCharacteristic(characteristic);
         }
     }
+
 
     private void startCommunication(BluetoothDevice sensor) {
         bluetoothAdapter.cancelDiscovery();
@@ -462,6 +475,31 @@ public class SensorManager {
                 setBuildingLeak(false);
             }
         }
+        if (sendClrF > 0)
+        {
+            SendClrFlashnow();
+            delay += 20;
+            sendClrF = 0;
+        }
+        if (sendTimer > 0)
+        {
+            SendTimerValuenow();
+            delay += 20;
+            sendTimer = 0;
+        }
+        if (sendStart > 0)
+        {
+            SendStartCyclenow();
+            delay += 20;
+            sendStart = 0;
+        }
+        if (sendStop > 0)
+        {
+            SendStopCyclenow();
+            delay += 20;
+            sendStop = 0;
+        }
+
         readValue(delay);
     }
 
@@ -489,11 +527,14 @@ public class SensorManager {
     }
 
     private void writeValue(final String value, String info){
-        characteristic.setValue(value);
-        if (bluetoothGattForCommunication.writeCharacteristic(characteristic)) {
-            Log.i(info, "OK");
-        } else {
-            Log.i(info, "FAILED");
+
+        if (isConnected()) {
+            characteristic.setValue(value);
+            if (bluetoothGattForCommunication.writeCharacteristic(characteristic)) {
+                Log.i(info, "OK");
+            } else {
+                Log.i(info, "FAILED");
+            }
         }
     }
 
@@ -549,6 +590,62 @@ public class SensorManager {
                 interruptCommunication();
             }
         }
+    }
+
+    private void SendClrFlashnow(){
+        writeValue("{'CLR_FLH':1}","send clear flash command");
+    }
+    public void SendClrFlash(){
+        sendClrF = 1;
+    }
+
+    private void SendTimerValuenow()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{'SET_TMR':");
+        sb.append(sendTimer);
+        sb.append("}");
+        String strI = sb.toString();
+        writeValue(strI,"send timer command");
+    }
+    public void SendTimerValue(int value){
+       if (value == 0)
+           value = 1;
+       sendTimer = value;
+    }
+
+    private void SendStartCyclenow()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{'W_EVT':'");
+        sb.append(sendStart);
+        sb.append("_START'}");
+        String strI = sb.toString();
+        writeValue(strI,"send start command");
+
+    }
+
+    public void SendStartCycle(int cycleNr)
+    {
+        Event e1 = Event.START_EVENT;
+        sendStart = e1.ordinal(); // cycle nr 0 is not valid (!?)
+    }
+
+    private void SendStopCyclenow()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{'W_EVT':'");
+        sb.append(sendStop);
+        sb.append("_STOP}'");
+        String strI = sb.toString();
+        writeValue(strI,"send stop command");
+    }
+    public void SendStopCycle(int cycleNr)
+    {
+        Event e1 = Event.STOP_EVENT;
+        sendStop = e1.ordinal(); // cycle nr 0 is not valid (!?)
+
+       // sendStop = cycleNr;
     }
 
     public boolean isConnected() { return connected; }

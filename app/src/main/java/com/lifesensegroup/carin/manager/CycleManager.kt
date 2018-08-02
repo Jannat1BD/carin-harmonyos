@@ -34,6 +34,11 @@ class CycleManager {
         }
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
+
+        SensorManager.getInstance().SendStopCycle(lastCycle.number!!)
+        SensorManager.getInstance().SendClrFlash()
+
+
     }
 
     fun isMeasuring() : Boolean {

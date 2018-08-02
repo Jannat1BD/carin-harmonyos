@@ -39,6 +39,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 
 
+
 public class Home extends AppCompatActivity{
 
     /**
@@ -318,6 +319,7 @@ public class Home extends AppCompatActivity{
         }
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+
         DBManager.instance.createCycle(measuringDayNumber, new Date());
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
@@ -336,6 +338,8 @@ public class Home extends AppCompatActivity{
         setProgressChart();
 
         SensorManager.getInstance().setSensorCommunication(this);
+        SensorManager.getInstance().SendTimerValue(0);
+        SensorManager.getInstance().SendStartCycle(measuringDayNumber);
     }
 
     public void calendarTapped(View view) {

@@ -45,6 +45,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -294,7 +295,15 @@ public class Settings extends AppCompatActivity {
 
                                 stopMeasureMask.setVisibility(View.VISIBLE);
 
-                                SensorManager.getInstance().interruptCommunication();
+                                new java.util.Timer().schedule(
+                                        new java.util.TimerTask() {
+                                            @Override
+                                            public void run() {
+                                                SensorManager.getInstance().interruptCommunication();
+                                            }
+                                        },
+                                        5000
+                                );
                             }
                         })
                         .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
