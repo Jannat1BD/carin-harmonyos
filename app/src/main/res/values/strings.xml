@@ -240,5 +240,6 @@
     </array>
     <string name="no_data_to_save">You have no data to save</string>
     <string name="country">country</string>
+    <string name="sensor_type_question">Which sensor do you have?</string>
 
 </resources>
