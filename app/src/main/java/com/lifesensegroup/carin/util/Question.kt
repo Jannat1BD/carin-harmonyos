@@ -1,9 +1,9 @@
 package com.lifesensegroup.carin.util
 
 import android.support.v4.app.Fragment
-import com.lifesensegroup.carin.view.fragment.Question1
-import com.lifesensegroup.carin.view.fragment.Question2
-import com.lifesensegroup.carin.view.fragment.Question3
+import com.lifesensegroup.carin.view.fragment.BirthdayQuestionFragment
+import com.lifesensegroup.carin.view.fragment.WeightQuestionFragment
+import com.lifesensegroup.carin.view.fragment.LeakPeriodQuestionFragment
 
 enum class Question(var settingsValue: String) {
     //SensorType("sensorTypeQuestion"),
@@ -15,10 +15,10 @@ enum class Question(var settingsValue: String) {
     fun getFragment() : Fragment {
         when (this){
             //SensorType -> return null
-            Birthday -> return Question1()
+            Birthday -> return BirthdayQuestionFragment()
             //Country -> return null
-            Weight -> return Question2()
-            LeakPeriod -> return Question3()
+            Weight -> return WeightQuestionFragment()
+            LeakPeriod -> return LeakPeriodQuestionFragment()
         }
     }
 }

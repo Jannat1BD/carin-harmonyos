@@ -2,21 +2,21 @@ package com.lifesensegroup.carin.view.fragment
 
 import android.os.Bundle
 import android.support.v4.app.Fragment
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.DatePicker
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.util.ProfileInfo
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
-import kotlinx.android.synthetic.main.fragment_question1.view.*
+import kotlinx.android.synthetic.main.fragment_birthday_question.view.*
 import java.util.*
 import java.util.Calendar.*
 
-class Question1 : Fragment(), QuestionDelegate {
+class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
 
     override var nextButtonDelegate: NextButtonDelegate? = null
     private var age = 0
@@ -25,7 +25,7 @@ class Question1 : Fragment(), QuestionDelegate {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         super.onCreateView(inflater, container, savedInstanceState)
 
-        val view = inflater.inflate(R.layout.fragment_question1, container, false)
+        val view = inflater.inflate(R.layout.fragment_birthday_question, container, false)
 
         setNextButton()
 
@@ -49,7 +49,7 @@ class Question1 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting(){
-        ProfileManager.instance.set(age, ProfileManager.InfoType.Age)
+        ProfileManager.instance.set(age, ProfileInfo.Age)
     }
 
 }

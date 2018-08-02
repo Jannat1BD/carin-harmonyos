@@ -15,9 +15,6 @@ import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Question
 import com.lifesensegroup.carin.util.Setting
-import com.lifesensegroup.carin.view.fragment.Question1
-import com.lifesensegroup.carin.view.fragment.Question2
-import com.lifesensegroup.carin.view.fragment.Question3
 import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
@@ -44,11 +41,11 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
         questions = getUnansweredQuestionsFragments()
 
-        /*val question1 = Question1()
+        /*val question1 = BirthdayQuestionFragment()
         question1.nextButtonDelegate = this@QuestionsActivity
-        val question2 = Question2()
+        val question2 = WeightQuestionFragment()
         question2.nextButtonDelegate = this@QuestionsActivity
-        val question3 = Question3()
+        val question3 = LeakPeriodQuestionFragment()
         question3.nextButtonDelegate = this@QuestionsActivity
 
         val questionsArray = arrayListOf(question1, question2, question3)

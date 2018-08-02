@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.ProfileInfo
 import kotlin.math.abs
 
 class ProfileManager {
@@ -40,28 +41,21 @@ class ProfileManager {
         editor.apply()
     }
 
-    enum class InfoType(val value: String) {
-        Age("age"),
-        Weight("weight"),
-        TargetFibers("targetFibers"),
-        UrineLossPeriod("urineLossPeriod")
-    }
-
-    fun set(value: Int, type: InfoType){
+    fun set(value: Int, type: ProfileInfo){
         editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun getIntFor(type: InfoType): Int {
+    fun getIntFor(type: ProfileInfo): Int {
         return prefs.getInt(type.value, 0)
     }
 
-    fun set(value: String, type: InfoType){
+    fun set(value: String, type: ProfileInfo){
         editor.putString(type.value, value)
         editor.apply()
     }
 
-    fun getStringFor(type: InfoType): String {
+    fun getStringFor(type: ProfileInfo): String {
         return prefs.getString(type.value, "")
     }
 
