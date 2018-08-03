@@ -72,7 +72,7 @@ class DataManager {
                 put("email", SettingsManager.instance.get(Setting.StringType.Email))
                 put("name", null)
                 put("surname", null)
-                put("country", App.context().resources.configuration.locale.country)
+                put("country", ProfileManager.instance.getStringFor(ProfileInfo.Country))
                 put("age", ProfileManager.instance.getIntFor(ProfileInfo.Age))
                 put("weight", ProfileManager.instance.getIntFor(ProfileInfo.Weight))
                 put("length", null)

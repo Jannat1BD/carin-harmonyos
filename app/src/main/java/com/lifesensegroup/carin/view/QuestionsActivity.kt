@@ -44,17 +44,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             (questionFragment as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
         }
 
-        /*val question1 = BirthdayQuestionFragment()
-        question1.nextButtonDelegate = this@QuestionsActivity
-        val question2 = WeightQuestionFragment()
-        question2.nextButtonDelegate = this@QuestionsActivity
-        val question3 = LeakPeriodQuestionFragment()
-        question3.nextButtonDelegate = this@QuestionsActivity
-
-        val questionsArray = arrayListOf(question1, question2, question3)
-
-        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)*/
-
         val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questions)
         viewPager.adapter = questionsPagerAdapter
 
