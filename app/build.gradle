@@ -44,6 +44,7 @@ dependencies {
     implementation "com.github.vicpinm:krealmextensions:2.2.0"
     implementation "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
+    implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
     implementation 'com.squareup.okhttp3:okhttp:3.10.0'
     testImplementation 'junit:junit:4.12'
     kapt 'com.jakewharton:butterknife-compiler:8.8.1'

@@ -5,7 +5,6 @@ import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -16,6 +15,7 @@ import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Question
 import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
@@ -30,8 +30,8 @@ interface NextButtonDelegate {
 
 class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
-    var questionsFragments = mutableListOf<Fragment>()
-    var questions = mutableListOf<Question>()
+    private lateinit var questions: List<Question>
+    private lateinit var questionsFragments: List<Fragment>
 
     enum class Direction(val value: Int) {
         Back(-1), Next(+1)
@@ -41,7 +41,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_questions)
 
-        getUnansweredQuestions()
+        questions = Utils.getUnansweredQuestions()
+        questionsFragments = Utils.getUnansweredQuestionsFragments()
 
         for (questionFragment in questionsFragments){
             (questionFragment as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
@@ -96,12 +97,10 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             setBackArrowButton()
         }
         if (targetPage >= viewPager.adapter!!.count){
-            SettingsManager.instance.set(Setting.BooleanType.IsFirstUse, false)
+            SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
 
-            for (questionAnswered in questions){
-                SettingsManager.instance.set(questionAnswered, true)
-            }
+            setAnsweredQuestions()
 
             val i = Intent(this, ConnectNewSensor::class.java)
             i.putExtra("COMING_FROM_INTRO", true)
@@ -134,13 +133,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         }
     }
 
-    private fun getUnansweredQuestions() {
-        for (question in Question.values()){
-            val answered = SettingsManager.instance.get(question)
-            if (!answered) {
-                questionsFragments.add(question.getFragment())
-                questions.add(question)
-            }
+    private fun setAnsweredQuestions(){
+        for (questionAnswered in questions){
+            SettingsManager.instance.set(questionAnswered, true)
         }
     }
 }

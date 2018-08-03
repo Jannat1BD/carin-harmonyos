@@ -6,6 +6,7 @@ import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
+import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -226,5 +227,24 @@ object Utils {
         if (SettingsManager.instance.get(Setting.StringType.UUID) == ""){
             SettingsManager.instance.set(Setting.StringType.UUID, UUID.randomUUID().toString().toUpperCase())
         }
+    }
+
+    fun getUnansweredQuestions() : List<Question> {
+        val questions = mutableListOf<Question>()
+        for (question in Question.values()){
+            val answered = SettingsManager.instance.get(question)
+            if (!answered) {
+                questions.add(question)
+            }
+        }
+        return questions
+    }
+
+    fun getUnansweredQuestionsFragments() : List<Fragment> {
+        val questionsFragments = mutableListOf<Fragment>()
+        for (question in getUnansweredQuestions()){
+            questionsFragments.add(question.getFragment())
+        }
+        return questionsFragments
     }
 }

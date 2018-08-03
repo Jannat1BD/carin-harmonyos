@@ -34,6 +34,7 @@ object Setting {
         IsBuildingDry("isBuildingDry", false),
         IsExpectingDry("isExpectingDry", false),
         IsFirstUse("isFirstUse", true),
+        HasDoneLogin("hasDoneLogin", false),
         HasEverMeasured("hasEverMeasured", false),
         HasDoneFirstConfiguration("hasDoneFirstConfiguration",false),
         DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry",false)

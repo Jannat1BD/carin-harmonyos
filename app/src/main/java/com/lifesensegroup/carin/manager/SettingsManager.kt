@@ -39,7 +39,7 @@ class SettingsManager {
             set(Setting.BooleanType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
             set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
             set(Setting.BooleanType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
-            set(Setting.BooleanType.IsFirstUse, prefs.getBoolean("firstUse", true))
+            set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("firstUse", true))
             increaseSettingsVersion()
         }
         if (get(Setting.IntType.SETTINGS_VERSION) < 2) {
@@ -48,6 +48,10 @@ class SettingsManager {
                     set(Setting.DateType.LastTimeDidSendLogs, date)
                 }
             } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
+            increaseSettingsVersion()
+        }
+        if (get(Setting.IntType.SETTINGS_VERSION) < 3) {
+            set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
             increaseSettingsVersion()
         }
     }
