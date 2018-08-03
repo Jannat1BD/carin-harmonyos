@@ -5,6 +5,7 @@ import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.v4.content.ContextCompat
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -29,7 +30,8 @@ interface NextButtonDelegate {
 
 class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
-    var questions = listOf<Fragment>()
+    var questionsFragments = mutableListOf<Fragment>()
+    var questions = mutableListOf<Question>()
 
     enum class Direction(val value: Int) {
         Back(-1), Next(+1)
@@ -39,12 +41,13 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_questions)
 
-        questions = getUnansweredQuestionsFragments()
-        for (questionFragment in questions){
+        getUnansweredQuestions()
+
+        for (questionFragment in questionsFragments){
             (questionFragment as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
         }
 
-        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questions)
+        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsFragments)
         viewPager.adapter = questionsPagerAdapter
 
         dotsTabLayout.setupWithViewPager(viewPager, true)
@@ -95,13 +98,18 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.instance.set(Setting.BooleanType.IsFirstUse, false)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
+
+            for (questionAnswered in questions){
+                SettingsManager.instance.set(questionAnswered, true)
+            }
+
             val i = Intent(this, ConnectNewSensor::class.java)
             i.putExtra("COMING_FROM_INTRO", true)
             //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-            finish()
             startActivity(i)
+            finish()
         }
     }
 
@@ -126,14 +134,13 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         }
     }
 
-    private fun getUnansweredQuestionsFragments() : List<Fragment> {
-        val questionsList = mutableListOf<Fragment>()
+    private fun getUnansweredQuestions() {
         for (question in Question.values()){
             val answered = SettingsManager.instance.get(question)
             if (!answered) {
-                questionsList.add(question.getFragment())
+                questionsFragments.add(question.getFragment())
+                questions.add(question)
             }
         }
-        return questionsList
     }
 }

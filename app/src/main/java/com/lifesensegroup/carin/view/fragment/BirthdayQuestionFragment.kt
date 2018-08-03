@@ -21,7 +21,6 @@ class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
     override var nextButtonDelegate: NextButtonDelegate? = null
     private var age = 0
 
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         super.onCreateView(inflater, container, savedInstanceState)
 
@@ -53,4 +52,3 @@ class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
     }
 
 }
-
