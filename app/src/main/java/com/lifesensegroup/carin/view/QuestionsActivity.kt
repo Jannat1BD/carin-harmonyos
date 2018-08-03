@@ -40,6 +40,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         setContentView(R.layout.activity_questions)
 
         questions = getUnansweredQuestionsFragments()
+        for (questionFragment in questions){
+            (questionFragment as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
+        }
 
         /*val question1 = BirthdayQuestionFragment()
         question1.nextButtonDelegate = this@QuestionsActivity

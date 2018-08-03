@@ -2,8 +2,9 @@ package com.lifesensegroup.carin.util
 
 enum class ProfileInfo(val value: String) {
     Age("age"),
-    Weight("weight"),
+    Country("country"),
+    SensorType("sensorType"),
     TargetFibers("targetFibers"),
     UrineLossPeriod("urineLossPeriod"),
-    Country("country")
+    Weight("weight")
 }

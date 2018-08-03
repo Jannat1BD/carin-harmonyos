@@ -29,6 +29,8 @@ class CountryQuestionFragment : Fragment(), QuestionDelegate {
         spinnerCountry = view.spinnerCountry
         setSpinnerContent()
 
+        setNextButton()
+
         return view
     }
 
@@ -40,6 +42,7 @@ class CountryQuestionFragment : Fragment(), QuestionDelegate {
                 countriesList.add(locale.displayCountry)
             }
         }
+        countriesList.sort()
         val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, countriesList)
         spinnerCountry.adapter = arrayAdapter
         spinnerCountry.setSelection(arrayAdapter.getPosition(Locale.getDefault().displayCountry))

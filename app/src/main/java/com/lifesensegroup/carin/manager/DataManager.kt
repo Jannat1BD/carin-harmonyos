@@ -10,6 +10,7 @@ package com.lifesensegroup.carin.manager
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.ProfileInfo
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
 import okhttp3.*
@@ -72,13 +73,13 @@ class DataManager {
                 put("name", null)
                 put("surname", null)
                 put("country", App.context().resources.configuration.locale.country)
-                put("age", ProfileManager.instance.getIntFor(ProfileManager.InfoType.Age))
-                put("weight", ProfileManager.instance.getIntFor(ProfileManager.InfoType.Weight))
+                put("age", ProfileManager.instance.getIntFor(ProfileInfo.Age))
+                put("weight", ProfileManager.instance.getIntFor(ProfileInfo.Weight))
                 put("length", null)
                 put("children", null)
-                put("urine_loss_period", ProfileManager.instance.getStringFor(ProfileManager.InfoType.UrineLossPeriod))
+                put("urine_loss_period", ProfileManager.instance.getStringFor(ProfileInfo.UrineLossPeriod))
                 put("life_impact", null)
-                put("targetFibers", ProfileManager.instance.getStringFor(ProfileManager.InfoType.TargetFibers))
+                put("targetFibers", ProfileManager.instance.getStringFor(ProfileInfo.TargetFibers))
             }
         } catch (e: JSONException){
             e.printStackTrace()

@@ -15,6 +15,7 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
+import com.lifesensegroup.carin.util.ProfileInfo
 import kotlinx.android.synthetic.main.fragment_weight_question.view.*
 
 
@@ -74,7 +75,7 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
             weight = Utils.convert(weight, Utils.WeightUnit.Kg)
         }
 
-        ProfileManager.instance.set(weight, ProfileManager.InfoType.Weight)
+        ProfileManager.instance.set(weight, ProfileInfo.Weight)
     }
 
     override fun setNextButton() {
