@@ -14,7 +14,7 @@
         android:layout_height="0dp"
         android:layout_marginBottom="20dp"
         android:layout_marginTop="50dp"
-        app:srcCompat="@drawable/ic_language_black_24dp"
+        app:srcCompat="@drawable/ic_world"
         android:tint="@color/lifesense_dark_purple"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
