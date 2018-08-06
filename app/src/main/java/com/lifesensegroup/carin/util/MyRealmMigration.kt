@@ -26,10 +26,7 @@ class MyRealmMigration : RealmMigration {
         if (newVersion <= 1){
             if (schema.contains("Logs")){
                 schema.rename("Logs", "DBLog")
-
-                schema.get("DBLog")?.let {
-                    it.renameField("extra_info", "extraInfo")
-                }
+                schema.get("DBLog")?.renameField("extra_info", "extraInfo")
             } else {
                 if (!schema.contains("DBLog")){
                     schema.create("DBLog")
@@ -55,12 +52,6 @@ class MyRealmMigration : RealmMigration {
             if (schema.contains("VersionSystem")){
                 schema.remove("VersionSystem")
             }
-            /*
-            schema.get("VersionSystem")?.let {
-                it.renameField("app_version_code", "appVersionCode")
-                        .renameField("sensor_fw_version", "sensorFWVersion")
-                        .renameField("app_version_name", "appVersionName")
-            }*/
 
             schema.get("Drink")?.let {
                 if (!it.hasPrimaryKey() && !it.hasField("id")) {
