@@ -5,8 +5,8 @@ import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.View
 
 import com.lifesensegroup.carin.R
@@ -68,11 +68,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             changePage(Direction.Next)
         }
 
-        viewPager.setOnTouchListener(object: View.OnTouchListener {
-            override fun onTouch(v: View?, event: MotionEvent?): Boolean {
-                return true
-            }
-        })
+        viewPager.setOnTouchListener { _ , _ ->
+            return@setOnTouchListener true
+        }
 
         viewPager.addOnPageChangeListener(object: ViewPager.OnPageChangeListener {
             override fun onPageScrollStateChanged(state: Int) {}
@@ -82,6 +80,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
                 (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
             }
         })
+
+        showInfoDialog()
     }
 
     private fun setBackArrowButton(){
@@ -137,5 +137,27 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         for (questionAnswered in questions){
             SettingsManager.instance.set(questionAnswered, true)
         }
+    }
+
+    private fun showInfoDialog(){
+        val title = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)){
+            resources.getString(R.string.answer_questions_title)
+        } else {
+            resources.getString(R.string.answer_more_questions_title)
+        }
+
+        val message = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)) {
+            resources.getString(R.string.answer_questions_message)
+        } else {
+            resources.getString(R.string.answer_more_questions_message)
+        }
+
+        AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton(R.string.got_it, ({ dialog, _ ->
+                    dialog?.dismiss()
+                }))
+                .show()
     }
 }

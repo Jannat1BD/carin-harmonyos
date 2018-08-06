@@ -47,7 +47,7 @@ object Utils {
     const val MILLIS_IN_A_MINUTE: Long = 1000 * 60
     const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
-    const val MILLIS_IN_A_YEAR: Long = 1000L * 60L * 60L * 24L * 365L
+    const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
 
     data class DateInterval(val start: Date, val end: Date)
 

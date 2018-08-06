@@ -98,10 +98,6 @@ public class Home extends AppCompatActivity{
             SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, false);
         }
 
-        if(!SettingsManager.getInstance().get(Setting.BooleanType.HasDoneFirstConfiguration)) {
-            showDoFirstConfigurationAlert();
-        }
-
         setButtonsListeners();
     }
 
@@ -177,21 +173,6 @@ public class Home extends AppCompatActivity{
                 }
             }
         });
-    }
-
-    private void showDoFirstConfigurationAlert(){
-        AlertDialog dialog = new AlertDialog.Builder(this).create();
-        dialog.setTitle(R.string.do_first_configuration_title);
-        dialog.setMessage(getText(R.string.do_first_configuration_message));
-        dialog.setButton(DialogInterface.BUTTON_POSITIVE, getText(R.string.got_it), new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                Intent i = new Intent(Home.this, IntroActivity.class);
-                finish();
-                startActivity(i);
-            }
-        });
-        dialog.show();
     }
 
     @Override

@@ -2,17 +2,30 @@ package com.lifesensegroup.carin.view;
 
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.AppCompatTextView;
 import android.util.DisplayMetrics;
 import android.view.View;
 
 import com.lifesensegroup.carin.R;
+import com.lifesensegroup.carin.manager.ProfileManager;
+import com.lifesensegroup.carin.util.ProfileInfo;
+import com.lifesensegroup.carin.util.SensorType;
 
 public class SensorConnectionGuidePopup extends AppCompatActivity {
+
+    private AppCompatTextView tvSensorConnectionGuide;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sensor_connection_guide_popup);
+
+        tvSensorConnectionGuide = findViewById(R.id.tvSensorConnectionGuide);
+        if (ProfileManager.getInstance().getStringFor(ProfileInfo.SensorType).equals(SensorType.V2_0.name())){
+            tvSensorConnectionGuide.setText(R.string.sensor_connection_guide_sensor_v2_0);
+        } else {
+            tvSensorConnectionGuide.setText(R.string.sensor_connection_guide_sensor_v2_1);
+        }
 
         setWindowSize();
     }
