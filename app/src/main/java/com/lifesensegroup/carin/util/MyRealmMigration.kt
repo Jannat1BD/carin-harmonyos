@@ -7,6 +7,8 @@
 
 package com.lifesensegroup.carin.util
 
+import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.Cycle
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
@@ -250,6 +252,12 @@ class MyRealmMigration : RealmMigration {
                         .renameField("newExtraInfo", "extraInfo")
                 //
             }
+        }
+
+        if (newVersion >= 3){
+            SettingsManager.instance.set(Question.Birthday, ProfileManager.instance.getIntFor(ProfileInfo.Age) != 0)
+            SettingsManager.instance.set(Question.Weight, ProfileManager.instance.getIntFor(ProfileInfo.Weight) != 0)
+            SettingsManager.instance.set(Question.LeakPeriod, ProfileManager.instance.getStringFor(ProfileInfo.UrineLossPeriod) != "")
         }
     }
 }

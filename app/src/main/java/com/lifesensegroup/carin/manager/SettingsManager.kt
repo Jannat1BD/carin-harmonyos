@@ -96,8 +96,8 @@ class SettingsManager {
     }
 
     // FIRST QUESTIONS ANSWERED
-    fun set(question: Question, value: Boolean){
-        editor.putBoolean(question.settingsValue, value)
+    fun set(question: Question, answered: Boolean){
+        editor.putBoolean(question.settingsValue, answered)
         editor.apply()
     }
 
