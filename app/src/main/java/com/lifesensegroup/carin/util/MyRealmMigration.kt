@@ -9,7 +9,6 @@ package com.lifesensegroup.carin.util
 
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.model.Cycle
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -24,7 +23,7 @@ class MyRealmMigration : RealmMigration {
         if (realm == null){ return }
         val schema = realm.schema
 
-        if (newVersion >= 1){
+        if (newVersion <= 1){
             if (schema.contains("Logs")){
                 schema.rename("Logs", "DBLog")
 
@@ -48,7 +47,7 @@ class MyRealmMigration : RealmMigration {
             }
         }
 
-        if (newVersion >= 2){
+        if (newVersion <= 2){
             if (schema.contains("DataTransfer")){
                 schema.remove("DataTransfer")
             }
@@ -254,7 +253,7 @@ class MyRealmMigration : RealmMigration {
             }
         }
 
-        if (newVersion >= 3){
+        if (newVersion <= 3){
             SettingsManager.instance.set(Question.Birthday, ProfileManager.instance.getIntFor(ProfileInfo.Age) != 0)
             SettingsManager.instance.set(Question.Weight, ProfileManager.instance.getIntFor(ProfileInfo.Weight) != 0)
             SettingsManager.instance.set(Question.LeakPeriod, ProfileManager.instance.getStringFor(ProfileInfo.UrineLossPeriod) != "")
