@@ -5,6 +5,7 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 
@@ -16,43 +17,56 @@ import com.lifesensegroup.carin.view.QuestionDelegate
 import kotlinx.android.synthetic.main.fragment_country_question.view.*
 import java.util.*
 
+data class Country(val code: String, val name: String)
+
 class CountryQuestionFragment : Fragment(), QuestionDelegate {
 
     override var nextButtonDelegate: NextButtonDelegate? = null
 
     private lateinit var spinnerCountry: Spinner
+    private var countriesList = mutableListOf<Country>()
+    private var countryIsSelected = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_country_question, container, false)
 
         spinnerCountry = view.spinnerCountry
+        populateCountryList()
         setSpinnerContent()
+
+        spinnerCountry.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                countryIsSelected = spinnerCountry.selectedItem.toString().isNotBlank()
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) { }
+        }
 
         setNextButton()
 
         return view
     }
 
-    private fun setSpinnerContent(){
-        val countriesList = mutableListOf<String>()
-        for (locale in Locale.getAvailableLocales()){
-            val country = locale.displayCountry
-            if (country.isNotBlank() && !countriesList.contains(country)) {
-                countriesList.add(locale.displayCountry)
-            }
+    private fun populateCountryList(){
+        for (countryCode in Locale.getISOCountries()){
+            val country = Country(countryCode, Locale("", countryCode).displayCountry)
+            countriesList.add(country)
         }
-        countriesList.sort()
-        val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, countriesList)
+        countriesList.sortBy { country -> country.name }
+    }
+
+    private fun setSpinnerContent(){
+        val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, countriesList.map {country -> country.name })
         spinnerCountry.adapter = arrayAdapter
         spinnerCountry.setSelection(arrayAdapter.getPosition(Locale.getDefault().displayCountry))
     }
 
     override fun saveSetting() {
-        ProfileManager.instance.set(spinnerCountry.selectedItem.toString(), ProfileInfo.Country)
+        val index = spinnerCountry.selectedItemPosition
+        ProfileManager.instance.set(countriesList[index].code, ProfileInfo.Country)
     }
 
     override fun setNextButton() {
-        nextButtonDelegate?.setNextButtonStatus(spinnerCountry.selectedItem.toString().isNotBlank())
+        nextButtonDelegate?.setNextButtonStatus(countryIsSelected)
     }
 }
