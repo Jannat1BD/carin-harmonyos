@@ -10,8 +10,8 @@ package com.lifesensegroup.carin.manager
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.util.Question
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import java.util.*
 

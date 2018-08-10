@@ -1,10 +1,9 @@
 package com.lifesensegroup.carin.manager
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.SharedPreferences
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.util.ProfileInfo
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import kotlin.math.abs
 
 class ProfileManager {

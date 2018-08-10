@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.enumeration
 
 import com.lifesensegroup.carin.R
 

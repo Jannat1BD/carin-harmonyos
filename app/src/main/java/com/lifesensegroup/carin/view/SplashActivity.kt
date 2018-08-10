@@ -5,7 +5,7 @@ import android.support.v7.app.AppCompatActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity

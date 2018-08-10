@@ -26,18 +26,11 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.VideoExercise;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.Utils;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.lifesensegroup.carin.enumeration.Broadcast;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.ArrayList;
 
 import butterknife.BindView;

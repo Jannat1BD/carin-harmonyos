@@ -13,8 +13,8 @@ import com.lifesensegroup.carin.R
 
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.util.Question
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_questions.*
 

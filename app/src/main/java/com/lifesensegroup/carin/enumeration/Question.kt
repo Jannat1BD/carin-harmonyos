@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.enumeration
 
 import android.support.v4.app.Fragment
 import com.lifesensegroup.carin.view.fragment.*

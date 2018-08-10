@@ -9,9 +9,8 @@ package com.lifesensegroup.carin.manager
 
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
-import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.util.ProfileInfo
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import okhttp3.*
 import org.jetbrains.anko.doAsync

@@ -20,11 +20,11 @@ import android.os.Handler;
 
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.SensorAction;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.enumeration.SensorAction;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
-import com.lifesensegroup.carin.util.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 
 import java.util.ArrayList;
 import java.util.Date;

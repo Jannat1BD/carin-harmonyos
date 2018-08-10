@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.enumeration
 
 /**
  * Created by Francesco on 07/03/2018.

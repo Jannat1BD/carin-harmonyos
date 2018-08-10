@@ -10,7 +10,7 @@ import android.widget.MediaController;
 import android.widget.VideoView;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.util.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 
 import java.util.Date;

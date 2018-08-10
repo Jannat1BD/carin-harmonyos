@@ -19,8 +19,8 @@ import android.view.View;
 
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.App;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
 import com.prolificinteractive.materialcalendarview.DayViewFacade;

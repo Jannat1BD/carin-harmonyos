@@ -8,8 +8,8 @@ import android.view.View;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.ProfileManager;
-import com.lifesensegroup.carin.util.ProfileInfo;
-import com.lifesensegroup.carin.util.SensorType;
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
+import com.lifesensegroup.carin.enumeration.SensorType;
 
 public class SensorConnectionGuidePopup extends AppCompatActivity {
 

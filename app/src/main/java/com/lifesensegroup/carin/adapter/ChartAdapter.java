@@ -22,7 +22,7 @@ import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.MeasureCell;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.CustomAxisFormatter;
 

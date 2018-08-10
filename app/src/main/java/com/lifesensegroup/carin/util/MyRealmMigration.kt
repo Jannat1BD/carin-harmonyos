@@ -7,6 +7,8 @@
 
 package com.lifesensegroup.carin.util
 
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import io.realm.DynamicRealm

@@ -5,7 +5,7 @@
  * Last modified on 02/07/18 15:05
  */
 
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.enumeration
 
 import java.util.*
 

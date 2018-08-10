@@ -28,13 +28,13 @@ import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.util.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Calendar;

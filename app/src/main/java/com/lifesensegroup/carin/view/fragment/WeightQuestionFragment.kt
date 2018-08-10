@@ -15,7 +15,7 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
-import com.lifesensegroup.carin.util.ProfileInfo
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import kotlinx.android.synthetic.main.fragment_weight_question.view.*
 
 

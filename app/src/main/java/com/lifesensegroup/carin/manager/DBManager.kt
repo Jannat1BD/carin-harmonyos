@@ -10,9 +10,9 @@ package com.lifesensegroup.carin.manager
 import android.text.format.DateUtils
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.util.DBEntryType
+import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*

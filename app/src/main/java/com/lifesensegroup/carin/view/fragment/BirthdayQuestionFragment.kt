@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.DatePicker
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.util.ProfileInfo
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate

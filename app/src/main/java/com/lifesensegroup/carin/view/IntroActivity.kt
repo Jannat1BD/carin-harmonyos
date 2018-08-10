@@ -10,7 +10,7 @@ import android.widget.CompoundButton
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_intro.*
 

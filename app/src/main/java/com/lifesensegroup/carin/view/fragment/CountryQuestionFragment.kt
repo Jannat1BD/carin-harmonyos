@@ -11,7 +11,7 @@ import android.widget.Spinner
 
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.util.ProfileInfo
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import kotlinx.android.synthetic.main.fragment_country_question.view.*
