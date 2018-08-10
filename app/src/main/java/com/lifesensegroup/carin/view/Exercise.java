@@ -107,8 +107,8 @@ public class Exercise extends AppCompatActivity {
     }
 
     public void toggleArrowButton(ImageButton button, Boolean expanded){
-        int arrowDownRes = R.drawable.ic_keyboard_arrow_down_black_24dp;
-        int arrowUpRes = R.drawable.ic_keyboard_arrow_up_black_24dp;
+        int arrowDownRes = R.drawable.ic_round_keyboard_arrow_down_24px;
+        int arrowUpRes = R.drawable.ic_round_keyboard_arrow_up_24px;
 
         if(expanded)
             button.setImageResource(arrowUpRes);
