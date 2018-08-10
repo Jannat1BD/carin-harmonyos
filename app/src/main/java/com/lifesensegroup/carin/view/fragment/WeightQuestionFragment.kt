@@ -75,7 +75,7 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
             weight = Utils.convert(weight, Utils.WeightUnit.Kg)
         }
 
-        ProfileManager.instance.set(weight, ProfileInfo.Weight)
+        ProfileManager.instance.set(ProfileInfo.IntType.Weight, weight)
     }
 
     override fun setNextButton() {

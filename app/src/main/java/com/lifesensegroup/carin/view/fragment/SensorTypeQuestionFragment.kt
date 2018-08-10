@@ -55,7 +55,7 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
 
     override fun saveSetting() {
         sensorType?.let {
-            ProfileManager.instance.set(it.name, ProfileInfo.SensorType)
+            ProfileManager.instance.set(ProfileInfo.StringType.SensorType, it.name)
         }
     }
 

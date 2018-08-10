@@ -63,7 +63,7 @@ class CountryQuestionFragment : Fragment(), QuestionDelegate {
 
     override fun saveSetting() {
         val index = spinnerCountry.selectedItemPosition
-        ProfileManager.instance.set(countriesList[index].code, ProfileInfo.Country)
+        ProfileManager.instance.set(ProfileInfo.StringType.Country, countriesList[index].code)
     }
 
     override fun setNextButton() {

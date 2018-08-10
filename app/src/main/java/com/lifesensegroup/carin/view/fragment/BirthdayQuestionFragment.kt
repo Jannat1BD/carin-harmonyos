@@ -48,7 +48,7 @@ class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting(){
-        ProfileManager.instance.set(age, ProfileInfo.Age)
+        ProfileManager.instance.set(ProfileInfo.IntType.Age, age)
     }
 
 }

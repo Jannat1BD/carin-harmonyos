@@ -247,9 +247,9 @@ class MyRealmMigration : RealmMigration {
         }
 
         if (newVersion <= 3){
-            SettingsManager.instance.set(Question.Birthday, ProfileManager.instance.getIntFor(ProfileInfo.Age) != 0)
-            SettingsManager.instance.set(Question.Weight, ProfileManager.instance.getIntFor(ProfileInfo.Weight) != 0)
-            SettingsManager.instance.set(Question.LeakPeriod, ProfileManager.instance.getStringFor(ProfileInfo.UrineLossPeriod) != "")
+            SettingsManager.instance.set(Question.Birthday, ProfileManager.instance.get(ProfileInfo.IntType.Age) != 0)
+            SettingsManager.instance.set(Question.Weight, ProfileManager.instance.get(ProfileInfo.IntType.Weight) != 0)
+            SettingsManager.instance.set(Question.LeakPeriod, ProfileManager.instance.get(ProfileInfo.StringType.UrineLossPeriod) != "")
         }
     }
 }

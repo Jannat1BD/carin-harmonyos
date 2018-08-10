@@ -40,24 +40,27 @@ class ProfileManager {
         editor.apply()
     }
 
-    fun set(value: Int, type: ProfileInfo){
+    //// SET
+    fun set(type: ProfileInfo.IntType, value: Int){
         editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun getIntFor(type: ProfileInfo): Int {
-        return prefs.getInt(type.value, 0)
-    }
-
-    fun set(value: String, type: ProfileInfo){
+    fun set(type: ProfileInfo.StringType, value: String){
         editor.putString(type.value, value)
         editor.apply()
     }
 
-    fun getStringFor(type: ProfileInfo): String {
-        return prefs.getString(type.value, "")
+    //// GET
+    fun get(profileInfo: ProfileInfo.IntType) : Int {
+        return prefs.getInt(profileInfo.value, profileInfo.default)
     }
 
+    fun get(profileInfo: ProfileInfo.StringType) : String {
+        return prefs.getString(profileInfo.value, profileInfo.default)
+    }
+
+    ///////
     fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
 
         val targetFibers: TargetFibers

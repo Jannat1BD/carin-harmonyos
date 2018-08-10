@@ -1,10 +1,16 @@
 package com.lifesensegroup.carin.enumeration
 
-enum class ProfileInfo(val value: String) {
-    Age("age"),
-    Country("country"),
-    SensorType("sensorType"),
-    TargetFibers("targetFibers"),
-    UrineLossPeriod("urineLossPeriod"),
-    Weight("weight")
+object ProfileInfo {
+
+    enum class IntType(val value: String, val default: Int){
+        Age("age", 0),
+        Weight("weight", 0)
+    }
+
+    enum class StringType(val value: String, val default: String){
+        Country("country", ""),
+        SensorType("sensorType", ""),
+        TargetFibers("targetFibers", ""),
+        UrineLossPeriod("urineLossPeriod", "")
+    }
 }

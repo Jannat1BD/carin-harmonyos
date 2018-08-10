@@ -86,16 +86,16 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting() {
-        ProfileManager.instance.set(ProfileManager.UrineLossPeriod(leakDuring).toString(), ProfileInfo.UrineLossPeriod)
+        ProfileManager.instance.set(ProfileInfo.StringType.UrineLossPeriod, ProfileManager.UrineLossPeriod(leakDuring).toString())
 
         val fibers = ProfileManager.instance.calculateFibersType(leakDuring)
         if (fibers.slow && fibers.fast){
-            ProfileManager.instance.set(ProfileManager.TargetFibersValues.Both.name, ProfileInfo.TargetFibers)
+            ProfileManager.instance.set(ProfileInfo.StringType.TargetFibers, ProfileManager.TargetFibersValues.Both.name)
         } else {
             if (fibers.slow){
-                ProfileManager.instance.set(ProfileManager.TargetFibersValues.Slow.name, ProfileInfo.TargetFibers)
+                ProfileManager.instance.set(ProfileInfo.StringType.TargetFibers, ProfileManager.TargetFibersValues.Slow.name)
             } else {
-                ProfileManager.instance.set(ProfileManager.TargetFibersValues.Fast.name, ProfileInfo.TargetFibers)
+                ProfileManager.instance.set(ProfileInfo.StringType.TargetFibers, ProfileManager.TargetFibersValues.Fast.name)
             }
         }
     }
