@@ -59,6 +59,7 @@ class CountryQuestionFragment : Fragment(), QuestionDelegate {
         val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, countriesList.map {country -> country.name })
         spinnerCountry.adapter = arrayAdapter
         spinnerCountry.setSelection(arrayAdapter.getPosition(Locale.getDefault().displayCountry))
+        countryIsSelected = spinnerCountry.selectedItem.toString().isNotBlank()
     }
 
     override fun saveSetting() {

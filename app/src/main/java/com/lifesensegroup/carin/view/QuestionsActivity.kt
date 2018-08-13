@@ -102,9 +102,14 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
             setAnsweredQuestions()
 
-            val i = Intent(this, ConnectNewSensor::class.java)
-            i.putExtra("COMING_FROM_INTRO", true)
-            //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            val i: Intent
+            if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
+                i = Intent(this, ConnectNewSensor::class.java)
+                i.putExtra("COMING_FROM_INTRO", true)
+                //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            } else {
+                i = Intent(this, Home::class.java)
+            }
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(i)
