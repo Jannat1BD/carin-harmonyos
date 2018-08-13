@@ -9,6 +9,7 @@ package com.lifesensegroup.carin.manager
 
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
+import android.util.Log
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
@@ -45,13 +46,15 @@ class SettingsManager {
             set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
             set(Setting.BooleanType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("firstUse", true))
-        }
-        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 2) {
-            prefs.getString("lastTimeDidSendLogs", null)?.let {dateString ->
-                Utils.getDateFromString(dateString, Utils.dateFormatYMDhmz)?.let { date ->
-                    set(Setting.DateType.LastTimeDidSendLogs, date)
-                }
-            } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
+            try {
+                prefs.getString("lastTimeDidSendLogs", null)?.let {dateString ->
+                    Utils.getDateFromString(dateString, Utils.dateFormatYMDhmz)?.let { date ->
+                        set(Setting.DateType.LastTimeDidSendLogs, date)
+                    }
+                } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
+            } catch (e: ClassCastException){
+                Log.e("Error", e.toString())
+            }
         }
         if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 3) {
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
@@ -83,20 +86,38 @@ class SettingsManager {
 
     //// GET
     fun get(setting: Setting.IntType) : Int {
-        return prefs.getInt(setting.value, setting.default)
+        return try {
+            prefs.getInt(setting.value, setting.default)
+        } catch (e: ClassCastException){
+            Log.e("Error", e.toString())
+            setting.default
+        }
     }
 
     fun get(setting: Setting.StringType) : String {
-        return prefs.getString(setting.value, setting.default)
+        return try { prefs.getString(setting.value, setting.default) }
+        catch (e: ClassCastException){
+            Log.e("Error", e.toString())
+            setting.default
+        }
     }
 
     fun get(setting: Setting.BooleanType) : Boolean {
-        return prefs.getBoolean(setting.value, setting.default)
+        return try { prefs.getBoolean(setting.value, setting.default) }
+        catch (e: ClassCastException){
+            Log.e("Error", e.toString())
+            setting.default
+        }
     }
 
     fun get(setting: Setting.DateType) : Date? {
-        val longValue = prefs.getLong(setting.value, 0)
-        return if (longValue != 0L) Date(longValue) else null
+        return try {
+            val longValue = prefs.getLong(setting.value, 0)
+            if (longValue != 0L) Date(longValue) else setting.default
+        } catch (e: ClassCastException){
+            Log.e("Error", e.toString())
+            setting.default
+        }
     }
 
     // FIRST QUESTIONS ANSWERED
@@ -106,7 +127,11 @@ class SettingsManager {
     }
 
     fun get(question: Question) : Boolean {
-        return prefs.getBoolean(question.settingsValue, false)
+        return try { prefs.getBoolean(question.settingsValue, false) }
+        catch (e: ClassCastException){
+            Log.e("Error", e.toString())
+            false
+        }
     }
 
     // ADDITIONAL METHODS
