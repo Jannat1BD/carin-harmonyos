@@ -42,10 +42,7 @@ class App : Application() {
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
 
-
-
         //// Initializations
-        //SettingsManager.getInstance().initPrefs(this)
         SettingsManager()
         SettingsManager.instance.migrate()
 

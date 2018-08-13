@@ -25,6 +25,7 @@ class SettingsManager {
     companion object {
         @JvmStatic
         val instance = SettingsManager()
+        val VERSION = 5
     }
 
     init {
@@ -34,13 +35,12 @@ class SettingsManager {
     }
 
     fun migrate(){
-        if (get(Setting.IntType.SETTINGS_VERSION) < 1 ){
+        if (get(Setting.IntType.SETTINGS_VERSION) < 1){
             set(Setting.BooleanType.DidSendAppInstalledDBEntry, prefs.getBoolean("didSentAppInstalledLog", false))
             set(Setting.BooleanType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
             set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
             set(Setting.BooleanType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("firstUse", true))
-            increaseSettingsVersion()
         }
         if (get(Setting.IntType.SETTINGS_VERSION) < 2) {
             prefs.getString("lastTimeDidSendLogs", null)?.let {dateString ->
@@ -48,12 +48,12 @@ class SettingsManager {
                     set(Setting.DateType.LastTimeDidSendLogs, date)
                 }
             } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
-            increaseSettingsVersion()
         }
         if (get(Setting.IntType.SETTINGS_VERSION) < 3) {
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
-            increaseSettingsVersion()
         }
+
+        SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, VERSION)
     }
 
     //// SET
