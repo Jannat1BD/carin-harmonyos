@@ -158,7 +158,7 @@ public class Home extends AppCompatActivity{
         exerciseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(!((SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO)){
+                if (!(SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO) {
                     ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
                     NetworkInfo netInfo = cm.getActiveNetworkInfo();
                     //should check null because in air plane mode it will be null
@@ -277,22 +277,6 @@ public class Home extends AppCompatActivity{
         addDrinkButton.setEnabled(true);
     }
 
-    public void exerciseTapped(View view) {
-        if(!((SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO)){
-            ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkInfo netInfo = cm.getActiveNetworkInfo();
-            //should check null because in air plane mode it will be null
-            if(netInfo != null && netInfo.isConnected()){
-                Intent i = new Intent(getBaseContext(), Exercise.class);
-                startActivity(i);
-            }else{
-                Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
-            }
-        } else {
-            Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
-        }
-    }
-
     public void startMeasure(){
         if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
             DBManager.instance.updateProgressForLastCycle();
@@ -317,11 +301,6 @@ public class Home extends AppCompatActivity{
         setProgressChart();
 
         SensorManager.getInstance().setSensorCommunication(this);
-    }
-
-    public void calendarTapped(View view) {
-        Intent i = new Intent(this, CycleCalendar.class);
-        startActivity(i);
     }
 
     // FRA: For demo mode
