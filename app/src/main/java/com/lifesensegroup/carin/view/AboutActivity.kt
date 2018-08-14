@@ -12,7 +12,7 @@ import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.util.Setting
 import kotlinx.android.synthetic.main.activity_about.*
 
 class AboutActivity : AppCompatActivity() {

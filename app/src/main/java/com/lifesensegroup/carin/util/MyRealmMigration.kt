@@ -7,10 +7,7 @@
 
 package com.lifesensegroup.carin.util
 
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.model.Cycle
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -25,10 +22,13 @@ class MyRealmMigration : RealmMigration {
         if (realm == null){ return }
         val schema = realm.schema
 
-        if (newVersion <= 1){
+        if (newVersion >= 1){
             if (schema.contains("Logs")){
                 schema.rename("Logs", "DBLog")
-                schema.get("DBLog")?.renameField("extra_info", "extraInfo")
+
+                schema.get("DBLog")?.let {
+                    it.renameField("extra_info", "extraInfo")
+                }
             } else {
                 if (!schema.contains("DBLog")){
                     schema.create("DBLog")
@@ -46,7 +46,7 @@ class MyRealmMigration : RealmMigration {
             }
         }
 
-        if (newVersion <= 2){
+        if (newVersion >= 2){
             if (schema.contains("DataTransfer")){
                 schema.remove("DataTransfer")
             }
@@ -54,6 +54,12 @@ class MyRealmMigration : RealmMigration {
             if (schema.contains("VersionSystem")){
                 schema.remove("VersionSystem")
             }
+            /*
+            schema.get("VersionSystem")?.let {
+                it.renameField("app_version_code", "appVersionCode")
+                        .renameField("sensor_fw_version", "sensorFWVersion")
+                        .renameField("app_version_name", "appVersionName")
+            }*/
 
             schema.get("Drink")?.let {
                 if (!it.hasPrimaryKey() && !it.hasField("id")) {
@@ -244,12 +250,6 @@ class MyRealmMigration : RealmMigration {
                         .renameField("newExtraInfo", "extraInfo")
                 //
             }
-        }
-
-        if (newVersion <= 3){
-            SettingsManager.instance.set(Question.Birthday, ProfileManager.instance.get(ProfileInfo.IntType.Age) != 0)
-            SettingsManager.instance.set(Question.Weight, ProfileManager.instance.get(ProfileInfo.IntType.Weight) != 0)
-            SettingsManager.instance.set(Question.LeakPeriod, ProfileManager.instance.get(ProfileInfo.StringType.UrineLossPeriod) != "")
         }
     }
 }

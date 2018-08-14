@@ -37,7 +37,7 @@ class App : Application() {
 
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
-                .schemaVersion(3)
+                .schemaVersion(2)
                 .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
@@ -48,7 +48,7 @@ class App : Application() {
         //SettingsManager.getInstance().initPrefs(this)
         SettingsManager()
         SettingsManager.instance.migrate()
-
+        ProfileManager()
         ProfileManager.instance.initPrefs()
         DBManager()
         CycleManager()

@@ -10,8 +10,7 @@ package com.lifesensegroup.carin.manager
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
 import java.util.*
 
@@ -39,7 +38,7 @@ class SettingsManager {
             set(Setting.BooleanType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
             set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
             set(Setting.BooleanType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
-            set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("firstUse", true))
+            set(Setting.BooleanType.IsFirstUse, prefs.getBoolean("firstUse", true))
             increaseSettingsVersion()
         }
         if (get(Setting.IntType.SETTINGS_VERSION) < 2) {
@@ -50,10 +49,7 @@ class SettingsManager {
             } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
             increaseSettingsVersion()
         }
-        if (get(Setting.IntType.SETTINGS_VERSION) < 3) {
-            set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
-            increaseSettingsVersion()
-        }
+
     }
 
     //// SET
@@ -93,16 +89,6 @@ class SettingsManager {
     fun get(setting: Setting.DateType) : Date? {
         val longValue = prefs.getLong(setting.value, 0)
         return if (longValue != 0L) Date(longValue) else null
-    }
-
-    // FIRST QUESTIONS ANSWERED
-    fun set(question: Question, answered: Boolean){
-        editor.putBoolean(question.settingsValue, answered)
-        editor.apply()
-    }
-
-    fun get(question: Question) : Boolean {
-        return prefs.getBoolean(question.settingsValue, false)
     }
 
     // ADDITIONAL METHODS

@@ -24,7 +24,7 @@
 
         <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnBack"
-            app:srcCompat="@drawable/ic_round_keyboard_arrow_left_24px"
+            app:srcCompat="@drawable/ic_keyboard_arrow_left_black_24dp"
             android:background="?android:attr/selectableItemBackground"
             android:tint="@android:color/white"
             android:layout_width="0dp"
@@ -52,7 +52,7 @@
 
         <android.support.v7.widget.AppCompatImageButton
             android:id="@+id/btnNext"
-            app:srcCompat="@drawable/ic_round_keyboard_arrow_right_24px"
+            app:srcCompat="@drawable/ic_keyboard_arrow_right_black_24dp"
             android:background="?android:attr/selectableItemBackground"
             android:tint="@android:color/white"
             android:layout_width="0dp"
@@ -63,6 +63,5 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/dotsTabLayout"
             app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout" />
-
     </android.support.constraint.ConstraintLayout>
 </LinearLayout>

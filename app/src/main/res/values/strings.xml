@@ -188,11 +188,8 @@
     <string name="connecting">Connecting&#8230;</string>
     <string name="later">Later</string>
     <string name="blink">Blink</string>
-    <string name="sensor_connection_guide_sensor_v2.0">
+    <string name="sensor_connection_guide">
         - Make sure the Bluetooth is on\n- Unsnap the sensor from the base\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect
-    </string>
-    <string name="sensor_connection_guide_sensor_v2.1">
-        - Make sure the Bluetooth is on\n- Snap the sensor into the underwear\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect
     </string>
     <string name="None">None</string>
     <string name="access_coarse_location_permission_reason">Carin needs the <b>location permission</b> to use the Bluetooth.\nAllow Carin to connect to your sensor.</string>
@@ -215,10 +212,8 @@
         <item name="kg">kg</item>
         <item name="lbs">lbs</item>
     </string-array>
-    <string name="answer_questions_title">Some info needed</string>
-    <string name="answer_questions_message">To constantly improve our products and your experience, we kindly ask you to provide us some information.</string>
-    <string name="answer_more_questions_title">More info needed</string>
-    <string name="answer_more_questions_message">To constantly improve our products and your experience, we kindly ask you to provide us some more information.</string>
+    <string name="do_first_configuration_title">Carin has changed!</string>
+    <string name="do_first_configuration_message">To constantly improve our products, we kindly ask you to provide us some information.</string>
     <string name="sleeping">sleeping</string>
     <string name="sneezing">sneezing</string>
     <string name="exercising">exercising</string>
@@ -244,7 +239,6 @@
         <item name="fl_oz_IU">fl&#160;oz</item>
     </array>
     <string name="no_data_to_save">You have no data to save</string>
-    <string name="country">Country</string>
-    <string name="sensor_type_question">Which sensor do you have?</string>
+    <string name="weight_more_than_hundred">You are not able to see video</string>
 
 </resources>

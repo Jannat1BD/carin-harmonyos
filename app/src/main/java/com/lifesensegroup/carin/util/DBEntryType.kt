@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.enumeration
+package com.lifesensegroup.carin.util
 
 enum class DBEntryType(val value: String) {
     MeasuringDayStarted("measuringDay_started"),

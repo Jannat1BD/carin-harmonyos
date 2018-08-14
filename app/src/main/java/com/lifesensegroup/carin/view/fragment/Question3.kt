@@ -8,12 +8,11 @@ import android.view.View
 import android.view.ViewGroup
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
-import kotlinx.android.synthetic.main.fragment_leak_period_question.view.*
+import kotlinx.android.synthetic.main.fragment_question3.view.*
 
-class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
+class Question3 : Fragment(), QuestionDelegate {
 
     override var nextButtonDelegate: NextButtonDelegate? = null
 
@@ -24,7 +23,7 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 
-        val view = inflater.inflate(R.layout.fragment_leak_period_question, container, false)
+        val view = inflater.inflate(R.layout.fragment_question3, container, false)
 
         answersViews = arrayOf(view.layoutSleeping, view.layoutSneezing, view.layoutExercising, view.layoutStayingStill)
 
@@ -82,20 +81,22 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
     }
 
     override fun setNextButton() {
-        nextButtonDelegate?.setNextButtonStatus(choiceMade)
+        nextButtonDelegate?.let{
+            it.setNextButtonStatus(choiceMade)
+        }
     }
 
     override fun saveSetting() {
-        ProfileManager.instance.set(ProfileInfo.StringType.UrineLossPeriod, ProfileManager.UrineLossPeriod(leakDuring).toString())
+        ProfileManager.instance.set(ProfileManager.UrineLossPeriod(leakDuring).toString(), ProfileManager.InfoType.UrineLossPeriod)
 
         val fibers = ProfileManager.instance.calculateFibersType(leakDuring)
         if (fibers.slow && fibers.fast){
-            ProfileManager.instance.set(ProfileInfo.StringType.TargetFibers, ProfileManager.TargetFibersValues.Both.name)
+            ProfileManager.instance.set(ProfileManager.TargetFibersValues.Both.name, ProfileManager.InfoType.TargetFibers)
         } else {
             if (fibers.slow){
-                ProfileManager.instance.set(ProfileInfo.StringType.TargetFibers, ProfileManager.TargetFibersValues.Slow.name)
+                ProfileManager.instance.set(ProfileManager.TargetFibersValues.Slow.name, ProfileManager.InfoType.TargetFibers)
             } else {
-                ProfileManager.instance.set(ProfileInfo.StringType.TargetFibers, ProfileManager.TargetFibersValues.Fast.name)
+                ProfileManager.instance.set(ProfileManager.TargetFibersValues.Fast.name, ProfileManager.InfoType.TargetFibers)
             }
         }
     }

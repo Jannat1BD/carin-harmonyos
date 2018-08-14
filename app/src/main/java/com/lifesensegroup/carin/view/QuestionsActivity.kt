@@ -1,21 +1,20 @@
 package com.lifesensegroup.carin.view
 
-import android.support.v4.app.Fragment
 import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.support.v7.app.AlertDialog
-import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 
 import com.lifesensegroup.carin.R
 
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.view.fragment.Question1
+import com.lifesensegroup.carin.view.fragment.Question2
+import com.lifesensegroup.carin.view.fragment.Question3
 import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
@@ -30,9 +29,6 @@ interface NextButtonDelegate {
 
 class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
-    private lateinit var questions: List<Question>
-    private lateinit var questionsFragments: List<Fragment>
-
     enum class Direction(val value: Int) {
         Back(-1), Next(+1)
     }
@@ -41,14 +37,16 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_questions)
 
-        questions = Utils.getUnansweredQuestions()
-        questionsFragments = Utils.getUnansweredQuestionsFragments()
+        val question1 = Question1()
+        question1.nextButtonDelegate = this@QuestionsActivity
+        val question2 = Question2()
+        question2.nextButtonDelegate = this@QuestionsActivity
+        val question3 = Question3()
+        question3.nextButtonDelegate = this@QuestionsActivity
 
-        for (questionFragment in questionsFragments){
-            (questionFragment as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
-        }
+        val questionsArray = arrayListOf(question1, question2, question3)
 
-        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsFragments)
+        val questionsPagerAdapter = QuestionsPagerAdapter(supportFragmentManager, questionsArray)
         viewPager.adapter = questionsPagerAdapter
 
         dotsTabLayout.setupWithViewPager(viewPager, true)
@@ -68,27 +66,32 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             changePage(Direction.Next)
         }
 
-        viewPager.setOnTouchListener { _ , _ ->
-            return@setOnTouchListener true
-        }
+        viewPager.setOnTouchListener(object: View.OnTouchListener {
+            override fun onTouch(v: View?, event: MotionEvent?): Boolean {
+                return true
+            }
+        })
 
         viewPager.addOnPageChangeListener(object: ViewPager.OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {}
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+            override fun onPageScrollStateChanged(state: Int) {
+
+            }
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+
+            }
 
             override fun onPageSelected(position: Int) {
                 (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
             }
         })
-
-        showInfoDialog()
     }
 
     private fun setBackArrowButton(){
         btnBack.visibility = if (viewPager.currentItem != 0) View.VISIBLE else View.INVISIBLE
     }
 
-    private fun changePage(direction: Direction) {
+    private fun changePage(direction: Direction){
         val currentPage = viewPager.currentItem
         val targetPage = currentPage + direction.value
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
@@ -97,72 +100,20 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             setBackArrowButton()
         }
         if (targetPage >= viewPager.adapter!!.count){
-            SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
+            SettingsManager.instance.set(Setting.BooleanType.IsFirstUse, false)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
-
-            setAnsweredQuestions()
-
-            val i: Intent
-            if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
-                i = Intent(this, ConnectNewSensor::class.java)
-                i.putExtra("COMING_FROM_INTRO", true)
-                //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            } else {
-                i = Intent(this, Home::class.java)
-            }
+            val i = Intent(this, ConnectNewSensor::class.java)
+            i.putExtra("COMING_FROM_INTRO", true)
+            //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(i)
             finish()
+            startActivity(i)
         }
     }
 
     override fun setNextButtonStatus(enabled: Boolean) {
         btnNext.isEnabled = enabled
         btnNext.alpha = if (enabled) 1f else 0.3f
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (keyCode == KeyEvent.KEYCODE_BACK && event?.repeatCount == 0){
-            onBackPressed()
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
-    }
-
-    override fun onBackPressed() {
-        if (viewPager.currentItem != 0) {
-            changePage(Direction.Back)
-        } else {
-            super.onBackPressed()
-        }
-    }
-
-    private fun setAnsweredQuestions(){
-        for (questionAnswered in questions){
-            SettingsManager.instance.set(questionAnswered, true)
-        }
-    }
-
-    private fun showInfoDialog(){
-        val title = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)){
-            resources.getString(R.string.answer_questions_title)
-        } else {
-            resources.getString(R.string.answer_more_questions_title)
-        }
-
-        val message = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)) {
-            resources.getString(R.string.answer_questions_message)
-        } else {
-            resources.getString(R.string.answer_more_questions_message)
-        }
-
-        AlertDialog.Builder(this)
-                .setTitle(title)
-                .setMessage(message)
-                .setPositiveButton(R.string.got_it, ({ dialog, _ ->
-                    dialog?.dismiss()
-                }))
-                .show()
     }
 }

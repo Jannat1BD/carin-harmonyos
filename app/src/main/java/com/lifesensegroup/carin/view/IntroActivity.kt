@@ -3,19 +3,15 @@ package com.lifesensegroup.carin.view
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.CompoundButton
-import org.jetbrains.anko.startActivity
 
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.util.isEmail
 import kotlinx.android.synthetic.main.activity_intro.*
 
 import java.util.Timer
@@ -46,24 +42,17 @@ class IntroActivity : AppCompatActivity() {
             }
         }
 
-        txtEmail.addTextChangedListener(object: TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                setStartButtonStatus()
-            }
-            override fun afterTextChanged(s: Editable?) { }
-        })
-
-        setStartButtonStatus()
+        checkSwitchStatus(false)
 
         btnStart.setOnClickListener {
             SettingsManager.instance.set(Setting.StringType.Email, txtEmail.text.toString())
 
-            if (!SKIP_QUESTIONS) {
-                startActivity<QuestionsActivity>()
-            } else {
-                startActivity<Home>()
-            }
+            val i = if (!SKIP_QUESTIONS)
+                Intent(this, QuestionsActivity::class.java)
+            else
+                Intent(this, Home::class.java)
+
+            startActivity(i)
         }
 
         tvTermsAndConditions.setOnClickListener {
@@ -74,8 +63,8 @@ class IntroActivity : AppCompatActivity() {
             startActivity(Intent(this@IntroActivity, PrivacyPolicy::class.java))
         }
 
-        val onCheckedChangeListener = CompoundButton.OnCheckedChangeListener { _,_ ->
-            setStartButtonStatus()
+        val onCheckedChangeListener = CompoundButton.OnCheckedChangeListener { _, _ ->
+            checkSwitchStatus(switchTerms.isChecked && switchPrivacyPolicy.isChecked)
         }
         switchTerms.setOnCheckedChangeListener(onCheckedChangeListener)
         switchPrivacyPolicy.setOnCheckedChangeListener(onCheckedChangeListener)
@@ -95,14 +84,14 @@ class IntroActivity : AppCompatActivity() {
         }
     }
 
-    private fun setStartButtonStatus(){
-        val enabled = txtEmail.text.toString().isEmail() && switchTerms.isChecked && switchPrivacyPolicy.isChecked
+    private fun checkSwitchStatus(enabled: Boolean){
         btnStart.isEnabled = enabled
         btnStart.alpha = if (enabled) 1f else 0.3f
     }
 
     override fun onDestroy() {
         super.onDestroy()
+
         SettingsManager.instance.set(Setting.IntType.NotificationFilter, 2)
     }
 }

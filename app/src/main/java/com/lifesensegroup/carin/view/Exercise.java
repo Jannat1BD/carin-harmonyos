@@ -17,6 +17,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
 import android.util.JsonReader;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ListView;
@@ -26,18 +27,25 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.VideoExercise;
-import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.ArrayList;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
 public class Exercise extends AppCompatActivity {
-
+    private static final String TAG = "Exercise";
     private ProgressDialog progress;
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
@@ -100,8 +108,8 @@ public class Exercise extends AppCompatActivity {
     }
 
     public void toggleArrowButton(ImageButton button, Boolean expanded){
-        int arrowDownRes = R.drawable.ic_round_keyboard_arrow_down_24px;
-        int arrowUpRes = R.drawable.ic_round_keyboard_arrow_up_24px;
+        int arrowDownRes = R.drawable.ic_keyboard_arrow_down_black_24dp;
+        int arrowUpRes = R.drawable.ic_keyboard_arrow_up_black_24dp;
 
         if(expanded)
             button.setImageResource(arrowUpRes);
@@ -160,6 +168,7 @@ public class Exercise extends AppCompatActivity {
                     VideoExercise video = new VideoExercise();
                     while(videoJsonReader.hasNext()){
                         String name = videoJsonReader.nextName();
+//                        Log.e(TAG, "doInBackground: "+name+"-->>"+video.getNumber());
                         switch(name){
                             case "number":
                                 video.setNumber(videoJsonReader.nextInt());

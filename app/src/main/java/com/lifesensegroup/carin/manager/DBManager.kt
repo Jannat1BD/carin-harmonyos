@@ -8,11 +8,12 @@
 package com.lifesensegroup.carin.manager
 
 import android.text.format.DateUtils
+import android.util.Log
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
-import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.util.DBEntryType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*
@@ -25,10 +26,25 @@ class DBManager {
 
     companion object {
         lateinit var instance: DBManager
+        var logdata: String="DBManager"
+
+        fun getWetTimeFor(leak: Leak): Long {
+            val minimumLeakDuration: Long = 60 * 1000
+            var leakDuration = leak.endDate?.let {
+                it.time - leak.startDate!!.time
+            } ?: return 0
+            if (leakDuration < minimumLeakDuration) {
+                leakDuration = minimumLeakDuration
+            }
+            // I return the seconds
+            return leakDuration / 1000
+        }
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
+        Log.e(logdata,"addDrinkToLastCycle: "+SettingsManager.instance.get(Setting.IntType.LastCycleNumber).toString()+"-->>"+CycleManager.instance.getCycleDayFrom(date, lastCycle))
+        //CycleManager.instance.getCycleDayFrom(date, lastCycle) (Return last cycle index)
         val drink = Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
         drink.save()
     }
@@ -40,6 +56,9 @@ class DBManager {
     }
 
     fun getLastCycle() : Cycle? {
+        Log.e(logdata,"getLastCycle: "+Cycle().query { equalTo("number", SettingsManager.instance.get(Setting.IntType.LastCycleNumber)) }
+                .takeIf { it.isNotEmpty() }?.first())
+        Log.e(logdata,"getLastCycle:=: "+SettingsManager.instance.get(Setting.IntType.LastCycleNumber))
         return Cycle().query { equalTo("number", SettingsManager.instance.get(Setting.IntType.LastCycleNumber)) }
                 .takeIf { it.isNotEmpty() }?.first()
     }
@@ -175,17 +194,9 @@ class DBManager {
         return csv.toString()
     }
 
-    fun getWetTimeFor(leak: Leak) : Long {
-        val minimumLeakDuration: Long = 60 * 1000
-        var leakDuration = leak.endDate?.let {
-            it.time - leak.startDate!!.time
-        } ?: return 0
-        if (leakDuration < minimumLeakDuration){
-            leakDuration = minimumLeakDuration
-        }
-        // I return the seconds
-        return leakDuration / 1000
-    }
+
+
+
 
     fun addDryToLastLeak(date: Date){
         val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return

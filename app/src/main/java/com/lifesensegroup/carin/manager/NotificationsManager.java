@@ -13,7 +13,7 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.Home;
 

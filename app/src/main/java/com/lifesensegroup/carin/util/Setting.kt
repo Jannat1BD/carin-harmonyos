@@ -5,7 +5,7 @@
  * Last modified on 02/07/18 15:05
  */
 
-package com.lifesensegroup.carin.enumeration
+package com.lifesensegroup.carin.util
 
 import java.util.*
 
@@ -34,7 +34,6 @@ object Setting {
         IsBuildingDry("isBuildingDry", false),
         IsExpectingDry("isExpectingDry", false),
         IsFirstUse("isFirstUse", true),
-        HasDoneLogin("hasDoneLogin", false),
         HasEverMeasured("hasEverMeasured", false),
         HasDoneFirstConfiguration("hasDoneFirstConfiguration",false),
         DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry",false)

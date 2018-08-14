@@ -43,15 +43,6 @@
         </receiver>
 
         <activity
-            android:name=".view.SplashActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity
             android:name=".view.IntroActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
@@ -64,8 +55,15 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.lifesensegroup.carin.view.Home" />
         </activity>
+
         <activity
             android:name=".view.Exercise"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:parentActivityName=".view.Home"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".view.PersionlizedExercise"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
@@ -88,6 +86,16 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".view.SplashScreen"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".view.Home"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -126,6 +134,9 @@
         <activity android:name=".view.PrivacyPolicy"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="f02c60956fd73a545f57176e32c34dd5e89f57b2" />
     </application>
 
 </manifest>

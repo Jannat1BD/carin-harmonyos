@@ -1,9 +1,9 @@
 package com.lifesensegroup.carin.manager
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.SharedPreferences
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.enumeration.ProfileInfo
 import kotlin.math.abs
 
 class ProfileManager {
@@ -13,9 +13,12 @@ class ProfileManager {
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
 
+    init {
+        instance=this
+    }
     companion object {
         @JvmStatic
-        val instance = ProfileManager()
+        lateinit var instance: ProfileManager
     }
 
     enum class LeakDuring {
@@ -40,27 +43,31 @@ class ProfileManager {
         editor.apply()
     }
 
-    //// SET
-    fun set(type: ProfileInfo.IntType, value: Int){
+    enum class InfoType(val value: String) {
+        Age("age"),
+        Weight("weight"),
+        TargetFibers("targetFibers"),
+        UrineLossPeriod("urineLossPeriod")
+    }
+
+    fun set(value: Int, type: InfoType){
         editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun set(type: ProfileInfo.StringType, value: String){
+    fun getIntFor(type: InfoType): Int {
+        return prefs.getInt(type.value, 0)
+    }
+
+    fun set(value: String, type: InfoType){
         editor.putString(type.value, value)
         editor.apply()
     }
 
-    //// GET
-    fun get(profileInfo: ProfileInfo.IntType) : Int {
-        return prefs.getInt(profileInfo.value, profileInfo.default)
+    fun getStringFor(type: InfoType): String {
+        return prefs.getString(type.value, "")
     }
 
-    fun get(profileInfo: ProfileInfo.StringType) : String {
-        return prefs.getString(profileInfo.value, profileInfo.default)
-    }
-
-    ///////
     fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
 
         val targetFibers: TargetFibers

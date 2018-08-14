@@ -28,13 +28,13 @@ import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.enumeration.DBEntryType;
+import com.lifesensegroup.carin.util.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
-import com.lifesensegroup.carin.enumeration.Broadcast;
-import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Calendar;
@@ -63,7 +63,8 @@ public class AddDrink extends AppCompatActivity {
     private TimePicker datePicker;
     private Spinner spinnerVolumeUnit;
     private AppCompatEditText txtDrinkQuantity;
-
+    private static final String TAG = "AddDrink";
+    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -259,19 +260,19 @@ public class AddDrink extends AppCompatActivity {
             message = getString(R.string.noType);
         }
 
-        if(cycleFinished){
+        if(cycleFinished){ //if last cycle is finished
             message = "The Cycle has already finished, only drinks entered during an active Cycle will appear in the Measure section";
             duration = Toast.LENGTH_LONG;
         }
 
-        if(!message.equals("")) {
+        if(!message.equals("")) { //for showing toast(common method of toast)
             Context context = getApplicationContext();
             CharSequence text = message;
 
             Toast toast = Toast.makeText(context, text, duration);
             toast.show();
-        }else{
-            int currentCycle = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        }else{ //drink type and amount is entered by user
+            int currentCycle = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber); //current cycle number
             if(currentCycle != 0){
                 String quantityText = txtDrinkQuantity.getText().toString();
                 int quantity = Integer.parseInt(quantityText);
@@ -280,15 +281,23 @@ public class AddDrink extends AppCompatActivity {
                 // IMPORTANT: Keep the same order in the array string for the spinner and in the LiquidVolumeUnit map
                 quantity = Utils.INSTANCE.convertLiquidVolumeToMlFrom(Utils.LiquidVolumeUnit.values()[spinnerVolumeUnit.getSelectedItemPosition()], quantity);
 
+                //by default set current time into select time
                 Calendar now = Calendar.getInstance();
                 now.set(Calendar.HOUR_OF_DAY, datePicker.getCurrentHour());
                 now.set(Calendar.MINUTE, datePicker.getCurrentMinute());
                 Date dateNow = now.getTime();
+
+                Log.e(TAG, "enterTapped: "+dateNow+"--->>"+DBManager.instance.getLastCycle().getNumber() );
+                Log.e(TAG, "enterTapped: "+DBManager.instance.getLastCycle().getStartDate()+"--->>"+DBManager.instance.getLastCycle().getEndDate() );
+                
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
-                if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){
-                    DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow);
+                if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){ //get last cycle start date time (if today date is gretater than lastcycle start date)
+                    Log.e(TAG, "enterTapped: add drink to Last cycle" );
+                    DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow); //add drink to last cycle
+                    //save value into main dbentry table
                     DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
                 }
+                //set volume unit type into spinner(saving last selected spinner value into enum)
                 SettingsManager.getInstance().set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.getSelectedItemPosition());
 
                 finish();

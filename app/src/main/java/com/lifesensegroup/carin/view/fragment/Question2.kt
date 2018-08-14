@@ -15,11 +15,11 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import kotlinx.android.synthetic.main.fragment_weight_question.view.*
+import android.util.Log
+import kotlinx.android.synthetic.main.fragment_question2.view.*
 
 
-class WeightQuestionFragment : Fragment(), QuestionDelegate {
+class Question2 : Fragment(), QuestionDelegate {
 
     override var nextButtonDelegate: NextButtonDelegate? = null
 
@@ -29,7 +29,7 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 
-        val view = inflater.inflate(R.layout.fragment_weight_question, container, false)
+        val view = inflater.inflate(R.layout.fragment_question2, container, false)
 
         txtWeight = view.txtWeight
         spinnerWeightUnit = view.spinnerWeightUnit
@@ -75,10 +75,12 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
             weight = Utils.convert(weight, Utils.WeightUnit.Kg)
         }
 
-        ProfileManager.instance.set(ProfileInfo.IntType.Weight, weight)
+        ProfileManager.instance.set(weight, ProfileManager.InfoType.Weight)
     }
 
     override fun setNextButton() {
-        nextButtonDelegate?.setNextButtonStatus(weightFieldFilled)
+        nextButtonDelegate?.let{
+            it.setNextButtonStatus(weightFieldFilled)
+        }
     }
 }

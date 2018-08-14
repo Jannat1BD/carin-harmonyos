@@ -6,16 +6,14 @@ import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
-import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.DBEntryType
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.CycleManager
+import com.lifesensegroup.carin.util.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
@@ -49,7 +47,7 @@ object Utils {
     const val MILLIS_IN_A_MINUTE: Long = 1000 * 60
     const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
-    const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
+    const val MILLIS_IN_A_YEAR: Long = 1000L * 60L * 60L * 24L * 365L
 
     data class DateInterval(val start: Date, val end: Date)
 
@@ -153,8 +151,11 @@ object Utils {
     fun checkIfAppUpdated(){
         val lastSavedAppBuild = SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild)
         val currentAppBuild = BuildConfig.VERSION_CODE
+        Log.e("===>>",lastSavedAppBuild.toString()+"--->>"+currentAppBuild)
         if(currentAppBuild > lastSavedAppBuild){
+            Log.e("===>>",DBEntryType.AppUpdated.toString()+"--->>"+currentAppBuild.toString()+"-->>"+Date()+"--->>"+BuildConfig.VERSION_NAME)
             DBManager.instance.createDBEntry(DBEntryType.AppUpdated, currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+            Log.e("===>>",Setting.IntType.LastSavedAppBuild.toString()+"--->>"+currentAppBuild)
             SettingsManager.instance.set(Setting.IntType.LastSavedAppBuild, currentAppBuild)
         }
     }
@@ -229,24 +230,5 @@ object Utils {
         if (SettingsManager.instance.get(Setting.StringType.UUID) == ""){
             SettingsManager.instance.set(Setting.StringType.UUID, UUID.randomUUID().toString().toUpperCase())
         }
-    }
-
-    fun getUnansweredQuestions() : List<Question> {
-        val questions = mutableListOf<Question>()
-        for (question in Question.values()){
-            val answered = SettingsManager.instance.get(question)
-            if (!answered) {
-                questions.add(question)
-            }
-        }
-        return questions
-    }
-
-    fun getUnansweredQuestionsFragments() : List<Fragment> {
-        val questionsFragments = mutableListOf<Fragment>()
-        for (question in getUnansweredQuestions()){
-            questionsFragments.add(question.getFragment())
-        }
-        return questionsFragments
     }
 }
