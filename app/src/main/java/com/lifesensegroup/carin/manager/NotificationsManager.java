@@ -145,7 +145,7 @@ public class NotificationsManager extends BroadcastReceiver {
 
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setColor(context.getResources().getColor(R.color.lifesense_light_purple))
-                .setContentTitle(context.getString(R.string.app_short_name))
+                //.setContentTitle(context.getString(R.string.app_short_name))
                 .setContentText(message)
                 .setAutoCancel(true)
                 .setVibrate(new long[]{Notification.DEFAULT_VIBRATE})
