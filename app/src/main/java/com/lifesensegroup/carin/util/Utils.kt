@@ -22,6 +22,7 @@ import com.lifesensegroup.carin.model.App
 import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.File
 import java.io.IOException
 import java.nio.charset.Charset
 import java.text.ParseException
@@ -248,5 +249,10 @@ object Utils {
             questionsFragments.add(question.getFragment())
         }
         return questionsFragments
+    }
+
+    fun sharedPreferencesFileDoesExist() : Boolean {
+        val file = File(App.context().applicationInfo.dataDir + "/shared_prefs/" + App.context().packageName + "_preferences.xml")
+        return file.exists()
     }
 }

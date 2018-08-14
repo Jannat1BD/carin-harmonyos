@@ -9,7 +9,10 @@ package com.lifesensegroup.carin.model
 
 import android.app.Application
 import android.content.Context
+import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.preference.PreferenceManager
+import android.util.Log
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
@@ -43,6 +46,11 @@ class App : Application() {
         Realm.setDefaultConfiguration(realmConfiguration)
 
         //// Initializations
+        if (Utils.sharedPreferencesFileDoesExist()){
+            Log.d("Prefs", "ESISTONO")
+        } else {
+            Log.d("Prefs", "NON ESISTONO")
+        }
         SettingsManager()
         SettingsManager.instance.migrate()
 
