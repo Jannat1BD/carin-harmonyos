@@ -246,5 +246,7 @@
     <string name="no_data_to_save">You have no data to save</string>
     <string name="country">Country</string>
     <string name="sensor_type_question">Which sensor do you have?</string>
+    <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
+    <string name="daily_notifications_channel">Daily Notifications</string>
 
 </resources>
