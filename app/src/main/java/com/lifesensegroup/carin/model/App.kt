@@ -13,6 +13,7 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.preference.PreferenceManager
 import android.util.Log
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
@@ -47,12 +48,12 @@ class App : Application() {
 
         //// Initializations
         if (Utils.sharedPreferencesFileDoesExist()){
-            Log.d("Prefs", "ESISTONO")
+            SettingsManager()
+            SettingsManager.instance.migrate()
         } else {
-            Log.d("Prefs", "NON ESISTONO")
+            SettingsManager()
+            SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
         }
-        SettingsManager()
-        SettingsManager.instance.migrate()
 
         ProfileManager.instance.initPrefs()
         DBManager()

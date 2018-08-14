@@ -18,7 +18,7 @@ object Setting {
         LastSavedAppBuild("lastSavedAppBuild", 0),
         FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit", 0),
         /////
-        SETTINGS_VERSION("settingsVersion", -1)
+        SETTINGS_VERSION("settingsVersion", 0)
     }
 
     enum class StringType(val value: String, val default: String){

@@ -36,7 +36,7 @@ class SettingsManager {
     }
 
     fun migrate(){
-        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) == -1){
+        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) == 0){
             SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, VERSION)
         }
 
