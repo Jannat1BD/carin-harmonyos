@@ -25,7 +25,7 @@ class MyRealmMigration : RealmMigration {
         if (realm == null){ return }
         val schema = realm.schema
 
-        if (newVersion <= 1){
+        if (oldVersion < 1){
             if (schema.contains("Logs")){
                 schema.rename("Logs", "DBLog")
                 schema.get("DBLog")?.renameField("extra_info", "extraInfo")
@@ -46,7 +46,7 @@ class MyRealmMigration : RealmMigration {
             }
         }
 
-        if (newVersion <= 2){
+        if (oldVersion < 2){
             if (schema.contains("DataTransfer")){
                 schema.remove("DataTransfer")
             }
@@ -246,7 +246,7 @@ class MyRealmMigration : RealmMigration {
             }
         }
 
-        if (newVersion <= 3){
+        if (oldVersion < 3){
             SettingsManager.instance.set(Question.Birthday, ProfileManager.instance.get(ProfileInfo.IntType.Age) != 0)
             SettingsManager.instance.set(Question.Weight, ProfileManager.instance.get(ProfileInfo.IntType.Weight) != 0)
             SettingsManager.instance.set(Question.LeakPeriod, ProfileManager.instance.get(ProfileInfo.StringType.UrineLossPeriod) != "")
