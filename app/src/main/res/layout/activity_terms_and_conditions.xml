@@ -39,7 +39,6 @@
             app:layout_constraintRight_toLeftOf="@id/rightSpace"
             app:layout_constraintLeft_toRightOf="@id/btnClose"
             app:layout_constraintTop_toTopOf="parent"
-            app:textAllCaps="true"
             android:textAlignment="center"
             android:lines="1"
             app:autoSizeTextType="uniform"/>

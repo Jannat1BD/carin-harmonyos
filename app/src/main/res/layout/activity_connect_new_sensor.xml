@@ -140,7 +140,7 @@
             android:text="Close"
             android:fontFamily="@font/futura_std_book"
             android:textSize="16sp"
-            android:textAllCaps="false"
+            android:inputType="textCapWords"
             android:textColor="@android:color/black"
             android:background="?android:attr/selectableItemBackground"
             app:layout_constraintLeft_toLeftOf="parent"
