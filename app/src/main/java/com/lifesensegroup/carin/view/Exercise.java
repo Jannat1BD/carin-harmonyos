@@ -194,7 +194,7 @@ public class Exercise extends AppCompatActivity {
                     //if(currentCycle >= videoCycle) {
                         if(videoCycle > cycleNumber){
                             cycleNumber ++;
-                            videoList.add(getString(R.string.WEEK) + " " + cycleNumber);
+                            videoList.add(getString(R.string.week) + " " + cycleNumber);
                         }
                         videoList.add(video);
                     //}

@@ -21,7 +21,7 @@
             android:id="@+id/tvQuestion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/you_have_a_leak_while"
+            android:text="@string/you_have_leak_while"
             android:fontFamily="@font/futura_std_heavy"
             android:textSize="18sp"
             android:textColor="@color/lifesense_dark_purple"

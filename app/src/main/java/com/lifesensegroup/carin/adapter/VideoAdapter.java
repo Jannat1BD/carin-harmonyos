@@ -155,7 +155,7 @@ public class VideoAdapter extends ArrayAdapter {
                         i.putExtra("exercise", true);
                         context.startActivity(i);
                     } else {
-                        Toast.makeText(context, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
+                        Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show();
                     }
                 }
             });

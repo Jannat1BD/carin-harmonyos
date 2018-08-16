@@ -1,7 +1,202 @@
 <resources xmlns:hrefhttp="http://schemas.android.com/tools">
+    <!-- NOT TRANSLATABLE -->
     <string name="app_short_name" translatable="false">Carin</string>
     <string name="app_full_name" translatable="false">Carin Pelvic Floor Trainer</string>
+    <string name="video_source" translatable="false">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
+    <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
+    <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
+    <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE(Y/M/D);START TIME;END DATE(Y/M/D);FINISHED;NUM LEAKS;NUM DRINKS\n</string>
+    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;TYPE;LEAK DURATION\n</string>
+    <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE(Y/M/D);TIME;QUANTITY;TYPE\n</string>
+    <string name="email_attachment_name">carin_data_</string>
+    <!-- Licenses -->
+    <string name="apache_license" translatable="false">Apache 2.0 License</string>
+    <string name="mit_license" translatable="false">MIT License</string>
+    <string name="apache_license_text" translatable="false">
+        Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n<a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
+        \n\nUnless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License.
+    </string>
+    <string name="mit_license_text" translatable="false">
+        Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+        to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+        and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+        \n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+        WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    </string>
+    <!-- Credits -->
+    <string name="fit_chart" translatable="false">Fit Chart</string>
+    <string name="fit_chart_copyright" translatable="false">Copyright &#169; 2015 Txus Ballesteros</string>
+    <string name="fit_chart_link" translatable="false">https://github.com/txusballesteros/fit-chart</string>
+    <string name="realm" translatable="false">Realm Java</string>
+    <string name="realm_link" translatable="false">https://github.com/realm/realm-java</string>
+    <string name="realm_copyright" translatable="false">Copyright &#169; 2014&#8211;2017 Realm</string>
+    <string name="material_calendar_view" translatable="false">Material Calendar View</string>
+    <string name="material_calendar_view_link" translatable="false">https://github.com/prolificinteractive/material-calendarview</string>
+    <string name="material_calendar_view_copyright" translatable="false">Copyright &#169; 2017 Prolific Interactive</string>
+    <string name="mp_android_chart" translatable="false">MPAndroidChart</string>
+    <string name="mp_android_chart_copyright" translatable="false">Copyright &#169; 2016 Philipp Jahoda</string>
+    <string name="mp_android_chart_link" translatable="false">https://github.com/PhilJay/MPAndroidChart</string>
+    <string name="butter_knife" translatable="false">Butter Knife</string>
+    <string name="butter_knife_copyright" translatable="false">Copyright &#169; 2013 Jake Wharton</string>
+    <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
+    <string name="kotlin_realm_extensions" translatable="false">Kotlin-Realm-Extensions</string>
+    <string name="kotlin_realm_extensions_copyright" translatable="false">Copyright &#169; vicpinm</string>
+    <string name="kotlin_realm_extensions_link" translatable="false">https://github.com/vicpinm/Kotlin-Realm-Extensions</string>
+    <string name="ok_http" translatable="false">OkHttp</string>
+    <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
+    <string name="ok_http_link" translatable="false">http://square.github.io/okhttp/</string>
+    <!---->
 
+
+    <string name="alcohol">alcohol</string>
+    <string name="coffee">coffee</string>
+    <string name="carbonated">carbonated</string>
+    <string name="tea">tea</string>
+    <string name="non_carbonated">non-carbonated</string>
+    <string name="water">water</string>
+    <string name="done">done</string>
+    <string name="no_drink_quantity">You have not entered a quantity</string>
+    <string name="no_drink_type">You have not selected a drink type</string>
+    <string name="trickles">trickles</string>
+    <string name="droplets">droplets</string>
+    <string name="week">week</string>
+    <string name="day">day</string>
+    <string name="stop_measure_header">stop measuring day</string>
+    <string name="data_summary_header">data summary</string>
+    <string name="notifications_settings_header">notifications settings</string>
+    <string name="send_summary">Send summary</string>
+    <string name="keep_it_quiet">Keep it quiet</string>
+    <string name="send_measuring_day_notifications">Send only notifications of the measuring day</string>
+    <string name="send_all_notifications">Send all the notifications</string>
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+    <string name="email_error">The email could not be sent</string>
+    <string name="link_sensor">Please link the sensor</string>
+    <string name="enter_amount">Enter the amount</string>
+    <string name="select_time">select time</string>
+    <string name="add_drink">add drink</string>
+    <string name="measure">measure</string>
+    <string name="exercise">exercise</string>
+    <string name="calendar">calendar</string>
+    <string name="enter">enter</string>
+    <string name="next">next</string>
+    <string name="settings">settings</string>
+    <string name="choose_drink">Choose your drink</string>
+    <string name="january">January</string>
+    <string name="february">February</string>
+    <string name="march">March</string>
+    <string name="april">April</string>
+    <string name="may">May</string>
+    <string name="june">June</string>
+    <string name="july">July</string>
+    <string name="august">August</string>
+    <string name="september">September</string>
+    <string name="october">October</string>
+    <string name="november">November</string>
+    <string name="december">December</string>
+    <string name="progress">progress: %d%%</string>
+    <string name="last_time_linked">Last time linked:</string>
+    <string name="linked_since">Linked since:</string>
+    <string name="never_linked">Never linked</string>
+    <string name="carin_sensor">carin sensor</string>
+    <string name="connected">connected</string>
+    <string name="not_connected">not connected</string>
+    <string name="leak">leak</string>
+    <string name="leaks">leaks</string>
+    <string name="start_measuring">Start measuring?</string>
+    <string name="start">start</string>
+    <string name="cancel">cancel</string>
+    <string name="load_videos_error">Sorry, the videos cannot be loaded.\nTry again later.</string>
+    <string name="milliliter">ml</string>
+    <string name="internet_connection_required">Internet connection is required to watch the videos</string>
+    <string name="no_measuring">You\'re not measuring</string>
+    <string name="stop_measure_confirmation">Are sure you want to stop the current measuring day? All the related data will be deleted.</string>
+    <string name="stop">stop</string>
+    <string name="stop_measure">Stop current measuring day</string>
+    <string name="information">information</string>
+    <string name="about">about</string>
+    <string name="bluetooth_not_supported">Your device doesn\'t support Bluetooth.</string>
+    <string name="app_uses_libraries">This app used the following open-source libraries:</string>
+    <string name="close">close</string>
+    <string name="email_subject">Carin - Data Export</string>
+    <string name="progress_not_available">The progress will be available after the 2° measuring day</string>
+    <string name="no_sensor_found">No sensor found</string>
+    <string name="connect_new_sensor">Connect a New Sensor</string>
+    <string name="connect">connect</string>
+    <string name="blinking">blinking#8230;</string>
+    <string name="connecting">connecting#8230;</string>
+    <string name="later">later</string>
+    <string name="blink">blink</string>
+    <string name="sensor_connection_guide_sensor_v2.0">- Make sure the Bluetooth is on\n- Unsnap the sensor from the base\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect</string>
+    <string name="sensor_connection_guide_sensor_v2.1">- Make sure the Bluetooth is on\n- Snap the sensor into the underwear\n- Select your sensor (if you see more sensors, make sure you selected the right one making it blink)\n- Press Connect</string>
+    <string name="none">none</string>
+    <string name="got_it">got it</string>
+    <string name="get_started">get started</string>
+    <string name="welcome_to_carin">Welcome to Carin!</string>
+    <string name="birthday">Birthday</string>
+    <string name="weight">Weight</string>
+    <string name="you_have_leak_while">You have a leak while#8230;</string>
+    <string name="multiple_choices">(You can make multiple choices)</string>
+    <string name="answer_questions_title">Some info needed</string>
+    <string name="answer_questions_message">To constantly improve our products and your experience, we kindly ask you to provide us with some information.</string>
+    <string name="answer_more_questions_title">More info needed</string>
+    <string name="answer_more_questions_message">To constantly improve our products and your experience, we kindly ask you to provide us with some more information.</string>
+    <string name="sleeping">sleeping</string>
+    <string name="sneezing">sneezing</string>
+    <string name="exercising">exercising</string>
+    <string name="staying_still">staying still</string>
+    <string name="tutorial">tutorial</string>
+    <string name="not_yet">Not yet!</string>
+    <string name="log_drinks_while_measuring">Log the drinks while you\'re measuring</string>
+    <string name="loading_video">Loading video#8230;</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_and_conditions">Terms and Conditions</string>
+    <string name="purchase">purchase</string>
+    <string name="sale">sale</string>
+    <string name="i_agree">I agree to the:</string>
+    <string name="retrieving_exercises">retrieving exercises#8230;</string>
+    <string name="fluid_ounce">fl oz</string>
+    <string name="no_data_to_save">You have no data to save</string>
+    <string name="personalised_training">personalised training</string>
+    <string name="years">years</string>
+    <string name="months">months</string>
+    <string name="days">days</string>
+    <string name="hours">hours</string>
+    <string name="minutes">minutes</string>
+    <string name="seconds">seconds</string>
+    <string name="country">Country</string>
+    <string name="sensor_type_question">Which sensor do you have?</string>
+    <string name="access_coarse_location_permission_reason">Carin needs the <b>location permission</b> to use the Bluetooth.\nAllow Carin to connect to your sensor.</string>
+    <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
+    <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
+    <string name="daily_notifications_channel">Daily Notifications</string>
+    <!-- Arrays -->
+    <string-array name="liquid_volume_units_spinner">
+        <item name="ml">ml</item>
+        <item name="fl_oz_US">fl&#160;oz (US)</item>
+        <item name="fl_oz_IU">fl&#160;oz (IU)</item>
+    </string-array>
+    <string-array name="liquid_volume_units_chart">
+        <item name="ml">ml</item>
+        <item name="fl_oz_US">fl&#160;oz</item>
+        <item name="fl_oz_IU">fl&#160;oz</item>
+    </string-array>
+    <string-array name="intro_titles">
+        <item name="feel_pelvic_floor">Feel your\npelvic floor</item>
+        <item name="train_body">Train\nyour body</item>
+        <item name="measure_progress">Measure\nyour progress</item>
+    </string-array>
+    <string-array name="weight_units">
+        <item name="kg">kg</item>
+        <item name="lbs">lbs</item>
+    </string-array>
+
+    <!--
     <string name="Description">Description</string>
     <string name="alcohol">alcohol</string>
     <string name="coffee">coffee</string>
@@ -12,7 +207,6 @@
     <string name="Done">Done</string>
     <string name="noQuantity">You have not entered a quantity</string>
     <string name="noType">You have not selected a drink type</string>
-    <string name="videoSource" translatable="false">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
     <string name="trickles">TRICKLES</string>
     <string name="droplets">DROPLETS</string>
     <string name="WEEK">WEEK</string>
@@ -95,40 +289,17 @@
     <string name="informationHeader">INFORMATION</string>
     <string name="about">About</string>
     <string name="aboutTitle">ABOUT</string>
-    <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
-    <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
+
     <string name="bluetooth_not_supported">Your device doesn\'t support Bluetooth</string>
-    <!-- CREDITS -->
+
     <string name="app_uses_libraries">This app uses the following open-source libraries:</string>
-    <string name="fit_chart" translatable="false">Fit Chart</string>
-    <string name="fit_chart_copyright" translatable="false">Copyright &#169; 2015 Txus Ballesteros</string>
-    <string name="fit_chart_link" translatable="false">https://github.com/txusballesteros/fit-chart</string>
-    <string name="realm" translatable="false">Realm Java</string>
-    <string name="realm_link" translatable="false">https://github.com/realm/realm-java</string>
-    <string name="realm_copyright" translatable="false">Copyright &#169; 2014&#8211;2017 Realm</string>
-    <string name="material_calendar_view" translatable="false">Material Calendar View</string>
-    <string name="material_calendar_view_link" translatable="false">https://github.com/prolificinteractive/material-calendarview</string>
-    <string name="material_calendar_view_copyright" translatable="false">Copyright &#169; 2017 Prolific Interactive</string>
-    <string name="mp_android_chart" translatable="false">MPAndroidChart</string>
-    <string name="mp_android_chart_copyright" translatable="false">Copyright &#169; 2016 Philipp Jahoda</string>
-    <string name="mp_android_chart_link" translatable="false">https://github.com/PhilJay/MPAndroidChart</string>
-    <string name="butter_knife" translatable="false">Butter Knife</string>
-    <string name="butter_knife_copyright" translatable="false">Copyright &#169; 2013 Jake Wharton</string>
-    <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
-    <string name="kotlin_realm_extensions" translatable="false">Kotlin-Realm-Extensions</string>
-    <string name="kotlin_realm_extensions_copyright" translatable="false">Copyright &#169; vicpinm</string>
-    <string name="kotlin_realm_extensions_link" translatable="false">https://github.com/vicpinm/Kotlin-Realm-Extensions</string>
-    <string name="ok_http" translatable="false">OkHttp</string>
-    <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
-    <string name="ok_http_link" translatable="false">http://square.github.io/okhttp/</string>
-    <!---->
+
+
 
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="email_attachment_name">carin_data_</string>
-    <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE(Y/M/D);START TIME;END DATE(Y/M/D);FINISHED;NUM LEAKS;NUM DRINKS\n</string>
-    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;TYPE;LEAK DURATION\n</string>
-    <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE(Y/M/D);TIME;QUANTITY;TYPE\n</string>
+
     <string name="progress_not_available">The progress will be available\nafter the 2° measuring day</string>
     <string name="send_all">Send all the notifications</string>
     <string name="measureDayNotifsOnly">Send only notifications of measure day </string>
@@ -136,32 +307,10 @@
     <string name="help">Help</string>
     <string name="day">day</string>
 
-    <!-- Licenses -->
-    <string name="apache_license" translatable="false">Apache 2.0 License</string>
-    <string name="mit_license" translatable="false">MIT License</string>
-    <string name="apache_license_text" translatable="false">
-        Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n<a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
-        \n\nUnless required by applicable law or agreed to in writing, software
-        distributed under the License is distributed on an "AS IS" BASIS,
-        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-        See the License for the specific language governing permissions and
-        limitations under the License.
-    </string>
-    <string name="mit_license_text" translatable="false">
-        Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
-        to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
-        and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-        \n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-        WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-    </string>
-
     <string name="intro">Intro</string>
     <string name="settings">Settings</string>
 
     <string name="carin_sensor">Carin Sensor</string>
-
-    <!--  DeviceListActivity -->
     <string name="scanning">scanning for devices&#8230;</string>
     <string name="select_device">select a device to connect</string>
     <string name="none_paired">No devices have been paired</string>
@@ -248,5 +397,5 @@
     <string name="sensor_type_question">Which sensor do you have?</string>
     <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
     <string name="daily_notifications_channel">Daily Notifications</string>
-
+-->
 </resources>

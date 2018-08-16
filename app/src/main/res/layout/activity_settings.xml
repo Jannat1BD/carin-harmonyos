@@ -61,7 +61,7 @@
             style="@style/SectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/SETTINGS"
+            android:text="@string/settings"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -146,7 +146,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/notificationsSettings"
+                    android:text="@string/notifications_settings_header"
                     style="@style/Settings_Title_Row" />
             </FrameLayout>
 
@@ -168,7 +168,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout17"
-                    android:text="@string/allNotifications"
+                    android:text="@string/send_all_notifications"
                     style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
@@ -218,7 +218,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout18"
-                    android:text="@string/measureDayNotifsOnly"
+                    android:text="@string/send_measuring_day_notifications"
                     style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
@@ -266,7 +266,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/frameLayout19"
-                    android:text="@string/keepItQuiet"
+                    android:text="@string/keep_it_quiet"
                     style="@style/Settings_Normal_Row" />
 
                 <FrameLayout
@@ -316,7 +316,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/dataSummary"
+                    android:text="@string/data_summary_header"
                     style="@style/Settings_Title_Row" />
             </FrameLayout>
 
@@ -338,7 +338,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
                     android:layout_toEndOf="@id/downloadSummaryBand"
-                    android:text="@string/sendSummary"
+                    android:text="@string/send_summary"
                     style="@style/Settings_Normal_Row" />
 
                 <android.support.v7.widget.AppCompatButton
@@ -369,7 +369,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/stopMeasureHeader"
+                    android:text="@string/stop_measure_header"
                     style="@style/Settings_Title_Row" />
             </FrameLayout>
 
@@ -432,7 +432,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/informationHeader"
+                    android:text="@string/information"
                     style="@style/Settings_Title_Row" />
             </FrameLayout>
 

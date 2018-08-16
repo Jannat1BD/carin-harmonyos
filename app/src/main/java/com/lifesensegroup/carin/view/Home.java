@@ -166,10 +166,10 @@ public class Home extends AppCompatActivity{
                         Intent i = new Intent(Home.this, Exercise.class);
                         startActivity(i);
                     }else{
-                        Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
+                        Toast.makeText(Home.this, R.string.internet_connection_required, Toast.LENGTH_LONG).show();
                     }
                 } else {
-                    Toast.makeText(Home.this, getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
+                    Toast.makeText(Home.this, getString(R.string.link_sensor), Toast.LENGTH_LONG).show();
                 }
             }
         });

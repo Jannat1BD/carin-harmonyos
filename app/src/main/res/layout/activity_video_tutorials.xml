@@ -33,7 +33,7 @@
             android:id="@+id/tvTutorialTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tutorialTitle"
+            android:text="@string/tutorial"
             android:textAllCaps="true"
             style="@style/SectionTitle"
             android:layout_marginRight="8dp"

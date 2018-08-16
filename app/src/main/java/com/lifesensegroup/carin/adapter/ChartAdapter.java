@@ -88,7 +88,7 @@ public class ChartAdapter extends ArrayAdapter {
         }else{
             progressPercentage = String.valueOf(cycle.getProgress());
         }
-        progress.setText(context.getString(R.string.Progress) + ": " + progressPercentage + "%");
+        progress.setText(context.getString(R.string.progress) + ": " + progressPercentage + "%");
 
         //Old PB
         leaksBar.setRotation(180);

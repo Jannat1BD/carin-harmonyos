@@ -149,7 +149,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:lineSpacingExtra="3dp"
-            android:text="@string/Progress"
+            android:text="@string/progress"
             android:textSize="@dimen/progressFontSize"
             android:fontFamily="@font/futura_std_book"
             android:textAlignment="center"

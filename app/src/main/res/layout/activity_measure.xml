@@ -33,7 +33,7 @@
             android:id="@+id/tvMeasureTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/MEASURE"
+            android:text="@string/measure"
             android:layout_margin="8dp"
             android:textColor="@android:color/black"
             style="@style/SectionTitle"
