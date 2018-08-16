@@ -88,7 +88,7 @@
     <string name="birthday">Anniversaire</string>
     <string name="weight">Poids</string>
     <string name="you_have_leak_while">Vous avez une fuite quand&#8230;</string>
-    <string name="multiple_choices">Choix multiples</string>
+    <string name="multiple_choices">(Choix multiples)</string>
     <string name="kilogram">kg</string>
     <string name="pound">lb</string>
     <string name="answer_questions_title">Quelques infos nécessaires</string>
