@@ -25,9 +25,12 @@
 
     <style name="SectionTitle" parent="">
         <item name="android:textColor">@android:color/black</item>
-        <item name="android:textSize">20sp</item>
+        <!--<item name="android:textSize">20sp</item>-->
         <item name="android:fontFamily">@font/futura_std_bold</item>
         <item name="android:textAllCaps">true</item>
+        <!--<item name="autoSizeTextType">uniform</item>-->
+        <item name="autoSizeMinTextSize">14sp</item>
+        <item name="autoSizeMaxTextSize">20sp</item>
     </style>
 
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />

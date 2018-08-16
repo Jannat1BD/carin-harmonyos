@@ -32,7 +32,7 @@ class VideoTutorials : AppCompatActivity() {
     }
 
     private fun readVideoTutorialsJson(){
-        val videoTutorialsTextFile = assets.open("video_tutorials_android.json").bufferedReader().use {
+        val videoTutorialsTextFile = assets.open("EN_video_tutorials_android.json").bufferedReader().use {
             it.readText()
         }
 

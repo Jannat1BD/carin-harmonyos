@@ -98,6 +98,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/imgSleeping"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginBottom="6dp"
+                android:textAlignment="center"
                 />
 
             <android.support.v7.widget.AppCompatButton
@@ -147,6 +148,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/imgSneezing"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginBottom="6dp"
+                android:textAlignment="center"
                 />
 
             <android.support.v7.widget.AppCompatButton
@@ -197,6 +199,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/imgExercising"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginBottom="6dp"
+                android:textAlignment="center"
                 />
 
             <android.support.v7.widget.AppCompatButton
@@ -246,6 +249,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/imgStayingStill"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginBottom="6dp"
+                android:textAlignment="center"
                 />
 
             <android.support.v7.widget.AppCompatButton

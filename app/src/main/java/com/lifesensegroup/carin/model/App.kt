@@ -63,9 +63,11 @@ class App : Application() {
 
         Utils.createUUIDIfNecessary()
 
+        /*
         val config = Configuration()
-        config.setLocale(Locale("nl"))
+        config.setLocale(Locale("fr"))
         resources.updateConfiguration(config, resources.displayMetrics)
+        */
         //createConfigurationContext(config)
     }
 
