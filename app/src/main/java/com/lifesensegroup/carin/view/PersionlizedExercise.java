@@ -89,8 +89,9 @@ public class PersionlizedExercise extends AppCompatActivity {
             Log.e(TAG, "onCreate:type_fibres " + type_fibres);
         } else {
             type_fibres = intent.getStringExtra("fibres_type");
-            measuringDay = intent.getIntExtra("measuring_day", 0);
+            Log.e(TAG, "onCreate:type_fibres===>>> " + type_fibres);
         }
+        measuringDay = intent.getIntExtra("measuring_day", 0);
         isLeaked = intent.getBooleanExtra("is_leak_detected", false);
         Log.e(TAG, "onCreate:isLeaked " + isLeaked);
         if (!isLeaked) { //first time app install & fast slow no leak detected

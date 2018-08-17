@@ -97,6 +97,7 @@ public class Home extends AppCompatActivity {
     View mask;
     @BindView(R.id.imgConnected)
     AppCompatImageView imgConnected;
+    private boolean isGerneral;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -216,6 +217,7 @@ public class Home extends AppCompatActivity {
                     if (finishedCycleNum != 7 && ProfileManager.instance.getIntFor(ProfileManager.InfoType.Weight) < 100) {
                         if (lastFinishedCycle.getLeaks().size() > 0) { //leaks detected
                             isLeaked = true;
+                            isGerneral = false;
                             List<Leak> leakList = lastFinishedCycle.getLeaks();
                             for (Leak leak : leakList) {
                                 if (leak.getActivity() >= 0 && leak.getActivity() <= 2) { //Activity 1
@@ -234,10 +236,11 @@ public class Home extends AppCompatActivity {
                             }
 
                         } else { //no leaks detected
+                            isGerneral = true;
                             isLeaked = false;
                         }
                         Intent i = new Intent(Home.this, PersionlizedExercise.class);
-                        i.putExtra("general", false);
+                        i.putExtra("general", isGerneral);
                         i.putExtra("measuring_day", finishedCycleNum);
                         i.putExtra("fibres_type", fibres);
                         i.putExtra("is_leak_detected", isLeaked);
@@ -253,9 +256,11 @@ public class Home extends AppCompatActivity {
             Intent i = new Intent(Home.this, PersionlizedExercise.class);
             i.putExtra("general", true);
             i.putExtra("is_leak_detected", false);
+            i.putExtra("measuring_day", 0);
             startActivity(i);
         }
     }
+
 
 
     private void showDoFirstConfigurationAlert() {
