@@ -11,10 +11,13 @@ import kotlinx.android.synthetic.main.activity_video_tutorials.*
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.*
 
 class VideoTutorials : AppCompatActivity() {
 
     private var videoTutorialTutorialsList = emptyList<VideoTutorial>().toMutableList()
+
+    private val supportedTutorialsLanguages = listOf("de", "en", "fr", "ja", "nl", "sv")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +35,14 @@ class VideoTutorials : AppCompatActivity() {
     }
 
     private fun readVideoTutorialsJson(){
-        val videoTutorialsTextFile = assets.open("EN_video_tutorials_android.json").bufferedReader().use {
+        val lang = Locale.getDefault().language
+        val videoTutorialFileName = if (supportedTutorialsLanguages.contains(lang)){
+            "${lang}_video_tutorials.json"
+        } else {
+            "en_video_tutorials.json"
+        }
+
+        val videoTutorialsTextFile = assets.open(videoTutorialFileName).bufferedReader().use {
             it.readText()
         }
 
@@ -45,7 +55,13 @@ class VideoTutorials : AppCompatActivity() {
 
         for (i in 0..(jsonArray.length()-1)){
             val videoJson = jsonArray[i] as JSONObject
-            val video = VideoTutorial(videoJson.getString("title"), videoJson.getString("link"))
+
+            val linkString = if (videoJson.has("link")){
+                videoJson.getString("link")
+            } else {
+                videoJson.getString("link_android")
+            }
+            val video = VideoTutorial(videoJson.getString("title"), linkString)
             videoTutorialTutorialsList.add(video)
         }
     }
