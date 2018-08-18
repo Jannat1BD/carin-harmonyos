@@ -255,4 +255,32 @@ object Utils {
         val file = File(App.context().applicationInfo.dataDir + "/shared_prefs/" + App.context().packageName + "_preferences.xml")
         return file.exists()
     }
+
+    fun setLocalizedFilesUri(){
+        val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
+        val supportedExercisesLanguages = listOf("en", "ja", "nl")
+
+        val language = Locale.getDefault().language
+
+        SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
+                if (supportedNotificationsLanguages.contains(language)){
+                    "${language}_daily_notifications.json"
+                } else {
+                    "en_daily_notifications.json"
+                })
+
+        SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
+                if (supportedNotificationsLanguages.contains(language)){
+                    "${language}_measure_day_notifications.json"
+                } else {
+                    "en_measure_day_notifications.json"
+                })
+
+        SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
+                if (supportedExercisesLanguages.contains(language)){
+                    "${language}_standard_exercise_videos_general.json"
+                } else {
+                    "en_standard_exercise_videos_general.json"
+                })
+    }
 }

@@ -1,0 +1,194 @@
+{
+	"week1": [{
+			"name": "ntf_day_w1_d1",
+			"request_code": 211,
+			"text": "C'est votre premier jour! Restez actif aujourd'hui et bonne chance!"
+		},
+		{
+			"name": "ntf_day_w1_d2",
+			"request_code": 212,
+			"text": "N'oubliez pas de vous entraînez au moins 10 min par jour. Bonne chance!"
+		},
+		{
+			"name": "ntf_day_w1_d3",
+			"request_code": 213,
+			"text": "C'est déjà le 3ème jour d'entraînement. Ressentez-vous déjà votre plancher pelvien?"
+		},
+		{
+			"name": "ntf_day_w1_d4",
+			"request_code": 214,
+			"text": "Petite question, vous êtes-vous déjà entraîné aujourd'hui?"
+		},
+		{
+			"name": "ntf_day_w1_d5",
+			"request_code": 215,
+			"text": "Continuez comme ça! il reste encore 2 jours d'entraînement cette semaine!"
+		},
+		{
+			"name": "ntf_day_w1_d6",
+			"request_code": 216,
+			"text": "Toc, toc! N'oubliez pas de pensez à votre plancher pelvien aujourd'hui. Si vous avez déjà fait les exercices, c'est encore mieux!"
+		},
+		{
+			"name": "ntf_day_w1_d7",
+			"request_code": 217,
+			"text": "Félicitations! Vous avez terminé les exercices de cette semaine. Cela devient petit à petit une routine. Avez-vous déjà programmé votre journée de mesure? Si vous voulez la reporter, vous pouvez le faire, mais n'attendez pas trop longtemps, vos progrès sont déjà très bons!"
+		}
+	],
+	"week2": [{
+			"name": "ntf_day_w2_d3",
+			"request_code": 223,
+			"text": "Chaque petite chose a son importance! Assurez-vous de faire suffisamment de progrès en vous exerçant 10 minutes par jour. Vous pouvez le faire!"
+		},
+		{
+			"name": "ntf_day_w2_d4",
+			"request_code": 224,
+			"text": "Beau travail, nous sommes déjà à la moitié de la semaine! Continuez ainsi!"
+		},
+		{
+			"name": "ntf_day_w2_d5",
+			"request_code": 225,
+			"text": "Avez-vous déjà fait vos exercices aujourd'hui? Assurez-vous de les faire si ce n'est pas encore le cas. "
+		},
+		{
+			"name": "ntf_day_w2_d6",
+			"request_code": 226,
+			"text": "Super! Demain est le dernier jour de ma semaine d'exercices."
+		},
+		{
+			"name": "ntf_day_w2_d7",
+			"request_code": 227,
+			"text": "Youpi! Vous avez terminé la deuxième semaine! Nous sommes très fiers de votre persévérance. Continuez!"
+		}
+	],
+	"week3": [{
+			"name": "ntf_day_w3_d3",
+			"request_code": 233,
+			"text": "Comment se passent vos exercices?"
+		},
+		{
+			"name": "ntf_day_w3_d4",
+			"request_code": 234,
+			"text": "Psssst, je viens juste vérifier…"
+		},
+		{
+			"name": "ntf_day_w3_d5",
+			"request_code": 235,
+			"text": "A chaque fois que vous pensez à votre plancher pelvien, ça compte!"
+		},
+		{
+			"name": "ntf_day_w3_d6",
+			"request_code": 236,
+			"text": "Vous avez presque terminé la semaine."
+		},
+		{
+			"name": "ntf_day_w3_d7",
+			"request_code": 237,
+			"text": "Houra! Vous avez terminé la semaine. Continuez comme ça!"
+		}
+	],
+	"week4": [{
+			"name": "ntf_day_w4_d3",
+			"request_code": 243,
+			"text": "Vous ne pouvez pas compter sur un récipient vide, alors prenez d'abord soin de vous…"
+		},
+		{
+			"name": "ntf_day_w4_d4",
+			"request_code": 244,
+			"text": "Continuez les exercices. Même si vous y faites attention en conduisant ou en faisant du vélo, tout ce que vous avez à faire est de serrer et de relâcher votre plancher pelvien. Essayez d'y penser!"
+		},
+		{
+			"name": "ntf_day_w4_d5",
+			"request_code": 245,
+			"text": "Déroulez votre tapis d'exercices et entraînez-vous!"
+		},
+		{
+			"name": "ntf_day_w4_d6",
+			"request_code": 246,
+			"text": "Récompensez vos efforts! Qu'allez-vous vous offrir comme récompense?"
+		},
+		{
+			"name": "ntf_day_w4_d7",
+			"request_code": 247,
+			"text": "C'est le dernier jour!"
+		}
+	],
+	"week5": [{
+			"name": "ntf_day_w5_d3",
+			"request_code": 253,
+			"text": "Connectez-vous! Comment se passent les exercices cette semaine?"
+		},
+		{
+			"name": "ntf_day_w5_d4",
+			"request_code": 254,
+			"text": "Si vous utilisez un ballon d'exercice, vous pouvez déposer une serviette ou un tapis sur le sol pour vous assurer qu'il ne roule pas."
+		},
+		{
+			"name": "ntf_day_w5_d5",
+			"request_code": 255,
+			"text": "Comment va votre plancher pelvien?"
+		},
+		{
+			"name": "ntf_day_w5_d6",
+			"request_code": 256,
+			"text": "La semaine est presque terminée.  Vous approchez de la fin!"
+		},
+		{
+			"name": "ntf_day_w5_d7",
+			"request_code": 257,
+			"text": "Bien joué! Etes-vous prête pour la semaine prochaine?"
+		}
+	],
+	"week6": [{
+			"name": "ntf_day_w6_d3",
+			"request_code": 263,
+			"text": "Regagner votre confiance est la récompense la plus gratifiante de tout travail acharné. Bonne chance cette semaine!"
+		},
+		{
+			"name": "ntf_day_w6_d4",
+			"request_code": 264,
+			"text": "Ceci est votre rappel quotidien pour l'entraînement de votre plancher pelvien."
+		},
+		{
+			"name": "ntf_day_w6_d5",
+			"request_code": 265,
+			"text": "Bonjour! Comment allez-vous aujourd'hui?"
+		},
+		{
+			"name": "ntf_day_w6_d6",
+			"request_code": 266,
+			"text": "Avez-vous déjà pris le temps de réaliser vos exercices?"
+		},
+		{
+			"name": "ntf_day_w6_d7",
+			"request_code": 267,
+			"text": "C'est le dernier jour!"
+		}
+	],
+	"week7": [{
+			"name": "ntf_day_w7_d3",
+			"request_code": 273,
+			"text": "C'est la dernière semaine de l'entraînement! Persévérez!"
+		},
+		{
+			"name": "ntf_day_w7_d4",
+			"request_code": 274,
+			"text": "Wow! Savez-vous que vous avez presque fini?"
+		},
+		{
+			"name": "ntf_day_w7_d5",
+			"request_code": 275,
+			"text": "Gardez le meilleur pour la fin et faites de votre plancher pelvien la star du jour!"
+		},
+		{
+			"name": "ntf_day_w7_d6",
+			"request_code": 276,
+			"text": "Vous avez presque terminé. Votre travail a-t-il porté ses fruits?"
+		},
+		{
+			"name": "ntf_day_w7_d7",
+			"request_code": 277,
+			"text": "C'est le dernier jour! Vous avez terminé le programme entièrement. Nous sommes si fiers de vous! Cette formation n'est jamais acquise. Pensez donc régulièrement à tonifier votre plancher pelvien. Nous vous souhaitons d'ores et déjà tout le meilleur !! L'équipe Carin."
+		}
+	]
+}

@@ -25,7 +25,9 @@ import android.widget.TextView;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.VideoAdapter;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.manager.SensorManager;
+import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.VideoExercise;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 
@@ -48,10 +50,6 @@ public class Exercise extends AppCompatActivity {
     private ProgressDialog progress;
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
-
-    private String exerciseVideosUri;
-
-    private List<String> supportedExercisesLanguages = Arrays.asList("en", "ja", "nl");
 
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
@@ -80,8 +78,6 @@ public class Exercise extends AppCompatActivity {
             }
         });
 
-        getLocalizedJsonFile();
-
         new ParseVideosTask().execute();
     }
 
@@ -96,15 +92,6 @@ public class Exercise extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
-    }
-
-    private void getLocalizedJsonFile(){
-        String lang = Locale.getDefault().getLanguage();
-        if (supportedExercisesLanguages.contains(lang)){
-            exerciseVideosUri = lang + "_standard_exercise_videos_general.json";
-        } else {
-            exerciseVideosUri = "en_standard_exercise_videos_general.json";
-        }
     }
 
     protected void populateList(ArrayList<Object> videos){
@@ -165,7 +152,7 @@ public class Exercise extends AppCompatActivity {
 
             InputStream inputStream = null;
             try {
-                inputStream = getAssets().open(exerciseVideosUri);
+                inputStream = getAssets().open(SettingsManager.getInstance().get(Setting.StringType.ExercisesStandardJsonUri));
             } catch (IOException e) {
                 e.printStackTrace();
             }

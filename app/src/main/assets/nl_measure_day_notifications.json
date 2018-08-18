@@ -1,0 +1,79 @@
+{
+	"day1": [{
+			"name": "ntf_msr_d1_n1",
+			"request_code": 111,
+			"text": "Heb je een meetdag gepland voor vandaag? Klik de sensor in het ondergoed en verschoon het ondergoed zo vaak als je wilt! Succes!"
+		},
+		{
+			"name": "ntf_day_d1_n2",
+			"request_code": 112,
+			"text": "Klaar met meten vandaag? Leg de sensor op een veilig plekje tot de volgende meetdag."
+		}
+	],
+	"day2": [{
+			"name": "ntf_msr_d2_n1",
+			"request_code": 121,
+			"text": "Het is tijd om iets sportiefs aan te doen en te beginnen met trainen! Dit is jouw tweede meetdag. Klik de sensor in het ondergoed. Tijd om aan de slag te gaan!"
+		},
+		{
+			"name": "ntf_day_d2_n2",
+			"request_code": 122,
+			"text": "Dat was snel. Je bent klaar met meten voor vandaag. We hebben de voortgang voor jou gemeten. Deze info vind je in het startscherm. We hopen dat dit jou motiveert om de training voort te zetten."
+		}
+	],
+	"day3": [{
+			"name": "ntf_msr_d3_n1",
+			"request_code": 131,
+			"text": "Ja het is weet tijd om te meten! Leg jouw slimme ondergoed maar vast klaar. Het is tijd voor de oefeningen!"
+		},
+		{
+			"name": "ntf_day_d3_n2",
+			"request_code": 132,
+			"text": "Weer klaar! Check jouw vooruitgang in het startscherm. Benieuwd bent naar de details? Druk dan op het ondergoed knopje in het startscherm."
+		}
+	],
+	"day4": [{
+			"name": "ntf_msr_d4_n1",
+			"request_code": 141,
+			"text": "Hoi! Het is weer tijd. Pak de sensor en het ondergoed. Ben je klaar voor de vierde meetdag? Go for it!"
+		},
+		{
+			"name": "ntf_day_d4_n2",
+			"request_code": 142,
+			"text": "Ok, nu is het tijd om te kijken hoeveel vooruitgang je hebt geboekt!"
+		}
+	],
+	"day5": [{
+			"name": "ntf_msr_d5_n1",
+			"request_code": 151,
+			"text": "Benieuwd over jouw vooruitgang? Super! Want het is vandaag de vijfde meetdag!"
+		},
+		{
+			"name": "ntf_day_d5_n2",
+			"request_code": 152,
+			"text": "En, wat is het resultaat? Haal de sensor uit het ondergoed en berg deze op."
+		}
+	],
+	"day6": [{
+			"name": "ntf_msr_d6_n1",
+			"request_code": 161,
+			"text": "Tijd om te meten!"
+		},
+		{
+			"name": "ntf_day_d6_n2",
+			"request_code": 162,
+			"text": "Het meten is weer voorbij. Berg de sensor weer veilig op."
+		}
+	],
+	"day7": [{
+			"name": "ntf_msr_d7_n1",
+			"request_code": 171,
+			"text": "De laatste keer om te meten! Haal het beste uit jezelf vandaag!"
+		},
+		{
+			"name": "ntf_day_d7_n2",
+			"request_code": 172,
+			"text": "Je bent klaar! Zodra je 100% vooruitgang hebt geboekt kan je het ondergoed voorgoed opbergen. Super gefeliciteerd! Zo niet, kijk dan naar de FAQ op https://carinwear.com/contact/"
+		}
+	]
+}

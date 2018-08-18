@@ -59,7 +59,8 @@ class App : Application() {
         DBManager()
         CycleManager()
         DataManager()
-        ////
+
+        Utils.setLocalizedFilesUri()
 
         Utils.createUUIDIfNecessary()
 
