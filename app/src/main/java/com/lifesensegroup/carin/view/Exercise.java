@@ -12,6 +12,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.support.annotation.NonNull;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
@@ -32,6 +33,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -42,7 +49,9 @@ public class Exercise extends AppCompatActivity {
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
-    private String exerciseVideosUri = "exercise_videos.json";
+    private String exerciseVideosUri;
+
+    private List<String> supportedExercisesLanguages = Arrays.asList("en", "ja", "nl");
 
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
@@ -71,6 +80,8 @@ public class Exercise extends AppCompatActivity {
             }
         });
 
+        getLocalizedJsonFile();
+
         new ParseVideosTask().execute();
     }
 
@@ -85,6 +96,15 @@ public class Exercise extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+    }
+
+    private void getLocalizedJsonFile(){
+        String lang = Locale.getDefault().getLanguage();
+        if (supportedExercisesLanguages.contains(lang)){
+            exerciseVideosUri = lang + "_standard_exercise_videos_general.json";
+        } else {
+            exerciseVideosUri = "en_standard_exercise_videos_general.json";
+        }
     }
 
     protected void populateList(ArrayList<Object> videos){

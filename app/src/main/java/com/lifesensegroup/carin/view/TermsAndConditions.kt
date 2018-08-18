@@ -22,13 +22,13 @@ class TermsAndConditions : AppCompatActivity() {
 
     private fun setViewPager(){
         val termsPurchase = FragmentHtml()
-        val htmlStringTermsPurchase = assets.open("EN_terms_and_conditions_purchase.html").bufferedReader().use{
+        val htmlStringTermsPurchase = assets.open("en_terms_and_conditions_purchase.html").bufferedReader().use{
             it.readText()
         }
         termsPurchase.htmlString = htmlStringTermsPurchase
 
         val termsSale = FragmentHtml()
-        val htmlStringTermsSale = assets.open("EN_terms_and_conditions_sale.html").bufferedReader().use{
+        val htmlStringTermsSale = assets.open("en_terms_and_conditions_sale.html").bufferedReader().use{
             it.readText()
         }
         termsSale.htmlString = htmlStringTermsSale
