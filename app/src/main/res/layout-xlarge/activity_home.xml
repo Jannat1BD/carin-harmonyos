@@ -232,7 +232,6 @@
                     android:layout_margin="20dp"
                     android:layout_weight="1"
                     android:background="?android:attr/selectableItemBackground"
-                    android:onClick="calendarTapped"
                     android:padding="28dp"
                     android:scaleType="fitXY"
                     android:tint="@color/violet"
@@ -247,7 +246,7 @@
                     android:layout_weight="1"
                     android:background="?android:attr/selectableItemBackground"
                     android:cropToPadding="false"
-                    android:onClick="exerciseTapped"
+
                     android:padding="28dp"
                     android:scaleType="fitXY"
                     android:tint="@color/violet"
@@ -278,7 +277,7 @@
             app:srcCompat="@drawable/ic_carin_sensor_only_border_thick3"
             android:tint="@android:color/white"
             app:fabSize="normal"
-            android:onClick="fabTapped"
+
             />
 
 <!--

@@ -287,12 +287,9 @@ public class AddDrink extends AppCompatActivity {
                 now.set(Calendar.MINUTE, datePicker.getCurrentMinute());
                 Date dateNow = now.getTime();
 
-                Log.e(TAG, "enterTapped: "+dateNow+"--->>"+DBManager.instance.getLastCycle().getNumber() );
-                Log.e(TAG, "enterTapped: "+DBManager.instance.getLastCycle().getStartDate()+"--->>"+DBManager.instance.getLastCycle().getEndDate() );
-                
+
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
                 if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){ //get last cycle start date time (if today date is gretater than lastcycle start date)
-                    Log.e(TAG, "enterTapped: add drink to Last cycle" );
                     DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow); //add drink to last cycle
                     //save value into main dbentry table
                     DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));

@@ -57,13 +57,12 @@
         </activity>
 
         <activity
-            android:name=".view.Exercise"
+            android:name=".view.Home"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".view.PersionlizedExercise"
+            android:name=".view.Exercise"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
@@ -96,10 +95,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".view.Home"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait" />
         <activity
             android:name=".view.AboutActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"

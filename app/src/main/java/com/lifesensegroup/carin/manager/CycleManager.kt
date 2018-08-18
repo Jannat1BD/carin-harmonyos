@@ -38,26 +38,12 @@ class CycleManager {
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
     }
 
-    //check is Mesausring
+    //check is Measuring
     fun isMeasuring(): Boolean {
-        Log.e(logdata, "isMeasuring:Last " + DBManager.instance.getLastCycle()!!.number)
-        Log.e(logdata, "isMeasuring: " + DBManager.instance.getLastCycle()!!.isFinished)
         val lastCycle = DBManager.instance.getLastCycle() ?: return false //get the last cycle raw
-        Log.e(logdata, "isMeasuring:=: " + lastCycle.isFinished) //check the last cycle isfinished value
         return !lastCycle.isFinished
     }
 
-    //check is Mesausring
-    fun isMeasuringFinished(): Int? {
-        Log.e(logdata, "isMeasuring:Last " + DBManager.instance.getLastCycle()!!.number)
-        Log.e(logdata, "isMeasuring: " + DBManager.instance.getLastCycle()!!.isFinished)
-        val lastCycle = DBManager.instance.getLastCycle()  //get the last cycle raw
-        Log.e(logdata, "isMeasuring:=: " + lastCycle!!.isFinished) //check the last cycle isfinished value
-        if (lastCycle.isFinished) {
-            return lastCycle.number
-        }
-        return 0
-    }
 
     fun finishCyclesIfNeeded() {
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING) //get list of all cycles

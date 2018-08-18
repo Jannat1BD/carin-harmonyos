@@ -151,11 +151,8 @@ object Utils {
     fun checkIfAppUpdated(){
         val lastSavedAppBuild = SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild)
         val currentAppBuild = BuildConfig.VERSION_CODE
-        Log.e("===>>",lastSavedAppBuild.toString()+"--->>"+currentAppBuild)
         if(currentAppBuild > lastSavedAppBuild){
-            Log.e("===>>",DBEntryType.AppUpdated.toString()+"--->>"+currentAppBuild.toString()+"-->>"+Date()+"--->>"+BuildConfig.VERSION_NAME)
             DBManager.instance.createDBEntry(DBEntryType.AppUpdated, currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
-            Log.e("===>>",Setting.IntType.LastSavedAppBuild.toString()+"--->>"+currentAppBuild)
             SettingsManager.instance.set(Setting.IntType.LastSavedAppBuild, currentAppBuild)
         }
     }

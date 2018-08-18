@@ -43,7 +43,6 @@ class DBManager {
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
-        Log.e(logdata,"addDrinkToLastCycle: "+SettingsManager.instance.get(Setting.IntType.LastCycleNumber).toString()+"-->>"+CycleManager.instance.getCycleDayFrom(date, lastCycle))
         //CycleManager.instance.getCycleDayFrom(date, lastCycle) (Return last cycle index)
         val drink = Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
         drink.save()
@@ -56,9 +55,6 @@ class DBManager {
     }
 
     fun getLastCycle() : Cycle? {
-        Log.e(logdata,"getLastCycle: "+Cycle().query { equalTo("number", SettingsManager.instance.get(Setting.IntType.LastCycleNumber)) }
-                .takeIf { it.isNotEmpty() }?.first())
-        Log.e(logdata,"getLastCycle:=: "+SettingsManager.instance.get(Setting.IntType.LastCycleNumber))
         return Cycle().query { equalTo("number", SettingsManager.instance.get(Setting.IntType.LastCycleNumber)) }
                 .takeIf { it.isNotEmpty() }?.first()
     }

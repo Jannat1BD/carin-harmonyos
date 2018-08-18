@@ -113,17 +113,16 @@ public class Measure extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
-    protected void populateList(ArrayList<MeasureCell> cells){
+    protected void populateList(ArrayList<MeasureCell> cells) {
         ChartAdapter adapter = new ChartAdapter(this, R.layout.cell_measure, cells);
         ListView cellList = findViewById(R.id.cycleMeasureList);
         cellList.setAdapter(adapter);
     }
 
     //Load the charts for the 1st day of the cycle
-    private void loadCharts(){
+    private void loadCharts() {
         List<Cycle> cycles = DBManager.instance.getCycles(Sort.DESCENDING); //get cycle list
-        Log.e(TAG, "loadCharts: "+cycles.size() );
-        for(Cycle cycle: cycles) {
+        for (Cycle cycle : cycles) {
             MeasureCell cell = new MeasureCell();
             cell.setCycleNumber(cycle.getNumber());
             loadDrinksChart(cycle, cell);
@@ -137,11 +136,11 @@ public class Measure extends AppCompatActivity {
     private void loadDrinksChart(Cycle cycle, MeasureCell cell) {
         //Define the values of the x axis, ranging from 0 to the number of quarters of hour in a day
         int numSteps = 24 * 4 * CycleManager.DAYS_PER_CYCLE;
-        int[] xVals = new int[numSteps+1];
+        int[] xVals = new int[numSteps + 1];
         for (int i = 0; i <= numSteps; i++) {
             xVals[i] = i;
         }
-        String[] stringVals = new String[numSteps+1];
+        String[] stringVals = new String[numSteps + 1];
         for (int i : xVals) {
             stringVals[i] = String.valueOf(i);
         }
@@ -166,7 +165,7 @@ public class Measure extends AppCompatActivity {
             for (Drink drink : drinks) {
                 drinkDate.setTime(drink.getDate());
                 int interval = (int) ((drinkDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
-                interval = (interval/60)/15;
+                interval = (interval / 60) / 15;
                 int drinkDay = drink.getCycleDay();
                 BarEntry entry;
                 int quantity = drink.getQuantity();
@@ -262,13 +261,13 @@ public class Measure extends AppCompatActivity {
                 dataSets.add(waterSet);
                 //waterSet.setColor(R.color.lifesense_water);
                 //set.barSpace = barSpacing
-                waterSet.setColor(Color.rgb(141,170,175));
+                waterSet.setColor(Color.rgb(141, 170, 175));
                 waterSet.setBarSpacePercent(barSpacing);
             }
             if (teaSet != null) {
                 dataSets.add(teaSet);
                 //teaSet.setColor(R.color.lifesense_tea);
-                teaSet.setColor(Color.rgb(83,74,84));
+                teaSet.setColor(Color.rgb(83, 74, 84));
                 teaSet.setBarSpacePercent(barSpacing);
             }
             if (carbonatedSet != null) {
@@ -280,19 +279,19 @@ public class Measure extends AppCompatActivity {
             if (nonCarbonatedSet != null) {
                 dataSets.add(nonCarbonatedSet);
                 //nonCarbonatedSet.setColor(R.color.lifesense_nonCarbonated);
-                nonCarbonatedSet.setColor(Color.rgb(103,35,102));
+                nonCarbonatedSet.setColor(Color.rgb(103, 35, 102));
                 nonCarbonatedSet.setBarSpacePercent(barSpacing);
             }
             if (alcoholSet != null) {
                 dataSets.add(alcoholSet);
                 //alcoholSet.setColor(R.color.lifesense_alcohol);
-                alcoholSet.setColor(Color.rgb(186,82,119));
+                alcoholSet.setColor(Color.rgb(186, 82, 119));
                 alcoholSet.setBarSpacePercent(barSpacing);
             }
             if (coffeeSet != null) {
                 dataSets.add(coffeeSet);
                 //coffeeSet.setColor(R.color.lifesense_coffee);
-                coffeeSet.setColor(Color.rgb(88,51,91));
+                coffeeSet.setColor(Color.rgb(88, 51, 91));
                 coffeeSet.setBarSpacePercent(barSpacing);
             }
 
@@ -306,11 +305,11 @@ public class Measure extends AppCompatActivity {
     private void loadLeaksCharts(Cycle cycle, MeasureCell cell) {
         //Define the values of the x axis, ranging from 0 to the number of quarters of hour in a day
         int numSteps = 24 * 4 * CycleManager.DAYS_PER_CYCLE;
-        int[] xVals = new int[numSteps+1];
+        int[] xVals = new int[numSteps + 1];
         for (int i = 0; i <= numSteps; i++) {
             xVals[i] = i;
         }
-        String[] stringVals = new String[numSteps+1];
+        String[] stringVals = new String[numSteps + 1];
         for (int i : xVals) {
             stringVals[i] = String.valueOf(i);
         }
@@ -323,7 +322,7 @@ public class Measure extends AppCompatActivity {
         ArrayList<IScatterDataSet> activitySets = new ArrayList<>();
         ScatterDataSet activitySet = null;
         ScatterDataSet noActivitySet = null;
-        
+
         ArrayList<CycleDay> cycleDays = cell.getCycleDays();
 
         float lowValue = 1.0f;
@@ -338,10 +337,9 @@ public class Measure extends AppCompatActivity {
             for (Leak leak : leaks) {
                 leakDate.setTime(leak.getStartDate());
                 CycleDay cycleDay = cycleDays.get(leak.getCycleDay());
-                if(leak.isDroplet()){
+                if (leak.isDroplet()) {
                     cell.add(LeakType.Droplet);
-                }
-                else{
+                } else {
                     cell.add(LeakType.Trickle);
                 }
                 int interval = (int) ((leakDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
@@ -368,7 +366,7 @@ public class Measure extends AppCompatActivity {
                         fullLeakSet.setDrawValues(false);
                     }
                 }
-                if(leak.getActivity() >= 0 && leak.getActivity() <= 2) {
+                if (leak.getActivity() >= 0 && leak.getActivity() <= 2) {
                     ArrayList<Entry> lowEntries = new ArrayList<>();
                     ArrayList<Entry> highEntries = new ArrayList<>();
                     lowEntries.add(new Entry(midValue, interval));
@@ -390,7 +388,7 @@ public class Measure extends AppCompatActivity {
                         noActivitySet = new ScatterDataSet(lowEntries, "");
                         noActivitySet.setDrawValues(false);
                     }
-                }else if(leak.getActivity() > 40) {
+                } else if (leak.getActivity() > 40) {
                     ArrayList<Entry> highEntries = new ArrayList<>();
                     highEntries.add(new Entry(midValue, interval));
                     highEntries.add(new Entry(lowValue, interval));
@@ -403,7 +401,7 @@ public class Measure extends AppCompatActivity {
                         activitySet = new ScatterDataSet(highEntries, "");
                         activitySet.setDrawValues(false);
                     }
-                }else{
+                } else {
                     ArrayList<Entry> lowEntries = new ArrayList<>();
                     ArrayList<Entry> highEntries = new ArrayList<>();
                     highEntries.add(new Entry(midValue, interval));
@@ -456,7 +454,7 @@ public class Measure extends AppCompatActivity {
             if (activitySet != null) {
                 activitySets.add(activitySet);
                 //nonCarbonatedSet.setColor(R.color.lifesense_nonCarbonated);
-                activitySet.setColor(Color.rgb(99,51,84));
+                activitySet.setColor(Color.rgb(99, 51, 84));
                 activitySet.setScatterShapeSize(activityBarSize);
             }
 
@@ -469,7 +467,7 @@ public class Measure extends AppCompatActivity {
 
     }
 
-    private void setConnectionStatusBroadcastReceiver(){
+    private void setConnectionStatusBroadcastReceiver() {
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -481,8 +479,8 @@ public class Measure extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
     }
 
-    private void checkSensorConnectivity(){
-        if(SensorManager.getInstance().isConnected()){
+    private void checkSensorConnectivity() {
+        if (SensorManager.getInstance().isConnected()) {
             imgConnected.setVisibility(View.VISIBLE);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);
