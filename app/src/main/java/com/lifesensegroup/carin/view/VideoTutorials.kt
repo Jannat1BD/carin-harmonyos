@@ -17,7 +17,7 @@ class VideoTutorials : AppCompatActivity() {
 
     private var videoTutorialTutorialsList = emptyList<VideoTutorial>().toMutableList()
 
-    private val supportedTutorialsLanguages = listOf("de", "en", "fr", "ja", "nl", "sv")
+    private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
