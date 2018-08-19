@@ -36,10 +36,10 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
         view.btnSensor_2_1.tag = SensorType.V2_1.name
 
         ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorTypeString ->
-            sensorSelected = true
             setButtonsImages(buttonsList.single { button ->
                 button.tag == sensorTypeString
             })
+            sensorSelected = true
         }
 
         val buttonListener = View.OnClickListener {button ->

@@ -39,6 +39,9 @@ class IntroActivity : AppCompatActivity() {
         introSwipeAdapter = IntroSwipeAdapter(supportFragmentManager, this)
         introViewPager.adapter = introSwipeAdapter
 
+        SettingsManager.instance.get(Setting.StringType.Email).takeIf { it.isNotBlank() }?.let { email ->
+            txtEmail.setText(email)
+        }
         txtEmail.imeOptions = EditorInfo.IME_ACTION_DONE
         txtEmail.onFocusChangeListener = View.OnFocusChangeListener{ v, hasFocus ->  
             if (!hasFocus){
