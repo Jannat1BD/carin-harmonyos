@@ -130,6 +130,17 @@ object Utils {
         }
     }
 
+    fun getCalendarFromString(string: String, dateFormat: SimpleDateFormat) : Calendar? {
+        val calendar = Calendar.getInstance()
+        try {
+            calendar.time = dateFormat.parse(string)
+            return calendar
+        } catch (e: ParseException) {
+            e.printStackTrace()
+            return null
+        }
+    }
+
     fun elapsedDaysBetweenDate(minimumDays: Int, dateBefore: Date, dateAfter: Date) : Boolean {
         val calDateBefore = GregorianCalendar(dateBefore.year, dateBefore.month, dateBefore.day)
         val calDateAfter = GregorianCalendar(dateAfter.year, dateAfter.month, dateAfter.day)

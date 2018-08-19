@@ -58,6 +58,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         btnBack.visibility = View.INVISIBLE
 
         btnBack.setOnClickListener {
+            val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
+            (currentQuestion as QuestionDelegate).saveSetting()
+
             changePage(Direction.Back)
         }
 

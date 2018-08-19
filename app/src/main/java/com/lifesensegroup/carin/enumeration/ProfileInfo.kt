@@ -11,6 +11,7 @@ object ProfileInfo {
         Country("country", ""),
         SensorType("sensorType", ""),
         TargetFibers("targetFibers", ""),
-        UrineLossPeriod("urineLossPeriod", "")
+        UrineLossPeriod("urineLossPeriod", ""),
+        Birthday("birthday", "")
     }
 }
