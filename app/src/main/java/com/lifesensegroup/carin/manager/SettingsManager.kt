@@ -26,7 +26,7 @@ class SettingsManager {
     companion object {
         @JvmStatic
         val instance = SettingsManager()
-        val VERSION = 3
+        val VERSION = 4
     }
 
     init {
@@ -54,6 +54,11 @@ class SettingsManager {
         }
         if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 3) {
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
+        }
+        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 4) {
+            set(Question.Birthday, prefs.getInt("age", 0) != 0)
+            set(Question.Weight, prefs.getInt("weight", 0) != 0)
+            set(Question.LeakPeriod, prefs.getString("urineLossPeriod", "") != "")
         }
 
         SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, VERSION)
@@ -85,7 +90,7 @@ class SettingsManager {
         return try {
             prefs.getInt(setting.value, setting.default)
         } catch (e: ClassCastException){
-            Log.e("Error", e.toString())
+            e.printStackTrace()
             setting.default
         }
     }
@@ -93,7 +98,7 @@ class SettingsManager {
     fun get(setting: Setting.StringType) : String {
         return try { prefs.getString(setting.value, setting.default) }
         catch (e: ClassCastException){
-            Log.e("Error", e.toString())
+            e.printStackTrace()
             setting.default
         }
     }
@@ -101,7 +106,7 @@ class SettingsManager {
     fun get(setting: Setting.BooleanType) : Boolean {
         return try { prefs.getBoolean(setting.value, setting.default) }
         catch (e: ClassCastException){
-            Log.e("Error", e.toString())
+            e.printStackTrace()
             setting.default
         }
     }
@@ -111,7 +116,7 @@ class SettingsManager {
             val longValue = prefs.getLong(setting.value, 0)
             if (longValue != 0L) Date(longValue) else setting.default
         } catch (e: ClassCastException){
-            Log.e("Error", e.toString())
+            e.printStackTrace()
             setting.default
         }
     }
@@ -125,7 +130,7 @@ class SettingsManager {
     fun get(question: Question) : Boolean {
         return try { prefs.getBoolean(question.settingsValue, false) }
         catch (e: ClassCastException){
-            Log.e("Error", e.toString())
+            e.printStackTrace()
             false
         }
     }

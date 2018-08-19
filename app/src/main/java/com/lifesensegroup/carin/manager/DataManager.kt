@@ -76,7 +76,8 @@ class DataManager {
                 put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight))
                 put("length", null)
                 put("children", null)
-                put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.StringType.UrineLossPeriod))
+                put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
+                    ProfileManager.UrineLossPeriod(it).toString() })
                 put("life_impact", null)
                 put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers))
             }

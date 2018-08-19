@@ -11,7 +11,10 @@ object ProfileInfo {
         Country("country", ""),
         SensorType("sensorType", ""),
         TargetFibers("targetFibers", ""),
-        UrineLossPeriod("urineLossPeriod", ""),
         Birthday("birthday", "")
+    }
+
+    enum class HashMapStringBooleanType(val value: String, val default: String){
+        UrineLossPeriod("urineLossPeriod", "")
     }
 }
