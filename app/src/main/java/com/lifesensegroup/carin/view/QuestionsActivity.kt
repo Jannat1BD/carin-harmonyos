@@ -145,12 +145,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     }
 
     private fun showInfoDialog(){
-        val title = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)){
-            resources.getString(R.string.answer_questions_title)
-        } else {
-            resources.getString(R.string.answer_more_questions_title)
-        }
-
         val message = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)) {
             resources.getString(R.string.answer_questions_message)
         } else {
@@ -158,7 +152,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         }
 
         AlertDialog.Builder(this)
-                .setTitle(title)
                 .setMessage(message)
                 .setPositiveButton(R.string.got_it, ({ dialog, _ ->
                     dialog?.dismiss()

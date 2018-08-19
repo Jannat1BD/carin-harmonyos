@@ -92,9 +92,7 @@
     <string name="multiple_choices">（複数回答可）</string>
     <string name="kilogram">kg</string>
     <string name="pound">lb</string>
-    <string name="answer_questions_title">質問に答えてください</string>
     <string name="answer_questions_message">製品の品質向上のため、以下の質問にお答えください</string>
-    <string name="answer_more_questions_title">質問</string>
     <string name="answer_more_questions_message">製品の品質向上のため、以下の質問にお答えください</string>
     <string name="sleeping">寝ている時</string>
     <string name="sneezing">くしゃみした時</string>

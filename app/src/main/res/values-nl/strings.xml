@@ -91,9 +91,7 @@
     <string name="multiple_choices">(Er zijn meerdere opties)</string>
     <string name="kilogram">kilogram</string>
     <string name="pound">pond</string>
-    <string name="answer_questions_title">null</string>
     <string name="answer_questions_message">Om onze produkten te verbeteren, vragen we wat informatie.</string>
-    <string name="answer_more_questions_title">null</string>
     <string name="answer_more_questions_message">Om onze produkten te verbeteren, vragen we wat meer informatie.</string>
     <string name="sleeping">slapen</string>
     <string name="sneezing">niezen</string>

@@ -142,9 +142,7 @@
     <string name="weight">Weight</string>
     <string name="you_have_leak_while">You have a leak while&#8230;</string>
     <string name="multiple_choices">(You can make multiple choices)</string>
-    <string name="answer_questions_title">Some info needed</string>
     <string name="answer_questions_message">To constantly improve our products and your experience, we kindly ask you to provide us with some information.</string>
-    <string name="answer_more_questions_title">More info needed</string>
     <string name="answer_more_questions_message">To constantly improve our products and your experience, we kindly ask you to provide us with some more information.</string>
     <string name="sleeping">sleeping</string>
     <string name="sneezing">sneezing</string>
