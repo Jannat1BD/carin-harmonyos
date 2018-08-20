@@ -4,7 +4,9 @@ object ProfileInfo {
 
     enum class IntType(val value: String, val default: Int){
         Age("age", 0),
-        Weight("weight", 0)
+        Weight("weight", 0),
+        /////
+        PROFILE_VERSION("profileVersion", 0)
     }
 
     enum class StringType(val value: String, val default: String){

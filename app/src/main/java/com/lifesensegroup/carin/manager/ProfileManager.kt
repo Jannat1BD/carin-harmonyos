@@ -6,6 +6,7 @@ import android.util.Log
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.LeakDuring
+import com.lifesensegroup.carin.enumeration.Question
 import org.json.JSONException
 import org.json.JSONObject
 import kotlin.math.abs
@@ -20,6 +21,7 @@ class ProfileManager {
     companion object {
         @JvmStatic
         val instance = ProfileManager()
+        val VERSION = 1
     }
 
     enum class TargetFibersValues {
@@ -35,6 +37,16 @@ class ProfileManager {
         prefs = App.context().getSharedPreferences(USER_INFO_PREFS, 0)
         editor = prefs.edit()
         editor.apply()
+    }
+
+    fun migrate(){
+        if (get(ProfileInfo.IntType.PROFILE_VERSION) < 1){
+            SettingsManager.instance.set(Question.Birthday, prefs.getInt("age", 0) != 0)
+            SettingsManager.instance.set(Question.Weight, prefs.getInt("weight", 0) != 0)
+            SettingsManager.instance.set(Question.LeakPeriod, prefs.getString("urineLossPeriod", "") != "")
+        }
+
+        set(ProfileInfo.IntType.PROFILE_VERSION, VERSION)
     }
 
     //// SET

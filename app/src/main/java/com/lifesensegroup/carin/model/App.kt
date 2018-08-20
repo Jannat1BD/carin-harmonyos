@@ -56,6 +56,7 @@ class App : Application() {
         }
 
         ProfileManager.instance.initPrefs()
+        ProfileManager.instance.migrate()
         DBManager()
         CycleManager()
         DataManager()

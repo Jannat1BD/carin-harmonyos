@@ -26,7 +26,7 @@ class SettingsManager {
     companion object {
         @JvmStatic
         val instance = SettingsManager()
-        val VERSION = 4
+        val VERSION = 3
     }
 
     init {
@@ -36,7 +36,7 @@ class SettingsManager {
     }
 
     fun migrate(){
-        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 1){
+        if (get(Setting.IntType.SETTINGS_VERSION) < 1){
             set(Setting.BooleanType.DidSendAppInstalledDBEntry, prefs.getBoolean("didSentAppInstalledLog", false))
             set(Setting.BooleanType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
             set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
@@ -52,16 +52,11 @@ class SettingsManager {
                 Log.e("Error", e.toString())
             }
         }
-        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 3) {
+        if (get(Setting.IntType.SETTINGS_VERSION) < 3) {
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
         }
-        if (SettingsManager.instance.get(Setting.IntType.SETTINGS_VERSION) < 4) {
-            set(Question.Birthday, prefs.getInt("age", 0) != 0)
-            set(Question.Weight, prefs.getInt("weight", 0) != 0)
-            set(Question.LeakPeriod, prefs.getString("urineLossPeriod", "") != "")
-        }
 
-        SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, VERSION)
+        set(Setting.IntType.SETTINGS_VERSION, VERSION)
     }
 
     //// SET
