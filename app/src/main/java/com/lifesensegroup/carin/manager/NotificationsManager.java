@@ -145,12 +145,14 @@ public class NotificationsManager extends BroadcastReceiver {
 
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setColor(context.getResources().getColor(R.color.lifesense_light_purple))
-                //.setContentTitle(context.getString(R.string.app_short_name))
                 .setContentText(message)
                 .setAutoCancel(true)
                 .setVibrate(new long[]{Notification.DEFAULT_VIBRATE})
                 .setContentIntent(contentIntent)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(message));
+        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            mBuilder.setContentTitle(context.getString(R.string.app_short_name));
+        }
         if (notificationType == 1){
             mBuilder.setChannelId(NotificationsChannel.MEASURING_DAY_NOTIFICATIONS_CHANNEL.name());
         } else if (notificationType == 2){
