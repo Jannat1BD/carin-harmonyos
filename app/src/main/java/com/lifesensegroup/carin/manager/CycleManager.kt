@@ -9,7 +9,7 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.enumeration.DBEntryType
-import com.vicpin.krealmextensions.executeTransaction
+import com.vicpin.krealmextensions.save
 import io.realm.Sort
 import java.util.*
 
@@ -29,26 +29,25 @@ class CycleManager {
     fun finishCurrentCycle(){
         DBManager.instance.addDryToLastLeak(Date())
         val lastCycle = DBManager.instance.getLastCycle() ?: return
-        executeTransaction {
-            lastCycle.isFinished = true
-        }
+        lastCycle.isFinished = true
+        lastCycle.save()
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
     }
 
     fun isMeasuring() : Boolean {
-        val lastCycle = DBManager.instance.getLastCycle() ?: return false
-        return !lastCycle.isFinished
+        return DBManager.instance.getLastCycle()?.let { cycle ->
+            !cycle.isFinished
+        } ?: false
     }
 
     fun finishCyclesIfNeeded(){
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
         val now = Date()
-        executeTransaction {
-            for (cycle in cycles){
-                if (now > cycle.endDate){
-                    cycle.isFinished = true
-                }
+        for (cycle in cycles){
+            if (now.time > cycle.endDate!!.time){
+                cycle.isFinished = true
+                cycle.save()
             }
         }
     }
@@ -62,5 +61,4 @@ class CycleManager {
         }
         return 0
     }
-
 }

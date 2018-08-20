@@ -222,12 +222,8 @@ public class Home extends AppCompatActivity{
         }
         /////
 
-        if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
-            if (CycleManager.instance.isMeasuring()) {
-                fabStartMeasure.hide();
-            } else {
-                fabStartMeasure.show();
-            }
+        if (CycleManager.instance.isMeasuring()) {
+            fabStartMeasure.hide();
         } else {
             fabStartMeasure.show();
         }
