@@ -81,6 +81,8 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
                 }
             }
             setImagesColors()
+            checkIfChoiceMade()
+            setNextButton()
         }
 
         with(view){
