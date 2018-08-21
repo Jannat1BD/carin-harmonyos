@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.nfc.Tag
 import android.os.AsyncTask
 import android.os.Bundle
 import android.support.v4.content.LocalBroadcastManager
@@ -14,25 +13,17 @@ import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.util.JsonReader
-import android.util.Log
 import android.view.View
-import android.widget.ImageButton
-import android.widget.ListView
-import android.widget.TextView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.ExerciseVideoAdapter
-import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.Broadcast
 import kotlinx.android.synthetic.main.activity_exercise.*
-import kotlinx.android.synthetic.main.activity_video_tutorials.*
 import java.io.IOException
 import java.io.InputStream
 import java.io.InputStreamReader
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.ArrayList
 
 /**
@@ -83,7 +74,6 @@ class Exercise : AppCompatActivity(), View.OnClickListener {
         val intent = intent
         measuringDay = intent.getIntExtra("measuring_day", 0) //completed measuring day
         isLeaked = intent.getBooleanExtra("is_leak_detected", false)
-
         if (!isLeaked) { //1. first time app install & 2. fast slow fibres no leak detected (Basic Videos Json)
             //get type of fibres that is saved into internal database during the first configuration question
             type_fibres = ProfileManager.instance.getStringFor(ProfileManager.InfoType.TargetFibers)
@@ -100,7 +90,6 @@ class Exercise : AppCompatActivity(), View.OnClickListener {
         } else { //leaked detected (Personalised video Json)
             //get type of fibres based on leaks detected
             type_fibres = intent.getStringExtra("fibres_type")
-
             ParsePersonalisedVideosTask("EN_personalised_exercises.json").execute()
         }
     }
@@ -230,13 +219,13 @@ class Exercise : AppCompatActivity(), View.OnClickListener {
 
                 if (measuringDay != 0) {
                     when (measuringDay) {
-                        1 -> exerciseVideoList = PersonalisedVideo(firstPersonalisedFibres(), videoList)
-                        2 -> exerciseVideoList = PersonalisedVideo(secondPersonalisedFibres(), videoList)
-                        3 -> exerciseVideoList = PersonalisedVideo(thirdPersonalisedFibres(), videoList)
-                        4 -> exerciseVideoList = PersonalisedVideo(fourthPersonalisedFibres(), videoList)
-                        5 -> exerciseVideoList = PersonalisedVideo(fifthPersonalisedFibres(), videoList)
-                        6 -> exerciseVideoList = PersonalisedVideo(sixthPersonalisedFibres(), videoList)
-                        7 -> exerciseVideoList = PersonalisedVideo(seventhPersonalisedFibres(), videoList)
+                        1 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.firstPersonalisedFibres(type_fibres), videoList)
+                        2 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.secondPersonalisedFibres(type_fibres), videoList)
+                        3 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.thirdPersonalisedFibres(type_fibres), videoList)
+                        4 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.fourthPersonalisedFibres(type_fibres), videoList)
+                        5 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.fifthPersonalisedFibres(type_fibres), videoList)
+                        6 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.sixthPersonalisedFibres(type_fibres), videoList)
+                        7 -> exerciseVideoList = personalisedVideoList(PersonalisedVideo.instance.seventhPersonalisedFibres(type_fibres), videoList)
                         else -> println("Non-existent JSON field!")
                     }
                 }
@@ -284,7 +273,7 @@ class Exercise : AppCompatActivity(), View.OnClickListener {
         }
     }
 
-    private fun PersonalisedVideo(dayCodenameList: List<String>, videoList: ArrayList<VideoExercise>): ArrayList<VideoExercise> {
+    private fun personalisedVideoList(dayCodenameList: List<String>, videoList: ArrayList<VideoExercise>): ArrayList<VideoExercise> {
         for (i in videoList.indices) {
             for (i1 in dayCodenameList.indices) {
                 if (dayCodenameList.get(i1) == videoList[i].code_name) {
@@ -297,106 +286,7 @@ class Exercise : AppCompatActivity(), View.OnClickListener {
 
 
 
-    private fun firstPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("1.1")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("1.1")
-            personalisedCodeList.add("1.2")
-            personalisedCodeList.add("1.3")
-        } else {
-            personalisedCodeList.add("1.1")
-            personalisedCodeList.add("1.2")
-            personalisedCodeList.add("1.3")
-        }
-        return personalisedCodeList
-    }
-    private fun secondPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("2.1")
-            personalisedCodeList.add("2.2")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("3.1.1s")
-            personalisedCodeList.add("3.1.2s")
-        } else {
-            personalisedCodeList.add("2.1")
-            personalisedCodeList.add("2.2")
-            personalisedCodeList.add("3.1.1s")
-            personalisedCodeList.add("3.1.2s")
-        }
-        return personalisedCodeList
-    }
-    private fun thirdPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("3.1.1f")
-            personalisedCodeList.add("3.1.2f")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("3.2s")
-            personalisedCodeList.add("3.3s")
-        } else {
-            personalisedCodeList.add("3.1.1f")
-            personalisedCodeList.add("3.1.2f")
-            personalisedCodeList.add("3.2s")
-            personalisedCodeList.add("3.3s")
-        }
-        return personalisedCodeList
-    }
-    private fun fourthPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("3.2f")
-            personalisedCodeList.add("3.3f")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("3.4s")
-            personalisedCodeList.add("3.5s")
-        } else {
-            personalisedCodeList.add("3.2f")
-            personalisedCodeList.add("3.3f")
-            personalisedCodeList.add("3.4s")
-            personalisedCodeList.add("3.5s")
-        }
-        return personalisedCodeList
-    }
-    private fun fifthPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("3.4f")
-            personalisedCodeList.add("3.5f")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("4.2s")
-        } else {
-            personalisedCodeList.add("3.4f")
-            personalisedCodeList.add("3.5f")
-            personalisedCodeList.add("4.2s")
-        }
-        return personalisedCodeList
-    }
-    private fun sixthPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("5.1f")
-            personalisedCodeList.add("5.2f")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("4.3s")
-            personalisedCodeList.add("4.4s")
-        } else {
-            personalisedCodeList.add("5.1f")
-            personalisedCodeList.add("5.2f")
-            personalisedCodeList.add("4.3s")
-            personalisedCodeList.add("4.4s")
-        }
-        return personalisedCodeList
-    }
-    private fun seventhPersonalisedFibres(): List<String> {
-        if (type_fibres == "Fast") {
-            personalisedCodeList.add("5.3f")
-            personalisedCodeList.add("5.4f")
-        } else if (type_fibres == "Slow") {
-            personalisedCodeList.add("4.5s")
-        } else {
-            personalisedCodeList.add("5.3f")
-            personalisedCodeList.add("5.4f")
-            personalisedCodeList.add("4.5s")
-        }
-        return personalisedCodeList
-    }
+
 
 
     private fun setConnectionStatusBroadcastReceiver() {

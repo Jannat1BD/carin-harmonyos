@@ -13,6 +13,7 @@ import android.content.res.Configuration
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.view.PersonalisedVideo
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import java.util.*
@@ -52,6 +53,7 @@ class App : Application() {
         ProfileManager.instance.initPrefs()
         DBManager()
         CycleManager()
+        PersonalisedVideo()
         DataManager()
         ////
 
