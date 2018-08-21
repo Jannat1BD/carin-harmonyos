@@ -26,6 +26,11 @@ import com.lifesensegroup.carin.util.Setting;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.util.DBEntryType;
 
+import org.java_websocket.WebSocketImpl;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -115,6 +120,7 @@ public class SensorManager {
     private int sendTimer = 0;
     private int sendClrF  = 0;
 
+    private boolean readingOutEvent = false;
 
     public BluetoothManager bluetoothManager;
     public BluetoothAdapter bluetoothAdapter;
@@ -125,6 +131,34 @@ public class SensorManager {
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
     public void scanForSensors(){
+
+
+ //       WebSocketImpl.DEBUG = true;
+ //       int port = 8887; // 843 flash policy port
+ //       WSserver s;
+
+
+ //       try {
+ //           s = new WSserver(port);
+
+ //           s.start();
+ //           System.out.println( "WSserver started on port: " + s.getPort() );
+
+ //           BufferedReader sysin = new BufferedReader( new InputStreamReader( System.in ) );
+ //           while ( true ) {
+               // String in = "Test"
+               // s.broadcast( in );
+              //  if( in.equals( "exit" ) ) {
+              //      s.stop(1000);
+              //      break;
+              //  }
+  //          }
+  //      } catch (Exception e)
+  //      {
+
+  //      }
+
+
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -280,6 +314,7 @@ public class SensorManager {
 
 
     private void startCommunication(BluetoothDevice sensor) {
+
         bluetoothAdapter.cancelDiscovery();
         BluetoothGattCallback callback = new BluetoothGattCallback() {
 
@@ -400,19 +435,29 @@ public class SensorManager {
         }
 
         DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+
     }
 
     private void processSensorInput(String input){
-        int delay = 0;
+
+
+        int delay = 1;
         if(input.contains("CUR_EVT")) {
             if(isBuildingLeak()) {
                 setBuildingLeak(false);
             }
             String currentEvent = input.split(":")[1];
             currentEvent = currentEvent.split("\\}")[0];
+
+            if (readingOutEvent) {
+                SettingsManager.getInstance().increaseExpectedEvent();
+                readingOutEvent = false;
+            }
+
             if (getExpectedEvent() <= Integer.valueOf(currentEvent)) {
                 requestExpectedEvent();
                 delay = 5;
+                readingOutEvent = true;
             }
         }else if(input.contains("LEAK")){
             if(!isCycleFinished()){
@@ -475,28 +520,32 @@ public class SensorManager {
                 setBuildingLeak(false);
             }
         }
-        if (sendClrF > 0)
+        if (readingOutEvent == true)
+        {
+            // do nothing until event reading is done
+        }else
+        if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
         {
             SendClrFlashnow();
-            delay += 20;
+            delay += 4;
             sendClrF = 0;
-        }
+        }else
         if (sendTimer > 0)
         {
             SendTimerValuenow();
-            delay += 20;
+            delay += 4;
             sendTimer = 0;
-        }
+        }else
         if (sendStart > 0)
         {
             SendStartCyclenow();
-            delay += 20;
+            delay += 4;
             sendStart = 0;
-        }
+        }else
         if (sendStop > 0)
         {
             SendStopCyclenow();
-            delay += 20;
+            delay += 4;
             sendStop = 0;
         }
 
@@ -514,7 +563,6 @@ public class SensorManager {
         characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
         Log.d(TAG, "Requesting event " + expectedEvent);
         bluetoothGattForCommunication.writeCharacteristic(characteristic);
-        SettingsManager.getInstance().increaseExpectedEvent();
     }
 
     private void readValue(int seconds){
@@ -587,6 +635,7 @@ public class SensorManager {
                 }
             } else {
                 // FRA: If I'm not in a measuring day, I interrupt the communication with the sensor
+
                 interruptCommunication();
             }
         }
@@ -618,8 +667,8 @@ public class SensorManager {
     {
         StringBuilder sb = new StringBuilder();
         sb.append("{'W_EVT':'");
-        sb.append(sendStart);
-        sb.append("_START'}");
+       // sb.append(sendStart);
+        sb.append("START'}");
         String strI = sb.toString();
         writeValue(strI,"send start command");
 
@@ -635,17 +684,24 @@ public class SensorManager {
     {
         StringBuilder sb = new StringBuilder();
         sb.append("{'W_EVT':'");
-        sb.append(sendStop);
-        sb.append("_STOP}'");
+       // sb.append(sendStop);
+        sb.append("STOP'}");
         String strI = sb.toString();
         writeValue(strI,"send stop command");
     }
+
     public void SendStopCycle(int cycleNr)
     {
-        Event e1 = Event.STOP_EVENT;
-        sendStop = e1.ordinal(); // cycle nr 0 is not valid (!?)
+        sendStop = 1;
+    }
 
-       // sendStop = cycleNr;
+    public void clearAllOutstandingCommands()
+    {
+        sendStart = 0;
+        sendStop  = 0;
+        sendTimer = 0;
+        sendClrF  = 0;
+
     }
 
     public boolean isConnected() { return connected; }
@@ -684,7 +740,17 @@ public class SensorManager {
 
     public void interruptCommunication(){
         if(bluetoothGattForCommunication != null) {
-            bluetoothGattForCommunication.disconnect();
+            SendStopCycle(1);
+            SendClrFlash();
+
+            if (isConnected()) {
+                Runnable task = new Runnable() {
+                    public void run() {
+                        bluetoothGattForCommunication.disconnect();
+                    }
+                };
+                worker.schedule(task, 26, TimeUnit.SECONDS);
+            }
         }
     }
 }

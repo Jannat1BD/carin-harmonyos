@@ -37,10 +37,15 @@ class CycleManager {
 
         SensorManager.getInstance().SendStopCycle(lastCycle.number!!)
         SensorManager.getInstance().SendClrFlash()
-
-
     }
 
+    fun getCurrentTimeInCycle() : Int
+    {
+        DBManager.instance.getLastCycle()?.let { cycle ->
+            return ((Date().time - cycle.startDate!!.time)/1000).toInt()
+        } ?: return 0
+
+    }
     fun isMeasuring() : Boolean {
         val lastCycle = DBManager.instance.getLastCycle() ?: return false
         return !lastCycle.isFinished

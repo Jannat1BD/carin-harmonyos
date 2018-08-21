@@ -295,15 +295,8 @@ public class Settings extends AppCompatActivity {
 
                                 stopMeasureMask.setVisibility(View.VISIBLE);
 
-                                new java.util.Timer().schedule(
-                                        new java.util.TimerTask() {
-                                            @Override
-                                            public void run() {
-                                                SensorManager.getInstance().interruptCommunication();
-                                            }
-                                        },
-                                        5000
-                                );
+                                SensorManager.getInstance().interruptCommunication();
+
                             }
                         })
                         .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {

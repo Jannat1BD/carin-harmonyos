@@ -337,6 +337,7 @@ public class Home extends AppCompatActivity{
 
         setProgressChart();
 
+        SensorManager.getInstance().clearAllOutstandingCommands();
         SensorManager.getInstance().setSensorCommunication(this);
         SensorManager.getInstance().SendTimerValue(0);
         SensorManager.getInstance().SendStartCycle(measuringDayNumber);
