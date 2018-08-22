@@ -102,6 +102,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
 
+            Utils.FilesLocalization.setLocalizedTutorials()
+
             setAnsweredQuestions()
 
             val i: Intent

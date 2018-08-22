@@ -61,7 +61,7 @@ class App : Application() {
         CycleManager()
         DataManager()
 
-        Utils.setLocalizedFilesUri()
+        Utils.FilesLocalization.setAllLocalizedFiles()
 
         Utils.createUUIDIfNecessary()
 

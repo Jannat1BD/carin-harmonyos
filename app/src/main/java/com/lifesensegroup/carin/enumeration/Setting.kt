@@ -29,7 +29,8 @@ object Setting {
         UUID("uuid", ""),
         DailyNotificationsJsonUri("dailyNotificationsJsonUri", ""),
         MeasureDayNotificationsJsonUri("measureDayNotificationsJsonUri", ""),
-        ExercisesStandardJsonUri("exercisesStandardJsonUri", "")
+        ExercisesStandardJsonUri("exercisesStandardJsonUri", ""),
+        TutorialsJsonUri("tutorialsJsonUri", "")
     }
 
     enum class BooleanType(val value: String, val default: Boolean){
