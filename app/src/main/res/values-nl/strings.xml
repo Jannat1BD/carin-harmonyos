@@ -12,7 +12,7 @@
     <string name="trickles">Druppels</string>
     <string name="droplets">Druppel</string>
     <string name="week">Week</string>
-    <string name="day">Dag</string>
+    <string name="day">dag</string>
     <string name="stop_measure_header">Stop meetdag</string>
     <string name="data_summary_header">Samenvatting data</string>
     <string name="notifications_settings_header">Notificaties instellingen</string>
@@ -46,7 +46,7 @@
     <string name="october">oktober</string>
     <string name="november">november</string>
     <string name="december">december</string>
-    <string name="progress">Vooruitgang: %d%%</string>
+    <string name="progress">Vooruitgang</string>
     <string name="last_time_linked">Laatste keer verbonden:</string>
     <string name="linked_since">Verbonden vanaf</string>
     <string name="never_linked">Nooit verbonden</string>
