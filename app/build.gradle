@@ -11,8 +11,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 27
-        versionCode 46
-        versionName "2.2.18"
+        versionCode 47
+        versionName "2.2.19"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }

@@ -114,6 +114,10 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             } else {
                 i = Intent(this, Home::class.java)
             }
+            /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
+            val finishIntroIntent = Intent("finish_intro_activity")
+            sendBroadcast(finishIntroIntent)
+            ///
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(i)
