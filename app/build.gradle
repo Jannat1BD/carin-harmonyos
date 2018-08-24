@@ -21,8 +21,13 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 27
+<<<<<<< HEAD
         versionCode 39
         versionName "2.2.14"
+=======
+        versionCode 47
+        versionName "2.2.19"
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
@@ -31,6 +36,9 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+    }
+    lintOptions {
+        checkReleaseBuilds false
     }
 }
 

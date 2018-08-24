@@ -13,22 +13,31 @@
         android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="?android:attr/actionBarSize">
-        <!--android:background="@color/lightViolet"> -->
+
+        <Space
+            android:id="@+id/leftSpace"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
         <android.support.v7.widget.AppCompatTextView
             android:id="@+id/tvConnectNewSensorTitle"
             android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:layout_margin="8dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="6dp"
             android:fontFamily="@font/futura_std_heavy"
             android:text="@string/connect_new_sensor"
             android:textColor="@color/violet"
-            android:textSize="18sp"
             android:textAllCaps="true"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/leftSpace"
+            app:layout_constraintEnd_toStartOf="@+id/btnInfo"
+            app:autoSizeMaxTextSize="20sp"
+            app:autoSizeMinTextSize="14sp"/>
 
         <!--
         <android.support.v7.widget.AppCompatImageButton
@@ -140,7 +149,7 @@
             android:text="Close"
             android:fontFamily="@font/futura_std_book"
             android:textSize="16sp"
-            android:textAllCaps="false"
+            android:inputType="textCapWords"
             android:textColor="@android:color/black"
             android:background="?android:attr/selectableItemBackground"
             app:layout_constraintLeft_toLeftOf="parent"

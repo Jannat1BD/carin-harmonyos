@@ -60,7 +60,7 @@ class AboutActivity : AppCompatActivity() {
 
     private fun setSensorMacAddress(){
         val sensorAddress = SettingsManager().get(Setting.StringType.SensorAddress)
-        tvSensorMacAddress.text = if (sensorAddress != "") sensorAddress else resources.getString(R.string.None)
+        tvSensorMacAddress.text = if (sensorAddress != "") sensorAddress else resources.getString(R.string.none)
     }
 
     private fun connectNewSensor(){

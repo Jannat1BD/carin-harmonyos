@@ -9,8 +9,13 @@ package com.lifesensegroup.carin.manager
 
 import android.util.Log
 import com.lifesensegroup.carin.model.Cycle
+<<<<<<< HEAD
 import com.lifesensegroup.carin.util.DBEntryType
 import com.vicpin.krealmextensions.executeTransaction
+=======
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.vicpin.krealmextensions.save
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
 import io.realm.Sort
 import java.util.*
 
@@ -31,29 +36,42 @@ class CycleManager {
     fun finishCurrentCycle() {
         DBManager.instance.addDryToLastLeak(Date())
         val lastCycle = DBManager.instance.getLastCycle() ?: return
-        executeTransaction {
-            lastCycle.isFinished = true
-        }
+        lastCycle.isFinished = true
+        lastCycle.save()
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
     }
 
+<<<<<<< HEAD
     //check is Measuring
     fun isMeasuring(): Boolean {
         val lastCycle = DBManager.instance.getLastCycle() ?: return false //get the last cycle raw
         return !lastCycle.isFinished
+=======
+    fun isMeasuring() : Boolean {
+        return DBManager.instance.getLastCycle()?.let { cycle ->
+            !cycle.isFinished
+        } ?: false
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
     }
 
 
     fun finishCyclesIfNeeded() {
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING) //get list of all cycles
         val now = Date()
+<<<<<<< HEAD
         //saving data
         executeTransaction {
             for (cycle in cycles) {
                 if (now > cycle.endDate) { //if current date is greater then cycle end date then that cycle is finished.
                     cycle.isFinished = true
                 }
+=======
+        for (cycle in cycles){
+            if (now.time > cycle.endDate!!.time){
+                cycle.isFinished = true
+                cycle.save()
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
             }
         }
     }
@@ -67,5 +85,4 @@ class CycleManager {
         }
         return 0
     }
-
 }

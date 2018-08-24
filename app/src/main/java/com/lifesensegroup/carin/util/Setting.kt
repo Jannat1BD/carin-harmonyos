@@ -26,7 +26,11 @@ object Setting {
         SensorAddress("sensorAddress", ""),
         Email("email", ""),
         Name("name", ""),
-        UUID("uuid", "")
+        UUID("uuid", ""),
+        DailyNotificationsJsonUri("dailyNotificationsJsonUri", ""),
+        MeasureDayNotificationsJsonUri("measureDayNotificationsJsonUri", ""),
+        ExercisesStandardJsonUri("exercisesStandardJsonUri", ""),
+        TutorialsJsonUri("tutorialsJsonUri", "")
     }
 
     enum class BooleanType(val value: String, val default: Boolean){

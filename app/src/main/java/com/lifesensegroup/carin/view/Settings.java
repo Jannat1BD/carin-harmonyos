@@ -55,8 +55,8 @@ public class Settings extends AppCompatActivity {
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
-    @BindView(R.id.tvSensorConnectionStatus) AppCompatTextView tvSensorConnectionStatus;
-    @BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
+    @BindView(R.id.tvConnectionStatus) AppCompatTextView tvConnectionStatus;
+    //@BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
     @BindView(R.id.stopMeasureMask) FrameLayout stopMeasureMask;
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
@@ -324,16 +324,18 @@ public class Settings extends AppCompatActivity {
     }
 
     private void updateSyncTime(boolean conn){
+        /*
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         SharedPreferences.Editor editor = prefs.edit();
         boolean everLinked = prefs.getBoolean("sensorEverLinked", false);
         if(conn){
-            tvSyncTime.setText(R.string.linkedSince);
+            tvSyncTime.setText(R.string.linked_since);
             editor.putBoolean("sensorEverLinked", true);
         }else{
-            tvSyncTime.setText(everLinked ? R.string.lastLinked : R.string.neverLinked);
+            tvSyncTime.setText(everLinked ? R.string.last_time_linked : R.string.never_linked);
         }
         editor.apply();
+        */
     }
 
     private void setConnectionStatusBroadcastReceiver(){
@@ -351,10 +353,10 @@ public class Settings extends AppCompatActivity {
     private void checkSensorConnectivity(){
         if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
-            tvSensorConnectionStatus.setText(R.string.carinSensorConnected);
+            tvConnectionStatus.setText(R.string.connected);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);
-            tvSensorConnectionStatus.setText(R.string.carinSensorNotConnected);
+            tvConnectionStatus.setText(R.string.not_connected);
         }
     }
 }

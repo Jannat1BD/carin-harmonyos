@@ -34,18 +34,19 @@ class Question2 : Fragment(), QuestionDelegate {
         txtWeight = view.txtWeight
         spinnerWeightUnit = view.spinnerWeightUnit
 
+        ProfileManager.instance.get(ProfileInfo.IntType.Weight).takeIf { it != 0 }?.let { weight ->
+            txtWeight.setText(weight.toString())
+            weightFieldFilled = true
+        }
+
         txtWeight.addTextChangedListener(
                 object : TextWatcher {
                     override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                         weightFieldFilled = count != 0
                         setNextButton()
                     }
-
-                    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
-                    }
-
-                    override fun afterTextChanged(s: Editable) {
-                    }
+                    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+                    override fun afterTextChanged(s: Editable) {}
                 }
         )
 
