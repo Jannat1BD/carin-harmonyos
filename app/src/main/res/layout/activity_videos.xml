@@ -33,9 +33,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@mipmap/logo_titlebar"
-            android:text="@string/EXERCISE"
+            android:text="@string/exercise"
             style="@style/SectionTitle"
-            android:layout_margin="8dp"
+            android:layout_margin="6dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -93,7 +93,7 @@
         android:layout_height="0dp"
         android:visibility="gone"
         android:layout_weight="90"
-        android:text="@string/loadVideosError"
+        android:text="@string/load_videos_error"
         android:gravity="center"
         android:id="@+id/tvServerError"/>
 

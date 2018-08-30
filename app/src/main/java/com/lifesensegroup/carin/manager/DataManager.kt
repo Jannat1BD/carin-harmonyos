@@ -9,8 +9,8 @@ package com.lifesensegroup.carin.manager
 
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
-import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import okhttp3.*
 import org.jetbrains.anko.doAsync
@@ -71,14 +71,15 @@ class DataManager {
                 put("email", SettingsManager.instance.get(Setting.StringType.Email))
                 put("name", null)
                 put("surname", null)
-                put("country", App.context().resources.configuration.locale.country)
-                put("age", ProfileManager.instance.getIntFor(ProfileManager.InfoType.Age))
-                put("weight", ProfileManager.instance.getIntFor(ProfileManager.InfoType.Weight))
+                put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country))
+                put("age", ProfileManager.instance.get(ProfileInfo.IntType.Age))
+                put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight))
                 put("length", null)
                 put("children", null)
-                put("urine_loss_period", ProfileManager.instance.getStringFor(ProfileManager.InfoType.UrineLossPeriod))
+                put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
+                    ProfileManager.UrineLossPeriod(it).toString() })
                 put("life_impact", null)
-                put("targetFibers", ProfileManager.instance.getStringFor(ProfileManager.InfoType.TargetFibers))
+                put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers))
             }
         } catch (e: JSONException){
             e.printStackTrace()

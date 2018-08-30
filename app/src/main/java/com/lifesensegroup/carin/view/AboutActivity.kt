@@ -12,7 +12,7 @@ import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.util.Setting
+import com.lifesensegroup.carin.enumeration.Setting
 import kotlinx.android.synthetic.main.activity_about.*
 
 class AboutActivity : AppCompatActivity() {
@@ -60,7 +60,7 @@ class AboutActivity : AppCompatActivity() {
 
     private fun setSensorMacAddress(){
         val sensorAddress = SettingsManager().get(Setting.StringType.SensorAddress)
-        tvSensorMacAddress.text = if (sensorAddress != "") sensorAddress else resources.getString(R.string.None)
+        tvSensorMacAddress.text = if (sensorAddress != "") sensorAddress else resources.getString(R.string.none)
     }
 
     private fun connectNewSensor(){

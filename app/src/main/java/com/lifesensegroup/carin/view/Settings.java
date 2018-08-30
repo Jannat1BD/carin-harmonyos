@@ -31,21 +31,20 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
-import com.lifesensegroup.carin.util.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Date;
-import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -56,8 +55,8 @@ public class Settings extends AppCompatActivity {
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
-    @BindView(R.id.tvSensorConnectionStatus) AppCompatTextView tvSensorConnectionStatus;
-    @BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
+    @BindView(R.id.tvConnectionStatus) AppCompatTextView tvConnectionStatus;
+    //@BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
     @BindView(R.id.stopMeasureMask) FrameLayout stopMeasureMask;
     @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
@@ -296,7 +295,6 @@ public class Settings extends AppCompatActivity {
                                 stopMeasureMask.setVisibility(View.VISIBLE);
 
                                 SensorManager.getInstance().interruptCommunication();
-
                             }
                         })
                         .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
@@ -326,16 +324,18 @@ public class Settings extends AppCompatActivity {
     }
 
     private void updateSyncTime(boolean conn){
+        /*
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         SharedPreferences.Editor editor = prefs.edit();
         boolean everLinked = prefs.getBoolean("sensorEverLinked", false);
         if(conn){
-            tvSyncTime.setText(R.string.linkedSince);
+            tvSyncTime.setText(R.string.linked_since);
             editor.putBoolean("sensorEverLinked", true);
         }else{
-            tvSyncTime.setText(everLinked ? R.string.lastLinked : R.string.neverLinked);
+            tvSyncTime.setText(everLinked ? R.string.last_time_linked : R.string.never_linked);
         }
         editor.apply();
+        */
     }
 
     private void setConnectionStatusBroadcastReceiver(){
@@ -353,10 +353,10 @@ public class Settings extends AppCompatActivity {
     private void checkSensorConnectivity(){
         if(SensorManager.getInstance().isConnected()){
             imgConnected.setVisibility(View.VISIBLE);
-            tvSensorConnectionStatus.setText(R.string.carinSensorConnected);
+            tvConnectionStatus.setText(R.string.connected);
         } else {
             imgConnected.setVisibility(View.INVISIBLE);
-            tvSensorConnectionStatus.setText(R.string.carinSensorNotConnected);
+            tvConnectionStatus.setText(R.string.not_connected);
         }
     }
 }

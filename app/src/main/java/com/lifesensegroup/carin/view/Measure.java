@@ -35,15 +35,13 @@ import com.lifesensegroup.carin.model.CycleDay;
 import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.MeasureCell;
-import com.lifesensegroup.carin.util.Broadcast;
+import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.util.Utils.*;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
-import io.realm.RealmList;
-import io.realm.RealmResults;
 import io.realm.Sort;
 
 public class Measure extends AppCompatActivity {

@@ -17,7 +17,7 @@ class PrivacyPolicy : AppCompatActivity() {
     }
 
     private fun loadHtml() {
-        val htmlString = assets.open("EN_privacy_policy.html").bufferedReader().use{
+        val htmlString = assets.open("en_privacy_policy.html").bufferedReader().use{
             it.readText()
         }
         webView.loadData(htmlString, "text/html", "UTF-8")

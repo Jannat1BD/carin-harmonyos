@@ -1,9 +1,14 @@
 package com.lifesensegroup.carin.manager
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.LeakDuring
+import com.lifesensegroup.carin.enumeration.Question
+import org.json.JSONException
+import org.json.JSONObject
 import kotlin.math.abs
 
 class ProfileManager {
@@ -16,13 +21,7 @@ class ProfileManager {
     companion object {
         @JvmStatic
         val instance = ProfileManager()
-    }
-
-    enum class LeakDuring {
-        Sleeping,
-        Sneezing,
-        Exercising,
-        StayingStill
+        val VERSION = 1
     }
 
     enum class TargetFibersValues {
@@ -40,31 +39,68 @@ class ProfileManager {
         editor.apply()
     }
 
-    enum class InfoType(val value: String) {
-        Age("age"),
-        Weight("weight"),
-        TargetFibers("targetFibers"),
-        UrineLossPeriod("urineLossPeriod")
+    fun migrate(){
+        if (get(ProfileInfo.IntType.PROFILE_VERSION) < 1){
+            SettingsManager.instance.set(Question.Birthday, prefs.getInt("age", 0) != 0)
+            SettingsManager.instance.set(Question.Weight, prefs.getInt("weight", 0) != 0)
+            SettingsManager.instance.set(Question.LeakPeriod, prefs.getString("urineLossPeriod", "") != "")
+        }
+
+        set(ProfileInfo.IntType.PROFILE_VERSION, VERSION)
     }
 
-    fun set(value: Int, type: InfoType){
+    //// SET
+    fun set(type: ProfileInfo.IntType, value: Int){
         editor.putInt(type.value, value)
         editor.apply()
     }
 
-    fun getIntFor(type: InfoType): Int {
-        return prefs.getInt(type.value, 0)
-    }
-
-    fun set(value: String, type: InfoType){
+    fun set(type: ProfileInfo.StringType, value: String){
         editor.putString(type.value, value)
         editor.apply()
     }
 
-    fun getStringFor(type: InfoType): String {
-        return prefs.getString(type.value, "")
+    fun set(type: ProfileInfo.HashMapStringBooleanType, value: HashMap<LeakDuring, Boolean>){
+        Log.d("hashmap", value.toString())
+        editor.putString(type.value, value.toString())
+        editor.apply()
     }
 
+    //// GET
+    fun get(profileInfo: ProfileInfo.IntType) : Int {
+        return try { prefs.getInt(profileInfo.value, profileInfo.default) }
+        catch (e: ClassCastException){
+            e.printStackTrace()
+            profileInfo.default
+        }
+    }
+
+    fun get(profileInfo: ProfileInfo.StringType) : String {
+        return try { prefs.getString(profileInfo.value, profileInfo.default) }
+        catch (e: ClassCastException){
+            e.printStackTrace()
+            profileInfo.default
+        }
+    }
+
+    fun get(profileInfo: ProfileInfo.HashMapStringBooleanType) : HashMap<LeakDuring, Boolean>? {
+        val outputMap = HashMap<LeakDuring, Boolean>()
+        try {
+            prefs.getString(profileInfo.value, "").takeIf { it.isNotBlank() }?.let {
+                val jsonObject = JSONObject(it)
+                for (key in jsonObject.keys()){
+                    val value = jsonObject.getBoolean(key)
+                    outputMap[LeakDuring.valueOf(key)] = value
+                }
+            } ?: return null
+        } catch (e: JSONException){
+            e.printStackTrace()
+            return null
+        }
+        return outputMap
+    }
+
+    ///////
     fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
 
         val targetFibers: TargetFibers
@@ -100,7 +136,7 @@ class ProfileManager {
         return targetFibers
     }
 
-    data class UrineLossPeriod(private val leakDuring: HashMap<ProfileManager.LeakDuring, Boolean>){
+    data class UrineLossPeriod(private val leakDuring: HashMap<LeakDuring, Boolean>){
         override fun toString(): String {
             val stringBuilder = StringBuilder()
             var firstItem = true

@@ -22,22 +22,21 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
-import com.lifesensegroup.carin.util.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.DataManager;
 import com.lifesensegroup.carin.manager.NotificationsManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
-
 
 
 public class Home extends AppCompatActivity{
@@ -97,10 +96,6 @@ public class Home extends AppCompatActivity{
         if(SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingLeak)){
             SettingsManager.getInstance().decreaseExpectedEvent();
             SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, false);
-        }
-
-        if(!SettingsManager.getInstance().get(Setting.BooleanType.HasDoneFirstConfiguration)) {
-            showDoFirstConfigurationAlert();
         }
 
         setButtonsListeners();
@@ -163,7 +158,7 @@ public class Home extends AppCompatActivity{
         exerciseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(!((SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO)){
+                if (!(SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO) {
                     ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
                     NetworkInfo netInfo = cm.getActiveNetworkInfo();
                     //should check null because in air plane mode it will be null
@@ -171,28 +166,13 @@ public class Home extends AppCompatActivity{
                         Intent i = new Intent(Home.this, Exercise.class);
                         startActivity(i);
                     }else{
-                        Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
+                        Toast.makeText(Home.this, R.string.internet_connection_required, Toast.LENGTH_LONG).show();
                     }
                 } else {
-                    Toast.makeText(Home.this, getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
+                    Toast.makeText(Home.this, getString(R.string.link_sensor), Toast.LENGTH_LONG).show();
                 }
             }
         });
-    }
-
-    private void showDoFirstConfigurationAlert(){
-        AlertDialog dialog = new AlertDialog.Builder(this).create();
-        dialog.setTitle(R.string.do_first_configuration_title);
-        dialog.setMessage(getText(R.string.do_first_configuration_message));
-        dialog.setButton(DialogInterface.BUTTON_POSITIVE, getText(R.string.got_it), new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                Intent i = new Intent(Home.this, IntroActivity.class);
-                finish();
-                startActivity(i);
-            }
-        });
-        dialog.show();
     }
 
     @Override
@@ -242,12 +222,8 @@ public class Home extends AppCompatActivity{
         }
         /////
 
-        if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
-            if (CycleManager.instance.isMeasuring()) {
-                fabStartMeasure.hide();
-            } else {
-                fabStartMeasure.show();
-            }
+        if (CycleManager.instance.isMeasuring()) {
+            fabStartMeasure.hide();
         } else {
             fabStartMeasure.show();
         }
@@ -297,29 +273,12 @@ public class Home extends AppCompatActivity{
         addDrinkButton.setEnabled(true);
     }
 
-    public void exerciseTapped(View view) {
-        if(!((SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO)){
-            ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkInfo netInfo = cm.getActiveNetworkInfo();
-            //should check null because in air plane mode it will be null
-            if(netInfo != null && netInfo.isConnected()){
-                Intent i = new Intent(getBaseContext(), Exercise.class);
-                startActivity(i);
-            }else{
-                Toast.makeText(Home.this, R.string.noInternetConnection, Toast.LENGTH_LONG).show();
-            }
-        } else {
-            Toast.makeText(Home.this, this.getString(R.string.linkSensor), Toast.LENGTH_LONG).show();
-        }
-    }
-
     public void startMeasure(){
         if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
             DBManager.instance.updateProgressForLastCycle();
         }
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-
         DBManager.instance.createCycle(measuringDayNumber, new Date());
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
@@ -341,11 +300,9 @@ public class Home extends AppCompatActivity{
         SensorManager.getInstance().setSensorCommunication(this);
         SensorManager.getInstance().SendTimerValue(0);
         SensorManager.getInstance().SendStartCycle(measuringDayNumber);
-    }
+    
 
-    public void calendarTapped(View view) {
-        Intent i = new Intent(this, CycleCalendar.class);
-        startActivity(i);
+
     }
 
     // FRA: For demo mode

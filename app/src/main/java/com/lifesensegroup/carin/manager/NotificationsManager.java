@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.manager;
 
 import android.app.AlarmManager;
 import android.app.Notification;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.TaskStackBuilder;
@@ -13,7 +14,9 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 
 import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.NotificationsChannel;
+import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.Home;
 
@@ -21,7 +24,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.Arrays;
 import java.util.Calendar;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Created by Francesco on 10/08/2017.
@@ -30,22 +36,19 @@ import java.util.Calendar;
 public class NotificationsManager extends BroadcastReceiver {
 
     private static Context applicationContext;
-    public void init(Context applicationContext) {
-        this.applicationContext = applicationContext;
-    }
+    public void init(Context applicationContext) { this.applicationContext = applicationContext; }
     private static NotificationsManager ourInstance = new NotificationsManager();
 
     public static NotificationsManager getInstance() {
         return ourInstance;
     }
 
-    private String dailyNotifsUri = "daily_notifications.json";
-    private String measureDayNotifsUri = "measure_day_notifications.json";
-
     public static final int NO_NOTIFICATIONS = 0;
     public static final int ONLY_MEASURE_DAY = 1;
     public static final int ALL_NOTIFICATIONS = 2;
 
+    private NotificationChannel measuringDayNotificationsChannel;
+    private NotificationChannel dailyNotificationsChannel;
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -56,7 +59,7 @@ public class NotificationsManager extends BroadcastReceiver {
             int requestCode = intent.getExtras().getInt("requestCode");
             int priority = (String.valueOf(requestCode)).charAt(0)-48;
             if (SettingsManager.getInstance().get(Setting.IntType.NotificationFilter) >= priority) {
-                launchNotification(requestCode, context);
+                launchNotification(requestCode, priority, context);
             }
             // FRA: I set the cycle finished if an "End of cycle notification" arrived
             if (isEndOfCycleNotification(requestCode))
@@ -72,7 +75,7 @@ public class NotificationsManager extends BroadcastReceiver {
         time.set(Calendar.MINUTE, 0);
         String week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
         try {
-            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(dailyNotifsUri);
+            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(SettingsManager.getInstance().get(Setting.StringType.DailyNotificationsJsonUri));
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
@@ -90,7 +93,7 @@ public class NotificationsManager extends BroadcastReceiver {
         Calendar time = Calendar.getInstance();
         String day = "day" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
         try {
-            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(measureDayNotifsUri);
+            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(SettingsManager.getInstance().get(Setting.StringType.MeasureDayNotificationsJsonUri));
             JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
@@ -123,7 +126,14 @@ public class NotificationsManager extends BroadcastReceiver {
         alarmManager.set(AlarmManager.RTC_WAKEUP, newAlarm.getTimeInMillis(), pi);
     }
 
-    private void launchNotification(int id, Context context) {
+    private void launchNotification(int id, int notificationType, Context context) {
+        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            measuringDayNotificationsChannel = new NotificationChannel(NotificationsChannel.MEASURING_DAY_NOTIFICATIONS_CHANNEL.name(), App.context().getResources().getString(R.string.measuring_day_notifications_channel), NotificationManager.IMPORTANCE_DEFAULT);
+            measuringDayNotificationsChannel.canShowBadge();
+            dailyNotificationsChannel = new NotificationChannel(NotificationsChannel.DAILY_NOTIFICATIONS_CHANNEL.name(), App.context().getResources().getString(R.string.daily_notifications_channel), NotificationManager.IMPORTANCE_DEFAULT);
+            dailyNotificationsChannel.canShowBadge();
+        }
+
         String message = getNotifTextByRequestCode(id, context);
 
         Intent resultIntent = new Intent(context, Home.class);
@@ -135,12 +145,19 @@ public class NotificationsManager extends BroadcastReceiver {
 
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setColor(context.getResources().getColor(R.color.lifesense_light_purple))
-                .setContentTitle(context.getString(R.string.app_short_name))
                 .setContentText(message)
                 .setAutoCancel(true)
                 .setVibrate(new long[]{Notification.DEFAULT_VIBRATE})
                 .setContentIntent(contentIntent)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(message));
+        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            mBuilder.setContentTitle(context.getString(R.string.app_short_name));
+        }
+        if (notificationType == 1){
+            mBuilder.setChannelId(NotificationsChannel.MEASURING_DAY_NOTIFICATIONS_CHANNEL.name());
+        } else if (notificationType == 2){
+            mBuilder.setChannelId(NotificationsChannel.DAILY_NOTIFICATIONS_CHANNEL.name());
+        }
 
         if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP){
             mBuilder.setSmallIcon(R.drawable.ic_carin_logo_2pt_white);
@@ -152,6 +169,12 @@ public class NotificationsManager extends BroadcastReceiver {
         // Gets an instance of the NotificationManager service
         NotificationManager mNotifyMgr =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+
+        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mNotifyMgr.createNotificationChannel(measuringDayNotificationsChannel);
+            mNotifyMgr.createNotificationChannel(dailyNotificationsChannel);
+        }
+
         // Builds the notification and issues it.
         mNotifyMgr.notify(id, mBuilder.build());
     }
@@ -165,11 +188,11 @@ public class NotificationsManager extends BroadcastReceiver {
 
         switch(type){
             case 1:
-                jsonUri = measureDayNotifsUri;
+                jsonUri = SettingsManager.getInstance().get(Setting.StringType.MeasureDayNotificationsJsonUri);
                 arrayType = "day";
                 break;
             case 2:
-                jsonUri = dailyNotifsUri;
+                jsonUri = SettingsManager.getInstance().get(Setting.StringType.DailyNotificationsJsonUri);
                 arrayType = "week";
                 break;
             default: Log.d("Error", "Notification type unknown");
@@ -203,7 +226,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllDailyNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(dailyNotifsUri);
+            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(SettingsManager.getInstance().get(Setting.StringType.DailyNotificationsJsonUri));
             int objLength = dailyNotifsJsonObj.length();
             for(int i=1; i<=objLength; i++) {
                 JSONArray array = dailyNotifsJsonObj.getJSONArray("week"+i);
@@ -221,7 +244,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllMeasureDaysNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(measureDayNotifsUri);
+            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(SettingsManager.getInstance().get(Setting.StringType.MeasureDayNotificationsJsonUri));
             int objLength = measureDayNotifsJsonObj.length();
             for(int i=1; i<=objLength; i++) {
                 JSONArray array = measureDayNotifsJsonObj.getJSONArray("day"+i);
@@ -241,9 +264,6 @@ public class NotificationsManager extends BroadcastReceiver {
         int subNumber = (String.valueOf(requestCode)).charAt(2)-48;
 
         // FRA: I check if the type is "Measure day" (1) and if the subnumber is "2" (that is end of measure day)
-        if(type == 1 && subNumber == 2)
-            return true;
-        else
-            return false;
+        return (type == 1 && subNumber == 2);
     }
 }

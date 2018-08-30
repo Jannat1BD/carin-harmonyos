@@ -20,17 +20,12 @@ import android.os.Handler;
 
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
-import com.lifesensegroup.carin.util.Broadcast;
-import com.lifesensegroup.carin.util.SensorAction;
-import com.lifesensegroup.carin.util.Setting;
+import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.enumeration.SensorAction;
+import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
-import com.lifesensegroup.carin.util.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 
-import org.java_websocket.WebSocketImpl;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -40,17 +35,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-// just a test line for GitHub delete in next revision
-
 /**
  * Created by Francesco on 05/03/2018.
  */
-
-
-enum Event
-{
-    NO_EVENT, START_EVENT, STOP_EVENT, LEAKAGE_EVENT, DRY_EVENT ;
-}
 
 public class SensorManager {
 
@@ -131,34 +118,6 @@ public class SensorManager {
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
     public void scanForSensors(){
-
-
- //       WebSocketImpl.DEBUG = true;
- //       int port = 8887; // 843 flash policy port
- //       WSserver s;
-
-
- //       try {
- //           s = new WSserver(port);
-
- //           s.start();
- //           System.out.println( "WSserver started on port: " + s.getPort() );
-
- //           BufferedReader sysin = new BufferedReader( new InputStreamReader( System.in ) );
- //           while ( true ) {
-               // String in = "Test"
-               // s.broadcast( in );
-              //  if( in.equals( "exit" ) ) {
-              //      s.stop(1000);
-              //      break;
-              //  }
-  //          }
-  //      } catch (Exception e)
-  //      {
-
-  //      }
-
-
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -312,9 +271,7 @@ public class SensorManager {
         }
     }
 
-
     private void startCommunication(BluetoothDevice sensor) {
-
         bluetoothAdapter.cancelDiscovery();
         BluetoothGattCallback callback = new BluetoothGattCallback() {
 
@@ -326,6 +283,15 @@ public class SensorManager {
                     case STATE_CONNECTED:
                         Log.d("Gatt", "Connected");
                         gatt.discoverServices();
+                        try
+                        {
+                            int timeInSec = CycleManager.instance.getCurrentTimeInCycle();
+                            SendTimerValue(timeInSec);
+                        }
+                        catch (Exception e)
+                         {
+
+                         }
                         break;
                     case STATE_CONNECTING:
                         Log.d("Gatt", "Connecting");
@@ -435,7 +401,6 @@ public class SensorManager {
         }
 
         DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
-
     }
 
     private void processSensorInput(String input){
@@ -579,7 +544,7 @@ public class SensorManager {
         if (isConnected()) {
             characteristic.setValue(value);
             if (bluetoothGattForCommunication.writeCharacteristic(characteristic)) {
-                Log.i(info, "OK");
+                Log.i(info + value, "OK");
             } else {
                 Log.i(info, "FAILED");
             }
@@ -676,8 +641,7 @@ public class SensorManager {
 
     public void SendStartCycle(int cycleNr)
     {
-        Event e1 = Event.START_EVENT;
-        sendStart = e1.ordinal(); // cycle nr 0 is not valid (!?)
+        sendStart = 1; // cycle nr 0 is not valid (!?)
     }
 
     private void SendStopCyclenow()

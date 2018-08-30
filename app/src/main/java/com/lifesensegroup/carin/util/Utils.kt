@@ -6,19 +6,23 @@ import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.v4.app.ActivityCompat
+import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.CycleManager
-import com.lifesensegroup.carin.util.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
 import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.File
 import java.io.IOException
 import java.nio.charset.Charset
 import java.text.ParseException
@@ -46,7 +50,7 @@ object Utils {
     const val MILLIS_IN_A_MINUTE: Long = 1000 * 60
     const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
-    const val MILLIS_IN_A_YEAR: Long = 1000L * 60L * 60L * 24L * 365L
+    const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
 
     data class DateInterval(val start: Date, val end: Date)
 
@@ -121,6 +125,17 @@ object Utils {
         try {
             return dateFormat.parse(string)
         } catch (e : ParseException){
+            e.printStackTrace()
+            return null
+        }
+    }
+
+    fun getCalendarFromString(string: String, dateFormat: SimpleDateFormat) : Calendar? {
+        val calendar = Calendar.getInstance()
+        try {
+            calendar.time = dateFormat.parse(string)
+            return calendar
+        } catch (e: ParseException) {
             e.printStackTrace()
             return null
         }
@@ -226,5 +241,57 @@ object Utils {
         if (SettingsManager.instance.get(Setting.StringType.UUID) == ""){
             SettingsManager.instance.set(Setting.StringType.UUID, UUID.randomUUID().toString().toUpperCase())
         }
+    }
+
+    fun getUnansweredQuestions() : List<Question> {
+        val questions = mutableListOf<Question>()
+        for (question in Question.values()){
+            val answered = SettingsManager.instance.get(question)
+            if (!answered) {
+                questions.add(question)
+            }
+        }
+        return questions
+    }
+
+    fun getUnansweredQuestionsFragments() : List<Fragment> {
+        val questionsFragments = mutableListOf<Fragment>()
+        for (question in getUnansweredQuestions()){
+            questionsFragments.add(question.getFragment())
+        }
+        return questionsFragments
+    }
+
+    fun sharedPreferencesFileDoesExist() : Boolean {
+        val file = File(App.context().applicationInfo.dataDir + "/shared_prefs/" + App.context().packageName + "_preferences.xml")
+        return file.exists()
+    }
+
+    fun setLocalizedFilesUri(){
+        val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
+        val supportedExercisesLanguages = listOf("en", "ja", "nl")
+
+        val language = Locale.getDefault().language
+
+        SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
+                if (supportedNotificationsLanguages.contains(language)){
+                    "${language}_daily_notifications.json"
+                } else {
+                    "en_daily_notifications.json"
+                })
+
+        SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
+                if (supportedNotificationsLanguages.contains(language)){
+                    "${language}_measure_day_notifications.json"
+                } else {
+                    "en_measure_day_notifications.json"
+                })
+
+        SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
+                if (supportedExercisesLanguages.contains(language)){
+                    "${language}_standard_exercise_videos_general.json"
+                } else {
+                    "en_standard_exercise_videos_general.json"
+                })
     }
 }
