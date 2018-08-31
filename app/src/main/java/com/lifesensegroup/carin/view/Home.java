@@ -298,10 +298,9 @@ public class Home extends AppCompatActivity{
 
         SensorManager.getInstance().clearAllOutstandingCommands();
         SensorManager.getInstance().setSensorCommunication(this);
-        SensorManager.getInstance().SendTimerValue(0);
+        long epoch = System.currentTimeMillis()/1000;
+        SensorManager.getInstance().SendTimerValue(epoch);
         SensorManager.getInstance().SendStartCycle(measuringDayNumber);
-    
-
 
     }
 
