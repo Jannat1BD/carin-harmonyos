@@ -341,6 +341,32 @@ object Utils {
         }
         activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
     }
+/*
+    fun setLargePopupDimensions(activity: Activity){
+        val dm = DisplayMetrics()
+        activity.windowManager.defaultDisplay.getMetrics(dm)
+        val windowWidth = dm.widthPixels
+        val windowHeight = dm.heightPixels
+
+        val popupWidth = {
+            val maxWidth = 1000
+            val minHorizontalMargin = 80*2
+            if (windowWidth-minHorizontalMargin < maxWidth)
+                windowWidth-minHorizontalMargin
+            else maxWidth
+        }
+
+        val popupHeight = {
+            val maxHeight = (windowHeight*0.8f).toInt()
+            val minVerticalMargin = 230*2
+            if (windowHeight-minVerticalMargin < maxHeight)
+                Constraints.LayoutParams.WRAP_CONTENT
+            else
+                windowHeight-minVerticalMargin
+        }
+
+        activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
+    }*/
 
     fun setCompactPopupDimensions(activity: Activity){
         activity.window.setLayout(Constraints.LayoutParams.WRAP_CONTENT, Constraints.LayoutParams.WRAP_CONTENT)

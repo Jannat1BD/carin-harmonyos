@@ -61,6 +61,7 @@
 
     <style name="AppCompatDialog" parent="Base.V7.Theme.AppCompat.Light.Dialog">
         <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="windowNoTitle">true</item>
     </style>
 
     <style name="Settings_Title_Row">

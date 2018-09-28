@@ -42,8 +42,18 @@ class AboutActivity : AppCompatActivity() {
 
         tvTermsAndConditions.setOnClickListener { startActivity(Intent(this@AboutActivity, TermsAndConditions::class.java)) }
         tvPrivacyPolicy.setOnClickListener { startActivity(Intent(this@AboutActivity, PrivacyPolicy::class.java)) }
-        tvApacheLicense.setOnClickListener { startActivity(Intent(this@AboutActivity, ApacheLicense::class.java)) }
-        tvMITLicense.setOnClickListener { startActivity(Intent(this@AboutActivity, MITLicense::class.java)) }
+        tvApacheLicense.setOnClickListener {
+            val i = Intent(this@AboutActivity, LicensePopupActivity::class.java)
+            i.putExtra("title", resources.getString(R.string.apache_license))
+            i.putExtra("text", resources.getString(R.string.apache_license_text))
+            startActivity(i)
+        }
+        tvMITLicense.setOnClickListener {
+            val i = Intent(this@AboutActivity, LicensePopupActivity::class.java)
+            i.putExtra("title", resources.getString(R.string.mit_license))
+            i.putExtra("text", resources.getString(R.string.mit_license_text))
+            startActivity(i)
+        }
 
         btnButterKnife.setOnClickListener { openUriWithResource(R.string.butter_knife_link) }
         btnKotlinRealmExtensions.setOnClickListener { openUriWithResource(R.string.kotlin_realm_extensions_link) }
