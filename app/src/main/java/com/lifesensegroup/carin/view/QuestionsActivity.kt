@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
@@ -159,11 +160,13 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             resources.getString(R.string.answer_more_questions_message)
         }
 
-        AlertDialog.Builder(this)
+        val alert = AlertDialog.Builder(this)
                 .setMessage(message)
                 .setPositiveButton(R.string.got_it, ({ dialog, _ ->
                     dialog?.dismiss()
                 }))
                 .show()
+
+        alert.customized()
     }
 }
