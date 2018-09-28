@@ -5,9 +5,11 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
+import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.util.DisplayMetrics
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
@@ -322,5 +324,19 @@ object Utils {
             setLocalizedExercisesStandard()
             setLocalizedTutorials()
         }
+    }
+
+    fun setPopupDimensions(activity: Activity){
+        val dm = DisplayMetrics()
+        activity.windowManager.defaultDisplay.getMetrics(dm)
+        val windowWidth = dm.widthPixels
+        val popupWidth = {
+            val maxWidth = 1000
+            val minHorizontalMargin = 80*2
+            if (windowWidth-minHorizontalMargin < maxWidth)
+                windowWidth-minHorizontalMargin
+            else maxWidth
+        }
+        activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
     }
 }
