@@ -38,7 +38,7 @@ fun AlertDialog.customized() {
     this.findViewById<Button>(android.R.id.title)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
     this.findViewById<TextView>(android.R.id.message)?.let {
         it.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_medium)
-        it.setLineSpacing(0f, 1.2f)
+        it.setLineSpacing(0f, 1.4f)
     }
     this.findViewById<Button>(android.R.id.button1)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
     this.findViewById<Button>(android.R.id.button2)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)

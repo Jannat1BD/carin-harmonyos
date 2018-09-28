@@ -2,13 +2,13 @@ package com.lifesensegroup.carin.util
 
 import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.support.v7.app.AlertDialog
 import android.support.v4.content.res.ResourcesCompat
 import android.util.DisplayMetrics
 import android.view.View
@@ -85,25 +85,24 @@ object Utils {
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {
-            val dialog = AlertDialog.Builder(activity).create()
-            dialog.setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
-            dialog.setButton(DialogInterface.BUTTON_POSITIVE, App.context().resources.getText(R.string.got_it), { _ , _ ->
-                    ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
-                }
-            )
-            dialog.show()
+            val dialog = AlertDialog.Builder(activity)
+                    .setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
+                    .setPositiveButton(App.context().resources.getText(R.string.got_it), { _ , _ ->
+                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
+                    }).show()
+            dialog.customized()
         }
     }
     fun askForWriteExternalStoragePermission(activity:Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
         {
-            val dialog = AlertDialog.Builder(activity).create()
-            dialog.setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
-            dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.resources.getText(R.string.got_it), { _ , _ ->
+            val dialog = AlertDialog.Builder(activity)
+            .setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
+            .setPositiveButton(App.context().resources.getText(R.string.got_it), { _ , _ ->
                     ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS)
                 }
-            )
-            dialog.show()
+            ).show()
+            dialog.customized()
         }
     }
 
@@ -341,5 +340,9 @@ object Utils {
             else maxWidth
         }
         activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
+    }
+
+    fun setCompactPopupDimensions(activity: Activity){
+        activity.window.setLayout(Constraints.LayoutParams.WRAP_CONTENT, Constraints.LayoutParams.WRAP_CONTENT)
     }
 }

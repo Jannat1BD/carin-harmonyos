@@ -108,9 +108,6 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".view.SensorConnectionGuidePopup"
-            android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
-        <activity
             android:name=".view.SensorActionPopup"
             android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
         <activity
