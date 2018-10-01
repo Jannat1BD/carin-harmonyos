@@ -2,19 +2,15 @@ package com.lifesensegroup.carin.util
 
 import android.Manifest
 import android.app.Activity
-import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AlertDialog
-import android.support.v4.content.res.ResourcesCompat
 import android.util.DisplayMetrics
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
-import android.widget.TextView
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
@@ -80,6 +76,12 @@ object Utils {
 
     enum class LiquidVolumeUnit {
         Ml, FlOzUS, FlOzIU
+    }
+
+    enum class ActivityLevel(val min: Int?, val max: Int?) {
+        Low(null, 10),
+        Medium(11, 99),
+        High(100, null)
     }
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
