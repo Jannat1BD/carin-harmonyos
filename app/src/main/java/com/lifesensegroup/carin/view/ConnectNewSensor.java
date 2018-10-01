@@ -2,11 +2,13 @@ package com.lifesensegroup.carin.view;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Handler;
 import android.support.annotation.NonNull;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.AppCompatButton;
@@ -21,14 +23,18 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter;
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
+import com.lifesensegroup.carin.enumeration.SensorType;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
+import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
+import com.lifesensegroup.carin.util.ExtensionsKt;
 
 import java.util.Date;
 
@@ -238,8 +244,22 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
     }
 
     public void showConnectionGuide() {
-        Intent i = new Intent(getBaseContext(), SensorConnectionGuidePopup.class);
-        startActivity(i);
+        String message;
+        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
+            message = getResources().getString(R.string.sensor_connection_guide_sensor_v2_0);
+        } else {
+            message = getResources().getString(R.string.sensor_connection_guide_sensor_v2_1);
+        }
+
+        AlertDialog alert = new AlertDialog.Builder(this)
+                .setMessage(message)
+                .setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                }).show();
+        ExtensionsKt.customized(alert);
     }
 
     public void enableConnectButton(){

@@ -1,0 +1,79 @@
+{
+	"day1": [{
+			"name": "ntf_msr_d1_n1",
+			"request_code": 111,
+			"text": "Planerar du en mätdag? Knäpp fast sensorn i trosan. Byt trosa så många gånger du vill. Lycka till!"
+		},
+		{
+			"name": "ntf_day_d1_n2",
+			"request_code": 112,
+			"text": "Är du färdig med mätningen för i dag? Placera sensorn i sin avstängningskontakt tills du ska använda den nästa gång."
+		}
+	],
+	"day2": [{
+			"name": "ntf_msr_d2_n1",
+			"request_code": 121,
+			"text": "Nu är det dags att hoppa i några bekväma kläder och starta din andra mätdag. Knäpp fast sensorn i trosan och kom igång."
+		},
+		{
+			"name": "ntf_day_d2_n2",
+			"request_code": 122,
+			"text": "Det var snabbt gjort! Du har just gjort klart din andra mätdag. Vi har mätt dina framsteg och du kan nu se dessa  i appens första sida. Vi hoppas att detta motiverar dig att fortsätta din träning!"
+		}
+	],
+	"day3": [{
+			"name": "ntf_msr_d3_n1",
+			"request_code": 131,
+			"text": "Nu är det dags igen. Förbered din Carin sensor genom att knappa(knäppa) fast den i underbyxan (trosan). Nu är det träningsdags!"
+		},
+		{
+			"name": "ntf_day_d3_n2",
+			"request_code": 132,
+			"text": "Klart! Titta nu på vilka framsteg du gjort. Vill du gå in på detaljer klicka på trosan i din app."
+		}
+	],
+	"day4": [{
+			"name": "ntf_msr_d4_n1",
+			"request_code": 141,
+			"text": "Hej! Ta fram din sensor och trosor. Dags för mätperiod vecka fyra. Det är bara att sätta i gång och träna!"
+		},
+		{
+			"name": "ntf_day_d4_n2",
+			"request_code": 142,
+			"text": "Okej, det är dags att titta på vilka framsteg du gjort så här långt!"
+		}
+	],
+	"day5": [{
+			"name": "ntf_msr_d5_n1",
+			"request_code": 151,
+			"text": "Nyfiken på dina framsteg? I dag är det dags för mättilfälle vecka fem!"
+		},
+		{
+			"name": "ntf_day_d5_n2",
+			"request_code": 152,
+			"text": "Her (Hur) ser resultetet (resultatet) ut efter mätningen? Placera sensorn i sin avstängningshållare."
+		}
+	],
+	"day6": [{
+			"name": "ntf_msr_d6_n1",
+			"request_code": 161,
+			"text": "Nu är det dags att mäta igen!"
+		},
+		{
+			"name": "ntf_day_d6_n2",
+			"request_code": 162,
+			"text": "Mätningen är klar och du kan placera sensorn i sin avstängningshållare."
+		}
+	],
+	"day7": [{
+			"name": "ntf_msr_d7_n1",
+			"request_code": 171,
+			"text": "Sista mätdagen i denna cykel! Gör det bästa av ditt träningspass!"
+		},
+		{
+			"name": "ntf_day_d7_n2",
+			"request_code": 172,
+			"text": "Du är nu färdig med din mätperiod! Om du nu har en 100 % funktion (Känner du att du fungerar till 100 %) kan du stoppa undan sensorn i sin avstängningshållare. Stort grattis! Du har nu lyckats (att) på några veckor att träna bort dina besvär. Om du inte är fullt återställd bör du kontakta din distriktssköterska."
+		}
+	]
+}

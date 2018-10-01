@@ -8,7 +8,7 @@
     <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE(Y/M/D);START TIME;END DATE(Y/M/D);FINISHED;NUM LEAKS;NUM DRINKS\n</string>
     <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;TYPE;LEAK DURATION\n</string>
     <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE(Y/M/D);TIME;QUANTITY;TYPE\n</string>
-    <string name="email_attachment_name">carin_data_</string>
+    <string name="email_attachment_name" translatable="false">carin_data_</string>
     <!-- Licenses -->
     <string name="apache_license" translatable="false">Apache 2.0 License</string>
     <string name="mit_license" translatable="false">MIT License</string>
@@ -65,7 +65,7 @@
     <string name="trickles">Trickles</string>
     <string name="droplets">Droplets</string>
     <string name="week">Week</string>
-    <string name="day">Day</string>
+    <string name="day">day</string>
     <string name="stop_measure_header">Stop measuring day</string>
     <string name="data_summary_header">Data summary</string>
     <string name="notifications_settings_header">Notifications settings</string>
@@ -99,7 +99,7 @@
     <string name="october">October</string>
     <string name="november">November</string>
     <string name="december">December</string>
-    <string name="progress">Progress: %d%%</string>
+    <string name="progress">Progress</string>
     <string name="last_time_linked">Last time linked:</string>
     <string name="linked_since">Linked since:</string>
     <string name="never_linked">Never linked</string>

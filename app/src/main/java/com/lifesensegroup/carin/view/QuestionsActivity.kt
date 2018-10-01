@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
@@ -102,6 +103,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
 
+            Utils.FilesLocalization.setLocalizedTutorials()
+
             setAnsweredQuestions()
 
             val i: Intent
@@ -112,6 +115,11 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             } else {
                 i = Intent(this, Home::class.java)
             }
+
+            /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
+            val finishIntroIntent = Intent("finish_intro_activity")
+            sendBroadcast(finishIntroIntent)
+            ///
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(i)
@@ -153,11 +161,13 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             resources.getString(R.string.answer_more_questions_message)
         }
 
-        AlertDialog.Builder(this)
+        val alert = AlertDialog.Builder(this)
                 .setMessage(message)
                 .setPositiveButton(R.string.got_it, ({ dialog, _ ->
                     dialog?.dismiss()
                 }))
                 .show()
+
+        alert.customized()
     }
 }

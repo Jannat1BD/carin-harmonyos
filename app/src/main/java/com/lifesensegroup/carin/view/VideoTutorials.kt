@@ -6,7 +6,12 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoTutorial
+import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_video_tutorials.*
 import org.json.JSONArray
 import org.json.JSONException
@@ -15,7 +20,7 @@ import java.util.*
 
 class VideoTutorials : AppCompatActivity() {
 
-    private var videoTutorialTutorialsList = emptyList<VideoTutorial>().toMutableList()
+    private var videoTutorialsList = emptyList<VideoTutorial>().toMutableList()
 
     private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
@@ -27,7 +32,7 @@ class VideoTutorials : AppCompatActivity() {
 
         rvVideoTutorials.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         rvVideoTutorials.addItemDecoration(DividerItemDecoration(rvVideoTutorials.context, LinearLayoutManager.VERTICAL))
-        rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialTutorialsList)
+        rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
         btnClose.setOnClickListener {
             finish()
@@ -35,14 +40,7 @@ class VideoTutorials : AppCompatActivity() {
     }
 
     private fun readVideoTutorialsJson(){
-        val lang = Locale.getDefault().language
-        val videoTutorialFileName = if (supportedTutorialsLanguages.contains(lang)){
-            "${lang}_video_tutorials.json"
-        } else {
-            "en_video_tutorials.json"
-        }
-
-        val videoTutorialsTextFile = assets.open(videoTutorialFileName).bufferedReader().use {
+        val videoTutorialsTextFile = assets.open(SettingsManager.instance.get(Setting.StringType.TutorialsJsonUri)).bufferedReader().use {
             it.readText()
         }
 
@@ -62,9 +60,8 @@ class VideoTutorials : AppCompatActivity() {
                 videoJson.getString("link_android")
             }
             val video = VideoTutorial(videoJson.getString("title"), linkString)
-            videoTutorialTutorialsList.add(video)
+
+            videoTutorialsList.add(video)
         }
     }
-
-
 }

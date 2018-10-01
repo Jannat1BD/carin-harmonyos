@@ -301,7 +301,6 @@ public class Home extends AppCompatActivity{
         long epoch = System.currentTimeMillis()/1000;
         SensorManager.getInstance().SendTimerValue(epoch);
         SensorManager.getInstance().SendStartCycle(measuringDayNumber);
-
     }
 
     // FRA: For demo mode

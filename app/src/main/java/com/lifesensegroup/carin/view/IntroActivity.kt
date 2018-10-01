@@ -1,6 +1,9 @@
 package com.lifesensegroup.carin.view
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
@@ -63,7 +66,11 @@ class IntroActivity : AppCompatActivity() {
             SettingsManager.instance.set(Setting.StringType.Email, txtEmail.text.toString())
 
             if (!SKIP_QUESTIONS) {
-                startActivity<QuestionsActivity>()
+                if (Utils.getUnansweredQuestions().isEmpty()){
+                    startActivity<Home>()
+                } else {
+                    startActivity<QuestionsActivity>()
+                }
             } else {
                 startActivity<Home>()
             }
@@ -85,6 +92,14 @@ class IntroActivity : AppCompatActivity() {
 
         val timer = Timer()
         timer.scheduleAtFixedRate(ScrollTimerTask(), 2200, 2200)
+
+        // Receiving the command to kill herself when needed
+        val broadCastReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                finish()
+            }
+        }
+        registerReceiver(broadCastReceiver, IntentFilter("finish_intro_activity"))
     }
 
     private inner class ScrollTimerTask : TimerTask() {
