@@ -50,7 +50,7 @@ class VideoPlayer : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        
+
         if (isVideoExercise) {
             val watchedTime = (Date().time - openedVideoDate.time) / 1000
             if (watchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
