@@ -283,15 +283,8 @@ public class SensorManager {
                     case STATE_CONNECTED:
                         Log.d("Gatt", "Connected");
                         gatt.discoverServices();
-                        try
-                        {
-                            long epoch = System.currentTimeMillis()/1000;
-                            SendTimerValue(epoch);
-                        }
-                        catch (Exception e)
-                         {
-
-                         }
+                        long epoch = System.currentTimeMillis()/1000;
+                        SendTimerValue(epoch);
                         break;
                     case STATE_CONNECTING:
                         Log.d("Gatt", "Connecting");
@@ -395,11 +388,13 @@ public class SensorManager {
         }
 
         int activity = Integer.valueOf(leakParams.get(2));
-     //   Date leakDate = new Date(getEventDate(leakParams.get(0)));
-        long epoch =  Long.parseLong( leakParams.get(0), 10);
-
-        Date leakDate = new Date(epoch * 1000L);
-
+        Date leakDate;
+        try {
+            long epoch =  Long.parseLong( leakParams.get(0), 10);
+            leakDate = new Date(epoch * 1000L);
+        } catch (Exception e) {
+            leakDate = new Date(getEventDate(leakParams.get(0)));
+        }
 
         DBManager.instance.addLeakToLastCycle(leakDate, isDroplet, activity);
 
@@ -414,7 +409,6 @@ public class SensorManager {
     }
 
     private void processSensorInput(String input){
-
 
         int delay = 1;
         if(input.contains("CUR_EVT")) {
@@ -449,10 +443,14 @@ public class SensorManager {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
 
-                long epoch =  Long.parseLong( sensorDateString, 10);
-
-                Date dryDate = new Date(epoch * 1000L);
-                String dateTimeAsString =dryDate.toString();
+                Date dryDate;
+                try {
+                    long epoch = Long.parseLong(sensorDateString, 10);
+                    dryDate = new Date(epoch * 1000L);
+                    //String dateTimeAsString =dryDate.toString();
+                } catch (Exception e) {
+                    dryDate = new Date(getEventDate(sensorDateString));
+                }
 
                 leakParams.add(sensorDateString);
 
@@ -462,21 +460,26 @@ public class SensorManager {
         }else if(isBuildingLeak()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
-                long epoch =  Long.parseLong( sensorDateString, 10);
 
-                if (epoch < 1535708025) // before aug 2018
-                {
-                    // probably the set timer was not send to the sensor
-                    // so get currrent time and add the second
-                    long epoch2 = System.currentTimeMillis()/1000;
-                    epoch = epoch + epoch2;
-                    sensorDateString = String.format ("%d", epoch);
+                Date leakDate;
+
+                try {
+                    long epoch =  Long.parseLong(sensorDateString, 10);
+                    if (epoch < 1535708025) // before aug 2018
+                    {
+                        // probably the set timer was not send to the sensor
+                        // so get current time and add the second
+                        //long epoch2 = System.currentTimeMillis()/1000;
+                        long epoch2 = getStartDate().getTime() / 1000;
+                        epoch = epoch + epoch2;
+                        sensorDateString = String.valueOf(epoch);
+                    }
+                    leakDate = new Date(epoch * 1000L);
+                } catch (Exception e) {
+                    leakDate = new Date(getEventDate(sensorDateString));
                 }
-                Date leakDate = new Date(epoch * 1000L);
-                String dateTimeAsString = leakDate.toString();
 
-
-                if (leakDate.before(getEndDate()) && leakDate.after(getStartDate() ))
+                if (leakDate.before(getEndDate()) && leakDate.after(getStartDate()))
                 {
                     leakParams.add(sensorDateString);
                 } else {
