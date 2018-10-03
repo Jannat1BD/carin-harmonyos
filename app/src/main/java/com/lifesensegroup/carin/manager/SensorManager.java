@@ -486,6 +486,12 @@ public class SensorManager {
                     setBuildingLeak(false);
                 }
 
+                if (leakDate.after(getEndDate())) {
+                    leakParams.add(sensorDateString);
+                }
+                addDryToLastLeak(leakDate);
+
+                /*
                 if (isExpectingDry()){
                     if (leakDate.after(getEndDate())){
                         leakParams.add(sensorDateString);
@@ -495,6 +501,7 @@ public class SensorManager {
                     setBuildingDry(false);
                     setExpectingDry(false);
                 }
+                */
             }
             if(input.contains("QTY"))
             {
@@ -519,29 +526,24 @@ public class SensorManager {
                 setBuildingLeak(false);
             }
         }
-        if (readingOutEvent == true)
-        {
+        if (readingOutEvent == true) {
             // do nothing until event reading is done
-        }else
-        if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
+        } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
         {
             SendClrFlashnow();
             delay += 4;
             sendClrF = 0;
-        }else
-        if (sendTimer > 0)
+        } else if (sendTimer > 0)
         {
             SendTimerValuenow();
             delay += 4;
             sendTimer = 0;
-        }else
-        if (sendStart > 0)
+        } else if (sendStart > 0)
         {
             SendStartCyclenow();
             delay += 4;
             sendStart = 0;
-        }else
-        if (sendStop > 0)
+        } else if (sendStop > 0)
         {
             SendStopCyclenow();
             delay += 4;
