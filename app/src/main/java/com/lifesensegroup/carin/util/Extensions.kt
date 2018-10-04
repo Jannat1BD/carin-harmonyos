@@ -9,6 +9,7 @@ package com.lifesensegroup.carin.util
 
 import android.support.v4.content.res.ResourcesCompat
 import android.support.v7.app.AlertDialog
+import android.util.AttributeSet
 import android.widget.Button
 import android.widget.TextView
 import com.lifesensegroup.carin.R
@@ -35,13 +36,12 @@ fun String.isEmail() : Boolean {
 
 fun AlertDialog.customized() {
     this.setCancelable(false)
-    this.findViewById<Button>(android.R.id.title)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
+    this.findViewById<TextView>(R.id.alertTitle)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
     this.findViewById<TextView>(android.R.id.message)?.let {
         it.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_medium)
         it.setLineSpacing(0f, 1.4f)
     }
-    this.findViewById<Button>(android.R.id.button1)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
-    this.findViewById<Button>(android.R.id.button2)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
-    this.findViewById<Button>(android.R.id.button3)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
-    this.findViewById<Button>(android.R.id.closeButton)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_POSITIVE)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_NEGATIVE)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
 }

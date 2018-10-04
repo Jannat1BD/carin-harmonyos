@@ -31,6 +31,7 @@ import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.util.ExtensionsKt;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
@@ -126,7 +127,7 @@ public class Home extends AppCompatActivity{
                     startActivity(i);
                 } else {
                     AlertDialog dialog = new AlertDialog.Builder(Home.this).create();
-                    dialog.setTitle(getResources().getText(R.string.not_yet));
+                    //dialog.setTitle(getResources().getText(R.string.not_yet));
                     dialog.setMessage(getResources().getText(R.string.log_drinks_while_measuring));
                     dialog.setButton(DialogInterface.BUTTON_POSITIVE, getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
                         @Override
@@ -135,6 +136,7 @@ public class Home extends AppCompatActivity{
                         }
                     });
                     dialog.show();
+                    ExtensionsKt.customized(dialog);
                 }
             }
         });
@@ -377,5 +379,6 @@ public class Home extends AppCompatActivity{
         });
         dialog.setCancelable(false);
         dialog.show();
+        ExtensionsKt.customized(dialog);
     }
 }

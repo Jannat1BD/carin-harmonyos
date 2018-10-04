@@ -1,7 +1,6 @@
 package com.lifesensegroup.carin.view;
 
 import android.Manifest;
-import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -16,6 +15,7 @@ import android.support.annotation.NonNull;
 import android.support.v4.content.ContextCompat;
 import android.support.v4.content.FileProvider;
 import android.support.v4.content.LocalBroadcastManager;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatButton;
 import android.support.v7.widget.AppCompatImageButton;
@@ -37,6 +37,7 @@ import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.util.ExtensionsKt;
 import com.lifesensegroup.carin.util.Utils;
 
 import java.io.File;
@@ -276,31 +277,33 @@ public class Settings extends AppCompatActivity {
             if (lastCycle.isFinished()){
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
-                AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setMessage(R.string.stop_measure_confirmation)
-                        .setPositiveButton(R.string.stop, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
+                AlertDialog dialog = new AlertDialog.Builder(this).create();
+                dialog.setMessage(getResources().getText(R.string.stop_measure_confirmation));
+                dialog.setButton(DialogInterface.BUTTON_POSITIVE, getResources().getText(R.string.stop), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+                        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStopped, measuringDayNumber, new Date(), "");
+                        DBManager.instance.removeCycle(measuringDayNumber);
+                        SettingsManager.getInstance().decreaseLastCycleNumber();
 
-                                int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-                                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStopped, measuringDayNumber, new Date(), "");
-                                DBManager.instance.removeCycle(measuringDayNumber);
-                                SettingsManager.getInstance().decreaseLastCycleNumber();
+                        // FRA: Canceling the notifications of the new system
+                        // I cancel them all, because with the new system the two types of notifications come together
+                        NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
 
-                                // FRA: Canceling the notifications of the new system
-                                // I cancel them all, because with the new system the two types of notifications come together
-                                NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
+                        stopMeasureMask.setVisibility(View.VISIBLE);
 
-                                stopMeasureMask.setVisibility(View.VISIBLE);
-
-                                SensorManager.getInstance().interruptCommunication();
-                            }
-                        })
-                        .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                // User cancelled the dialog
-                            }
-                        });
-                builder.create().show();
+                        SensorManager.getInstance().interruptCommunication();
+                    }
+                });
+                dialog.setButton(DialogInterface.BUTTON_NEGATIVE, getResources().getText(R.string.cancel), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        // User cancelled the dialog
+                    }
+                });
+                dialog.show();
+                ExtensionsKt.customized(dialog);
             }
         } else {
             Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
