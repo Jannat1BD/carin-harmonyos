@@ -82,23 +82,9 @@ public class SensorManager {
     private SensorAction sensorAction;
     public boolean autoReconnect = false;
 
-    // FRA: Ask Marc the right level to set
-    private final String sensorLevelCommand = "{'W_T_D':2}";
-
     private ArrayList<String> leakParams = new ArrayList<String>();
 
     private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
-
-    public final static String ACTION_GATT_CONNECTED =
-            "com.example.bluetooth.le.ACTION_GATT_CONNECTED";
-    public final static String ACTION_GATT_DISCONNECTED =
-            "com.example.bluetooth.le.ACTION_GATT_DISCONNECTED";
-    public final static String ACTION_GATT_SERVICES_DISCOVERED =
-            "com.example.bluetooth.le.ACTION_GATT_SERVICES_DISCOVERED";
-    public final static String ACTION_BluetoothGattDATA_AVAILABLE =
-            "com.example.bluetooth.le.ACTION_DATA_AVAILABLE";
-    public final static String EXTRA_DATA =
-            "com.example.bluetooth.le.EXTRA_DATA";
 
     private static final String TAG = "Bluetooth";
 
@@ -341,14 +327,6 @@ public class SensorManager {
         return PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent",1);
     }
 
-    private void setExpectingDry(boolean value){
-        SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, value);
-    }
-
-    private boolean isExpectingDry(){
-        return SettingsManager.getInstance().get(Setting.BooleanType.IsExpectingDry);
-    }
-
     private boolean isCycleFinished()
     {
         return DBManager.instance.getLastCycle().isFinished();
@@ -358,11 +336,8 @@ public class SensorManager {
         DBManager.instance.addDryToLastLeak(dryDate);
     }
 
-    private Date getEndDate()
-    {
+    private Date getEndDate() {
         return DBManager.instance.getLastCycle().getEndDate();
-
-
     }
 
     private Date getStartDate() {
@@ -435,7 +410,6 @@ public class SensorManager {
             leakParams.clear();
         }else if(input.contains("DRY")){
             if(!isCycleFinished()){
-                setExpectingDry(false);
                 setBuildingDry(true);
             }
             leakParams.clear();
@@ -469,7 +443,6 @@ public class SensorManager {
                     {
                         // probably the set timer was not send to the sensor
                         // so get current time and add the second
-                        //long epoch2 = System.currentTimeMillis()/1000;
                         long epoch2 = getStartDate().getTime() / 1000;
                         epoch = epoch + epoch2;
                         sensorDateString = String.valueOf(epoch);
@@ -490,18 +463,6 @@ public class SensorManager {
                     leakParams.add(sensorDateString);
                 }
                 addDryToLastLeak(leakDate);
-
-                /*
-                if (isExpectingDry()){
-                    if (leakDate.after(getEndDate())){
-                        leakParams.add(sensorDateString);
-                    }
-                    Date dryDate = leakDate;
-                    addDryToLastLeak(dryDate);
-                    setBuildingDry(false);
-                    setExpectingDry(false);
-                }
-                */
             }
             if(input.contains("QTY"))
             {
@@ -521,41 +482,36 @@ public class SensorManager {
                 leakParams.add(activityString);
 
                 createEventEntryInLocalDB();
-
-                setExpectingDry(true);
                 setBuildingLeak(false);
             }
         }
-        if (readingOutEvent == true) {
+        if (readingOutEvent) {
             // do nothing until event reading is done
         } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
         {
             SendClrFlashnow();
-            delay += 4;
+            delay += 10;
             sendClrF = 0;
         } else if (sendTimer > 0)
         {
             SendTimerValuenow();
-            delay += 4;
+            delay += 10;
             sendTimer = 0;
         } else if (sendStart > 0)
         {
             SendStartCyclenow();
-            delay += 4;
+            delay += 10;
             sendStart = 0;
         } else if (sendStop > 0)
         {
             SendStopCyclenow();
-            delay += 4;
+            delay += 10;
             sendStop = 0;
-        }
-
+    }
         readValue(delay);
     }
 
     private void startReading(){
-        // FRA: Enabled when ready, ask Marc
-        //writeValue(sensorLevelCommand, "SensorLevelWritten");
         readValue(1);
     }
 
@@ -636,7 +592,6 @@ public class SensorManager {
                 }
             } else {
                 // FRA: If I'm not in a measuring day, I interrupt the communication with the sensor
-
                 interruptCommunication();
             }
         }
@@ -649,59 +604,40 @@ public class SensorManager {
         sendClrF = 1;
     }
 
-    private void SendTimerValuenow()
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.append("{'TMR':");
-        sb.append(sendTimer);
-        sb.append("}");
-        String strI = sb.toString();
-        writeValue(strI,"send timer command");
+    private void SendTimerValuenow() {
+        String timerString = "{'TMR':" + sendTimer + "}";
+        writeValue(timerString,"send timer command");
     }
+
     public void SendTimerValue(long value){
        if (value == 0)
            value = 1;
        sendTimer = value;
     }
 
-    private void SendStartCyclenow()
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.append("{'W_EVT':'");
-       // sb.append(sendStart);
-        sb.append("START'}");
-        String strI = sb.toString();
-        writeValue(strI,"send start command");
-
+    private void SendStartCyclenow() {
+        String eventStartString = "{'W_EVT':'START'}";
+        writeValue(eventStartString,"send start command");
     }
 
-    public void SendStartCycle(int cycleNr)
-    {
+    public void SendStartCycle(int cycleNr) {
         sendStart = 1; // cycle nr 0 is not valid (!?)
     }
 
-    private void SendStopCyclenow()
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.append("{'W_EVT':'");
-       // sb.append(sendStop);
-        sb.append("STOP'}");
-        String strI = sb.toString();
-        writeValue(strI,"send stop command");
+    private void SendStopCyclenow() {
+        String eventStopString = "{'W_EVT':'STOP'}";
+        writeValue(eventStopString,"send stop command");
     }
 
-    public void SendStopCycle(int cycleNr)
-    {
+    public void SendStopCycle(int cycleNr) {
         sendStop = 1;
     }
 
-    public void clearAllOutstandingCommands()
-    {
+    public void clearAllOutstandingCommands() {
         sendStart = 0;
         sendStop  = 0;
         sendTimer = 0;
         sendClrF  = 0;
-
     }
 
     public boolean isConnected() { return connected; }
