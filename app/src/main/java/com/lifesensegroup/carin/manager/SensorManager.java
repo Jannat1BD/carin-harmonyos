@@ -13,11 +13,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
 
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
+import com.lifesensegroup.carin.enumeration.SensorType;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
@@ -324,7 +325,7 @@ public class SensorManager {
     }
 
     private int getExpectedEvent(){
-        return PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent",1);
+        return SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
     }
 
     private boolean isCycleFinished()
@@ -485,29 +486,30 @@ public class SensorManager {
                 setBuildingLeak(false);
             }
         }
-        if (readingOutEvent) {
-            // do nothing until event reading is done
-        } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
-        {
-            SendClrFlashnow();
-            delay += 10;
-            sendClrF = 0;
-        } else if (sendTimer > 0)
-        {
-            SendTimerValuenow();
-            delay += 10;
-            sendTimer = 0;
-        } else if (sendStart > 0)
-        {
-            SendStartCyclenow();
-            delay += 10;
-            sendStart = 0;
-        } else if (sendStop > 0)
-        {
-            SendStopCyclenow();
-            delay += 10;
-            sendStop = 0;
-    }
+
+        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_1.name())) {
+            if (readingOutEvent) {
+                // do nothing until event reading is done
+            } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
+            {
+                SendClrFlashnow();
+                delay += 10;
+                sendClrF = 0;
+            } else if (sendTimer > 0) {
+                SendTimerValuenow();
+                delay += 10;
+                sendTimer = 0;
+            } else if (sendStart > 0) {
+                SendStartCyclenow();
+                delay += 10;
+                sendStart = 0;
+            } else if (sendStop > 0) {
+                SendStopCyclenow();
+                delay += 10;
+                sendStop = 0;
+            }
+        }
+
         readValue(delay);
     }
 
