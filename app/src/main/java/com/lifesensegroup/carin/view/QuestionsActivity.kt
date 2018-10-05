@@ -111,7 +111,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
                 i = Intent(this, ConnectNewSensor::class.java)
                 i.putExtra("COMING_FROM_INTRO", true)
-                //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             } else {
                 i = Intent(this, Home::class.java)
             }

@@ -14,6 +14,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
 import kotlinx.android.synthetic.main.activity_about.*
+import org.jetbrains.anko.startActivity
 
 class AboutActivity : AppCompatActivity() {
 
@@ -40,19 +41,19 @@ class AboutActivity : AppCompatActivity() {
         btnClose.setOnClickListener { finish() }
         btnConnectNewSensor.setOnClickListener { connectNewSensor() }
 
-        tvTermsAndConditions.setOnClickListener { startActivity(Intent(this@AboutActivity, TermsAndConditions::class.java)) }
-        tvPrivacyPolicy.setOnClickListener { startActivity(Intent(this@AboutActivity, PrivacyPolicy::class.java)) }
+        tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
+        tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
         tvApacheLicense.setOnClickListener {
-            val i = Intent(this@AboutActivity, LicensePopupActivity::class.java)
-            i.putExtra("title", resources.getString(R.string.apache_license))
-            i.putExtra("text", resources.getString(R.string.apache_license_text))
-            startActivity(i)
+            startActivity<LicensePopupActivity>(
+                    "title" to resources.getString(R.string.apache_license),
+                    "text" to resources.getString(R.string.apache_license_text)
+            )
         }
         tvMITLicense.setOnClickListener {
-            val i = Intent(this@AboutActivity, LicensePopupActivity::class.java)
-            i.putExtra("title", resources.getString(R.string.mit_license))
-            i.putExtra("text", resources.getString(R.string.mit_license_text))
-            startActivity(i)
+            startActivity<LicensePopupActivity>(
+                    "title" to resources.getString(R.string.mit_license),
+                    "text" to resources.getString(R.string.mit_license_text)
+            )
         }
 
         btnButterKnife.setOnClickListener { openUriWithResource(R.string.butter_knife_link) }

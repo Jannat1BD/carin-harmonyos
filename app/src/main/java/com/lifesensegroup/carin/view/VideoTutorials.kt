@@ -34,9 +34,7 @@ class VideoTutorials : AppCompatActivity() {
         rvVideoTutorials.addItemDecoration(DividerItemDecoration(rvVideoTutorials.context, LinearLayoutManager.VERTICAL))
         rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
-        btnClose.setOnClickListener {
-            finish()
-        }
+        btnClose.setOnClickListener { finish() }
     }
 
     private fun readVideoTutorialsJson(){
