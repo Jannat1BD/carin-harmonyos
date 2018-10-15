@@ -12,14 +12,23 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+<<<<<<< HEAD
+=======
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.enumeration.Setting
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.util.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
 import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.File
 import java.io.IOException
 import java.nio.charset.Charset
 import java.text.ParseException
@@ -127,6 +136,17 @@ object Utils {
         }
     }
 
+    fun getCalendarFromString(string: String, dateFormat: SimpleDateFormat) : Calendar? {
+        val calendar = Calendar.getInstance()
+        try {
+            calendar.time = dateFormat.parse(string)
+            return calendar
+        } catch (e: ParseException) {
+            e.printStackTrace()
+            return null
+        }
+    }
+
     fun elapsedDaysBetweenDate(minimumDays: Int, dateBefore: Date, dateAfter: Date) : Boolean {
         val calDateBefore = GregorianCalendar(dateBefore.year, dateBefore.month, dateBefore.day)
         val calDateAfter = GregorianCalendar(dateAfter.year, dateAfter.month, dateAfter.day)
@@ -228,4 +248,86 @@ object Utils {
             SettingsManager.instance.set(Setting.StringType.UUID, UUID.randomUUID().toString().toUpperCase())
         }
     }
+<<<<<<< HEAD
+=======
+
+    fun getUnansweredQuestions() : List<Question> {
+        val questions = mutableListOf<Question>()
+        for (question in Question.values()){
+            val answered = SettingsManager.instance.get(question)
+            if (!answered) {
+                questions.add(question)
+            }
+        }
+        return questions
+    }
+
+    fun getUnansweredQuestionsFragments() : List<Fragment> {
+        val questionsFragments = mutableListOf<Fragment>()
+        for (question in getUnansweredQuestions()){
+            questionsFragments.add(question.getFragment())
+        }
+        return questionsFragments
+    }
+
+    fun sharedPreferencesFileDoesExist() : Boolean {
+        val file = File(App.context().applicationInfo.dataDir + "/shared_prefs/" + App.context().packageName + "_preferences.xml")
+        return file.exists()
+    }
+
+    object FilesLocalization {
+        val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
+        val supportedExercisesLanguages = listOf("en", "ja", "nl")
+        val supportedTutorialsLanguages = listOf("en", "ja", "nl")
+
+        val language = Locale.getDefault().language
+
+        fun setLocalizedDailyNotifications() {
+            SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
+                    if (supportedNotificationsLanguages.contains(language)) {
+                        "${language}_daily_notifications.json"
+                    } else {
+                        "en_daily_notifications.json"
+                    })
+        }
+
+        fun setLocalizedMeasureDayNotifications() {
+            SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
+                    if (supportedNotificationsLanguages.contains(language)) {
+                        "${language}_measure_day_notifications.json"
+                    } else {
+                        "en_measure_day_notifications.json"
+                    })
+        }
+
+        fun setLocalizedExercisesStandard() {
+            SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
+                    if (supportedExercisesLanguages.contains(language)){
+                        "${language}_standard_exercise_videos_general.json"
+                    } else {
+                        "en_standard_exercise_videos_general.json"
+                    })
+        }
+
+        fun setLocalizedTutorials() {
+            ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorType ->
+                SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri,
+                        if (supportedTutorialsLanguages.contains(language)){
+                            "${language}_video_tutorials_carin$sensorType.json"
+                        } else {
+                            "en_video_tutorials_carin$sensorType.json"
+                        })
+            } ?: run {
+                SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri, "en_video_tutorials_carinV2_1.json")
+            }
+        }
+
+        fun setAllLocalizedFiles(){
+            setLocalizedDailyNotifications()
+            setLocalizedMeasureDayNotifications()
+            setLocalizedExercisesStandard()
+            setLocalizedTutorials()
+        }
+    }
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
 }

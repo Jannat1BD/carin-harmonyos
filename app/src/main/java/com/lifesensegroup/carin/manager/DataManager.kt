@@ -9,6 +9,7 @@ package com.lifesensegroup.carin.manager
 
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.util.Utils
@@ -76,7 +77,10 @@ class DataManager {
                 put("weight", ProfileManager.instance.getIntFor(ProfileManager.InfoType.Weight))
                 put("length", null)
                 put("children", null)
-                put("urine_loss_period", ProfileManager.instance.getStringFor(ProfileManager.InfoType.UrineLossPeriod))
+
+                put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
+                    ProfileManager.UrineLossPeriod(it).toString() })
+
                 put("life_impact", null)
                 put("targetFibers", ProfileManager.instance.getStringFor(ProfileManager.InfoType.TargetFibers))
             }

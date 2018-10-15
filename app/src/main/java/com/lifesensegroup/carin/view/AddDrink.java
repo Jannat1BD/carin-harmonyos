@@ -247,17 +247,17 @@ public class AddDrink extends AppCompatActivity {
             try {
                 int quantity = Integer.valueOf(input);
                 if(quantity <= 0) {
-                    message = getString(R.string.noQuantity);
+                    message = getString(R.string.no_drink_quantity);
                 }
             }catch(NumberFormatException error){
-                message = getString(R.string.noQuantity);
+                message = getString(R.string.no_drink_quantity);
             }
         }else{
-            message = getString(R.string.noQuantity);
+            message = getString(R.string.no_drink_quantity);
         }
 
         if(viewTapped == null) {
-            message = getString(R.string.noType);
+            message = getString(R.string.no_drink_type);
         }
 
         if(cycleFinished){ //if last cycle is finished

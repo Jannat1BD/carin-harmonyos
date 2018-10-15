@@ -40,6 +40,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 
 import io.realm.Sort;
 
@@ -330,7 +331,12 @@ class TextSpan implements LineBackgroundSpan {
         if (color != 0) {
             paint.setColor(color);
         }
-        canvas.drawText(context.getResources().getString(R.string.day) + " " + String.valueOf(cycleNumber), (left + 8*density), (top - 8*density),  paint);//26
+
+        if (Locale.getDefault().getLanguage().equals("ja")){
+            canvas.drawText(String.valueOf(cycleNumber) + context.getResources().getString(R.string.day), (left + 8 * density), (top - 8 * density), paint);//26
+        } else {
+            canvas.drawText(context.getResources().getString(R.string.day) + " " + String.valueOf(cycleNumber), (left + 8 * density), (top - 8 * density), paint);//26
+        }
         paint.setColor(oldColor);
     }
 }

@@ -28,6 +28,7 @@ import com.lifesensegroup.carin.view.CustomAxisFormatter;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Locale;
 
 /**
  * Created by Enric Mayas Márquez on 26/01/16.
@@ -88,7 +89,7 @@ public class ChartAdapter extends ArrayAdapter {
         }else{
             progressPercentage = String.valueOf(cycle.getProgress());
         }
-        progress.setText(context.getString(R.string.Progress) + ": " + progressPercentage + "%");
+        progress.setText(context.getString(R.string.progress) + " " + progressPercentage + "%");
 
         //Old PB
         leaksBar.setRotation(180);
@@ -97,7 +98,14 @@ public class ChartAdapter extends ArrayAdapter {
         ((TextView) row.findViewById(R.id.lblLeakCount)).setText(String.valueOf(cell.getNumLeaks()));
         ((TextView) row.findViewById(R.id.txtDropletCount)).setText(String.valueOf(cell.getNumDroplets()));
         ((TextView) row.findViewById(R.id.txtTrickleCount)).setText(String.valueOf(cell.getNumTrickles()));
-        ((TextView) row.findViewById(R.id.lblCycleNumber)).setText(String.valueOf(cell.getCycleNumber()));
+
+        if (Locale.getDefault().getLanguage().equals("ja")){
+            ((TextView) row.findViewById(R.id.txtDay)).setText(String.valueOf(cell.getCycleNumber()) + context.getResources().getString(R.string.day));
+        } else {
+            ((TextView) row.findViewById(R.id.txtDay)).setText(context.getResources().getString(R.string.day) + " " + String.valueOf(cell.getCycleNumber()));
+        }
+
+        //((TextView) row.findViewById(R.id.txtDayNumber)).setText(String.valueOf(cell.getCycleNumber()));
 
         Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[SettingsManager.getInstance().get(Setting.IntType.FavouriteLiquidVolumeUnit)];
         String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units_chart)[myFavouriteUnit.ordinal()];

@@ -27,19 +27,27 @@ class Question1 : Fragment(), QuestionDelegate {
 
         val view = inflater.inflate(R.layout.fragment_question1, container, false)
 
-        setNextButton()
-
         val dateChangedListener = DatePicker.OnDateChangedListener { _, year, monthOfYear, dayOfMonth ->
             val selectedDate = Calendar.getInstance(Locale.getDefault())
             selectedDate.set(year, monthOfYear, dayOfMonth)
             val selectedDateTime = selectedDate.time
-            val now = Date()
-            age = Utils.getYearsBetween(selectedDateTime, now)
+            age = Utils.getYearsBetween(selectedDateTime, Date())
             setNextButton()
         }
 
-        val now = Calendar.getInstance(Locale.getDefault())
-        view.datePicker.init(now.get(YEAR), now.get(MONTH), now.get(DAY_OF_MONTH), dateChangedListener)
+        fun setCurrentDate(){
+            val now = Calendar.getInstance(Locale.getDefault())
+            view.datePicker.init(now.get(YEAR), now.get(MONTH), now.get(DAY_OF_MONTH), dateChangedListener)
+        }
+
+        ProfileManager.instance.get(ProfileInfo.StringType.Birthday).takeIf { it.isNotBlank() }?.let { birthdayString ->
+            Utils.getCalendarFromString(birthdayString, Utils.dateFormatYMD)?.let { cal ->
+                view.datePicker.init(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH)+1, cal.get(Calendar.DAY_OF_MONTH), dateChangedListener)
+                age = Utils.getYearsBetween(cal.time, Date())
+            } ?: setCurrentDate()
+        } ?: setCurrentDate()
+
+        setNextButton()
 
         return view
     }
@@ -51,7 +59,14 @@ class Question1 : Fragment(), QuestionDelegate {
     }
 
     override fun saveSetting(){
+<<<<<<< HEAD:app/src/main/java/com/lifesensegroup/carin/view/fragment/Question1.kt
         ProfileManager.instance.set(age, ProfileManager.InfoType.Age)
+=======
+        view?.let {
+            ProfileManager.instance.set(ProfileInfo.StringType.Birthday, "${it.datePicker.year}-${it.datePicker.month}-${it.datePicker.dayOfMonth}")
+        }
+        ProfileManager.instance.set(ProfileInfo.IntType.Age, age)
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465:app/src/main/java/com/lifesensegroup/carin/view/fragment/BirthdayQuestionFragment.kt
     }
 
 }

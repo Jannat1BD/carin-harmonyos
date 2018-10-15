@@ -4,6 +4,8 @@ import android.content.Intent
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 
@@ -56,6 +58,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         btnBack.visibility = View.INVISIBLE
 
         btnBack.setOnClickListener {
+            val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
+            (currentQuestion as QuestionDelegate).saveSetting()
+
             changePage(Direction.Back)
         }
 
@@ -73,14 +78,9 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         })
 
         viewPager.addOnPageChangeListener(object: ViewPager.OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {
 
-            }
-
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-
-            }
-
+            override fun onPageScrollStateChanged(state: Int) {}
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
             override fun onPageSelected(position: Int) {
                 (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
             }
@@ -102,9 +102,24 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.instance.set(Setting.BooleanType.IsFirstUse, false)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
-            val i = Intent(this, ConnectNewSensor::class.java)
-            i.putExtra("COMING_FROM_INTRO", true)
-            //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+
+
+            Utils.FilesLocalization.setLocalizedTutorials()
+
+            setAnsweredQuestions()
+
+            val i: Intent
+            if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
+                i = Intent(this, ConnectNewSensor::class.java)
+                i.putExtra("COMING_FROM_INTRO", true)
+                //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            } else {
+                i = Intent(this, Home::class.java)
+            }
+            /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
+            val finishIntroIntent = Intent("finish_intro_activity")
+            sendBroadcast(finishIntroIntent)
+            ///
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             finish()
@@ -115,5 +130,43 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     override fun setNextButtonStatus(enabled: Boolean) {
         btnNext.isEnabled = enabled
         btnNext.alpha = if (enabled) 1f else 0.3f
+    }
+
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_BACK && event?.repeatCount == 0){
+            onBackPressed()
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onBackPressed() {
+        if (viewPager.currentItem != 0) {
+            changePage(Direction.Back)
+        } else {
+            super.onBackPressed()
+        }
+    }
+
+    private fun setAnsweredQuestions(){
+        for (questionAnswered in questions){
+            SettingsManager.instance.set(questionAnswered, true)
+        }
+    }
+
+    private fun showInfoDialog(){
+        val message = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)) {
+            resources.getString(R.string.answer_questions_message)
+        } else {
+            resources.getString(R.string.answer_more_questions_message)
+        }
+
+        AlertDialog.Builder(this)
+                .setMessage(message)
+                .setPositiveButton(R.string.got_it, ({ dialog, _ ->
+                    dialog?.dismiss()
+                }))
+                .show()
     }
 }

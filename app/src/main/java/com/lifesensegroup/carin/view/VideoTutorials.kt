@@ -6,15 +6,21 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
+import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoTutorial
+import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_video_tutorials.*
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.*
 
 class VideoTutorials : AppCompatActivity() {
 
-    private var videoTutorialTutorialsList = emptyList<VideoTutorial>().toMutableList()
+    private var videoTutorialsList = emptyList<VideoTutorial>().toMutableList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +30,7 @@ class VideoTutorials : AppCompatActivity() {
 
         rvVideoTutorials.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         rvVideoTutorials.addItemDecoration(DividerItemDecoration(rvVideoTutorials.context, LinearLayoutManager.VERTICAL))
-        rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialTutorialsList)
+        rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
         btnClose.setOnClickListener {
             finish()
@@ -32,7 +38,7 @@ class VideoTutorials : AppCompatActivity() {
     }
 
     private fun readVideoTutorialsJson(){
-        val videoTutorialsTextFile = assets.open("video_tutorials_android.json").bufferedReader().use {
+        val videoTutorialsTextFile = assets.open(SettingsManager.instance.get(Setting.StringType.TutorialsJsonUri)).bufferedReader().use {
             it.readText()
         }
 
@@ -45,8 +51,14 @@ class VideoTutorials : AppCompatActivity() {
 
         for (i in 0..(jsonArray.length()-1)){
             val videoJson = jsonArray[i] as JSONObject
-            val video = VideoTutorial(videoJson.getString("title"), videoJson.getString("link"))
-            videoTutorialTutorialsList.add(video)
+
+            val linkString = if (videoJson.has("link")){
+                videoJson.getString("link")
+            } else {
+                videoJson.getString("link_android")
+            }
+            val video = VideoTutorial(videoJson.getString("title"), linkString)
+            videoTutorialsList.add(video)
         }
     }
 

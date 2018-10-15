@@ -90,7 +90,7 @@
 	"week4": [{
 			"name": "ntf_day_w4_d3",
 			"request_code": 243,
-			"text": "You can't pour from an empty cup. Take care of yourself first�"
+			"text": "You can't pour from an empty cup. Take care of yourself first!"
 		},
 		{
 			"name": "ntf_day_w4_d4",
@@ -110,7 +110,7 @@
 		{
 			"name": "ntf_day_w4_d7",
 			"request_code": 247,
-			"text": "Yup, last day�"
+			"text": "Yup, last day!"
 		}
 	],
 	"week5": [{

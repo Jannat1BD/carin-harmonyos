@@ -22,7 +22,11 @@ class MyRealmMigration : RealmMigration {
         if (realm == null){ return }
         val schema = realm.schema
 
+<<<<<<< HEAD
         if (newVersion >= 1){
+=======
+        if (oldVersion < 1){
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
             if (schema.contains("Logs")){
                 schema.rename("Logs", "DBLog")
 
@@ -46,7 +50,11 @@ class MyRealmMigration : RealmMigration {
             }
         }
 
+<<<<<<< HEAD
         if (newVersion >= 2){
+=======
+        if (oldVersion < 2){
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
             if (schema.contains("DataTransfer")){
                 schema.remove("DataTransfer")
             }

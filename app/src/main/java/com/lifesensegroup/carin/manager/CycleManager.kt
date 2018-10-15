@@ -9,8 +9,10 @@ package com.lifesensegroup.carin.manager
 
 import android.util.Log
 import com.lifesensegroup.carin.model.Cycle
+
 import com.lifesensegroup.carin.util.DBEntryType
-import com.vicpin.krealmextensions.executeTransaction
+import com.vicpin.krealmextensions.save
+
 import io.realm.Sort
 import java.util.*
 
@@ -31,29 +33,30 @@ class CycleManager {
     fun finishCurrentCycle() {
         DBManager.instance.addDryToLastLeak(Date())
         val lastCycle = DBManager.instance.getLastCycle() ?: return
-        executeTransaction {
-            lastCycle.isFinished = true
-        }
+        lastCycle.isFinished = true
+        lastCycle.save()
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
     }
 
-    //check is Measuring
-    fun isMeasuring(): Boolean {
-        val lastCycle = DBManager.instance.getLastCycle() ?: return false //get the last cycle raw
-        return !lastCycle.isFinished
+
+    fun isMeasuring() : Boolean {
+        return DBManager.instance.getLastCycle()?.let { cycle ->
+            !cycle.isFinished
+        } ?: false
+
     }
 
 
     fun finishCyclesIfNeeded() {
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING) //get list of all cycles
         val now = Date()
-        //saving data
-        executeTransaction {
-            for (cycle in cycles) {
-                if (now > cycle.endDate) { //if current date is greater then cycle end date then that cycle is finished.
-                    cycle.isFinished = true
-                }
+
+        for (cycle in cycles){
+            if (now.time > cycle.endDate!!.time){
+                cycle.isFinished = true
+                cycle.save()
+
             }
         }
     }
@@ -67,5 +70,4 @@ class CycleManager {
         }
         return 0
     }
-
 }

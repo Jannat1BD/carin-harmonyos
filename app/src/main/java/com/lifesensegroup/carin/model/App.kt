@@ -9,7 +9,11 @@ package com.lifesensegroup.carin.model
 
 import android.app.Application
 import android.content.Context
+import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.preference.PreferenceManager
+import android.util.Log
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
@@ -43,25 +47,39 @@ class App : Application() {
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
 
-
-
         //// Initializations
+<<<<<<< HEAD
         //SettingsManager.getInstance().initPrefs(this)
         SettingsManager()
         SettingsManager.instance.migrate()
         ProfileManager()
+=======
+        if (Utils.sharedPreferencesFileDoesExist()){
+            SettingsManager()
+            SettingsManager.instance.migrate()
+        } else {
+            SettingsManager()
+            SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
+        }
+
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
         ProfileManager.instance.initPrefs()
+        ProfileManager.instance.migrate()
         DBManager()
         CycleManager()
         PersonalisedVideo()
         DataManager()
-        ////
+
+        Utils.FilesLocalization.setAllLocalizedFiles()
 
         Utils.createUUIDIfNecessary()
 
+        /*
         val config = Configuration()
-        config.setLocale(Locale.ENGLISH)
-        createConfigurationContext(config)
+        config.setLocale(Locale("fr"))
+        resources.updateConfiguration(config, resources.displayMetrics)
+        */
+        //createConfigurationContext(config)
     }
 
     override fun onTerminate() {
