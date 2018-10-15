@@ -78,9 +78,25 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         })
 
         viewPager.addOnPageChangeListener(object: ViewPager.OnPageChangeListener {
+<<<<<<< HEAD
 
             override fun onPageScrollStateChanged(state: Int) {}
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+=======
+<<<<<<< HEAD
+            override fun onPageScrollStateChanged(state: Int) {
+
+            }
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+
+            }
+
+=======
+            override fun onPageScrollStateChanged(state: Int) {}
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
             override fun onPageSelected(position: Int) {
                 (questionsPagerAdapter.getItem(position) as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
             }
@@ -102,7 +118,15 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.instance.set(Setting.BooleanType.IsFirstUse, false)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
+<<<<<<< HEAD
 
+=======
+<<<<<<< HEAD
+            val i = Intent(this, ConnectNewSensor::class.java)
+            i.putExtra("COMING_FROM_INTRO", true)
+            //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
 
             Utils.FilesLocalization.setLocalizedTutorials()
 
@@ -120,6 +144,10 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             val finishIntroIntent = Intent("finish_intro_activity")
             sendBroadcast(finishIntroIntent)
             ///
+<<<<<<< HEAD
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             finish()
@@ -131,7 +159,12 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         btnNext.isEnabled = enabled
         btnNext.alpha = if (enabled) 1f else 0.3f
     }
+<<<<<<< HEAD
 
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         if (keyCode == KeyEvent.KEYCODE_BACK && event?.repeatCount == 0){
@@ -169,4 +202,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
                 }))
                 .show()
     }
+<<<<<<< HEAD
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
 }

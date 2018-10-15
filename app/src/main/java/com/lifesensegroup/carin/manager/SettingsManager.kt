@@ -40,7 +40,24 @@ class SettingsManager {
             set(Setting.BooleanType.IsBuildingLeak, prefs.getBoolean("buildingLeak", false))
             set(Setting.BooleanType.IsBuildingDry, prefs.getBoolean("buildingDry", false))
             set(Setting.BooleanType.IsExpectingDry, prefs.getBoolean("expectingDry", false))
+<<<<<<< HEAD
 
+=======
+<<<<<<< HEAD
+            set(Setting.BooleanType.IsFirstUse, prefs.getBoolean("firstUse", true))
+            increaseSettingsVersion()
+        }
+        if (get(Setting.IntType.SETTINGS_VERSION) < 2) {
+            prefs.getString("lastTimeDidSendLogs", null)?.let {dateString ->
+                Utils.getDateFromString(dateString, Utils.dateFormatYMDhmz)?.let { date ->
+                    set(Setting.DateType.LastTimeDidSendLogs, date)
+                }
+            } ?: set(Setting.DateType.LastTimeDidSendLogs, Date())
+            increaseSettingsVersion()
+        }
+
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("firstUse", true))
             try {
                 prefs.getString("lastTimeDidSendLogs", null)?.let {dateString ->
@@ -57,6 +74,10 @@ class SettingsManager {
         }
 
         set(Setting.IntType.SETTINGS_VERSION, VERSION)
+<<<<<<< HEAD
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     }
 
     //// SET
@@ -116,6 +137,11 @@ class SettingsManager {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     // FIRST QUESTIONS ANSWERED
     fun set(question: Question, answered: Boolean){
         editor.putBoolean(question.settingsValue, answered)
@@ -130,6 +156,10 @@ class SettingsManager {
         }
     }
 
+<<<<<<< HEAD
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     // ADDITIONAL METHODS
     fun increaseExpectedEvent(){
         set(Setting.IntType.ExpectedEvent, get(Setting.IntType.ExpectedEvent) + 1)

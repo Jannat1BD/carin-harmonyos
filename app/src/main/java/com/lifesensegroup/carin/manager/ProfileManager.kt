@@ -4,12 +4,22 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
+<<<<<<< HEAD
+=======
+import com.lifesensegroup.carin.model.App
+<<<<<<< HEAD
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.model.App
 
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import org.json.JSONException
 import org.json.JSONObject
+<<<<<<< HEAD
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
 import kotlin.math.abs
 
 class ProfileManager {
@@ -24,9 +34,25 @@ class ProfileManager {
     }
     companion object {
         @JvmStatic
+<<<<<<< HEAD
 
         val instance = ProfileManager()
         val VERSION = 1
+=======
+<<<<<<< HEAD
+        lateinit var instance: ProfileManager
+    }
+
+    enum class LeakDuring {
+        Sleeping,
+        Sneezing,
+        Exercising,
+        StayingStill
+=======
+        val instance = ProfileManager()
+        val VERSION = 1
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     }
 
     enum class TargetFibersValues {
@@ -44,6 +70,19 @@ class ProfileManager {
         editor.apply()
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+    enum class InfoType(val value: String) {
+        Age("age"),
+        Weight("weight"),
+        TargetFibers("targetFibers"),
+        UrineLossPeriod("urineLossPeriod")
+    }
+
+    fun set(value: Int, type: InfoType){
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     fun migrate(){
         if (get(ProfileInfo.IntType.PROFILE_VERSION) < 1){
             SettingsManager.instance.set(Question.Birthday, prefs.getInt("age", 0) != 0)
@@ -56,7 +95,11 @@ class ProfileManager {
 
     //// SET
     fun set(type: ProfileInfo.IntType, value: Int){
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
         editor.putInt(type.value, value)
         editor.apply()
     }
@@ -65,7 +108,19 @@ class ProfileManager {
         return prefs.getInt(type.value, 0)
     }
 
+<<<<<<< HEAD
 
+=======
+<<<<<<< HEAD
+    fun set(value: String, type: InfoType){
+        editor.putString(type.value, value)
+        editor.apply()
+    }
+
+    fun getStringFor(type: InfoType): String {
+        return prefs.getString(type.value, "")
+=======
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     fun set(type: ProfileInfo.HashMapStringBooleanType, value: HashMap<LeakDuring, Boolean>){
         Log.d("hashmap", value.toString())
         editor.putString(type.value, value.toString())
@@ -104,7 +159,11 @@ class ProfileManager {
             return null
         }
         return outputMap
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+>>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
     }
 
     fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
