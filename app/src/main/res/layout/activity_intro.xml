@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.lifesensegroup.carin.view.IntroActivity"
+    android:clickable="true"
+    android:focusableInTouchMode="true">
+
+    <android.support.v7.widget.AppCompatImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="64dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="24dp"
+        android:adjustViewBounds="true"
+        android:cropToPadding="false"
+        android:scaleType="fitXY"
+        android:tint="@color/lifesense_dark_purple"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_carin_logo_black" />
+
+    <android.support.v4.view.ViewPager
+        android:id="@+id/introViewPager"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgLogo"
+        app:layout_constraintBottom_toTopOf="@+id/tvWelcome"
+        android:layout_marginTop="22dp"
+        android:layout_marginBottom="22dp"/>
+
+    <android.support.v7.widget.AppCompatTextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_to_carin"
+        android:fontFamily="@font/futura_std_bold"
+        android:textSize="22sp"
+        android:textColor="@color/lifesense_dark_purple"
+        app:layout_constraintBottom_toTopOf="@+id/imgEmail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="32dp" />
+
+    <android.support.v7.widget.AppCompatImageView
+        android:id="@+id/imgEmail"
+        android:layout_width="50dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:scaleType="fitXY"
+        android:adjustViewBounds="true"
+        app:srcCompat="@drawable/ic_email"
+        android:tint="@color/lifesense_dark_purple"
+        app:layout_constraintEnd_toStartOf="@+id/txtEmail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintBottom_toTopOf="@+id/tvAgreeTo"/>
+
+    <android.support.v7.widget.AppCompatEditText
+        android:id="@+id/txtEmail"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
+        android:lines="1"
+        android:inputType="textEmailAddress"
+        android:textAlignment="textStart"
+        app:layout_constraintBottom_toBottomOf="@+id/imgEmail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/imgEmail"
+        app:layout_constraintTop_toTopOf="@+id/imgEmail" />
+
+    <android.support.v7.widget.AppCompatTextView
+        android:id="@+id/tvAgreeTo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/i_agree"
+        android:fontFamily="@font/futura_std_medium"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/tvTermsAndConditions"
+        android:layout_marginLeft="24dp"
+        android:layout_marginBottom="12dp" />
+
+    <android.support.v7.widget.AppCompatTextView
+        android:id="@+id/tvTermsAndConditions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/terms_and_conditions"
+        android:fontFamily="@font/futura_std_heavy"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toTopOf="@+id/tvPrivacyPolicy"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:layout_marginLeft="24dp"
+        android:layout_marginBottom="12dp"
+        android:background="?android:selectableItemBackground"
+        android:padding="7dp"
+        android:textColor="@android:color/black"/>
+
+    <android.support.v7.widget.AppCompatTextView
+        android:id="@+id/tvPrivacyPolicy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginStart="24dp"
+        android:text="@string/privacy_policy"
+        android:fontFamily="@font/futura_std_heavy"
+        app:layout_constraintBottom_toTopOf="@id/btnStart"
+        app:layout_constraintStart_toStartOf="parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?android:selectableItemBackground"
+        android:padding="7dp"
+        android:textColor="@android:color/black"/>
+
+    <Switch
+        android:id="@+id/switchTerms"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvTermsAndConditions"
+        app:layout_constraintTop_toTopOf="@+id/tvTermsAndConditions"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginRight="24dp"/>
+
+    <Switch
+        android:id="@+id/switchPrivacyPolicy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvPrivacyPolicy"
+        app:layout_constraintTop_toTopOf="@+id/tvPrivacyPolicy"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginRight="24dp"/>
+
+    <android.support.v7.widget.AppCompatButton
+        android:id="@+id/btnStart"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="18dp"
+        android:layout_margin="24dp"
+        android:text="@string/get_started"
+        app:backgroundTint="@color/persianGreen"
+        android:textColor="@android:color/white"
+        android:fontFamily="@font/futura_std_heavy"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</android.support.constraint.ConstraintLayout>

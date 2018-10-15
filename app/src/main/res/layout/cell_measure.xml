@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_alignParentTop="true"
+        android:id="@+id/Header">
+
+        <TextView
+            android:id="@+id/txtDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:text="@string/day"
+            android:textAllCaps="true"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:textStyle="bold"
+            android:layout_marginStart="20dp"
+            android:textColor="#000000" />
+
+        <!--
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:text="0"
+            android:id="@+id/txtDayNumber"
+            android:layout_alignParentLeft="false"
+            android:layout_centerVertical="true"
+            android:textStyle="bold"
+            android:layout_marginLeft="5dp"
+            android:textColor="#000000"
+            android:layout_toEndOf="@+id/txtDay" />
+-->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:text="0"
+            android:id="@+id/lblLeakCount"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/imageView12"
+            android:textStyle="bold"
+            android:numeric="integer"
+            android:inputType="number"
+            android:visibility="gone" />
+
+        <ImageView
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:id="@+id/imageView12"
+            android:src="@mipmap/leak_icon"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="20dp"
+            android:visibility="gone"/>
+
+        <ProgressBar
+            style="@style/Base.Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:id="@+id/prgLeaks"
+            android:layout_alignParentBottom="true"
+            android:background="#a1a1a1"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:id="@+id/wetTimeBar"
+            android:layout_alignParentBottom="true"
+            android:weightSum="100">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:id="@+id/dryTimeBar"
+                android:background="#ffffff"
+                android:visibility="visible"
+                android:layout_weight="33" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:id="@+id/dropletTimeBar"
+                android:background="#91cac6"
+                android:layout_weight="34" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:id="@+id/trickleTimeBar"
+                android:layout_weight="33"
+                android:background="#25b1af" />
+        </LinearLayout>
+
+        <android.support.v7.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:text="@string/progress"
+            android:fontFamily="@font/futura_std_heavy"
+            android:id="@+id/lblProgress"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:textColor="#ffffff"
+            android:layout_marginEnd="20dp"
+            android:background="#7e6779"
+            android:paddingLeft="7dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textSize="15sp"
+            android:paddingRight="7dp" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="425dp"
+        android:layout_below="@+id/Header"
+        android:weightSum="100"
+        android:id="@+id/body"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="10"
+            android:gravity="fill_horizontal|center_vertical"
+            android:background="#EFEFF4">
+
+            <!--
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="20">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:text="@string/DAY"
+                    android:id="@+id/textView16"
+                    android:textColor="@color/lifesense_dark_purple"
+                    android:layout_weight="20"
+                    android:layout_marginLeft="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_alignParentLeft="false"
+                    android:layout_alignParentTop="false"
+                    android:layout_centerVertical="true" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:text="0"
+                    android:id="@+id/lblDayNumber"
+                    android:textColor="@color/lifesense_dark_purple"
+                    android:layout_weight="20"
+                    android:layout_gravity="center_vertical"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/textView16"
+                    android:layout_marginLeft="5dp" />
+
+            </RelativeLayout>
+            -->
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:id="@+id/imageView13"
+                    android:src="@mipmap/trickle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:text="@string/trickles"
+                    android:id="@+id/trickleString"
+                    android:textStyle="bold"
+                    android:textColor="@color/lifesense_light_green"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:id="@+id/txtTrickleCount"
+                    android:text="0"
+                    android:textColor="#000000" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:id="@+id/imageView14"
+                    android:src="@mipmap/droplet" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:text="@string/droplets"
+                    android:id="@+id/dropletString"
+                    android:textStyle="bold"
+                    android:textColor="@color/lifesense_light_green"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginLeft="5dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:id="@+id/txtDropletCount"
+                    android:textStyle="normal"
+                    android:text="0"
+                    android:textColor="#000000" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="50"
+            android:weightSum="100"
+            android:background="#f2f2f2ff">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="50dp"
+                android:layout_height="match_parent"
+                android:layout_weight="20"
+                android:gravity="center_horizontal|fill_vertical"
+                android:layout_alignParentLeft="true"
+                android:layout_marginLeft="0dp"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="0dp"
+                android:id="@+id/chartIcons">
+
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:id="@+id/imageView15"
+                    android:src="@mipmap/drink_chart"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:id="@+id/imageView16"
+                    android:src="@mipmap/leak_icon"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:id="@+id/imageView17"
+                    android:src="@mipmap/activity"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
+
+<!--
+            <HorizontalScrollView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/horizontalScrollView"
+                android:layout_toEndOf="@id/chartIcons">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="900dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="80"
+                    android:layout_marginLeft="0dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_toEndOf="@+id/chartIcons">
+
+                    <com.github.mikephil.charting.charts.BarChart
+                        android:layout_width="1800dp"
+                        android:layout_height="0dp"
+                        android:id="@+id/chtDrinks"
+                        android:layout_weight="20" />
+
+                    <com.github.mikephil.charting.charts.ScatterChart
+                        android:layout_width="1800dp"
+                        android:layout_height="0dp"
+                        android:id="@+id/chtLeaks"
+                        android:layout_weight="20" />
+
+                    <com.github.mikephil.charting.charts.ScatterChart
+                        android:layout_width="1800dp"
+                        android:layout_height="0dp"
+                        android:id="@+id/chtActivity"
+                        android:layout_weight="20" />
+
+                </LinearLayout>
+            </HorizontalScrollView>
+-->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="80"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="10dp"
+                android:layout_alignParentTop="true"
+                android:layout_toEndOf="@+id/chartIcons">
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:id="@+id/chtDrinks"
+                    android:layout_weight="1" />
+
+                <com.github.mikephil.charting.charts.ScatterChart
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:id="@+id/chtLeaks"
+                    android:layout_weight="1" />
+
+                <com.github.mikephil.charting.charts.ScatterChart
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:id="@+id/chtActivity"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="40"
+            android:weightSum="60">
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="20"
+                android:weightSum="20">
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="11">
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="20dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_alignParentStart="false"
+                        android:layout_centerVertical="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/lifesense_coffee"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/lytColor" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="0"
+                        android:id="@+id/tvLblCoffee"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/lytColor"
+                        android:layout_marginLeft="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/coffee"
+                        android:id="@+id/lblName"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_toEndOf="@id/tvLblCoffee"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:id="@+id/tvCoffeeQuantity"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/lblName"
+                        android:textStyle="italic"
+                        android:textColor="#bcbcbc" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="9" >
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="20dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_alignParentStart="false"
+                        android:layout_centerVertical="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/lifesense_tea"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/frameLayout11" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="0"
+                        android:id="@+id/tvLblTea"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/frameLayout11"
+                        android:layout_marginLeft="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/tea"
+                        android:id="@+id/textView20"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_toEndOf="@+id/tvLblTea"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:id="@+id/tvTeaQuantity"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/textView20"
+                        android:textStyle="italic"
+                        android:textColor="#bcbcbc" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="20"
+                android:weightSum="20" >
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="11" >
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="20dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_alignParentStart="false"
+                        android:layout_centerVertical="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/lifesense_carbonated"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/frameLayout12" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="0"
+                        android:id="@+id/tvLblCarbonated"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/frameLayout12"
+                        android:layout_marginLeft="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/carbonated"
+                        android:id="@+id/textView25"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_toEndOf="@+id/tvLblCarbonated"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:id="@+id/tvCarbonatedQuantity"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/textView25"
+                        android:textStyle="italic"
+                        android:textColor="#bcbcbc" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="9" >
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="20dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_alignParentStart="false"
+                        android:layout_centerVertical="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/lifesense_alcohol"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/frameLayout13" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="0"
+                        android:id="@+id/tvLblAlcohol"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/frameLayout13"
+                        android:layout_marginLeft="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/alcohol"
+                        android:id="@+id/textView28"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_toEndOf="@+id/tvLblAlcohol"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:id="@+id/tvAlcoholQuantity"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/textView28"
+                        android:textStyle="italic"
+                        android:textColor="#bcbcbc" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="20"
+                android:weightSum="20" >
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="11" >
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="20dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_alignParentStart="false"
+                        android:layout_centerVertical="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/lifesense_nonCarbonated"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/frameLayout14" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="0"
+                        android:id="@+id/tvLblNonCarbonated"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/frameLayout14"
+                        android:layout_marginLeft="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/non_carbonated"
+                        android:id="@+id/textView31"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_toEndOf="@+id/tvLblNonCarbonated"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:id="@+id/tvNonCarbonatedQuantity"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/textView31"
+                        android:textStyle="italic"
+                        android:textColor="#bcbcbc" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="9" >
+
+                    <FrameLayout
+                        android:layout_width="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="20dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_alignParentStart="false"
+                        android:layout_centerVertical="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/lifesense_water"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/frameLayout15" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="0"
+                        android:id="@+id/tvLblWater"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/frameLayout15"
+                        android:layout_marginLeft="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:text="@string/water"
+                        android:id="@+id/textView34"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_toEndOf="@+id/tvLblWater"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:id="@+id/tvWaterQuantity"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@+id/textView34"
+                        android:textStyle="italic"
+                        android:textColor="#bcbcbc" />
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</RelativeLayout>

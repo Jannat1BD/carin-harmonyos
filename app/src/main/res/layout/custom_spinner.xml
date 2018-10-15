@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Created by Francesco Narese on 06/06/18 10:50
+  ~ Copyright (c) 2018 LifeSense Group. All rights reserved.
+  ~
+  ~ Last modified on 06/06/18 10:50
+  -->
+
+<android.support.v7.widget.AppCompatTextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="start"
+    android:fontFamily="@font/futura_std_medium"
+    android:textSize="16sp"
+    android:padding="10dp"
+    android:textColor="@android:color/black"/>

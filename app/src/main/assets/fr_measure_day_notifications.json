@@ -1,0 +1,79 @@
+{
+	"day1": [{
+			"name": "ntf_msr_d1_n1",
+			"request_code": 111,
+			"text": "Avez-vous prévu un jour de mesure aujourd'hui? Cliquez sur le capteur dans vos sous-vêtements et changez vos sous-vêtements aussi souvent que vous le souhaitez! Bonne chance!"
+		},
+		{
+			"name": "ntf_day_d1_n2",
+			"request_code": 112,
+			"text": "Vous avez terminé de prendre vos mesures aujourd'hui? Rangez le capteur dans un endroit sûr jusqu'au prochain jour de mesure."
+		}
+	],
+	"day2": [{
+			"name": "ntf_msr_d2_n1",
+			"request_code": 121,
+			"text": "Il est temps de se mettre au sport et de commencer l'entraînement! C'est votre deuxième jour de mesure: cliquez sur le capteur dans vos sous-vêtements. Il est temps de commencer!"
+		},
+		{
+			"name": "ntf_day_d2_n2",
+			"request_code": 122,
+			"text": "Ce fut rapide! Vous avez terminé de prendre vos mesures pour aujourd'hui. Nous avons mesuré votre progrès pour vous. Vous pouvez retrouver cette information sur la page d'acceuil. Nous espérons que cela vous motivera à poursuivre l'entraînement."
+		}
+	],
+	"day3": [{
+			"name": "ntf_msr_d3_n1",
+			"request_code": 131,
+			"text": "Oui, il est temps de prendre vos mesures! Portez vos sous-vêtements intelligents ... Et c'est parti pour les exercices!"
+		},
+		{
+			"name": "ntf_day_d3_n2",
+			"request_code": 132,
+			"text": "Vérifiez votre progression sur l'écran d'acceuil. Si vous êtes curieux de connaître les détails, appuyez sur l'icône en forme de sous-vêtements sur la page d'acceuil."
+		}
+	],
+	"day4": [{
+			"name": "ntf_msr_d4_n1",
+			"request_code": 141,
+			"text": "Salut! Nous y voilà encore une fois. Prenez le capteur ainsi que vos sous-vêtements. Êtes-vous prête pour le quatrième jour de mesure? C'est parti!"
+		},
+		{
+			"name": "ntf_day_d4_n2",
+			"request_code": 142,
+			"text": "Il est temps maintenant de voir les progrès que vous avez réalisés!"
+		}
+	],
+	"day5": [{
+			"name": "ntf_msr_d5_n1",
+			"request_code": 151,
+			"text": "Curieux de découvrir vos progrès? Super! Parce qu'aujourd'hui c'est le cinquième jour de mesures!"
+		},
+		{
+			"name": "ntf_day_d5_n2",
+			"request_code": 152,
+			"text": "Alors, quels sont vos résultats? Retirez le capteur de vos sous-vêtement et rangez-le."
+		}
+	],
+	"day6": [{
+			"name": "ntf_msr_d6_n1",
+			"request_code": 161,
+			"text": "Il est temps de prendre vos mesures!"
+		},
+		{
+			"name": "ntf_day_d6_n2",
+			"request_code": 162,
+			"text": "La prise de mesure est maintenant terminée. Rangez soigneusement le capteur."
+		}
+	],
+	"day7": [{
+			"name": "ntf_msr_d7_n1",
+			"request_code": 171,
+			"text": "C'est la dernière mesure! Donnez le meilleur de vous-même!"
+		},
+		{
+			"name": "ntf_day_d7_n2",
+			"request_code": 172,
+			"text": "Vous avez terminé! Bravo! Une fois que vous avez enregistré une progression de 100%, vous pouvez d'ores et déjà stocker vos sous-vêtements pour de bon. Encore félicitations! Si cela n'est pas le cas, n'hésitez pas à consultez les FAQ sur https://carinwear.com/contact/"
+		}
+	]
+}

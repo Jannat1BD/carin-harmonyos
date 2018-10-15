@@ -1,0 +1,84 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/lightViolet</item>
+        <item name="colorPrimaryDark">@color/violet</item>
+        <item name="colorAccent">@color/persianGreen</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="FullscreenTheme" parent="AppTheme">
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="PastDayTextAppearance" parent="TextAppearance.MaterialCalendarWidget.Date">
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+
+    <style name="FullscreenActionBarStyle" parent="Widget.AppCompat.ActionBar">
+        <item name="android:background">@color/black_overlay</item>
+    </style>
+
+    <style name="SectionTitle" parent="">
+        <item name="android:textColor">@android:color/black</item>
+        <!--<item name="android:textSize">20sp</item>-->
+        <item name="android:fontFamily">@font/futura_std_bold</item>
+        <item name="android:textAllCaps">true</item>
+        <!--<item name="autoSizeTextType">uniform</item>-->
+        <item name="autoSizeMinTextSize">14sp</item>
+        <item name="autoSizeMaxTextSize">20sp</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="CalendarHeader">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+    <style name="PopupLicenseWindow" parent="Base.Theme.AppCompat.Light">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="PopupLightDarkOutsideNoTouchOutside" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="PopupTranslucentNoTouchOutside" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppCompatDialog" parent="Base.V7.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Settings_Title_Row">
+        <item name="android:fontFamily">@font/futura_std_medium</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">@dimen/settingsTitleRowTextSize</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+    <style name="Settings_Normal_Row">
+        <item name="android:fontFamily">@font/futura_std_medium</item>
+        <item name="android:textSize">@dimen/settingsNormalRowTextSize</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+    <style name="custom_tab" parent="@android:style/TextAppearance.Widget.TabWidget">
+        <item name="android:fontFamily">@font/futura_std_bold</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>
