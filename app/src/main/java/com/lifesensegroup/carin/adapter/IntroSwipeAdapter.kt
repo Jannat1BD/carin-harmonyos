@@ -13,7 +13,7 @@ class IntroSwipeAdapter(fm: FragmentManager, private val context: Context) : Fra
     override fun getItem(position: Int): Fragment {
         val text = context.resources.getStringArray(R.array.intro_titles)[position]
         val fragmentIntroPage = FragmentIntroPage()
-        fragmentIntroPage.setTitle(text)
+        fragmentIntroPage.title = text
         return fragmentIntroPage
     }
 

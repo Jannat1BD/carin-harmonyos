@@ -2,12 +2,16 @@ package com.lifesensegroup.carin.util
 
 import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
-import android.content.DialogInterface
 import android.content.pm.PackageManager
+import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
+<<<<<<< HEAD
 import android.util.Log
+=======
+import android.support.v7.app.AlertDialog
+import android.util.DisplayMetrics
+>>>>>>> master
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.lifesensegroup.carin.BuildConfig
@@ -15,6 +19,7 @@ import com.lifesensegroup.carin.R
 <<<<<<< HEAD
 =======
 import com.lifesensegroup.carin.enumeration.DBEntryType
+
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
@@ -81,28 +86,33 @@ object Utils {
         Ml, FlOzUS, FlOzIU
     }
 
+    enum class ActivityLevel(val min: Int?, val max: Int?) {
+        Low(null, 10),
+        Medium(11, 99),
+        High(100, null)
+    }
+
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {
-            val dialog = AlertDialog.Builder(activity).create()
-            dialog.setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
-            dialog.setButton(DialogInterface.BUTTON_POSITIVE, App.context().resources.getText(R.string.got_it), { _ , _ ->
-                    ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
-                }
-            )
-            dialog.show()
+            val dialog = AlertDialog.Builder(activity)
+                    .setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
+                    .setPositiveButton(App.context().resources.getText(R.string.got_it), { _ , _ ->
+                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
+                    }).show()
+            dialog.customized()
         }
     }
     fun askForWriteExternalStoragePermission(activity:Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
         {
-            val dialog = AlertDialog.Builder(activity).create()
-            dialog.setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
-            dialog.setButton(DialogInterface.BUTTON_POSITIVE, activity.resources.getText(R.string.got_it), { _ , _ ->
+            val dialog = AlertDialog.Builder(activity)
+            .setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
+            .setPositiveButton(App.context().resources.getText(R.string.got_it), { _ , _ ->
                     ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS)
                 }
-            )
-            dialog.show()
+            ).show()
+            dialog.customized()
         }
     }
 
@@ -329,5 +339,52 @@ object Utils {
             setLocalizedTutorials()
         }
     }
+<<<<<<< HEAD
 >>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
+=======
+
+    fun setPopupDimensions(activity: Activity){
+        val dm = DisplayMetrics()
+        activity.windowManager.defaultDisplay.getMetrics(dm)
+        val windowWidth = dm.widthPixels
+        val popupWidth = {
+            val maxWidth = 1000
+            val minHorizontalMargin = 80*2
+            if (windowWidth-minHorizontalMargin < maxWidth)
+                windowWidth-minHorizontalMargin
+            else maxWidth
+        }
+        activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
+    }
+/*
+    fun setLargePopupDimensions(activity: Activity){
+        val dm = DisplayMetrics()
+        activity.windowManager.defaultDisplay.getMetrics(dm)
+        val windowWidth = dm.widthPixels
+        val windowHeight = dm.heightPixels
+
+        val popupWidth = {
+            val maxWidth = 1000
+            val minHorizontalMargin = 80*2
+            if (windowWidth-minHorizontalMargin < maxWidth)
+                windowWidth-minHorizontalMargin
+            else maxWidth
+        }
+
+        val popupHeight = {
+            val maxHeight = (windowHeight*0.8f).toInt()
+            val minVerticalMargin = 230*2
+            if (windowHeight-minVerticalMargin < maxHeight)
+                Constraints.LayoutParams.WRAP_CONTENT
+            else
+                windowHeight-minVerticalMargin
+        }
+
+        activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
+    }*/
+
+    fun setCompactPopupDimensions(activity: Activity){
+        activity.window.setLayout(Constraints.LayoutParams.WRAP_CONTENT, Constraints.LayoutParams.WRAP_CONTENT)
+    }
+>>>>>>> master
 }

@@ -366,7 +366,11 @@ public class Measure extends AppCompatActivity {
                         fullLeakSet.setDrawValues(false);
                     }
                 }
+<<<<<<< HEAD
                 if (leak.getActivity() >= 0 && leak.getActivity() <= 2) {
+=======
+                if(leak.getActivity() <= ActivityLevel.Low.getMax()) {
+>>>>>>> master
                     ArrayList<Entry> lowEntries = new ArrayList<>();
                     ArrayList<Entry> highEntries = new ArrayList<>();
                     lowEntries.add(new Entry(midValue, interval));
@@ -388,7 +392,11 @@ public class Measure extends AppCompatActivity {
                         noActivitySet = new ScatterDataSet(lowEntries, "");
                         noActivitySet.setDrawValues(false);
                     }
+<<<<<<< HEAD
                 } else if (leak.getActivity() > 40) {
+=======
+                }else if(leak.getActivity() >= ActivityLevel.High.getMin()) {
+>>>>>>> master
                     ArrayList<Entry> highEntries = new ArrayList<>();
                     highEntries.add(new Entry(midValue, interval));
                     highEntries.add(new Entry(lowValue, interval));

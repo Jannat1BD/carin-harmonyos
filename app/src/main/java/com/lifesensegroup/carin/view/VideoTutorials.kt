@@ -22,6 +22,8 @@ class VideoTutorials : AppCompatActivity() {
 
     private var videoTutorialsList = emptyList<VideoTutorial>().toMutableList()
 
+    private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_video_tutorials)
@@ -32,9 +34,7 @@ class VideoTutorials : AppCompatActivity() {
         rvVideoTutorials.addItemDecoration(DividerItemDecoration(rvVideoTutorials.context, LinearLayoutManager.VERTICAL))
         rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
-        btnClose.setOnClickListener {
-            finish()
-        }
+        btnClose.setOnClickListener { finish() }
     }
 
     private fun readVideoTutorialsJson(){
@@ -58,9 +58,8 @@ class VideoTutorials : AppCompatActivity() {
                 videoJson.getString("link_android")
             }
             val video = VideoTutorial(videoJson.getString("title"), linkString)
+
             videoTutorialsList.add(video)
         }
     }
-
-
 }

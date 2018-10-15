@@ -73,13 +73,8 @@ class IntroActivity : AppCompatActivity() {
 >>>>>>> 6aa85bebee2eda9fe401e6851a7857d54b620465
         }
 
-        tvTermsAndConditions.setOnClickListener {
-            startActivity(Intent(this@IntroActivity, TermsAndConditions::class.java))
-        }
-
-        tvPrivacyPolicy.setOnClickListener {
-            startActivity(Intent(this@IntroActivity, PrivacyPolicy::class.java))
-        }
+        tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
+        tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
 
         val onCheckedChangeListener = CompoundButton.OnCheckedChangeListener { _, _ ->
             checkSwitchStatus(switchTerms.isChecked && switchPrivacyPolicy.isChecked)

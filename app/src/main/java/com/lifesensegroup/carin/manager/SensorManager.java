@@ -13,11 +13,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
 
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
+import com.lifesensegroup.carin.enumeration.SensorType;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.util.Broadcast;
@@ -82,25 +83,18 @@ public class SensorManager {
     private SensorAction sensorAction;
     public boolean autoReconnect = false;
 
-    // FRA: Ask Marc the right level to set
-    private final String sensorLevelCommand = "{'W_T_D':2}";
-
     private ArrayList<String> leakParams = new ArrayList<String>();
 
     private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
 
-    public final static String ACTION_GATT_CONNECTED =
-            "com.example.bluetooth.le.ACTION_GATT_CONNECTED";
-    public final static String ACTION_GATT_DISCONNECTED =
-            "com.example.bluetooth.le.ACTION_GATT_DISCONNECTED";
-    public final static String ACTION_GATT_SERVICES_DISCOVERED =
-            "com.example.bluetooth.le.ACTION_GATT_SERVICES_DISCOVERED";
-    public final static String ACTION_BluetoothGattDATA_AVAILABLE =
-            "com.example.bluetooth.le.ACTION_DATA_AVAILABLE";
-    public final static String EXTRA_DATA =
-            "com.example.bluetooth.le.EXTRA_DATA";
-
     private static final String TAG = "Bluetooth";
+
+    private int sendStart = 0;
+    private int sendStop  = 0;
+    private long sendTimer = 0;
+    private int sendClrF  = 0;
+
+    private boolean readingOutEvent = false;
 
     public BluetoothManager bluetoothManager;
     public BluetoothAdapter bluetoothAdapter;
@@ -276,6 +270,8 @@ public class SensorManager {
                     case STATE_CONNECTED:
                         Log.d("Gatt", "Connected");
                         gatt.discoverServices();
+                        long epoch = System.currentTimeMillis()/1000;
+                        SendTimerValue(epoch);
                         break;
                     case STATE_CONNECTING:
                         Log.d("Gatt", "Connecting");
@@ -329,15 +325,7 @@ public class SensorManager {
     }
 
     private int getExpectedEvent(){
-        return PreferenceManager.getDefaultSharedPreferences(context).getInt("expectedEvent",1);
-    }
-
-    private void setExpectingDry(boolean value){
-        SettingsManager.getInstance().set(Setting.BooleanType.IsExpectingDry, value);
-    }
-
-    private boolean isExpectingDry(){
-        return SettingsManager.getInstance().get(Setting.BooleanType.IsExpectingDry);
+        return SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
     }
 
     private boolean isCycleFinished()
@@ -349,11 +337,13 @@ public class SensorManager {
         DBManager.instance.addDryToLastLeak(dryDate);
     }
 
-    private Date getEndDate()
-    {
+    private Date getEndDate() {
         return DBManager.instance.getLastCycle().getEndDate();
     }
 
+    private Date getStartDate() {
+        return DBManager.instance.getLastCycle().getStartDate();
+    }
 
     private Long getEventDate(String sensorDateString){
         return DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
@@ -374,7 +364,14 @@ public class SensorManager {
         }
 
         int activity = Integer.valueOf(leakParams.get(2));
-        Date leakDate = new Date(getEventDate(leakParams.get(0)));
+        Date leakDate;
+        try {
+            long epoch =  Long.parseLong( leakParams.get(0), 10);
+            leakDate = new Date(epoch * 1000L);
+        } catch (Exception e) {
+            leakDate = new Date(getEventDate(leakParams.get(0)));
+        }
+
         DBManager.instance.addLeakToLastCycle(leakDate, isDroplet, activity);
 
         int leakType;
@@ -388,16 +385,24 @@ public class SensorManager {
     }
 
     private void processSensorInput(String input){
-        int delay = 0;
+
+        int delay = 1;
         if(input.contains("CUR_EVT")) {
             if(isBuildingLeak()) {
                 setBuildingLeak(false);
             }
             String currentEvent = input.split(":")[1];
             currentEvent = currentEvent.split("\\}")[0];
+
+            if (readingOutEvent) {
+                SettingsManager.getInstance().increaseExpectedEvent();
+                readingOutEvent = false;
+            }
+
             if (getExpectedEvent() <= Integer.valueOf(currentEvent)) {
                 requestExpectedEvent();
                 delay = 5;
+                readingOutEvent = true;
             }
         }else if(input.contains("LEAK")){
             if(!isCycleFinished()){
@@ -406,39 +411,62 @@ public class SensorManager {
             leakParams.clear();
         }else if(input.contains("DRY")){
             if(!isCycleFinished()){
-                setExpectingDry(false);
                 setBuildingDry(true);
             }
             leakParams.clear();
         }else if(isBuildingDry()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
+
+                Date dryDate;
+                try {
+                    long epoch = Long.parseLong(sensorDateString, 10);
+                    dryDate = new Date(epoch * 1000L);
+                    //String dateTimeAsString =dryDate.toString();
+                } catch (Exception e) {
+                    dryDate = new Date(getEventDate(sensorDateString));
+                }
+
                 leakParams.add(sensorDateString);
-                Date dryDate = new Date(getEventDate(sensorDateString));
+
                 addDryToLastLeak(dryDate);
                 setBuildingDry(false);
             }
         }else if(isBuildingLeak()) {
             if(input.contains("TMR")){
                 String sensorDateString = input.split("\"")[3];
-                Date leakDate = new Date(getEventDate(sensorDateString));
-                if (leakDate.before(getEndDate())){
+
+                Date leakDate;
+
+                try {
+                    long epoch =  Long.parseLong(sensorDateString, 10);
+                    if (epoch < 1535708025) // before aug 2018
+                    {
+                        // probably the set timer was not send to the sensor
+                        // so get current time and add the second
+                        long epoch2 = getStartDate().getTime() / 1000;
+                        epoch = epoch + epoch2;
+                        sensorDateString = String.valueOf(epoch);
+                    }
+                    leakDate = new Date(epoch * 1000L);
+                } catch (Exception e) {
+                    leakDate = new Date(getEventDate(sensorDateString));
+                }
+
+                if (leakDate.before(getEndDate()) && leakDate.after(getStartDate()))
+                {
                     leakParams.add(sensorDateString);
                 } else {
                     setBuildingLeak(false);
                 }
 
-                if (isExpectingDry()){
-                    if (leakDate.after(getEndDate())){
-                        leakParams.add(sensorDateString);
-                    }
-                    Date dryDate = new Date(getEventDate(sensorDateString));
-                    addDryToLastLeak(dryDate);
-                    setBuildingDry(false);
-                    setExpectingDry(false);
+                if (leakDate.after(getEndDate())) {
+                    leakParams.add(sensorDateString);
                 }
+                addDryToLastLeak(leakDate);
             }
-            if(input.contains("QTY")){
+            if(input.contains("QTY"))
+            {
                 switch(input.split("\"")[3]){
                     case "1":
                         leakParams.add("false");
@@ -455,17 +483,37 @@ public class SensorManager {
                 leakParams.add(activityString);
 
                 createEventEntryInLocalDB();
-
-                setExpectingDry(true);
                 setBuildingLeak(false);
             }
         }
+
+        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_1.name())) {
+            if (readingOutEvent) {
+                // do nothing until event reading is done
+            } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
+            {
+                SendClrFlashnow();
+                delay += 10;
+                sendClrF = 0;
+            } else if (sendTimer > 0) {
+                SendTimerValuenow();
+                delay += 10;
+                sendTimer = 0;
+            } else if (sendStart > 0) {
+                SendStartCyclenow();
+                delay += 10;
+                sendStart = 0;
+            } else if (sendStop > 0) {
+                SendStopCyclenow();
+                delay += 10;
+                sendStop = 0;
+            }
+        }
+
         readValue(delay);
     }
 
     private void startReading(){
-        // FRA: Enabled when ready, ask Marc
-        //writeValue(sensorLevelCommand, "SensorLevelWritten");
         readValue(1);
     }
 
@@ -474,7 +522,6 @@ public class SensorManager {
         characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
         Log.d(TAG, "Requesting event " + expectedEvent);
         bluetoothGattForCommunication.writeCharacteristic(characteristic);
-        SettingsManager.getInstance().increaseExpectedEvent();
     }
 
     private void readValue(int seconds){
@@ -487,11 +534,14 @@ public class SensorManager {
     }
 
     private void writeValue(final String value, String info){
-        characteristic.setValue(value);
-        if (bluetoothGattForCommunication.writeCharacteristic(characteristic)) {
-            Log.i(info, "OK");
-        } else {
-            Log.i(info, "FAILED");
+
+        if (isConnected()) {
+            characteristic.setValue(value);
+            if (bluetoothGattForCommunication.writeCharacteristic(characteristic)) {
+                Log.i(info + value, "OK");
+            } else {
+                Log.i(info, "FAILED");
+            }
         }
     }
 
@@ -549,6 +599,49 @@ public class SensorManager {
         }
     }
 
+    private void SendClrFlashnow(){
+        writeValue("{'CLR_FLH':1}","send clear flash command");
+    }
+    public void SendClrFlash(){
+        sendClrF = 1;
+    }
+
+    private void SendTimerValuenow() {
+        String timerString = "{'TMR':" + sendTimer + "}";
+        writeValue(timerString,"send timer command");
+    }
+
+    public void SendTimerValue(long value){
+       if (value == 0)
+           value = 1;
+       sendTimer = value;
+    }
+
+    private void SendStartCyclenow() {
+        String eventStartString = "{'W_EVT':'START'}";
+        writeValue(eventStartString,"send start command");
+    }
+
+    public void SendStartCycle(int cycleNr) {
+        sendStart = 1; // cycle nr 0 is not valid (!?)
+    }
+
+    private void SendStopCyclenow() {
+        String eventStopString = "{'W_EVT':'STOP'}";
+        writeValue(eventStopString,"send stop command");
+    }
+
+    public void SendStopCycle(int cycleNr) {
+        sendStop = 1;
+    }
+
+    public void clearAllOutstandingCommands() {
+        sendStart = 0;
+        sendStop  = 0;
+        sendTimer = 0;
+        sendClrF  = 0;
+    }
+
     public boolean isConnected() { return connected; }
 
     public void setSensorAction(SensorAction sensorAction){
@@ -585,7 +678,17 @@ public class SensorManager {
 
     public void interruptCommunication(){
         if(bluetoothGattForCommunication != null) {
-            bluetoothGattForCommunication.disconnect();
+            SendStopCycle(1);
+            SendClrFlash();
+
+            if (isConnected()) {
+                Runnable task = new Runnable() {
+                    public void run() {
+                        bluetoothGattForCommunication.disconnect();
+                    }
+                };
+                worker.schedule(task, 26, TimeUnit.SECONDS);
+            }
         }
     }
 }

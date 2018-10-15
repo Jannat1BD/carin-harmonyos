@@ -4,31 +4,31 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.lifesensegroup.carin.view.ApacheLicense" >
+    tools:context="com.lifesensegroup.carin.view.LicensePopupActivity">
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:padding="20dp">
 
         <TextView
-            android:id="@+id/tvApacheLicenseTitle"
+            android:id="@+id/tvLicenseTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             android:textStyle="bold"
-            android:text="@string/apache_license"/>
+            android:text="License Title"/>
 
         <TextView
-            android:id="@+id/tvApacheLicenseText"
+            android:id="@+id/tvLicenseText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/tvApacheLicenseTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvLicenseTitle"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             android:layout_marginTop="20dp"
-            android:text="@string/apache_license_text"
+            android:text="License Text"
             android:autoLink="web"/>
 
     </android.support.constraint.ConstraintLayout>

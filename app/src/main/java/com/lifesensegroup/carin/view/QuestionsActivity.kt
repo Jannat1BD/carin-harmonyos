@@ -13,10 +13,17 @@ import com.lifesensegroup.carin.R
 
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
+<<<<<<< HEAD
 import com.lifesensegroup.carin.util.Setting
 import com.lifesensegroup.carin.view.fragment.Question1
 import com.lifesensegroup.carin.view.fragment.Question2
 import com.lifesensegroup.carin.view.fragment.Question3
+=======
+import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.customized
+>>>>>>> master
 import kotlinx.android.synthetic.main.activity_questions.*
 
 interface QuestionDelegate {
@@ -136,10 +143,10 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
                 i = Intent(this, ConnectNewSensor::class.java)
                 i.putExtra("COMING_FROM_INTRO", true)
-                //i.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             } else {
                 i = Intent(this, Home::class.java)
             }
+
             /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
             val finishIntroIntent = Intent("finish_intro_activity")
             sendBroadcast(finishIntroIntent)
@@ -195,12 +202,14 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             resources.getString(R.string.answer_more_questions_message)
         }
 
-        AlertDialog.Builder(this)
+        val alert = AlertDialog.Builder(this)
                 .setMessage(message)
                 .setPositiveButton(R.string.got_it, ({ dialog, _ ->
                     dialog?.dismiss()
                 }))
                 .show()
+
+        alert.customized()
     }
 <<<<<<< HEAD
 =======

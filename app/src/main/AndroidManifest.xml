@@ -101,18 +101,12 @@
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".view.ApacheLicense"
-            android:theme="@style/PopupLicenseWindow" />
-        <activity
-            android:name=".view.MITLicense"
-            android:theme="@style/PopupLicenseWindow" />
+            android:name=".view.LicensePopupActivity"
+            android:theme="@style/AppCompatDialog" />
         <activity
             android:name=".view.ConnectNewSensor"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".view.SensorConnectionGuidePopup"
-            android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
         <activity
             android:name=".view.SensorActionPopup"
             android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />

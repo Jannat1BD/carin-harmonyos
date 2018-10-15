@@ -47,8 +47,12 @@ class CycleManager {
         lastCycle.save()
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
+
+        SensorManager.getInstance().SendStopCycle(lastCycle.number!!)
+        SensorManager.getInstance().SendClrFlash()
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 =======
@@ -59,6 +63,15 @@ class CycleManager {
         return !lastCycle.isFinished
 =======
 >>>>>>> b84cb22786f6030e7d1c799f981c4af44f88789d
+=======
+    fun getCurrentTimeInCycle() : Int
+    {
+        DBManager.instance.getLastCycle()?.let { cycle ->
+            return ((Date().time - cycle.startDate!!.time)/1000).toInt()
+        } ?: return 0
+
+    }
+>>>>>>> master
     fun isMeasuring() : Boolean {
         return DBManager.instance.getLastCycle()?.let { cycle ->
             !cycle.isFinished
@@ -99,7 +112,12 @@ class CycleManager {
         }
     }
 
+<<<<<<< HEAD
     fun getCycleDayFrom(date: Date, cycle: Cycle): Int {
+=======
+    fun getCycleDayFrom(date: Date, cycle: Cycle) : Int
+    {
+>>>>>>> master
         val cycleDays = cycle.getDays()
         for ((index, day) in cycleDays.withIndex()) {
             if (date >= day.start && date <= day.end) {
