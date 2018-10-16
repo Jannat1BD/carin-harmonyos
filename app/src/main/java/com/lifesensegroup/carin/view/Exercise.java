@@ -12,7 +12,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
@@ -28,19 +27,13 @@ import com.lifesensegroup.carin.adapter.VideoAdapter;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
-import com.lifesensegroup.carin.model.VideoExercise;
+import com.lifesensegroup.carin.model.BasicVideoExercise;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -164,7 +157,7 @@ public class Exercise extends AppCompatActivity {
                 int cycleNumber = 0;
                 while(videoJsonReader.hasNext()){
                     videoJsonReader.beginObject();
-                    VideoExercise video = new VideoExercise();
+                    BasicVideoExercise video = new BasicVideoExercise();
                     while(videoJsonReader.hasNext()){
                         String name = videoJsonReader.nextName();
                         switch(name){

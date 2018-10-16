@@ -32,7 +32,6 @@ class ProfileManager {
 
     data class TargetFibers(val slow: Boolean, val fast: Boolean)
 
-    @SuppressLint("CommitPrefEdits")
     fun initPrefs() {
         prefs = App.context().getSharedPreferences(USER_INFO_PREFS, 0)
         editor = prefs.edit()
@@ -76,7 +75,7 @@ class ProfileManager {
     }
 
     fun get(profileInfo: ProfileInfo.StringType) : String {
-        return try { prefs.getString(profileInfo.value, profileInfo.default) }
+        return try { prefs.getString(profileInfo.value, profileInfo.default) ?: "" }
         catch (e: ClassCastException){
             e.printStackTrace()
             profileInfo.default
