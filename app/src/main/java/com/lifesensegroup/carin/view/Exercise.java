@@ -39,7 +39,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 
 public class Exercise extends AppCompatActivity {
-
+/*
     private ProgressDialog progress;
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
@@ -235,5 +235,5 @@ public class Exercise extends AppCompatActivity {
         } else {
             imgConnected.setVisibility(View.INVISIBLE);
         }
-    }
+    }*/
 }

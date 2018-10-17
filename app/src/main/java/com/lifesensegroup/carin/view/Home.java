@@ -161,11 +161,10 @@ public class Home extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 if (!(SettingsManager.getInstance().get(Setting.StringType.SensorName)).equals("") || VIDEO_DEMO) {
-                    ConnectivityManager cm = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-                    NetworkInfo netInfo = cm.getActiveNetworkInfo();
                     //should check null because in air plane mode it will be null
-                    if(netInfo != null && netInfo.isConnected()){
-                        Intent i = new Intent(Home.this, Exercise.class);
+                    if(Utils.INSTANCE.isConnectedToInternet()){
+                        //Intent i = new Intent(Home.this, Exercise.class);
+                        Intent i = new Intent(Home.this, TrainingActivity.class);
                         startActivity(i);
                     }else{
                         Toast.makeText(Home.this, R.string.internet_connection_required, Toast.LENGTH_LONG).show();
@@ -204,7 +203,7 @@ public class Home extends AppCompatActivity{
         }
         setFabVisibility();
 
-        SensorManager.getInstance().setSensorCommunication(this);
+        SensorManager.getInstance().setSensorCommunication();
     }
 
     @Override
@@ -299,7 +298,7 @@ public class Home extends AppCompatActivity{
         setProgressChart();
 
         SensorManager.getInstance().clearAllOutstandingCommands();
-        SensorManager.getInstance().setSensorCommunication(this);
+        SensorManager.getInstance().setSensorCommunication();
         long epoch = System.currentTimeMillis()/1000;
         SensorManager.getInstance().SendTimerValue(epoch);
         SensorManager.getInstance().SendStartCycle(measuringDayNumber);

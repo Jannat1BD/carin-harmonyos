@@ -6,16 +6,19 @@ import android.support.v7.app.AppCompatActivity
 import android.view.View
 import android.widget.ProgressBar
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.adapter.TrainingAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.VideoExerciseIntervals
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.model.BasicVideoExercise
 import com.lifesensegroup.carin.model.PersonalizedVideoExercise
-import kotlinx.android.synthetic.main.activity_exercise.*
+import com.lifesensegroup.carin.view.fragment.BasicTrainingFragment
+import com.lifesensegroup.carin.view.fragment.PersonalizedTrainingFragment
+import kotlinx.android.synthetic.main.activity_training.*
 import org.json.JSONArray
 import org.json.JSONException
 
-class ExerciseNew : AppCompatActivity() {
+class TrainingActivity : AppCompatActivity() {
 
     private var progress: ProgressBar? = null
     private var basicVideosList = arrayListOf<BasicVideoExercise>()
@@ -24,10 +27,14 @@ class ExerciseNew : AppCompatActivity() {
     private lateinit var type_fibres: String
     var isLeaked: Boolean = false
     lateinit var exerciseJsonUrl: String
+    private var personalizedVideosParsed = false
+    private var basicVideosParsed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_exercise)
+        setContentView(R.layout.activity_training)
+
+        btnClose.setOnClickListener {finish()}
         getIntentData()
     }
 
@@ -39,9 +46,9 @@ class ExerciseNew : AppCompatActivity() {
             //get type of fibres that is saved into internal database during the first configuration question
             type_fibres = ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers)
 
-            if (type_fibres == "Slow") {
+            if (type_fibres == ProfileManager.TargetFibersValues.Slow.name) {
                 exerciseJsonUrl = "EN_standard_exercise_videos_slow.json"
-            } else if (type_fibres == "Fast") {
+            } else if (type_fibres == ProfileManager.TargetFibersValues.Fast.name) {
                 exerciseJsonUrl = "EN_standard_exercise_videos_fast.json"
             } else {
                 exerciseJsonUrl = "EN_standard_exercise_videos_general.json"
@@ -105,7 +112,8 @@ class ExerciseNew : AppCompatActivity() {
 
         override fun onPostExecute(result: ArrayList<BasicVideoExercise>?) {
             super.onPostExecute(result)
-            showLoading(false)
+            basicVideosParsed = true
+            shouldPopulateVideosLists()
         }
     }
 
@@ -182,12 +190,31 @@ class ExerciseNew : AppCompatActivity() {
                     personalizedVideosList.add(video)
                 }
             }
+
+            return personalizedVideosList
         }
 
         override fun onPostExecute(result: ArrayList<PersonalizedVideoExercise>?) {
             super.onPostExecute(result)
-            showLoading(false)
+            personalizedVideosParsed = true
+            shouldPopulateVideosLists()
         }
+    }
+
+    private fun shouldPopulateVideosLists(){
+        if (personalizedVideosParsed && basicVideosParsed) {
+            showLoading(false)
+            populateVideosLists()
+        }
+    }
+
+    private fun populateVideosLists(){
+        tabLayout.setupWithViewPager(viewPager)
+        val personalizedTrainingFragment = PersonalizedTrainingFragment()
+        personalizedTrainingFragment.videosList = personalizedVideosList
+        val basicTrainingFragment = BasicTrainingFragment()
+        basicTrainingFragment.videosList = basicVideosList
+        viewPager.adapter = TrainingAdapter(supportFragmentManager, arrayListOf(personalizedTrainingFragment, basicTrainingFragment), arrayListOf(resources.getString(R.string.personalized), resources.getString(R.string.basic)))
     }
 }
 

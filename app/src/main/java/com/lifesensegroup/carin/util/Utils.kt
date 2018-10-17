@@ -2,7 +2,9 @@ package com.lifesensegroup.carin.util
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
@@ -373,5 +375,11 @@ object Utils {
 
     fun setCompactPopupDimensions(activity: Activity){
         activity.window.setLayout(Constraints.LayoutParams.WRAP_CONTENT, Constraints.LayoutParams.WRAP_CONTENT)
+    }
+
+    fun isConnectedToInternet() : Boolean {
+        val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val netInfo = cm.activeNetworkInfo
+        return (netInfo != null && netInfo.isConnected)
     }
 }

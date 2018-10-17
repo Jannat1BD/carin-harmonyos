@@ -584,7 +584,7 @@ public class SensorManager {
         }
     }
 
-    public void setSensorCommunication(Context context){
+    public void setSensorCommunication(){
         if(!SettingsManager.getInstance().get(Setting.StringType.SensorName).equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
             if(CycleManager.instance.isMeasuring()){

@@ -85,7 +85,7 @@ class ProfileManager {
     fun get(profileInfo: ProfileInfo.HashMapStringBooleanType) : HashMap<LeakDuring, Boolean>? {
         val outputMap = HashMap<LeakDuring, Boolean>()
         try {
-            prefs.getString(profileInfo.value, "").takeIf { it.isNotBlank() }?.let {
+            prefs.getString(profileInfo.value, profileInfo.default).takeIf { it!!.isNotBlank() }?.let {
                 val jsonObject = JSONObject(it)
                 for (key in jsonObject.keys()){
                     val value = jsonObject.getBoolean(key)

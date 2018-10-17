@@ -98,7 +98,7 @@ public class VideoAdapter extends ArrayAdapter {
                 @Override
                 public void onClick(View arg0) {
                     Exercise activity = (Exercise) context;
-                    activity.arrowTapped((ImageButton) arg0);
+                    //activity.arrowTapped((ImageButton) arg0);
                 }
             });
         }
