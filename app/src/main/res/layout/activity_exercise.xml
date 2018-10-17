@@ -80,9 +80,24 @@
     </android.support.constraint.ConstraintLayout>
 
     <android.support.v7.widget.RecyclerView
-        android:id="@+id/rvVideoList"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="0dp"
+        android:id="@+id/rvExercise"
+        android:layout_weight="90"
+        android:choiceMode="singleChoice"
+        android:divider="#bdbdbd"
+        android:dividerHeight="0.5dp"
+        android:headerDividersEnabled="true"
+        android:footerDividersEnabled="false" />
 
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        android:layout_weight="90"
+        android:text="@string/loadVideosError"
+        android:gravity="center"
+        android:id="@+id/tvServerError"/>
 
 </LinearLayout>

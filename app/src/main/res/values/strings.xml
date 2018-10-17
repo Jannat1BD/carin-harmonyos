@@ -159,7 +159,6 @@
     <string name="i_agree">I agree to the:</string>
     <string name="retrieving_exercises">Retrieving exercises&#8230;</string>
     <string name="fluid_ounce">fl oz</string>
-    <string name="no_data_to_save">You have no data to save</string>
     <string name="personalised_training">Personalised training</string>
     <string name="years">years</string>
     <string name="months">months</string>
@@ -173,6 +172,8 @@
     <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
     <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
     <string name="daily_notifications_channel">Daily Notifications</string>
+    <string name="noInternetConnection">Please check your internet connection.</string>
+    <string name="loadVideosError">Can not load videos</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">
         <item name="ml">ml</item>
@@ -193,5 +194,11 @@
         <item name="kg">kg</item>
         <item name="lbs">lbs</item>
     </string-array>
+
+    <string name="no_data_to_save">You have no data to save</string>
+    <string name="weight_more_than_hundred">You are not able to see video</string>
+    <string name="linkSensor">Please link the sensor</string>
+    <string name="do_first_configuration_title">Carin has changed!</string>
+    <string name="do_first_configuration_message">To constantly improve our products, we kindly ask you to provide us some information.</string>
 
 </resources>

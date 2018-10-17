@@ -487,7 +487,7 @@ public class SensorManager {
             }
         }
 
-        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_1.name())) {
+        if (ProfileManager.instance.get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_1.name())) {
             if (readingOutEvent) {
                 // do nothing until event reading is done
             } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way

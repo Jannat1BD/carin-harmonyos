@@ -15,4 +15,5 @@ class VideoExercise {
     var link: String? = null
     var number: Int? = null
     var cycle: Int? = null
+    var code_name: String? = null
 }

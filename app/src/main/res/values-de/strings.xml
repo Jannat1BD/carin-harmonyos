@@ -122,6 +122,8 @@
     <string name="write_external_storage_permission_reason">Carin benötigt Zugriff auf die <b>internen Speicher</b> Ihres Geräts, um Ihre Zusammenfassung zu speichern.</string>
     <string name="measuring_day_notifications_channel">null</string>
     <string name="daily_notifications_channel">null</string>
+    <string name="noInternetConnection">Please check your internet connection.</string>
+    <string name="loadVideosError">Can not load videos</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

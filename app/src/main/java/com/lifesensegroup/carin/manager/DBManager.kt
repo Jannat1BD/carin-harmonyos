@@ -25,6 +25,19 @@ class DBManager {
 
     companion object {
         lateinit var instance: DBManager
+        var logdata: String="DBManager"
+
+        fun getWetTimeFor(leak: Leak): Long {
+            val minimumLeakDuration: Long = 60 * 1000
+            var leakDuration = leak.endDate?.let {
+                it.time - leak.startDate!!.time
+            } ?: return 0
+            if (leakDuration < minimumLeakDuration) {
+                leakDuration = minimumLeakDuration
+            }
+            // I return the seconds
+            return leakDuration / 1000
+        }
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){

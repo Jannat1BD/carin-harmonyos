@@ -245,7 +245,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
     public void showConnectionGuide() {
         String message;
-        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
+        if (ProfileManager.instance.get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
             message = getResources().getString(R.string.sensor_connection_guide_sensor_v2_0);
         } else {
             message = getResources().getString(R.string.sensor_connection_guide_sensor_v2_1);

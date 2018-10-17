@@ -21,7 +21,7 @@ public class SensorConnectionGuidePopup extends AppCompatActivity {
         setContentView(R.layout.activity_sensor_connection_guide_popup);
 
         tvSensorConnectionGuide = findViewById(R.id.tvSensorConnectionGuide);
-        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
+        if (ProfileManager.instance.get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
             tvSensorConnectionGuide.setText(R.string.sensor_connection_guide_sensor_v2_0);
         } else {
             tvSensorConnectionGuide.setText(R.string.sensor_connection_guide_sensor_v2_1);

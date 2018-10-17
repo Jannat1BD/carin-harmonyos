@@ -18,11 +18,33 @@ class ProfileManager {
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
 
+    init {
+        instance=this
+    }
     companion object {
         @JvmStatic
-        val instance = ProfileManager()
+
+//        val instance = ProfileManager()
         val VERSION = 1
+
+        lateinit var instance: ProfileManager
     }
+
+//    companion object {
+//        @JvmStatic
+//        val instance = ProfileManager()
+//        val VERSION = 1
+//    }
+
+//    enum class LeakDuring {
+//        Sleeping,
+//        Sneezing,
+//        Exercising,
+//        StayingStill
+////        val instance = ProfileManager()
+////        val VERSION = 1
+//    }
+
 
     enum class TargetFibersValues {
         Slow,
@@ -38,6 +60,17 @@ class ProfileManager {
         editor = prefs.edit()
         editor.apply()
     }
+//    enum class InfoType(val value: String) {
+//        Age("age"),
+//        Weight("weight"),
+//        TargetFibers("targetFibers"),
+//        UrineLossPeriod("urineLossPeriod")
+//    }
+
+
+
+
+
 
     fun migrate(){
         if (get(ProfileInfo.IntType.PROFILE_VERSION) < 1){
@@ -48,6 +81,8 @@ class ProfileManager {
 
         set(ProfileInfo.IntType.PROFILE_VERSION, VERSION)
     }
+
+
 
     //// SET
     fun set(type: ProfileInfo.IntType, value: Int){
@@ -65,6 +100,8 @@ class ProfileManager {
         editor.putString(type.value, value.toString())
         editor.apply()
     }
+
+
 
     //// GET
     fun get(profileInfo: ProfileInfo.IntType) : Int {
@@ -100,7 +137,8 @@ class ProfileManager {
         return outputMap
     }
 
-    ///////
+
+        ///////
     fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
 
         val targetFibers: TargetFibers

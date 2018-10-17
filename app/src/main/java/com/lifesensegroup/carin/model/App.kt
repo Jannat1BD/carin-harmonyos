@@ -13,10 +13,12 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.preference.PreferenceManager
 import android.util.Log
+import com.crashlytics.android.Crashlytics
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
+import io.fabric.sdk.android.Fabric
 import io.realm.Realm
 import io.realm.RealmConfiguration
 import java.util.*
@@ -38,7 +40,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-
+        Fabric.with(this, Crashlytics())
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
                 .schemaVersion(3)
@@ -54,7 +56,7 @@ class App : Application() {
             SettingsManager()
             SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
         }
-
+        ProfileManager()
         ProfileManager.instance.initPrefs()
         ProfileManager.instance.migrate()
         DBManager()

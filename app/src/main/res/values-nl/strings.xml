@@ -122,6 +122,8 @@
     <string name="write_external_storage_permission_reason">Carin heeft toegang nodig tot<b>het interne geheugen</b> van je telefoon om de samenvatting op te slaan.</string>
     <string name="measuring_day_notifications_channel">null</string>
     <string name="daily_notifications_channel">null</string>
+    <string name="noInternetConnection">Please check your internet connection.</string>
+    <string name="loadVideosError">Can not load videos</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

@@ -97,8 +97,8 @@ public class VideoAdapter extends ArrayAdapter {
             seeMore.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View arg0) {
-                    Exercise activity = (Exercise) context;
-                    activity.arrowTapped((ImageButton) arg0);
+//                    Exercise activity = (Exercise) context;
+//                    activity.arrowTapped((ImageButton) arg0);
                 }
             });
         }

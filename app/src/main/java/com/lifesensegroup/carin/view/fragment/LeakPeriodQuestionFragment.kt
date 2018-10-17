@@ -56,11 +56,11 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
             setImagesColors()
         } ?: run {
             leakDuring = hashMapOf(
-                LeakDuring.Sleeping to false,
-                LeakDuring.Sneezing to false,
-                LeakDuring.Exercising to false,
-                LeakDuring.StayingStill to false
-        )}
+                    LeakDuring.Sleeping to false,
+                    LeakDuring.Sneezing to false,
+                    LeakDuring.Exercising to false,
+                    LeakDuring.StayingStill to false
+            )}
         checkIfChoiceMade()
     }
 

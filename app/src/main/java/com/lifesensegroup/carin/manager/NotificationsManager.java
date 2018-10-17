@@ -18,16 +18,13 @@ import com.lifesensegroup.carin.enumeration.NotificationsChannel;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Utils;
-import com.lifesensegroup.carin.view.Home;
+import com.lifesensegroup.carin.view.Home   ;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.Arrays;
 import java.util.Calendar;
-import java.util.List;
-import java.util.Locale;
 
 /**
  * Created by Francesco on 10/08/2017.
