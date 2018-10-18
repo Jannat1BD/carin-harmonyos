@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.enumeration
 object VideoExerciseIntervals {
 
     enum class BasicVideo(val cycle: Int, val first: Int, val last: Int){
+        Cycle0(0, 1, 7),
         Cycle1(1, 8, 11),
         Cycle2(2, 12, 13),
         Cycle3(3, 14, 16),

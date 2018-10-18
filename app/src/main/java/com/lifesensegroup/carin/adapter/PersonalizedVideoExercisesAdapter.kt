@@ -1,18 +1,16 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
-import android.support.v7.app.AlertDialog
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.model.BasicVideoExercise
 import com.lifesensegroup.carin.model.PersonalizedVideoExercise
 import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.VideoPlayer
+import com.squareup.picasso.Picasso
 import org.jetbrains.anko.startActivity
 import kotlinx.android.synthetic.main.cell_basic_exercise_video.view.*
 
@@ -37,6 +35,7 @@ class PersonalizedVideoExercisesAdapter(val context: Context, val videoExercises
                 Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
             }
         }
+        Picasso.get().load(video.thumb).into(holder.imgThumb)
     }
 
     inner class MyViewHolder(view: View) : RecyclerView.ViewHolder(view){

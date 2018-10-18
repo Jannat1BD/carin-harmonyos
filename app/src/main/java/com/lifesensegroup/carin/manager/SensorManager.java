@@ -271,7 +271,7 @@ public class SensorManager {
                         Log.d("Gatt", "Connected");
                         gatt.discoverServices();
                         long epoch = System.currentTimeMillis()/1000;
-                        SendTimerValue(epoch);
+                        sendTimerValue(epoch);
                         break;
                     case STATE_CONNECTING:
                         Log.d("Gatt", "Connecting");
@@ -492,19 +492,19 @@ public class SensorManager {
                 // do nothing until event reading is done
             } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
             {
-                SendClrFlashnow();
+                sendClearFlashNow();
                 delay += 10;
                 sendClrF = 0;
             } else if (sendTimer > 0) {
-                SendTimerValuenow();
+                sendTimerValueNow();
                 delay += 10;
                 sendTimer = 0;
             } else if (sendStart > 0) {
-                SendStartCyclenow();
+                sendStartCycleNow();
                 delay += 10;
                 sendStart = 0;
             } else if (sendStop > 0) {
-                SendStopCyclenow();
+                sendStopCycleNow();
                 delay += 10;
                 sendStop = 0;
             }
@@ -599,39 +599,39 @@ public class SensorManager {
         }
     }
 
-    private void SendClrFlashnow(){
+    private void sendClearFlashNow(){
         writeValue("{'CLR_FLH':1}","send clear flash command");
     }
-    public void SendClrFlash(){
+    public void sendClearFlash(){
         sendClrF = 1;
     }
 
-    private void SendTimerValuenow() {
+    private void sendTimerValueNow() {
         String timerString = "{'TMR':" + sendTimer + "}";
         writeValue(timerString,"send timer command");
     }
 
-    public void SendTimerValue(long value){
+    public void sendTimerValue(long value){
        if (value == 0)
            value = 1;
        sendTimer = value;
     }
 
-    private void SendStartCyclenow() {
+    private void sendStartCycleNow() {
         String eventStartString = "{'W_EVT':'START'}";
         writeValue(eventStartString,"send start command");
     }
 
-    public void SendStartCycle(int cycleNr) {
+    public void sendStartCycle(int cycleNr) {
         sendStart = 1; // cycle nr 0 is not valid (!?)
     }
 
-    private void SendStopCyclenow() {
+    private void sendStopCycleNow() {
         String eventStopString = "{'W_EVT':'STOP'}";
         writeValue(eventStopString,"send stop command");
     }
 
-    public void SendStopCycle(int cycleNr) {
+    public void sendStopCycle(int cycleNr) {
         sendStop = 1;
     }
 
@@ -678,8 +678,8 @@ public class SensorManager {
 
     public void interruptCommunication(){
         if(bluetoothGattForCommunication != null) {
-            SendStopCycle(1);
-            SendClrFlash();
+            sendStopCycle(1);
+            sendClearFlash();
 
             if (isConnected()) {
                 Runnable task = new Runnable() {

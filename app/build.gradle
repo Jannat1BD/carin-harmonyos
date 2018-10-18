@@ -50,6 +50,7 @@ dependencies {
     implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
     implementation 'com.squareup.okhttp3:okhttp:3.10.0'
+    implementation 'com.squareup.picasso:picasso:2.71828'
     testImplementation 'junit:junit:4.12'
     kapt 'com.jakewharton:butterknife-compiler:8.8.1'
     kapt "io.realm:realm-gradle-plugin:$realm_version"

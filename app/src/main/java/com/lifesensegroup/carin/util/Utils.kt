@@ -81,12 +81,6 @@ object Utils {
         Ml, FlOzUS, FlOzIU
     }
 
-    enum class ActivityLevel(val min: Int?, val max: Int?) {
-        Low(null, 10),
-        Medium(11, 99),
-        High(100, null)
-    }
-
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {

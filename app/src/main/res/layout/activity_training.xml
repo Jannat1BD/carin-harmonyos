@@ -6,7 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:background="@android:color/white"
-    tools:context=".view.TrainingActivity">
+    tools:context=".view.ExercisesActivity">
 
     <android.support.constraint.ConstraintLayout
         android:id="@+id/appbar"
@@ -79,20 +79,37 @@
 
     </android.support.constraint.ConstraintLayout>
 
-    <android.support.v4.view.ViewPager
-        android:id="@+id/viewPager"
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <android.support.design.widget.TabLayout
-            android:id="@+id/tabLayout"
+        <android.support.v4.view.ViewPager
+            android:id="@+id/viewPager"
             android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <android.support.design.widget.TabLayout
+                android:id="@+id/tabLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:tabTextAppearance="@style/custom_tab"
+                app:tabSelectedTextColor="@color/persianGreen">
+
+            </android.support.design.widget.TabLayout>
+
+        </android.support.v4.view.ViewPager>
+
+        <ProgressBar
+            android:id="@+id/progressCircle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:tabTextAppearance="@style/custom_tab"
-            app:tabSelectedTextColor="@color/persianGreen">
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
-        </android.support.design.widget.TabLayout>
+    </android.support.constraint.ConstraintLayout>
 
-    </android.support.v4.view.ViewPager>
 
 </LinearLayout>

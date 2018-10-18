@@ -19,8 +19,8 @@ class PersonalizedTrainingFragment : Fragment() {
         val view = LayoutInflater.from(context).inflate(R.layout.fragment_video_exercises, container, false)
 
         view.recyclerView.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-        context?.let {
-            view.recyclerView.adapter = PersonalizedVideoExercisesAdapter(it, videosList)
+        context?.let { context ->
+            view.recyclerView.adapter = PersonalizedVideoExercisesAdapter(context, videosList)
         }
 
         return view

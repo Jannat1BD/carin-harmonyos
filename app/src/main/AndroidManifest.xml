@@ -120,7 +120,7 @@
         <activity android:name=".view.PrivacyPolicy"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.TrainingActivity"
+        <activity android:name=".view.ExercisesActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />

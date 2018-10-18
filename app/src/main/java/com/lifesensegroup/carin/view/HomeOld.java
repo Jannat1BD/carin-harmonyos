@@ -5,8 +5,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.design.widget.FloatingActionButton;
@@ -40,7 +38,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 
 
-public class Home extends AppCompatActivity{
+public class HomeOld extends AppCompatActivity{
 
     /**
      * PROGRESS DEMO MODE that animates the progress at the start of the Home screen
@@ -106,7 +104,7 @@ public class Home extends AppCompatActivity{
         btnSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, Settings.class);
+                Intent i = new Intent(HomeOld.this, Settings.class);
                 startActivity(i);
             }
         });
@@ -114,7 +112,7 @@ public class Home extends AppCompatActivity{
         btnTutorial.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, VideoTutorials.class);
+                Intent i = new Intent(HomeOld.this, VideoTutorials.class);
                 startActivity(i);
             }
         });
@@ -123,10 +121,10 @@ public class Home extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 if(CycleManager.instance.isMeasuring()) {
-                    Intent i = new Intent(Home.this, AddDrink.class);
+                    Intent i = new Intent(HomeOld.this, AddDrink.class);
                     startActivity(i);
                 } else {
-                    AlertDialog dialog = new AlertDialog.Builder(Home.this).create();
+                    AlertDialog dialog = new AlertDialog.Builder(HomeOld.this).create();
                     //dialog.setTitle(getResources().getText(R.string.not_yet));
                     dialog.setMessage(getResources().getText(R.string.log_drinks_while_measuring));
                     dialog.setButton(DialogInterface.BUTTON_POSITIVE, getResources().getText(R.string.got_it), new DialogInterface.OnClickListener() {
@@ -144,7 +142,7 @@ public class Home extends AppCompatActivity{
         measureButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, Measure.class);
+                Intent i = new Intent(HomeOld.this, Measure.class);
                 startActivity(i);
             }
         });
@@ -152,7 +150,7 @@ public class Home extends AppCompatActivity{
         calendarButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(Home.this, CycleCalendar.class);
+                Intent i = new Intent(HomeOld.this, CycleCalendar.class);
                 startActivity(i);
             }
         });
@@ -164,13 +162,13 @@ public class Home extends AppCompatActivity{
                     //should check null because in air plane mode it will be null
                     if(Utils.INSTANCE.isConnectedToInternet()){
                         //Intent i = new Intent(Home.this, Exercise.class);
-                        Intent i = new Intent(Home.this, TrainingActivity.class);
+                        Intent i = new Intent(HomeOld.this, ExercisesActivity.class);
                         startActivity(i);
                     }else{
-                        Toast.makeText(Home.this, R.string.internet_connection_required, Toast.LENGTH_LONG).show();
+                        Toast.makeText(HomeOld.this, R.string.internet_connection_required, Toast.LENGTH_LONG).show();
                     }
                 } else {
-                    Toast.makeText(Home.this, getString(R.string.link_sensor), Toast.LENGTH_LONG).show();
+                    Toast.makeText(HomeOld.this, getString(R.string.link_sensor), Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -300,8 +298,8 @@ public class Home extends AppCompatActivity{
         SensorManager.getInstance().clearAllOutstandingCommands();
         SensorManager.getInstance().setSensorCommunication();
         long epoch = System.currentTimeMillis()/1000;
-        SensorManager.getInstance().SendTimerValue(epoch);
-        SensorManager.getInstance().SendStartCycle(measuringDayNumber);
+        SensorManager.getInstance().sendTimerValue(epoch);
+        SensorManager.getInstance().sendStartCycle(measuringDayNumber);
     }
 
     // FRA: For demo mode

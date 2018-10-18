@@ -9,6 +9,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.TrainingAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.VideoExerciseIntervals
+import com.lifesensegroup.carin.manager.PersonalizedTrainingManager
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.model.BasicVideoExercise
 import com.lifesensegroup.carin.model.PersonalizedVideoExercise
@@ -18,14 +19,13 @@ import kotlinx.android.synthetic.main.activity_training.*
 import org.json.JSONArray
 import org.json.JSONException
 
-class TrainingActivity : AppCompatActivity() {
+class ExercisesActivity : AppCompatActivity() {
 
-    private var progress: ProgressBar? = null
     private var basicVideosList = arrayListOf<BasicVideoExercise>()
     private var personalizedVideosList = arrayListOf<PersonalizedVideoExercise>()
     private var measuringDay = 0
-    private lateinit var type_fibres: String
-    var isLeaked: Boolean = false
+    private lateinit var targetFibers: ProfileManager.TargetFibersValues
+    //var isLeaked: Boolean = false
     lateinit var exerciseJsonUrl: String
     private var personalizedVideosParsed = false
     private var basicVideosParsed = false
@@ -39,35 +39,50 @@ class TrainingActivity : AppCompatActivity() {
     }
 
     private fun getIntentData() {
+        /*
         val intent = intent
         measuringDay = intent.getIntExtra("measuring_day", 0) //completed measuring day
         isLeaked = intent.getBooleanExtra("is_leak_detected", false)
-        if (!isLeaked) { //1. first time app install & 2. fast slow fibres no leak detected (Basic Videos Json)
+        /*if (!isLeaked) { //1. first time app install & 2. fast slow fibres no leak detected (Basic Videos Json)
             //get type of fibres that is saved into internal database during the first configuration question
             type_fibres = ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers)
 
             if (type_fibres == ProfileManager.TargetFibersValues.Slow.name) {
-                exerciseJsonUrl = "EN_standard_exercise_videos_slow.json"
+                exerciseJsonUrl = "en_standard_exercise_videos_slow.json"
             } else if (type_fibres == ProfileManager.TargetFibersValues.Fast.name) {
-                exerciseJsonUrl = "EN_standard_exercise_videos_fast.json"
+                exerciseJsonUrl = "en_standard_exercise_videos_fast.json"
             } else {
-                exerciseJsonUrl = "EN_standard_exercise_videos_general.json"
+                exerciseJsonUrl = "en_standard_exercise_videos_general.json"
             }
             ParseBasicVideoTask(exerciseJsonUrl).execute()
-
         } else { //leaked detected (Personalised video Json)
             //get type of fibres based on leaks detected
             type_fibres = intent.getStringExtra("fibres_type")
-            ParseBasicVideoTask("EN_personalised_exercises.json").execute()
+            ParsePersonalizedVideoTask("en_personalised_exercises.json").execute()
+        }*/
+        type_fibres = ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers)
+        */
+
+        targetFibers = PersonalizedTrainingManager.calculateTargetFibersFromLeaks()
+
+        if (targetFibers == ProfileManager.TargetFibersValues.Slow) {
+            exerciseJsonUrl = "en_standard_exercise_videos_slow.json"
+        } else if (targetFibers == ProfileManager.TargetFibersValues.Fast) {
+            exerciseJsonUrl = "en_standard_exercise_videos_fast.json"
+        } else {
+            exerciseJsonUrl = "en_standard_exercise_videos_general.json"
         }
+        ParseBasicVideoTask(exerciseJsonUrl).execute()
+
+        //type_fibres = intent.getStringExtra("fibres_type")
+        ParsePersonalizedVideoTask("en_personalised_exercises.json").execute()
     }
 
     private fun showLoading(show: Boolean) {
         if (show) {
-            progress = ProgressBar(this)
-            progress?.visibility = View.VISIBLE
+            progressCircle.visibility = View.VISIBLE
         } else {
-            progress?.visibility = View.GONE
+            progressCircle.visibility = View.GONE
         }
     }
 
@@ -92,7 +107,7 @@ class TrainingActivity : AppCompatActivity() {
             for (i in 0 until jsonArray.length()-1){
                 val videoJson = jsonArray.getJSONObject(i)
                 val videoNumber = videoJson.getInt("number")
-                VideoExerciseIntervals.BasicVideo.values().find { it.cycle == measuringDay }?.let { videosInterval ->
+                VideoExerciseIntervals.BasicVideo.values().find { it.cycle == measuringDay || it.cycle == 0 }?.let { videosInterval ->
                     if (videoNumber >= videosInterval.first && videoNumber <= videosInterval.last) {
                         val video = BasicVideoExercise(
                                 videoJson.getInt("number"),
@@ -139,9 +154,9 @@ class TrainingActivity : AppCompatActivity() {
                 val videoJson = jsonArray.getJSONObject(i)
                 val videoCodeName = videoJson.get("code_name")
                 val codeNamesList = arrayListOf<String>()
-                when (type_fibres) {
+                when (targetFibers) {
                     //// SLOW
-                    ProfileManager.TargetFibersValues.Slow.name -> {
+                    ProfileManager.TargetFibersValues.Slow -> {
                         VideoExerciseIntervals.PersonalizedVideoSlow.values().find {
                             it.level == measuringDay
                         }?.let {
@@ -151,7 +166,7 @@ class TrainingActivity : AppCompatActivity() {
                         }
                     }
                     //// FAST
-                    ProfileManager.TargetFibersValues.Fast.name -> {
+                    ProfileManager.TargetFibersValues.Fast -> {
                         VideoExerciseIntervals.PersonalizedVideoFast.values().find {
                             it.level == measuringDay
                         }?.let {
@@ -161,7 +176,7 @@ class TrainingActivity : AppCompatActivity() {
                         }
                     }
                     //// SLOW & FAST
-                    ProfileManager.TargetFibersValues.Both.name -> {
+                    ProfileManager.TargetFibersValues.Both -> {
                         VideoExerciseIntervals.PersonalizedVideoSlow.values().find {
                             it.level == measuringDay
                         }?.let {
@@ -190,7 +205,6 @@ class TrainingActivity : AppCompatActivity() {
                     personalizedVideosList.add(video)
                 }
             }
-
             return personalizedVideosList
         }
 

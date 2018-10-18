@@ -27,6 +27,7 @@ import com.github.mikephil.charting.interfaces.datasets.IScatterDataSet;
 import com.github.mikephil.charting.utils.Utils;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.ChartAdapter;
+import com.lifesensegroup.carin.enumeration.ActivityLevel;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;

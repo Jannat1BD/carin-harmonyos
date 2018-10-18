@@ -20,7 +20,7 @@ import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import java.util.*
 
-class HomeNew : AppCompatActivity() {
+class Home : AppCompatActivity() {
 
     /**
      * PROGRESS DEMO MODE that animates the progress at the start of the Home screen
@@ -99,12 +99,13 @@ class HomeNew : AppCompatActivity() {
             if (CycleManager.instance.isMeasuring()){
                 startActivity<AddDrink>()
             } else {
-                val alert = AlertDialog.Builder(this)
-                        .setMessage(resources.getString(R.string.log_drinks_while_measuring))
-                        .setPositiveButton(DialogInterface.BUTTON_POSITIVE){ dialog, _ ->
-                            dialog.dismiss()
-                        }.show()
-                alert.customized()
+                AlertDialog.Builder(this)
+                    .setMessage(resources.getString(R.string.log_drinks_while_measuring))
+                    .setPositiveButton(DialogInterface.BUTTON_POSITIVE){ dialog, _ ->
+                        dialog.dismiss()
+                    }
+                    .show()
+                    .customized()
             }
         }
         btnMeasure.setOnClickListener { startActivity<Measure>() }
@@ -112,13 +113,22 @@ class HomeNew : AppCompatActivity() {
         btnExercise.setOnClickListener {
             if (SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank() || VIDEO_DEMO){
                 if (Utils.isConnectedToInternet()){
-                    startActivity<TrainingActivity>()
+                    startActivity<ExercisesActivity>()
                 } else {
                     toast(R.string.internet_connection_required)
                 }
             } else {
                 toast(R.string.link_sensor)
             }
+        }
+        fabStartMeasure.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setMessage(R.string.start_measuring)
+                .setPositiveButton(R.string.start){_,_-> startMeasure() }
+                .setNegativeButton(R.string.cancel){dialog,_-> dialog.dismiss()}
+                .setCancelable(false)
+                .show()
+                .customized()
         }
     }
 
@@ -179,15 +189,17 @@ class HomeNew : AppCompatActivity() {
 
         val lastCycle = DBManager.instance.getLastFinishedCycle()
 
-        lastCycle?.number!!.takeIf { cycleNumber ->
+        lastCycle?.number?.takeIf { cycleNumber ->
             cycleNumber >= 2
-        }.run {
+        }?.run {
             val lastFinishedCycleProgress = lastCycle.progress
             tvProgressInfoPercentage.text = "$lastFinishedCycleProgress%"
             progressDonut.progress = if (lastFinishedCycleProgress != 0) lastFinishedCycleProgress else 1
+        } ?: run {
+            tvProgressInfoPercentage.visibility = View.INVISIBLE
+            tvProgressString.text = resources.getString(R.string.progress_not_available)
+            progressDonut.progress = 1
         }
-        // TODO else if missing!!
-
     }
 
     private fun startMeasure(){
@@ -269,4 +281,52 @@ class HomeNew : AppCompatActivity() {
         }
     }
 
+    /*
+    private fun checkIsMeasuringDayFinished() {
+        val lastFinishedCycle = DBManager.instance.getLastFinishedCycle() //get the last finished cycle number
+        if (lastFinishedCycle != null) {
+            if (lastFinishedCycle.isFinished) { //is cycle finished
+                if (!(SettingsManager.instance.get(Setting.StringType.SensorName) == "" || VIDEO_DEMO)) {
+                    val finishedCycleNum = lastFinishedCycle.number!! //finished cycle number
+                    if (finishedCycleNum != 7 && ProfileManager.instance.get(ProfileInfo.IntType.Weight) < 100) { //at the end of last finished cycle weight is <100
+                        if (!lastFinishedCycle.getLeaks().isEmpty()) { //leaks detected
+                            isLeaked = true
+                            val leakList = lastFinishedCycle.getLeaks()
+                            for (leak in leakList) {
+                                if (leak.activity!! >= 0 && leak.activity!! <= 2) { //Activity 1
+                                    duration1 = duration1!! + DBManager.getWetTimeFor(leak)
+                                } else {//Activity 2_3
+                                    duration2_3 = duration1!! + DBManager.getWetTimeFor(leak)
+                                }
+                            }
+                            if (duration1!! < duration2_3!!) { //fast fibres
+                                fibres = "Fast"
+                            }
+                            if (duration1!! > duration2_3!!) { //slow fibres
+                                fibres = "Slow"
+                            } else { //both fibres
+                                fibres = "Both"
+                            }
+                        } else { //no leaks detected
+                            isLeaked = false
+                        }
+                        val i = Intent(this@Home, Exercise::class.java)
+                        i.putExtra("measuring_day", finishedCycleNum)
+                        i.putExtra("fibres_type", fibres)
+                        i.putExtra("is_leak_detected", isLeaked)
+                        startActivity(i)
+                    } else {
+                        //Toast.makeText(this@Home, getString(R.string.weight_more_than_hundred), Toast.LENGTH_LONG).show()
+                    }
+                } else {
+                    //Toast.makeText(this@Home, getString(R.string.linkSensor), Toast.LENGTH_LONG).show()
+                }
+            }
+        } else {
+            val i = Intent(this@Home, Exercise::class.java)
+            i.putExtra("is_leak_detected", false)
+            i.putExtra("measuring_day", 0)
+            startActivity(i)
+        }
+    }*/
 }

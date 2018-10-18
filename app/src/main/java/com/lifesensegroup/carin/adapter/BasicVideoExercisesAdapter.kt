@@ -12,6 +12,7 @@ import com.lifesensegroup.carin.model.BasicVideoExercise
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.VideoPlayer
+import com.squareup.picasso.Picasso
 import org.jetbrains.anko.startActivity
 import kotlinx.android.synthetic.main.cell_basic_exercise_video.view.*
 
@@ -37,13 +38,14 @@ class BasicVideoExercisesAdapter(val context: Context, val videoExercises: Array
             }
         }
         holder.btnInfo.setOnClickListener {
-            val alert = AlertDialog.Builder(context)
-                    .setMessage(video.description)
-                    .setPositiveButton(R.string.got_it){ dialog, _ ->
-                        dialog.dismiss()
-                    }.show()
-            alert.customized()
+            AlertDialog.Builder(context)
+                .setMessage(video.description)
+                .setPositiveButton(R.string.got_it){ dialog, _ ->
+                    dialog.dismiss()
+                }.show()
+                .customized()
         }
+        Picasso.get().load(video.thumb).into(holder.imgThumb)
     }
 
     inner class MyViewHolder(view: View) : RecyclerView.ViewHolder(view){
