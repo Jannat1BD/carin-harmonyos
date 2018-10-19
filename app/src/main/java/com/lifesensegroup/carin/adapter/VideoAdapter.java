@@ -16,13 +16,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.model.App;
-import com.lifesensegroup.carin.model.BasicVideoExercise;
+import com.lifesensegroup.carin.model.StandardVideoExercise;
 import com.lifesensegroup.carin.view.Exercise;
 import com.lifesensegroup.carin.view.VideoPlayer;
 
@@ -76,7 +75,7 @@ public class VideoAdapter extends ArrayAdapter {
         }else {
             convertView = inflater.inflate(resourceVideo, parent, false);
             URL url = null;
-            BasicVideoExercise video = (BasicVideoExercise) item;
+            StandardVideoExercise video = (StandardVideoExercise) item;
             try {
                 url = new URL(video.getThumb());
             } catch (MalformedURLException e) {

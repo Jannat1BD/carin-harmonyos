@@ -1,0 +1,99 @@
+package com.lifesensegroup.carin.adapter
+
+import android.content.Context
+import android.support.v7.app.AlertDialog
+import android.support.v7.widget.*
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.model.PersonalizedVideoExercise
+import com.lifesensegroup.carin.model.StandardVideoExercise
+import com.lifesensegroup.carin.model.VideoExercise
+import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.view.VideoPlayer
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.*
+import org.jetbrains.anko.startActivity
+import kotlinx.android.synthetic.main.cell_personalized_exercise_video.view.tvTitle as pTvTitle
+import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.tvTitle as sTvTitle
+import kotlinx.android.synthetic.main.cell_personalized_exercise_video.view.imgThumb as pImgThumb
+import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.imgThumb as sImgThumb
+import kotlinx.android.synthetic.main.cell_personalized_exercise_video.view.btnPlay as pBtnPlay
+import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.btnPlay as sBtnPlay
+
+class VideoExercisesAdapter(private val context: Context, private val videosList: ArrayList<VideoExercise>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    private val STANDARD_VIDEO = 0
+    private val PERSONALIZED_VIDEO = 1
+
+    inner class StandardVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
+        val tvTitle: AppCompatTextView = view.sTvTitle
+        val imgThumb: AppCompatImageView = view.sImgThumb
+        val btnPlay: AppCompatButton = view.sBtnPlay
+        val btnInfo: AppCompatImageButton = view.btnInfo
+    }
+
+    inner class PersonalizedVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view) {
+        val tvTitle: AppCompatTextView = view.pTvTitle
+        val imgThumb: AppCompatImageView = view.pImgThumb
+        val btnPlay: AppCompatButton = view.pBtnPlay
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return when(videosList[position]::class.java){
+            StandardVideoExercise::class.java -> STANDARD_VIDEO
+            PersonalizedVideoExercise::class.java -> PERSONALIZED_VIDEO
+            else -> STANDARD_VIDEO
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return videosList.count()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        return when(viewType){
+            STANDARD_VIDEO -> StandardVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_standard_exercise_video, parent, false))
+            PERSONALIZED_VIDEO -> PersonalizedVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_personalized_exercise_video, parent, false))
+            else -> StandardVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_standard_exercise_video, parent, false))
+        }
+    }
+
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        if (holder is StandardVideoExerciseViewHolder) {
+            val video = (videosList[position] as StandardVideoExercise)
+            holder.tvTitle.text = video.title
+            holder.btnPlay.setOnClickListener {
+                if (Utils.isConnectedToInternet()){
+                    context.startActivity<VideoPlayer>("uri" to video.link)
+                } else {
+                    Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                }
+            }
+            holder.btnInfo.setOnClickListener {
+                AlertDialog.Builder(context)
+                        .setMessage(video.description)
+                        .setPositiveButton(R.string.got_it){ dialog, _ ->
+                            dialog.dismiss()
+                        }.show()
+                        .customized()
+            }
+            Picasso.get().load(video.thumb).into(holder.imgThumb)
+        }
+        if(holder is PersonalizedVideoExerciseViewHolder){
+            val video = (videosList[position] as PersonalizedVideoExercise)
+            holder.tvTitle.text = video.title
+            holder.btnPlay.setOnClickListener {
+                if (Utils.isConnectedToInternet()){
+                    context.startActivity<VideoPlayer>("uri" to video.link)
+                } else {
+                    Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                }
+            }
+            Picasso.get().load(video.thumb).into(holder.imgThumb)
+        }
+    }
+}

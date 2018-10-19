@@ -7,7 +7,7 @@
 
 package com.lifesensegroup.carin.model
 
-class BasicVideoExercise (
+data class StandardVideoExercise (
     val number: Int,
     val title: String,
     val duration: String,
@@ -15,4 +15,4 @@ class BasicVideoExercise (
     val thumb: String,
     val link: String,
     val cycle: Int
-)
+) : VideoExercise()

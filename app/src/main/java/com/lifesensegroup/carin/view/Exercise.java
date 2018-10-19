@@ -5,38 +5,7 @@ package com.lifesensegroup.carin.view;
  * Copyright (C) 2016 Zinc
  */
 
-import android.app.ProgressDialog;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.AsyncTask;
-import android.os.Bundle;
-import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.AppCompatImageButton;
-import android.support.v7.widget.AppCompatImageView;
-import android.util.JsonReader;
-import android.view.View;
-import android.widget.ImageButton;
-import android.widget.ListView;
-import android.widget.TextView;
-
-import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.adapter.VideoAdapter;
-import com.lifesensegroup.carin.enumeration.Setting;
-import com.lifesensegroup.carin.manager.SensorManager;
-import com.lifesensegroup.carin.manager.SettingsManager;
-import com.lifesensegroup.carin.model.BasicVideoExercise;
-import com.lifesensegroup.carin.enumeration.Broadcast;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
 
 public class Exercise extends AppCompatActivity {
 /*

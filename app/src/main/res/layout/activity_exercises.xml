@@ -60,7 +60,7 @@
             android:id="@+id/tvTrainingTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/training"
+            android:text="@string/exercises"
             style="@style/SectionTitle"
             android:layout_margin="6dp"
             app:layout_constraintRight_toRightOf="parent"
@@ -84,21 +84,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <android.support.v4.view.ViewPager
-            android:id="@+id/viewPager"
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/rvVideos"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <android.support.design.widget.TabLayout
-                android:id="@+id/tabLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:tabTextAppearance="@style/custom_tab"
-                app:tabSelectedTextColor="@color/persianGreen">
-
-            </android.support.design.widget.TabLayout>
-
-        </android.support.v4.view.ViewPager>
+            android:layout_height="match_parent"/>
 
         <ProgressBar
             android:id="@+id/progressCircle"
