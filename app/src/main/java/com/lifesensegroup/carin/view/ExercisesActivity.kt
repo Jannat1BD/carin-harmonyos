@@ -14,6 +14,8 @@ import com.lifesensegroup.carin.model.StandardVideoExercise
 import com.lifesensegroup.carin.model.PersonalizedVideoExercise
 import com.lifesensegroup.carin.model.VideoExercise
 import kotlinx.android.synthetic.main.activity_exercises.*
+import org.jetbrains.anko.doAsync
+import org.jetbrains.anko.uiThread
 import org.json.JSONArray
 import org.json.JSONException
 
@@ -34,12 +36,23 @@ class ExercisesActivity : AppCompatActivity() {
         setContentView(R.layout.activity_exercises)
 
         btnClose.setOnClickListener {finish()}
-        populateVideosLists()
+        //populateVideosLists()
+        calculateExercises()
         //getIntentData()
     }
 
+    private fun calculateExercises(){
+        showLoading(true)
+        doAsync {
+            PersonalizedTrainingManager.calculateVideoExercises()
+            uiThread {
+                showLoading(false)
+            }
+        }
+    }
+
     private fun getIntentData() {
-        targetFibers = PersonalizedTrainingManager.calculateTargetFibersFromLeaks()
+        targetFibers = PersonalizedTrainingManager.calculateTargetFibers()
 
         if (targetFibers == ProfileManager.TargetFibersValues.Slow) {
             exerciseJsonUrl = "en_standard_exercise_videos_slow.json"
@@ -48,148 +61,18 @@ class ExercisesActivity : AppCompatActivity() {
         } else {
             exerciseJsonUrl = "en_standard_exercise_videos_general.json"
         }
-        ParseBasicVideoTask(exerciseJsonUrl).execute()
+        //ParseBasicVideoTask(exerciseJsonUrl).execute()
 
         //type_fibres = intent.getStringExtra("fibres_type")
-        ParsePersonalizedVideoTask("en_personalised_exercises.json").execute()
+        //ParsePersonalizedVideoTask("en_personalised_exercises.json").execute()
+
     }
 
     private fun showLoading(show: Boolean) {
-        if (show) {
-            progressCircle.visibility = View.VISIBLE
-        } else {
-            progressCircle.visibility = View.GONE
-        }
+        progressCircle.visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    private inner class ParseBasicVideoTask(val exerciseVideosUri: String) : AsyncTask<Void, Void, ArrayList<StandardVideoExercise>>(){
-        override fun onPreExecute() {
-            super.onPreExecute()
-            showLoading(true)
-        }
 
-        override fun doInBackground(vararg params: Void?): ArrayList<StandardVideoExercise> {
-            val videosTextFile = assets.open(exerciseVideosUri).bufferedReader(Charsets.UTF_8).use {
-                it.readText()
-            }
-
-            val jsonArray = try {
-                JSONArray(videosTextFile)
-            } catch (e: JSONException){
-                e.printStackTrace()
-                return arrayListOf()
-            }
-
-            for (i in 0 until jsonArray.length()-1){
-                val videoJson = jsonArray.getJSONObject(i)
-                val videoNumber = videoJson.getInt("number")
-                VideoExerciseIntervals.BasicVideo.values().find { it.cycle == measuringDay || it.cycle == 0 }?.let { videosInterval ->
-                    if (videoNumber >= videosInterval.first && videoNumber <= videosInterval.last) {
-                        val video = StandardVideoExercise(
-                                videoJson.getInt("number"),
-                                videoJson.getString("title"),
-                                videoJson.getString("duration"),
-                                videoJson.getString("description"),
-                                videoJson.getString("thumb"),
-                                videoJson.getString("link"),
-                                videoJson.getInt("cycle")
-                        )
-                        basicVideosList.add(video)
-                    }
-                }
-            }
-            return basicVideosList
-        }
-
-        override fun onPostExecute(result: ArrayList<StandardVideoExercise>?) {
-            super.onPostExecute(result)
-            basicVideosParsed = true
-            shouldPopulateVideosLists()
-        }
-    }
-
-    private inner class ParsePersonalizedVideoTask(val exerciseVideosUri: String) : AsyncTask<Void, Void, ArrayList<PersonalizedVideoExercise>>() {
-        override fun onPreExecute() {
-            super.onPreExecute()
-            showLoading(true)
-        }
-
-        override fun doInBackground(vararg params: Void?): ArrayList<PersonalizedVideoExercise> {
-            val videosTextFile = assets.open(exerciseVideosUri).bufferedReader(Charsets.UTF_8).use {
-                it.readText()
-            }
-
-            val jsonArray = try {
-                JSONArray(videosTextFile)
-            } catch (e: JSONException){
-                e.printStackTrace()
-                return arrayListOf()
-            }
-
-            for (i in 0 until jsonArray.length()-1) {
-                val videoJson = jsonArray.getJSONObject(i)
-                val videoCodeName = videoJson.get("code_name")
-                val codeNamesList = arrayListOf<String>()
-                when (targetFibers) {
-                    //// SLOW
-                    ProfileManager.TargetFibersValues.Slow -> {
-                        VideoExerciseIntervals.PersonalizedVideoSlow.values().find {
-                            it.level == measuringDay
-                        }?.let {
-                            it.videos.map { codeName ->
-                                codeNamesList.add(codeName)
-                            }
-                        }
-                    }
-                    //// FAST
-                    ProfileManager.TargetFibersValues.Fast -> {
-                        VideoExerciseIntervals.PersonalizedVideoFast.values().find {
-                            it.level == measuringDay
-                        }?.let {
-                            it.videos.map { codeName ->
-                                codeNamesList.add(codeName)
-                            }
-                        }
-                    }
-                    //// SLOW & FAST
-                    ProfileManager.TargetFibersValues.Both -> {
-                        VideoExerciseIntervals.PersonalizedVideoSlow.values().find {
-                            it.level == measuringDay
-                        }?.let {
-                            it.videos.map { codeName ->
-                                codeNamesList.add(codeName)
-                            }
-                        }
-                        VideoExerciseIntervals.PersonalizedVideoFast.values().find {
-                            it.level == measuringDay
-                        }?.let {
-                            it.videos.map { codeName ->
-                                codeNamesList.add(codeName)
-                            }
-                        }
-                    }
-                }
-
-                if (codeNamesList.contains(videoCodeName)){
-                    val video = PersonalizedVideoExercise(
-                            videoJson.getInt("number"),
-                            videoJson.getString("title"),
-                            videoJson.getString("code_name"),
-                            videoJson.getString("thumb"),
-                            videoJson.getString("link")
-                    )
-                    personalizedVideosList.add(video)
-                }
-            }
-            return personalizedVideosList
-        }
-
-        override fun onPostExecute(result: ArrayList<PersonalizedVideoExercise>?) {
-            super.onPostExecute(result)
-            personalizedVideosParsed = true
-            shouldPopulateVideosLists()
-        }
-    }
 
     private fun shouldPopulateVideosLists(){
         if (personalizedVideosParsed && basicVideosParsed) {

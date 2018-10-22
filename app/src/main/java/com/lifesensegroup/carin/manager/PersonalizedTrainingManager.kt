@@ -3,12 +3,26 @@ package com.lifesensegroup.carin.manager
 import com.lifesensegroup.carin.enumeration.ActivityLevel
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.VideoExerciseIntervals
+import org.json.JSONArray
+import org.json.JSONObject
 import java.lang.Math.abs
 
 class PersonalizedTrainingManager {
 
     companion object {
-        fun calculateTargetFibersFromLeaks(): ProfileManager.TargetFibersValues {
+
+        private fun getTrainingLevel() : Int {
+            return DBManager.instance.getLastFinishedCycle()?.let { cycle ->
+                cycle.number!! + 1
+            } ?: 1
+        }
+
+        private fun didDetectLeaks() : Boolean {
+            return DBManager.instance.getLastFinishedCycle()?.getLeaks()?.isNotEmpty() ?: false
+        }
+
+        fun calculateTargetFibers(): ProfileManager.TargetFibersValues {
             var lowActivityDuration: Long = 0
             var mediumHighActivityDuration: Long = 0
             DBManager.instance.getLastFinishedCycle()?.takeIf { it.isFinished && it.getLeaks().isNotEmpty() }?.run {
@@ -19,12 +33,12 @@ class PersonalizedTrainingManager {
                         mediumHighActivityDuration += DBManager.instance.getWetTimeFor(leak)
                     }
                 }
-                if (mediumHighActivityDuration > lowActivityDuration) {
-                    return ProfileManager.TargetFibersValues.Fast
+                return if (mediumHighActivityDuration > lowActivityDuration) {
+                    ProfileManager.TargetFibersValues.Fast
                 } else if (lowActivityDuration > mediumHighActivityDuration) {
-                    return ProfileManager.TargetFibersValues.Slow
+                    ProfileManager.TargetFibersValues.Slow
                 } else {
-                    return ProfileManager.TargetFibersValues.Both
+                    ProfileManager.TargetFibersValues.Both
                 }
             } ?: run {
                 return calculateTargetFibersFromAnswers()
@@ -52,17 +66,102 @@ class PersonalizedTrainingManager {
                 }
 
                 val fibersScoreDifference = abs(slowFibersScore - fastFibersScore)
-                if (fibersScoreDifference <= 1 && (slowFibersScore != 0 && fastFibersScore != 0)) {
-                    targetFibers = ProfileManager.TargetFibersValues.Both
+                targetFibers = if (fibersScoreDifference <= 1 && (slowFibersScore != 0 && fastFibersScore != 0)) {
+                    ProfileManager.TargetFibersValues.Both
                 } else {
                     if (slowFibersScore > fastFibersScore) {
-                        targetFibers = ProfileManager.TargetFibersValues.Slow
+                        ProfileManager.TargetFibersValues.Slow
                     } else {
-                        targetFibers = ProfileManager.TargetFibersValues.Fast
+                        ProfileManager.TargetFibersValues.Fast
                     }
                 }
             }
             return targetFibers
+        }
+
+        fun calculateVideoExercises(){
+            val standardVideosNumberList = mutableListOf<Pair<Int, String>>()
+            val personalizedVideoCodeNameList = mutableListOf<String>()
+            val level = getTrainingLevel()
+            when (calculateTargetFibers()){
+                ProfileManager.TargetFibersValues.Slow -> {
+                    when (didDetectLeaks()){
+                        true -> {
+                            VideoExerciseIntervals.PersonalizedVideo.Slow.values().find {
+                                it.level == level
+                            }?.let {
+                                personalizedVideoCodeNameList.addAll(it.videos)
+                            }
+                        }
+                        false -> {
+                            VideoExerciseIntervals.StandardVideo.values().find {
+                                it.level == level
+                            }?.let {
+                                it.videos.map { number ->
+                                    standardVideosNumberList.add(Pair(number, ProfileManager.TargetFibersValues.Slow.name))
+                                }
+                            }
+                        }
+                    }
+
+                }
+                ProfileManager.TargetFibersValues.Fast -> {
+                    when (didDetectLeaks()){
+                        true -> {
+                            VideoExerciseIntervals.PersonalizedVideo.Fast.values().find {
+                                it.level == level
+                            }?.let {
+                                personalizedVideoCodeNameList.addAll(it.videos)
+                            }
+                        }
+                        false -> {
+                            VideoExerciseIntervals.StandardVideo.values().find {
+                                it.level == level
+                            }?.let {
+                                it.videos.map { number ->
+                                    standardVideosNumberList.add(Pair(number, ProfileManager.TargetFibersValues.Fast.name))
+                                }
+                            }
+                        }
+                    }
+                }
+                ProfileManager.TargetFibersValues.Both -> {
+                    when (didDetectLeaks()){
+                        true -> {
+                            VideoExerciseIntervals.PersonalizedVideo.Fast.values().find {
+                                it.level == level
+                            }?.let {
+                                personalizedVideoCodeNameList.addAll(it.videos)
+                            }
+                            VideoExerciseIntervals.PersonalizedVideo.Slow.values().find {
+                                it.level == level
+                            }?.let {
+                                personalizedVideoCodeNameList.addAll(it.videos)
+                            }
+                        }
+                        false -> {
+                            VideoExerciseIntervals.StandardVideo.values().find {
+                                it.level == level
+                            }?.let {
+                                it.videos.map { number ->
+                                    standardVideosNumberList.add(Pair(number, ProfileManager.TargetFibersValues.Both.name))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // todo save all this stuff somewhere, maybe
+
+        }
+
+        private fun createJsonFile(standardVideos: List<Pair<Int, String>>, personalizedVideos: List<String>){
+            val json = JSONArray()
+            for (level in 1..getTrainingLevel()){
+                val levelObject = JSONObject()
+
+
+            }
         }
     }
 }

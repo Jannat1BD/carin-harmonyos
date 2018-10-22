@@ -273,47 +273,57 @@ object Utils {
     }
 
     object FilesLocalization {
-        val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
-        val supportedExercisesLanguages = listOf("en", "ja", "nl")
-        val supportedTutorialsLanguages = listOf("en", "ja", "nl")
+        private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
+        private val supportedStandardExercisesLanguages = listOf("en", "ja", "nl")
+        private val supportedPersonalizedExercisesLanguages = listOf("en")
+        private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
         val language = Locale.getDefault().language
 
         fun setLocalizedDailyNotifications() {
             SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
-                    if (supportedNotificationsLanguages.contains(language)) {
-                        "${language}_daily_notifications.json"
-                    } else {
-                        "en_daily_notifications.json"
-                    })
+                if (supportedNotificationsLanguages.contains(language)) {
+                    "${language}_daily_notifications.json"
+                } else {
+                    "en_daily_notifications.json"
+                })
         }
 
         fun setLocalizedMeasureDayNotifications() {
             SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
-                    if (supportedNotificationsLanguages.contains(language)) {
-                        "${language}_measure_day_notifications.json"
-                    } else {
-                        "en_measure_day_notifications.json"
-                    })
+                if (supportedNotificationsLanguages.contains(language)) {
+                    "${language}_measure_day_notifications.json"
+                } else {
+                    "en_measure_day_notifications.json"
+                })
         }
 
         fun setLocalizedExercisesStandard() {
             SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
-                    if (supportedExercisesLanguages.contains(language)){
-                        "${language}_standard_exercise_videos_general.json"
-                    } else {
-                        "en_standard_exercise_videos_general.json"
-                    })
+                if (supportedStandardExercisesLanguages.contains(language)){
+                    "${language}_standard_video_exercises.json"
+                } else {
+                    "en_standard_video_exercises.json"
+                })
+        }
+
+        fun setLocalizedExercisesPersonalized() {
+            SettingsManager.instance.set(Setting.StringType.ExercisesPersonalizedJsonUri,
+                if(supportedPersonalizedExercisesLanguages.contains(language)){
+                    "${language}_personalized_exercises.json"
+                } else {
+                    "en_personalized_exercises.json"
+                })
         }
 
         fun setLocalizedTutorials() {
             ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorType ->
                 SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri,
-                        if (supportedTutorialsLanguages.contains(language)){
-                            "${language}_video_tutorials_carin$sensorType.json"
-                        } else {
-                            "en_video_tutorials_carin$sensorType.json"
-                        })
+                    if (supportedTutorialsLanguages.contains(language)){
+                        "${language}_video_tutorials_carin$sensorType.json"
+                    } else {
+                        "en_video_tutorials_carin$sensorType.json"
+                    })
             } ?: run {
                 SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri, "en_video_tutorials_carinV2_1.json")
             }
@@ -323,6 +333,7 @@ object Utils {
             setLocalizedDailyNotifications()
             setLocalizedMeasureDayNotifications()
             setLocalizedExercisesStandard()
+            setLocalizedExercisesPersonalized()
             setLocalizedTutorials()
         }
     }
