@@ -19,4 +19,12 @@ object ProfileInfo {
     enum class HashMapStringBooleanType(val value: String, val default: String){
         UrineLossPeriod("urineLossPeriod", "")
     }
+
+    enum class ListStringType(val value: String, val default: String){
+        PersonalizedVideosHistory("personalizedVideosHistory", "")
+    }
+
+    enum class ListIntStringType(val value: String, val default: String){
+        StandardVideosHistory("standardVideosHistory", "")
+    }
 }

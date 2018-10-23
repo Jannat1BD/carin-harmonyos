@@ -1,10 +1,11 @@
 package com.lifesensegroup.carin.manager
 
-import com.lifesensegroup.carin.enumeration.ActivityLevel
-import com.lifesensegroup.carin.enumeration.LeakDuring
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.VideoExerciseIntervals
+import com.lifesensegroup.carin.enumeration.*
+import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.PersonalizedVideoExercise
+import com.lifesensegroup.carin.model.StandardVideoExercise
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.lang.Math.abs
 
@@ -103,7 +104,6 @@ class PersonalizedTrainingManager {
                             }
                         }
                     }
-
                 }
                 ProfileManager.TargetFibersValues.Fast -> {
                     when (didDetectLeaks()){
@@ -151,17 +151,85 @@ class PersonalizedTrainingManager {
                     }
                 }
             }
-            // todo save all this stuff somewhere, maybe
 
+            ProfileManager.instance.set(ProfileInfo.ListIntStringType.StandardVideosHistory, standardVideosNumberList)
+            ProfileManager.instance.set(ProfileInfo.ListStringType.PersonalizedVideosHistory, personalizedVideoCodeNameList)
         }
 
-        private fun createJsonFile(standardVideos: List<Pair<Int, String>>, personalizedVideos: List<String>){
-            val json = JSONArray()
-            for (level in 1..getTrainingLevel()){
-                val levelObject = JSONObject()
-
-
+        fun getStandardVideoExercises() : List<StandardVideoExercise> {
+            val videosList = mutableListOf<StandardVideoExercise>()
+            ProfileManager.instance.get(ProfileInfo.ListIntStringType.StandardVideosHistory)?.let { videosInfo ->
+                val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesStandardJsonUri)).bufferedReader(Charsets.UTF_8).use {
+                    it.readText()
+                }
+                val videosArray = try {
+                    JSONArray(videosString)
+                } catch (e: JSONException){
+                    e.printStackTrace()
+                    return videosList
+                }
+                for (element in videosInfo){
+                    for (index in 0 until videosArray.length()){
+                        val videoObject = videosArray[index] as JSONObject
+                        if (element.first == videoObject.getInt("number")){
+                            val video = StandardVideoExercise(
+                                    videoObject.getInt("number"),
+                                    videoObject.getString("title"),
+                                    videoObject.getString(getDescriptionKey(videoObject, calculateTargetFibers())),
+                                    videoObject.getString("link"),
+                                    videoObject.getString("thumb")
+                            )
+                            videosList.add(video)
+                        }
+                    }
+                }
             }
+            return videosList
+        }
+
+        private fun getDescriptionKey(video: JSONObject, targetFibersValues: ProfileManager.TargetFibersValues) : String {
+            return when(targetFibersValues){
+                ProfileManager.TargetFibersValues.Slow -> {
+                    if (video.has("description_slow")) "description_slow" else "description"
+                }
+                ProfileManager.TargetFibersValues.Fast -> {
+                    if (video.has("description_fast")) "description_fast" else "description"
+                }
+                ProfileManager.TargetFibersValues.Both -> {
+                    if (video.has("description_general")) "description_general" else "description"
+                }
+            }
+        }
+
+        fun getPersonalizedVideoExercises() : List<PersonalizedVideoExercise> {
+            val videosList = mutableListOf<PersonalizedVideoExercise>()
+            ProfileManager.instance.get(ProfileInfo.ListStringType.PersonalizedVideosHistory)?.let { videosInfo ->
+                val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesPersonalizedJsonUri)).bufferedReader(Charsets.UTF_8).use {
+                    it.readText()
+                }
+                val videosArray = try {
+                    JSONArray(videosString)
+                } catch (e: JSONException){
+                    e.printStackTrace()
+                    return videosList
+                }
+                for (element in videosInfo){
+                    for (index in 0 until videosArray.length()){
+                        val videoObject = videosArray[index] as JSONObject
+                        if (element == videoObject.getString("code_name")){
+                            val video = PersonalizedVideoExercise(
+                                    videoObject.getInt("number"),
+                                    videoObject.getString("title"),
+                                    videoObject.getString("code_name"),
+                                    videoObject.getString("link"),
+                                    videoObject.getString("thumb")
+                            )
+                            videosList.add(video)
+                        }
+                    }
+                }
+            }
+            return videosList
         }
     }
 }

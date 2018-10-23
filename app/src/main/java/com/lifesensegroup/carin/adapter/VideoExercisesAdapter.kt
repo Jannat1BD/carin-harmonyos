@@ -24,7 +24,7 @@ import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.imgThumb
 import kotlinx.android.synthetic.main.cell_personalized_exercise_video.view.btnPlay as pBtnPlay
 import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.btnPlay as sBtnPlay
 
-class VideoExercisesAdapter(private val context: Context, private val videosList: ArrayList<VideoExercise>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class VideoExercisesAdapter(private val context: Context, private val videosList: List<VideoExercise>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val STANDARD_VIDEO = 0
     private val PERSONALIZED_VIDEO = 1

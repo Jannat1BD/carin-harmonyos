@@ -10,9 +10,7 @@ package com.lifesensegroup.carin.model
 data class StandardVideoExercise (
     val number: Int,
     val title: String,
-    val duration: String,
     val description: String,
-    val thumb: String,
     val link: String,
-    val cycle: Int
+    val thumb: String
 ) : VideoExercise()
