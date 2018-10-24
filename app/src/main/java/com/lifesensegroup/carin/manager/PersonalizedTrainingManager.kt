@@ -13,7 +13,7 @@ class PersonalizedTrainingManager {
 
     companion object {
 
-        private fun getTrainingLevel() : Int {
+        fun getTrainingLevel() : Int {
             return DBManager.instance.getLastFinishedCycle()?.let { cycle ->
                 cycle.number!! + 1
             } ?: 1

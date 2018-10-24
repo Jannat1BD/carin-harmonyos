@@ -84,10 +84,24 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <android.support.v7.widget.AppCompatTextView
+            android:id="@+id/tvLevelTitle"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:text="Level 1"
+            android:gravity="center"
+            android:fontFamily="@font/futura_std_medium"
+            android:textSize="24sp"
+            android:padding="20dp"/>
+
         <android.support.v7.widget.RecyclerView
             android:id="@+id/rvVideos"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="0dp"
+            android:scrollbars="vertical"
+            android:scrollbarDefaultDelayBeforeFade="2000"
+            app:layout_constraintTop_toBottomOf="@+id/tvLevelTitle"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
         <ProgressBar
             android:id="@+id/progressCircle"

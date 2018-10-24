@@ -28,6 +28,7 @@ class ExercisesActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises)
 
+        tvLevelTitle.text = getString(R.string.level, PersonalizedTrainingManager.getTrainingLevel())
         btnClose.setOnClickListener {finish()}
         calculateExercises {
             populateVideosLists()
@@ -51,7 +52,6 @@ class ExercisesActivity : AppCompatActivity() {
             PersonalizedTrainingManager.calculateVideoExercises()
             uiThread {
                 doAsync {
-                    //Thread.sleep(1500)
                     uiThread {
                         showLoading(false)
                         didFinish()
@@ -86,7 +86,7 @@ class ExercisesActivity : AppCompatActivity() {
         videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises())
 
         rvVideos.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        rvVideos.adapter = VideoExercisesAdapter(this, videosList)
+        rvVideos.adapter = VideoExercisesAdapter(this, videosList, true)
     }
 }
 

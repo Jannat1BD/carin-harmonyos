@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
+import android.support.design.button.MaterialButton
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.*
 import android.view.LayoutInflater
@@ -15,6 +16,7 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.cell_see_history_button.view.*
 import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.*
 import org.jetbrains.anko.startActivity
 import kotlinx.android.synthetic.main.cell_personalized_exercise_video.view.tvTitle as pTvTitle
@@ -24,10 +26,11 @@ import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.imgThumb
 import kotlinx.android.synthetic.main.cell_personalized_exercise_video.view.btnPlay as pBtnPlay
 import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.btnPlay as sBtnPlay
 
-class VideoExercisesAdapter(private val context: Context, private val videosList: List<VideoExercise>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class VideoExercisesAdapter(private val context: Context, private val videosList: List<VideoExercise>, private val seeHistoryButton: Boolean): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val STANDARD_VIDEO = 0
     private val PERSONALIZED_VIDEO = 1
+    private val SEE_HISTORY_BUTTON = 2
 
     inner class StandardVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
         val tvTitle: AppCompatTextView = view.sTvTitle
@@ -36,14 +39,20 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
         val btnInfo: AppCompatImageButton = view.btnInfo
     }
 
-    inner class PersonalizedVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view) {
+    inner class PersonalizedVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
         val tvTitle: AppCompatTextView = view.pTvTitle
         val imgThumb: AppCompatImageView = view.pImgThumb
         val btnPlay: AppCompatButton = view.pBtnPlay
     }
 
+    inner class SeeHistoryButtonViewHolder(view: View): RecyclerView.ViewHolder(view){
+        val btnSeeHistory: AppCompatButton = view.btnSeeHistory
+    }
+
     override fun getItemViewType(position: Int): Int {
-        return when(videosList[position]::class.java){
+        return if (position == videosList.count()){
+            SEE_HISTORY_BUTTON
+        } else when(videosList[position]::class.java){
             StandardVideoExercise::class.java -> STANDARD_VIDEO
             PersonalizedVideoExercise::class.java -> PERSONALIZED_VIDEO
             else -> STANDARD_VIDEO
@@ -51,14 +60,14 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
     }
 
     override fun getItemCount(): Int {
-        return videosList.count()
+        return if (seeHistoryButton) videosList.count() + 1 else videosList.count()
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when(viewType){
             STANDARD_VIDEO -> StandardVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_standard_exercise_video, parent, false))
             PERSONALIZED_VIDEO -> PersonalizedVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_personalized_exercise_video, parent, false))
-            else -> StandardVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_standard_exercise_video, parent, false))
+            else -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_see_history_button, parent, false))
         }
     }
 
@@ -94,6 +103,11 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
                 }
             }
             Picasso.get().load(video.thumb).into(holder.imgThumb)
+        }
+        if(holder is SeeHistoryButtonViewHolder){
+            holder.btnSeeHistory.setOnClickListener {
+                Toast.makeText(context, "Go to history", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
