@@ -80,26 +80,28 @@ class PersonalizedTrainingManager {
             return targetFibers
         }
 
-        fun calculateVideoExercises(){
-            val standardVideosNumberList = mutableListOf<Pair<Int, String>>()
-            val personalizedVideoCodeNameList = mutableListOf<String>()
+        fun calculateVideoExercises(new: Boolean){
+            val standardVideosNumberList = mutableListOf<Triple<Int, String, Boolean>>()
+            val personalizedVideoCodeNameList = mutableListOf<Pair<String, Boolean>>()
             val level = getTrainingLevel()
             when (calculateTargetFibers()){
                 ProfileManager.TargetFibersValues.Slow -> {
                     when (didDetectLeaks()){
                         true -> {
                             VideoExerciseIntervals.PersonalizedVideo.Slow.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                personalizedVideoCodeNameList.addAll(it.videos)
+                                for (videoCode in it.videos){
+                                    personalizedVideoCodeNameList.add(Pair(videoCode, new))
+                                }
                             }
                         }
                         false -> {
                             VideoExerciseIntervals.StandardVideo.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                it.videos.map { number ->
-                                    standardVideosNumberList.add(Pair(number, ProfileManager.TargetFibersValues.Slow.name))
+                                for (videoNumber in it.videos){
+                                    standardVideosNumberList.add(Triple(videoNumber, ProfileManager.TargetFibersValues.Fast.name, new))
                                 }
                             }
                         }
@@ -109,17 +111,19 @@ class PersonalizedTrainingManager {
                     when (didDetectLeaks()){
                         true -> {
                             VideoExerciseIntervals.PersonalizedVideo.Fast.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                personalizedVideoCodeNameList.addAll(it.videos)
+                                for (videoCode in it.videos){
+                                    personalizedVideoCodeNameList.add(Pair(videoCode, new))
+                                }
                             }
                         }
                         false -> {
                             VideoExerciseIntervals.StandardVideo.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                it.videos.map { number ->
-                                    standardVideosNumberList.add(Pair(number, ProfileManager.TargetFibersValues.Fast.name))
+                                for (videoNumber in it.videos){
+                                    standardVideosNumberList.add(Triple(videoNumber, ProfileManager.TargetFibersValues.Fast.name, new))
                                 }
                             }
                         }
@@ -129,22 +133,26 @@ class PersonalizedTrainingManager {
                     when (didDetectLeaks()){
                         true -> {
                             VideoExerciseIntervals.PersonalizedVideo.Fast.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                personalizedVideoCodeNameList.addAll(it.videos)
+                                for (videoCode in it.videos){
+                                    personalizedVideoCodeNameList.add(Pair(videoCode, new))
+                                }
                             }
                             VideoExerciseIntervals.PersonalizedVideo.Slow.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                personalizedVideoCodeNameList.addAll(it.videos)
+                                for (videoCode in it.videos){
+                                    personalizedVideoCodeNameList.add(Pair(videoCode, new))
+                                }
                             }
                         }
                         false -> {
                             VideoExerciseIntervals.StandardVideo.values().find {
-                                it.level == level
+                                if (new)it.level == level else it.level < level
                             }?.let {
-                                it.videos.map { number ->
-                                    standardVideosNumberList.add(Pair(number, ProfileManager.TargetFibersValues.Both.name))
+                                for (videoNumber in it.videos){
+                                    standardVideosNumberList.add(Triple(videoNumber, ProfileManager.TargetFibersValues.Both.name, new))
                                 }
                             }
                         }
@@ -152,13 +160,22 @@ class PersonalizedTrainingManager {
                 }
             }
 
-            ProfileManager.instance.set(ProfileInfo.ListIntStringType.StandardVideosHistory, standardVideosNumberList)
-            ProfileManager.instance.set(ProfileInfo.ListStringType.PersonalizedVideosHistory, personalizedVideoCodeNameList)
+            when (new){
+                true -> {
+                    ProfileManager.instance.set(ProfileInfo.ListIntStringBooleanType.StandardVideosNew, standardVideosNumberList)
+                    ProfileManager.instance.set(ProfileInfo.ListStringBooleanType.PersonalizedVideosNew, personalizedVideoCodeNameList)
+                }
+                false -> {
+                    ProfileManager.instance.set(ProfileInfo.ListIntStringBooleanType.StandardVideosOld, standardVideosNumberList)
+                    ProfileManager.instance.set(ProfileInfo.ListStringBooleanType.PersonalizedVideosOld, personalizedVideoCodeNameList)
+                }
+            }
         }
 
-        fun getStandardVideoExercises() : List<StandardVideoExercise> {
+        fun getStandardVideoExercises(new: Boolean) : List<StandardVideoExercise> {
             val videosList = mutableListOf<StandardVideoExercise>()
-            ProfileManager.instance.get(ProfileInfo.ListIntStringType.StandardVideosHistory)?.let { videosInfo ->
+            val videosType = if (new) ProfileInfo.ListIntStringBooleanType.StandardVideosNew else ProfileInfo.ListIntStringBooleanType.StandardVideosOld
+            ProfileManager.instance.get(videosType)?.let { videosInfo ->
                 val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesStandardJsonUri)).bufferedReader(Charsets.UTF_8).use {
                     it.readText()
                 }
@@ -201,9 +218,10 @@ class PersonalizedTrainingManager {
             }
         }
 
-        fun getPersonalizedVideoExercises() : List<PersonalizedVideoExercise> {
+        fun getPersonalizedVideoExercises(new: Boolean) : List<PersonalizedVideoExercise> {
             val videosList = mutableListOf<PersonalizedVideoExercise>()
-            ProfileManager.instance.get(ProfileInfo.ListStringType.PersonalizedVideosHistory)?.let { videosInfo ->
+            val videosType = if (new) ProfileInfo.ListStringBooleanType.PersonalizedVideosNew else ProfileInfo.ListStringBooleanType.PersonalizedVideosOld
+            ProfileManager.instance.get(videosType)?.let { videosInfo ->
                 val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesPersonalizedJsonUri)).bufferedReader(Charsets.UTF_8).use {
                     it.readText()
                 }
@@ -216,7 +234,7 @@ class PersonalizedTrainingManager {
                 for (element in videosInfo){
                     for (index in 0 until videosArray.length()){
                         val videoObject = videosArray[index] as JSONObject
-                        if (element == videoObject.getString("code_name")){
+                        if (element.first == videoObject.getString("code_name")){
                             val video = PersonalizedVideoExercise(
                                     videoObject.getInt("number"),
                                     videoObject.getString("title"),

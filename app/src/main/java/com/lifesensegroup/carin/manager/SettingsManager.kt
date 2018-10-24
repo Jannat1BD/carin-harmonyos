@@ -91,7 +91,7 @@ class SettingsManager {
     }
 
     fun get(setting: Setting.StringType) : String {
-        return try { prefs.getString(setting.value, setting.default) }
+        return try { prefs.getString(setting.value, setting.default) ?: "" }
         catch (e: ClassCastException){
             e.printStackTrace()
             setting.default

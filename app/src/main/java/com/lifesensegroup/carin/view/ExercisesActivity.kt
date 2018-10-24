@@ -49,14 +49,10 @@ class ExercisesActivity : AppCompatActivity() {
     private fun calculateExercises(didFinish: () -> Unit){
         showLoading(true)
         doAsync {
-            PersonalizedTrainingManager.calculateVideoExercises()
+            PersonalizedTrainingManager.calculateVideoExercises(true)
             uiThread {
-                doAsync {
-                    uiThread {
-                        showLoading(false)
-                        didFinish()
-                    }
-                }
+                showLoading(false)
+                didFinish()
             }
         }
     }
@@ -82,8 +78,8 @@ class ExercisesActivity : AppCompatActivity() {
 
     private fun populateVideosLists(){
         val videosList = mutableListOf<VideoExercise>()
-        videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises())
-        videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises())
+        videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(true))
+        videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(true))
 
         rvVideos.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         rvVideos.adapter = VideoExercisesAdapter(this, videosList, true)

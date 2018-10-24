@@ -20,11 +20,13 @@ object ProfileInfo {
         UrineLossPeriod("urineLossPeriod", "")
     }
 
-    enum class ListStringType(val value: String, val default: String){
-        PersonalizedVideosHistory("personalizedVideosHistory", "")
+    enum class ListStringBooleanType(val value: String, val default: String){
+        PersonalizedVideosNew("personalizedVideosNew", ""),
+        PersonalizedVideosOld("personalizedVideosOld", "")
     }
 
-    enum class ListIntStringType(val value: String, val default: String){
-        StandardVideosHistory("standardVideosHistory", "")
+    enum class ListIntStringBooleanType(val value: String, val default: String){
+        StandardVideosNew("standardVideosNew", ""),
+        StandardVideosOld("standardVideosOld", "")
     }
 }
