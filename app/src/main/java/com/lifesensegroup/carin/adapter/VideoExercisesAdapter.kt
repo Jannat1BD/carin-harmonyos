@@ -30,7 +30,8 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
 
     private val STANDARD_VIDEO = 0
     private val PERSONALIZED_VIDEO = 1
-    private val SEE_HISTORY_BUTTON = 2
+    private val LEVEL_HEADER = 2
+    private val SEE_HISTORY_BUTTON = 3
 
     inner class StandardVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
         val tvTitle: AppCompatTextView = view.sTvTitle
@@ -48,6 +49,8 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
     inner class SeeHistoryButtonViewHolder(view: View): RecyclerView.ViewHolder(view){
         val btnSeeHistory: AppCompatButton = view.btnSeeHistory
     }
+
+    inner class LevelHeaderViewHolder(view: View) : RecyclerView.ViewHolder(view){}
 
     override fun getItemViewType(position: Int): Int {
         return if (position == videosList.count()){
@@ -67,7 +70,9 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
         return when(viewType){
             STANDARD_VIDEO -> StandardVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_standard_exercise_video, parent, false))
             PERSONALIZED_VIDEO -> PersonalizedVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_personalized_exercise_video, parent, false))
-            else -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_see_history_button, parent, false))
+            LEVEL_HEADER -> LevelHeaderViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_level_header, parent, false))
+            SEE_HISTORY_BUTTON -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_see_history_button, parent, false))
+            else -> return object: RecyclerView.ViewHolder(View(parent.context)){} // is it right to do like this?
         }
     }
 

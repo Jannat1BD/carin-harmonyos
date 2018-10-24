@@ -16,7 +16,7 @@
         android:fontFamily="@font/futura_std_medium"
         android:textColor="@android:color/white"
         app:backgroundTint="@color/lifesense_light_purple"
-        android:layout_margin="24dp"
+        android:layout_margin="28dp"
         android:padding="16dp"/>
 
 </android.support.constraint.ConstraintLayout>
