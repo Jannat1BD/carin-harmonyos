@@ -179,6 +179,7 @@
     <string name="basic">Basic</string>
     <string name="see_history">See History</string>
     <string name="level">Level %1$d</string>
+    <string name="history">History</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">
         <item name="ml">ml</item>

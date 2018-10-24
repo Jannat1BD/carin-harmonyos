@@ -124,6 +124,10 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
+        <activity android:name=".view.ExercisesHistoryActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:parentActivityName=".view.ExercisesActivity"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

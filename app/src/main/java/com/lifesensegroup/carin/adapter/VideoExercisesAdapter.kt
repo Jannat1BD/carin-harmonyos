@@ -1,7 +1,6 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
-import android.support.design.button.MaterialButton
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.*
 import android.view.LayoutInflater
@@ -14,6 +13,7 @@ import com.lifesensegroup.carin.model.StandardVideoExercise
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.cell_see_history_button.view.*
@@ -106,7 +106,7 @@ class VideoExercisesAdapter(private val context: Context, private val videosList
         }
         if(holder is SeeHistoryButtonViewHolder){
             holder.btnSeeHistory.setOnClickListener {
-                Toast.makeText(context, "Go to history", Toast.LENGTH_SHORT).show()
+                context.startActivity<ExercisesHistoryActivity>()
             }
         }
     }

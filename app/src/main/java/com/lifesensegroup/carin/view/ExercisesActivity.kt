@@ -82,7 +82,7 @@ class ExercisesActivity : AppCompatActivity() {
         videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(true))
 
         rvVideos.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        rvVideos.adapter = VideoExercisesAdapter(this, videosList, true)
+        rvVideos.adapter = VideoExercisesAdapter(this, videosList, PersonalizedTrainingManager.getTrainingLevel() > 1)
     }
 }
 
