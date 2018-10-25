@@ -64,13 +64,13 @@ class ProfileManager {
         editor.apply()
     }
 
-    fun set(type: ProfileInfo.ListStringBooleanType, value: List<Pair<String, Boolean>>){
+    fun set(type: ProfileInfo.ListStringIntType, value: List<Pair<String, Int>>){
         val json = Gson().toJson(value)
         editor.putString(type.value, json)
         editor.apply()
     }
 
-    fun set(type: ProfileInfo.ListIntStringBooleanType, value: List<Triple<Int, String, Boolean>>){
+    fun set(type: ProfileInfo.ListIntStringIntType, value: List<Triple<Int, String, Int>>){
         val json = Gson().toJson(value)
         editor.putString(type.value, json)
         editor.apply()
@@ -110,10 +110,10 @@ class ProfileManager {
         return outputMap
     }
 
-    fun get(profileInfo: ProfileInfo.ListStringBooleanType) : List<Pair<String, Boolean>>? {
+    fun get(profileInfo: ProfileInfo.ListStringIntType) : List<Pair<String, Int>>? {
         try {
             prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
-                val type = object : TypeToken<List<Pair<String, Boolean>>>(){}.type
+                val type = object : TypeToken<List<Pair<String, Int>>>(){}.type
                 return Gson().fromJson(it, type)
             } ?: return null
         } catch (e: Exception){
@@ -122,10 +122,10 @@ class ProfileManager {
         }
     }
 
-    fun get(profileInfo: ProfileInfo.ListIntStringBooleanType) : List<Triple<Int, String, Boolean>>? {
+    fun get(profileInfo: ProfileInfo.ListIntStringIntType) : List<Triple<Int, String, Int>>? {
         try {
             prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
-                val type = object : TypeToken<List<Triple<Int, String, Boolean>>>(){}.type
+                val type = object : TypeToken<List<Triple<Int, String, Int>>>(){}.type
                 return Gson().fromJson(it, type)
             } ?: return null
         } catch (e: Exception){

@@ -30,7 +30,7 @@ class Home : AppCompatActivity() {
     /**
      * VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
      */
-    private val VIDEO_DEMO = false
+    private val VIDEO_DEMO = true
 
     /**
      * FAB UNLOCKED to freely create cycles without waiting for their end

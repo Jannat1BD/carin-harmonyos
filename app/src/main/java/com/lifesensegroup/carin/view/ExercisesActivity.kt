@@ -15,6 +15,8 @@ import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.manager.PersonalizedTrainingManager
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.VideoExercise
+import com.lifesensegroup.carin.util.ButtonEntity
+import com.lifesensegroup.carin.util.ListEntity
 import kotlinx.android.synthetic.main.activity_exercises.*
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
@@ -82,7 +84,14 @@ class ExercisesActivity : AppCompatActivity() {
         videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(true))
 
         rvVideos.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        rvVideos.adapter = VideoExercisesAdapter(this, videosList, PersonalizedTrainingManager.getTrainingLevel() > 1)
+        rvVideos.adapter = VideoExercisesAdapter(this, createEntitiesList(videosList))
+    }
+
+    private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
+        val list = mutableListOf<ListEntity>()
+        list.addAll(videosList)
+        list.add(ButtonEntity())
+        return list
     }
 }
 

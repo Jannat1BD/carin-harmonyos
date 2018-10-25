@@ -116,7 +116,7 @@
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Internet connection is required to watch the videos</string>
     <string name="no_measuring">You\'re not measuring</string>
-    <string name="stop_measure_confirmation">Are sure you want to stop the current measuring day? All the related data will be deleted.</string>
+    <string name="stop_measure_confirmation">Are you sure you want to stop the current measuring day? All the related data will be deleted.</string>
     <string name="stop">Stop</string>
     <string name="stop_measure">Stop current measuring day</string>
     <string name="information">information</string>
