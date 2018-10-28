@@ -10,13 +10,6 @@ enum class ListEntityEnum(val value: String) {
     Button("button")
 }
 
-/*
-class VideoEntity() : ListEntity {
-    override fun type(): ListEntityEnum {
-        return ListEntityEnum.Video
-    }
-}*/
-
 class HeaderEntity(val level: Int) : ListEntity {
     override fun type(): ListEntityEnum {
         return ListEntityEnum.Header

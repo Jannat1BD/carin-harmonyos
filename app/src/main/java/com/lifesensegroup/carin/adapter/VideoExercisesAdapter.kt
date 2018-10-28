@@ -8,10 +8,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.manager.PersonalizedTrainingManager
 import com.lifesensegroup.carin.model.PersonalizedVideoExercise
 import com.lifesensegroup.carin.model.StandardVideoExercise
-import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.*
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
@@ -33,9 +31,6 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
     private val PERSONALIZED_VIDEO = 1
     private val LEVEL_HEADER = 2
     private val SEE_HISTORY_BUTTON = 3
-
-    private val level = PersonalizedTrainingManager.getTrainingLevel()
-    private val levelSections = mutableListOf<Pair<Int, List<VideoExercise>>>()
 
     inner class StandardVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
         val tvTitle: AppCompatTextView = view.sTvTitle
@@ -69,52 +64,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             ListEntityEnum.Header -> LEVEL_HEADER
             ListEntityEnum.Button -> SEE_HISTORY_BUTTON
         }
-
-
-        /*
-        return if (newVideos && position == entitiesList.count()) {
-            SEE_HISTORY_BUTTON
-        } else if (!newVideos && getHeaderPositions().contains(position)) {
-            LEVEL_HEADER
-        } else when (entitiesList[position]::class.java) {
-            StandardVideoExercise::class.java -> STANDARD_VIDEO
-            PersonalizedVideoExercise::class.java -> PERSONALIZED_VIDEO
-            else -> STANDARD_VIDEO
-        }
-        */
-        /*else {
-            var counter = 0
-            for (level in levelSections) {
-                counter++
-                for (i in 0 until level.second.count()) {
-                    if (counter == position) {
-                        val video = level.second[i]
-                        return when (video::class.java) {
-                            StandardVideoExercise::class.java -> STANDARD_VIDEO
-                            PersonalizedVideoExercise::class.java -> PERSONALIZED_VIDEO
-                            else -> STANDARD_VIDEO
-                        }
-                    }
-                    counter++
-                }
-            }
-        }*/
-
-        //return LEVEL_HEADER
     }
-
-    /*
-    override fun getItemCount(): Int {
-        var items = entitiesList.count()
-        if (newVideos){
-            if (PersonalizedTrainingManager.getTrainingLevel() > 1) {
-                items++
-            }
-        } else {
-            items += level-1
-        }
-        return items
-    }*/
 
     override fun getItemCount(): Int {
         return entitiesList.count()
@@ -172,27 +122,5 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
                 context.startActivity<ExercisesHistoryActivity>()
             }
         }
-    }
-
-    /*
-    fun createSectionsPerLevel(){
-        for (lev in level-1 downTo 1){
-            val levelVideosList = entitiesList.filter {
-                it.level == lev
-            }
-            levelSections.add(Pair(lev, levelVideosList))
-        }
-    }*/
-
-    private fun getHeaderPositions() : List<Int> {
-        val positions = mutableListOf<Int>()
-        for (i in 0 until level-1){
-            var pos = i
-            if (i > 0){
-                pos += levelSections[i].second.count()
-            }
-            positions.add(pos)
-        }
-        return positions
     }
 }

@@ -21,12 +21,10 @@ object ProfileInfo {
     }
 
     enum class ListStringIntType(val value: String, val default: String){
-        PersonalizedVideosNew("personalizedVideosNew", ""),
-        PersonalizedVideosOld("personalizedVideosOld", "")
+        PersonalizedVideos("personalizedVideos", "")
     }
 
     enum class ListIntStringIntType(val value: String, val default: String){
-        StandardVideosNew("standardVideosNew", ""),
-        StandardVideosOld("standardVideosOld", "")
+        StandardVideos("standardVideos", "")
     }
 }

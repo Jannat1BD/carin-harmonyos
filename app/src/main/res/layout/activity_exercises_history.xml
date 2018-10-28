@@ -45,7 +45,9 @@
         <android.support.v7.widget.RecyclerView
             android:id="@+id/rvVideos"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:scrollbars="vertical"
+            android:scrollbarDefaultDelayBeforeFade="2000" />
 
         <ProgressBar
             android:id="@+id/progressCircle"

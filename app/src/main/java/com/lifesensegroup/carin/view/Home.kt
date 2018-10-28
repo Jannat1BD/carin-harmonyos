@@ -30,12 +30,12 @@ class Home : AppCompatActivity() {
     /**
      * VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
      */
-    private val VIDEO_DEMO = true
+    private val VIDEO_DEMO = false
 
     /**
      * FAB UNLOCKED to freely create cycles without waiting for their end
      */
-    private val FAB_UNLOCKED = true
+    private val FAB_UNLOCKED = false
 
     private var broadcastReceiver: BroadcastReceiver? = null
     private var intentFilter: IntentFilter? = null
@@ -75,9 +75,6 @@ class Home : AppCompatActivity() {
         // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
         if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
             setProgressChartDefault()
-            setButtonsDisabled()
-            mask.visibility = View.VISIBLE
-            mask.isEnabled = true
         } else {
             setProgressChart()
         }
@@ -153,20 +150,6 @@ class Home : AppCompatActivity() {
         progressDonut.progress = 0
     }
 
-    private fun setButtonsDisabled(){
-        btnMeasure.isEnabled = false
-        btnCalendar.isEnabled = false
-        btnExercise.isEnabled = false
-        btnAddDrink.isEnabled = false
-    }
-
-    private fun setButtonsEnabled(){
-        btnMeasure.isEnabled = true
-        btnCalendar.isEnabled = true
-        btnExercise.isEnabled = true
-        btnAddDrink.isEnabled = true
-    }
-
     // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
     // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private fun setProgressChart(){
@@ -217,8 +200,6 @@ class Home : AppCompatActivity() {
 
         if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
             SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-            setButtonsEnabled()
-            mask.visibility=View.INVISIBLE
         }
 
         fabStartMeasure.hide()
@@ -280,53 +261,4 @@ class Home : AppCompatActivity() {
             imgConnected.visibility = View.INVISIBLE
         }
     }
-
-    /*
-    private fun checkIsMeasuringDayFinished() {
-        val lastFinishedCycle = DBManager.instance.getLastFinishedCycle() //get the last finished cycle number
-        if (lastFinishedCycle != null) {
-            if (lastFinishedCycle.isFinished) { //is cycle finished
-                if (!(SettingsManager.instance.get(Setting.StringType.SensorName) == "" || VIDEO_DEMO)) {
-                    val finishedCycleNum = lastFinishedCycle.number!! //finished cycle number
-                    if (finishedCycleNum != 7 && ProfileManager.instance.get(ProfileInfo.IntType.Weight) < 100) { //at the end of last finished cycle weight is <100
-                        if (!lastFinishedCycle.getLeaks().isEmpty()) { //leaks detected
-                            isLeaked = true
-                            val leakList = lastFinishedCycle.getLeaks()
-                            for (leak in leakList) {
-                                if (leak.activity!! >= 0 && leak.activity!! <= 2) { //Activity 1
-                                    duration1 = duration1!! + DBManager.getWetTimeFor(leak)
-                                } else {//Activity 2_3
-                                    duration2_3 = duration1!! + DBManager.getWetTimeFor(leak)
-                                }
-                            }
-                            if (duration1!! < duration2_3!!) { //fast fibres
-                                fibres = "Fast"
-                            }
-                            if (duration1!! > duration2_3!!) { //slow fibres
-                                fibres = "Slow"
-                            } else { //both fibres
-                                fibres = "Both"
-                            }
-                        } else { //no leaks detected
-                            isLeaked = false
-                        }
-                        val i = Intent(this@Home, Exercise::class.java)
-                        i.putExtra("measuring_day", finishedCycleNum)
-                        i.putExtra("fibres_type", fibres)
-                        i.putExtra("is_leak_detected", isLeaked)
-                        startActivity(i)
-                    } else {
-                        //Toast.makeText(this@Home, getString(R.string.weight_more_than_hundred), Toast.LENGTH_LONG).show()
-                    }
-                } else {
-                    //Toast.makeText(this@Home, getString(R.string.linkSensor), Toast.LENGTH_LONG).show()
-                }
-            }
-        } else {
-            val i = Intent(this@Home, Exercise::class.java)
-            i.putExtra("is_leak_detected", false)
-            i.putExtra("measuring_day", 0)
-            startActivity(i)
-        }
-    }*/
 }

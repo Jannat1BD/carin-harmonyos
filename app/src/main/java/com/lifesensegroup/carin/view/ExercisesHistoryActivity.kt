@@ -23,31 +23,27 @@ class ExercisesHistoryActivity : AppCompatActivity() {
         btnBack.setOnClickListener {
             finish()
         }
-        calculateExercises {
-            populateVideosLists()
-        }
-    }
 
-    private fun calculateExercises(didFinish: () -> Unit){
-        showLoading(true)
-        doAsync {
-            PersonalizedTrainingManager.calculateVideoExercises(false)
-            uiThread {
-                showLoading(false)
-                didFinish()
-            }
-        }
+        populateVideosLists()
     }
 
     private fun populateVideosLists(){
-        val videosList = mutableListOf<VideoExercise>()
-        videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(false))
-        videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(false))
-        videosList.sortBy {
-            it.level
+        showLoading(true)
+        doAsync {
+            val videosList = mutableListOf<VideoExercise>()
+            videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(false))
+            videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(false))
+            videosList.sortBy {
+                it.level
+            }
+            uiThread {
+                showLoading(false)
+                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, LinearLayoutManager.VERTICAL, false)
+                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesHistoryActivity, createEntitiesList(videosList))
+            }
         }
-        rvVideos.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        rvVideos.adapter = VideoExercisesAdapter(this, createEntitiesList(videosList))
+
+
     }
 
     private fun showLoading(show: Boolean) {
@@ -57,11 +53,13 @@ class ExercisesHistoryActivity : AppCompatActivity() {
     private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
         val list = mutableListOf<ListEntity>()
         for (lev in PersonalizedTrainingManager.getTrainingLevel()-1 downTo 1){
-            list.add(HeaderEntity(lev))
-            for (video in videosList.filter { it.level == lev }){
-                list.add(video)
+            videosList.filter { it.level == lev }.takeIf { it.isNotEmpty() }?.run {
+                list.add(HeaderEntity(lev))
+                for (video in this){
+                    list.add(video)
+                }
             }
-        }
+         }
         return list
     }
 }

@@ -51,7 +51,8 @@ class ExercisesActivity : AppCompatActivity() {
     private fun calculateExercises(didFinish: () -> Unit){
         showLoading(true)
         doAsync {
-            PersonalizedTrainingManager.calculateVideoExercises(true)
+            PersonalizedTrainingManager.calculateVideosIfNecessary()
+            //PersonalizedTrainingManager.calculateNewVideos()
             uiThread {
                 showLoading(false)
                 didFinish()
@@ -79,18 +80,21 @@ class ExercisesActivity : AppCompatActivity() {
     }
 
     private fun populateVideosLists(){
-        val videosList = mutableListOf<VideoExercise>()
-        videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(true))
-        videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(true))
-
-        rvVideos.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        rvVideos.adapter = VideoExercisesAdapter(this, createEntitiesList(videosList))
+        doAsync {
+            val videosList = mutableListOf<VideoExercise>()
+            videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(true))
+            videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(true))
+            uiThread {
+                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, LinearLayoutManager.VERTICAL, false)
+                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, createEntitiesList(videosList))
+            }
+        }
     }
 
     private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
         val list = mutableListOf<ListEntity>()
         list.addAll(videosList)
-        list.add(ButtonEntity())
+        if (PersonalizedTrainingManager.getTrainingLevel() > 1) list.add(ButtonEntity())
         return list
     }
 }
