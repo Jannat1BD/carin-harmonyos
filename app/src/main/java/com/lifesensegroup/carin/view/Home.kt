@@ -63,7 +63,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -97,10 +97,8 @@ class Home : AppCompatActivity() {
                 startActivity<AddDrink>()
             } else {
                 AlertDialog.Builder(this)
-                    .setMessage(resources.getString(R.string.log_drinks_while_measuring))
-                    .setPositiveButton(DialogInterface.BUTTON_POSITIVE){ dialog, _ ->
-                        dialog.dismiss()
-                    }
+                    .setMessage(R.string.log_drinks_while_measuring)
+                    .setPositiveButton(R.string.got_it){ dialog,_ -> dialog.dismiss() }
                     .show()
                     .customized()
             }
@@ -117,8 +115,8 @@ class Home : AppCompatActivity() {
         fabStartMeasure.setOnClickListener {
             AlertDialog.Builder(this)
                 .setMessage(R.string.start_measuring)
-                .setPositiveButton(R.string.start){_,_-> startMeasure() }
-                .setNegativeButton(R.string.cancel){dialog,_-> dialog.dismiss()}
+                .setPositiveButton(R.string.start){ _,_-> startMeasure() }
+                .setNegativeButton(R.string.cancel){ dialog,_ -> dialog.dismiss() }
                 .setCancelable(false)
                 .show()
                 .customized()
