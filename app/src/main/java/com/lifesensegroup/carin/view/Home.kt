@@ -35,7 +35,7 @@ class Home : AppCompatActivity() {
     /**
      * FAB UNLOCKED to freely create cycles without waiting for their end
      */
-    private val FAB_UNLOCKED = false
+    private val FAB_UNLOCKED = true
 
     private var broadcastReceiver: BroadcastReceiver? = null
     private var intentFilter: IntentFilter? = null
@@ -108,14 +108,10 @@ class Home : AppCompatActivity() {
         btnMeasure.setOnClickListener { startActivity<Measure>() }
         btnCalendar.setOnClickListener { startActivity<CycleCalendar>() }
         btnExercise.setOnClickListener {
-            if (SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank() || VIDEO_DEMO){
-                if (Utils.isConnectedToInternet()){
-                    startActivity<ExercisesActivity>()
-                } else {
-                    toast(R.string.internet_connection_required)
-                }
+            if (Utils.isConnectedToInternet()){
+                startActivity<ExercisesActivity>()
             } else {
-                toast(R.string.link_sensor)
+                toast(R.string.internet_connection_required)
             }
         }
         fabStartMeasure.setOnClickListener {

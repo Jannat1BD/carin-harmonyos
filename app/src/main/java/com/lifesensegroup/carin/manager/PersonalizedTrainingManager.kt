@@ -12,7 +12,11 @@ object PersonalizedTrainingManager {
 
     fun getTrainingLevel() : Int {
         return DBManager.instance.getLastFinishedCycle()?.let { cycle ->
-            cycle.number!! + 1
+            if (SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank()){
+                cycle.number!! + 1
+            } else {
+                1
+            }
         } ?: 1
     }
 

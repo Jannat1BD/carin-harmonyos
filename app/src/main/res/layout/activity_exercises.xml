@@ -90,8 +90,8 @@
             android:layout_height="0dp"
             android:text="Level 1"
             android:gravity="center"
-            android:fontFamily="@font/futura_std_medium"
-            android:textSize="24sp"
+            android:fontFamily="@font/futura_std_light"
+            android:textSize="36sp"
             android:padding="20dp"/>
 
         <android.support.v7.widget.RecyclerView

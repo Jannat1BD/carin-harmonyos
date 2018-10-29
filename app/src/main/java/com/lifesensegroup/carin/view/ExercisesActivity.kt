@@ -12,8 +12,10 @@ import android.view.View
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.enumeration.Broadcast
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.PersonalizedTrainingManager
 import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.ButtonEntity
 import com.lifesensegroup.carin.util.ListEntity
@@ -30,7 +32,7 @@ class ExercisesActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises)
 
-        tvLevelTitle.text = getString(R.string.level, PersonalizedTrainingManager.getTrainingLevel())
+        tvLevelTitle.text = getString(R.string.level, PersonalizedTrainingManager.getTrainingLevel() )
         btnClose.setOnClickListener {finish()}
         calculateExercises {
             populateVideosLists()
@@ -52,7 +54,6 @@ class ExercisesActivity : AppCompatActivity() {
         showLoading(true)
         doAsync {
             PersonalizedTrainingManager.calculateVideosIfNecessary()
-            //PersonalizedTrainingManager.calculateNewVideos()
             uiThread {
                 showLoading(false)
                 didFinish()
