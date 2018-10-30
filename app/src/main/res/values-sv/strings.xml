@@ -11,7 +11,7 @@
     <string name="no_drink_type">Du har inte valt typ av dyck</string>
     <string name="trickles">Sipprar</string>
     <string name="droplets">Droppar</string>
-    <string name="week">Vecka</string>
+    <string name="week">Vecka %1$d</string>
     <string name="day">dag</string>
     <string name="stop_measure_header">Sista mätdag</string>
     <string name="data_summary_header">Sammanställning av data</string>

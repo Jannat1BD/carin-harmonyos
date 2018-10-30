@@ -12,10 +12,8 @@ import android.view.View
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.enumeration.Broadcast
-import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.PersonalizedTrainingManager
+import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.manager.SensorManager
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.ButtonEntity
 import com.lifesensegroup.carin.util.ListEntity
@@ -32,7 +30,7 @@ class ExercisesActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises)
 
-        tvLevelTitle.text = getString(R.string.level, PersonalizedTrainingManager.getTrainingLevel() )
+        tvWeekTitle.text = getString(R.string.week, TrainingManager.getTrainingWeek() )
         btnClose.setOnClickListener {finish()}
         calculateExercises {
             populateVideosLists()
@@ -53,7 +51,7 @@ class ExercisesActivity : AppCompatActivity() {
     private fun calculateExercises(didFinish: () -> Unit){
         showLoading(true)
         doAsync {
-            PersonalizedTrainingManager.calculateVideosIfNecessary()
+            TrainingManager.calculateVideosIfNecessary()
             uiThread {
                 showLoading(false)
                 didFinish()
@@ -83,8 +81,8 @@ class ExercisesActivity : AppCompatActivity() {
     private fun populateVideosLists(){
         doAsync {
             val videosList = mutableListOf<VideoExercise>()
-            videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(true))
-            videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(true))
+            videosList.addAll(TrainingManager.getStandardVideoExercises(true))
+            videosList.addAll(TrainingManager.getPersonalizedVideoExercises(true))
             uiThread {
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, LinearLayoutManager.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, createEntitiesList(videosList))
@@ -95,7 +93,7 @@ class ExercisesActivity : AppCompatActivity() {
     private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
         val list = mutableListOf<ListEntity>()
         list.addAll(videosList)
-        if (PersonalizedTrainingManager.getTrainingLevel() > 1) list.add(ButtonEntity())
+        if (TrainingManager.getTrainingWeek() > 1) list.add(ButtonEntity())
         return list
     }
 }

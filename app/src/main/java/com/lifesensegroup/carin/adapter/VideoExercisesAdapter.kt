@@ -14,7 +14,7 @@ import com.lifesensegroup.carin.util.*
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.cell_level_header.view.*
+import kotlinx.android.synthetic.main.cell_week_header.view.*
 import kotlinx.android.synthetic.main.cell_see_history_button.view.*
 import kotlinx.android.synthetic.main.cell_standard_exercise_video.view.*
 import org.jetbrains.anko.startActivity
@@ -29,7 +29,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
 
     private val STANDARD_VIDEO = 0
     private val PERSONALIZED_VIDEO = 1
-    private val LEVEL_HEADER = 2
+    private val WEEK_HEADER = 2
     private val SEE_HISTORY_BUTTON = 3
 
     inner class StandardVideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
@@ -49,8 +49,8 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
         val btnSeeHistory: AppCompatButton = view.btnSeeHistory
     }
 
-    inner class LevelHeaderViewHolder(view: View) : RecyclerView.ViewHolder(view){
-        val tvLevel: AppCompatTextView = view.tvLevelHeader
+    inner class WeekHeaderViewHolder(view: View) : RecyclerView.ViewHolder(view){
+        val tvWeek: AppCompatTextView = view.tvWeekHeader
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -61,7 +61,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
                 PersonalizedVideoExercise::class.java -> PERSONALIZED_VIDEO
                 else -> STANDARD_VIDEO
             }
-            ListEntityEnum.Header -> LEVEL_HEADER
+            ListEntityEnum.Header -> WEEK_HEADER
             ListEntityEnum.Button -> SEE_HISTORY_BUTTON
         }
     }
@@ -74,7 +74,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
         return when(viewType){
             STANDARD_VIDEO -> StandardVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_standard_exercise_video, parent, false))
             PERSONALIZED_VIDEO -> PersonalizedVideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_personalized_exercise_video, parent, false))
-            LEVEL_HEADER -> LevelHeaderViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_level_header, parent, false))
+            WEEK_HEADER -> WeekHeaderViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_week_header, parent, false))
             SEE_HISTORY_BUTTON -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_see_history_button, parent, false))
             else -> return object: RecyclerView.ViewHolder(View(parent.context)){} // is it right to do like this?
         }
@@ -114,8 +114,8 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             }
             Picasso.get().load(video.thumb).into(holder.imgThumb)
         }
-        if(holder is LevelHeaderViewHolder){
-            holder.tvLevel.text = context.resources.getString(R.string.level, (entity as HeaderEntity).level)
+        if(holder is WeekHeaderViewHolder){
+            holder.tvWeek.text = context.resources.getString(R.string.week, (entity as HeaderEntity).week)
         }
         if(holder is SeeHistoryButtonViewHolder){
             holder.btnSeeHistory.setOnClickListener {

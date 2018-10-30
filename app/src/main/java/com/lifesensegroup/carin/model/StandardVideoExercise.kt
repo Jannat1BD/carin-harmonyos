@@ -13,5 +13,5 @@ data class StandardVideoExercise (
     val description: String,
     val link: String,
     val thumb: String,
-    override val level: Int
+    override val week: Int
 ) : VideoExercise()

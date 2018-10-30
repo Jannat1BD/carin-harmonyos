@@ -6,7 +6,7 @@ import android.support.v7.widget.LinearLayoutManager
 import android.view.View
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
-import com.lifesensegroup.carin.manager.PersonalizedTrainingManager
+import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.ListEntity
 import com.lifesensegroup.carin.util.HeaderEntity
@@ -31,10 +31,10 @@ class ExercisesHistoryActivity : AppCompatActivity() {
         showLoading(true)
         doAsync {
             val videosList = mutableListOf<VideoExercise>()
-            videosList.addAll(PersonalizedTrainingManager.getStandardVideoExercises(false))
-            videosList.addAll(PersonalizedTrainingManager.getPersonalizedVideoExercises(false))
+            videosList.addAll(TrainingManager.getStandardVideoExercises(false))
+            videosList.addAll(TrainingManager.getPersonalizedVideoExercises(false))
             videosList.sortBy {
-                it.level
+                it.week
             }
             uiThread {
                 showLoading(false)
@@ -52,8 +52,8 @@ class ExercisesHistoryActivity : AppCompatActivity() {
 
     private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
         val list = mutableListOf<ListEntity>()
-        for (lev in PersonalizedTrainingManager.getTrainingLevel()-1 downTo 1){
-            videosList.filter { it.level == lev }.takeIf { it.isNotEmpty() }?.run {
+        for (lev in TrainingManager.getTrainingWeek()-1 downTo 1){
+            videosList.filter { it.week == lev }.takeIf { it.isNotEmpty() }?.run {
                 list.add(HeaderEntity(lev))
                 for (video in this){
                     list.add(video)

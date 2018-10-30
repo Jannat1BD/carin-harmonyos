@@ -10,7 +10,7 @@ enum class ListEntityEnum(val value: String) {
     Button("button")
 }
 
-class HeaderEntity(val level: Int) : ListEntity {
+class HeaderEntity(val week: Int) : ListEntity {
     override fun type(): ListEntityEnum {
         return ListEntityEnum.Header
     }

@@ -85,10 +85,10 @@
         android:layout_height="match_parent">
 
         <android.support.v7.widget.AppCompatTextView
-            android:id="@+id/tvLevelTitle"
+            android:id="@+id/tvWeekTitle"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:text="Level 1"
+            android:text="Week 1"
             android:gravity="center"
             android:fontFamily="@font/futura_std_light"
             android:textSize="36sp"
@@ -100,7 +100,7 @@
             android:layout_height="0dp"
             android:scrollbars="vertical"
             android:scrollbarDefaultDelayBeforeFade="2000"
-            app:layout_constraintTop_toBottomOf="@+id/tvLevelTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvWeekTitle"
             app:layout_constraintBottom_toBottomOf="parent"/>
 
         <ProgressBar

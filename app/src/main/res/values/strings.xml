@@ -64,7 +64,7 @@
     <string name="no_drink_type">You have not selected a drink type</string>
     <string name="trickles">Trickles</string>
     <string name="droplets">Droplets</string>
-    <string name="week">Week</string>
+    <string name="week">Week %1$d</string>
     <string name="day">day</string>
     <string name="stop_measure_header">Stop measuring day</string>
     <string name="data_summary_header">Data summary</string>

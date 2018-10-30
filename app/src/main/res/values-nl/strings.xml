@@ -11,7 +11,7 @@
     <string name="no_drink_type">Je hebt geen drankje geselecteerd</string>
     <string name="trickles">Druppels</string>
     <string name="droplets">Druppel</string>
-    <string name="week">Week</string>
+    <string name="week">Week %1$d</string>
     <string name="day">dag</string>
     <string name="stop_measure_header">Stop meetdag</string>
     <string name="data_summary_header">Samenvatting data</string>

@@ -6,5 +6,5 @@ data class PersonalizedVideoExercise (
         val code_name: String,
         val thumb: String,
         val link: String,
-        override val level: Int
+        override val week: Int
 ) : VideoExercise()
