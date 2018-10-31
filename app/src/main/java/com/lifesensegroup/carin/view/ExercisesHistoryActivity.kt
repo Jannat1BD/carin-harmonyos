@@ -23,7 +23,6 @@ class ExercisesHistoryActivity : AppCompatActivity() {
         btnBack.setOnClickListener {
             finish()
         }
-
         populateVideosLists()
     }
 
@@ -36,14 +35,13 @@ class ExercisesHistoryActivity : AppCompatActivity() {
             videosList.sortBy {
                 it.week
             }
+            val entitiesList = createEntitiesList(videosList)
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, LinearLayoutManager.VERTICAL, false)
-                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesHistoryActivity, createEntitiesList(videosList))
+                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesHistoryActivity, entitiesList)
             }
         }
-
-
     }
 
     private fun showLoading(show: Boolean) {

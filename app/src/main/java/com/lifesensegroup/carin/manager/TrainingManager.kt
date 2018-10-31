@@ -178,14 +178,6 @@ object TrainingManager {
         val videosList = mutableListOf<StandardVideoExercise>()
         ProfileManager.instance.get(ProfileInfo.ListIntStringIntType.StandardVideos)?.let { savedVideos ->
 
-            val filteredWeekIntervals = VideoExerciseIntervals.StandardVideo.values().filter {
-                if (new)it.week == getTrainingWeek() else it.week < getTrainingWeek()
-            }
-
-            val filteredSavedVideos = savedVideos.filter {
-                it.third in filteredWeekIntervals.map { interval -> interval.week }.toIntArray()
-            }
-
             val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesStandardJsonUri)).bufferedReader(Charsets.UTF_8).use {
                 it.readText()
             }
@@ -196,19 +188,23 @@ object TrainingManager {
                 return videosList
             }
 
-            for (savedVideo in filteredSavedVideos){
-                for (index in 0 until videosArray.length()){
-                    val videoObject = videosArray[index] as JSONObject
-                    if (videoObject.getInt("number") == savedVideo.first){
-                        val video = StandardVideoExercise(
-                                videoObject.getInt("number"),
-                                videoObject.getString("title"),
-                                videoObject.getString(getDescriptionKey(videoObject, calculateTargetFibersFor(getTrainingWeek()-1))),
-                                videoObject.getString("link"),
-                                videoObject.getString("thumb"),
-                                savedVideo.third
-                        )
-                        videosList.add(video)
+            for (savedVideo in savedVideos){
+                savedVideo.takeIf {
+                    if (new) savedVideo.third == getTrainingWeek() else savedVideo.third < getTrainingWeek()
+                }?.run {
+                    for (index in 0 until videosArray.length()){
+                        val videoObject = videosArray[index] as JSONObject
+                        if (videoObject.getInt("number") == savedVideo.first){
+                            val video = StandardVideoExercise(
+                                    videoObject.getInt("number"),
+                                    videoObject.getString("title"),
+                                    videoObject.getString(getDescriptionKey(videoObject, calculateTargetFibersFor(getTrainingWeek()-1))),
+                                    videoObject.getString("link"),
+                                    videoObject.getString("thumb"),
+                                    savedVideo.third
+                            )
+                            videosList.add(video)
+                        }
                     }
                 }
             }
@@ -220,19 +216,6 @@ object TrainingManager {
         val videosList = mutableListOf<PersonalizedVideoExercise>()
         ProfileManager.instance.get(ProfileInfo.ListStringIntType.PersonalizedVideos)?.let { savedVideos ->
 
-            val filteredFastWeekIntervals = VideoExerciseIntervals.PersonalizedVideo.Fast.values().filter {
-                if (new)it.week == getTrainingWeek() else it.week < getTrainingWeek()
-            }
-            val filteredSlowWeekIntervals = VideoExerciseIntervals.PersonalizedVideo.Slow.values().filter {
-                if (new)it.week == getTrainingWeek() else it.week < getTrainingWeek()
-            }
-
-            val filteredSavedVideos = savedVideos.filter {
-
-                it.second in filteredSlowWeekIntervals.map { interval -> interval.week }.toIntArray() ||
-                        it.second in filteredFastWeekIntervals.map { interval -> interval.week }.toIntArray()
-            }
-
             val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesPersonalizedJsonUri)).bufferedReader(Charsets.UTF_8).use {
                 it.readText()
             }
@@ -243,41 +226,26 @@ object TrainingManager {
                 return videosList
             }
 
-            for (savedVideo in filteredSavedVideos){
-                for (index in 0 until videosArray.length()){
-                    val videoObject = videosArray[index] as JSONObject
-                    if (videoObject.getString("code_name") == savedVideo.first){
-                        val video = PersonalizedVideoExercise(
-                                videoObject.getInt("number"),
-                                videoObject.getString("title"),
-                                videoObject.getString("code_name"),
-                                videoObject.getString("thumb"),
-                                videoObject.getString("link"),
-                                savedVideo.second
-                        )
-                        videosList.add(video)
+            for (savedVideo in savedVideos){
+                savedVideo.takeIf {
+                    if (new) savedVideo.second == getTrainingWeek() else savedVideo.second < getTrainingWeek()
+                }?.run {
+                    for (index in 0 until videosArray.length()){
+                        val videoObject = videosArray[index] as JSONObject
+                        if (videoObject.getString("code") == savedVideo.first){
+                            val video = PersonalizedVideoExercise(
+                                    videoObject.getString("code"),
+                                    videoObject.getString("title"),
+                                    videoObject.getString("link"),
+                                    videoObject.getString("thumb"),
+                                    savedVideo.second
+                            )
+                            videosList.add(video)
+                        }
                     }
                 }
             }
         }
         return videosList
-    }
-
-    private fun JSONArray.filterStandardVideos(new: Boolean) : JSONArray {
-        val filteredArray = JSONArray()
-        for (index in 0 until this.length()){
-            val videoObject = this[index] as JSONObject
-            val level = videoObject.getInt("week")
-            if (new){
-                if (level == getTrainingWeek()){
-                    filteredArray.put(videoObject)
-                }
-            } else {
-                if (level < getTrainingWeek()){
-                    filteredArray.put(videoObject)
-                }
-            }
-        }
-        return filteredArray
     }
 }

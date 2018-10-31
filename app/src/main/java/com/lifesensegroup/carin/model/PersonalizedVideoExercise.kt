@@ -1,10 +1,9 @@
 package com.lifesensegroup.carin.model
 
 data class PersonalizedVideoExercise (
-        val number: Int,
+        val code: String,
         val title: String,
-        val code_name: String,
-        val thumb: String,
         val link: String,
+        val thumb: String,
         override val week: Int
 ) : VideoExercise()

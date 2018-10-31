@@ -79,13 +79,16 @@ class ExercisesActivity : AppCompatActivity() {
     }
 
     private fun populateVideosLists(){
+        showLoading(true)
         doAsync {
             val videosList = mutableListOf<VideoExercise>()
             videosList.addAll(TrainingManager.getStandardVideoExercises(true))
             videosList.addAll(TrainingManager.getPersonalizedVideoExercises(true))
+            val entitiesList = createEntitiesList(videosList)
             uiThread {
+                showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, LinearLayoutManager.VERTICAL, false)
-                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, createEntitiesList(videosList))
+                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, entitiesList)
             }
         }
     }
