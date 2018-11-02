@@ -2,8 +2,8 @@ package com.lifesensegroup.carin.enumeration
 
 enum class ActivityLevel(val min: Int?, val max: Int?) {
     Low(null, 10),
-    Medium(11, 99),
-    High(100, null);
+    Medium(11, 100),
+    High(101, null);
 
     companion object {
         fun isLow(activity: Int) : Boolean {
