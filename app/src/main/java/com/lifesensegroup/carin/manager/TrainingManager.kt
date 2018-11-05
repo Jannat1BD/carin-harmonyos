@@ -82,54 +82,57 @@ object TrainingManager {
     }
 
     fun calculateVideosIfNecessary(){
-        for (level in getTrainingWeek() downTo 1) {
-            val cycle = level - 1
+        for (week in getTrainingWeek() downTo 1) {
+            val cycle = week - 1
             when (didDetectLeaksFor(cycle)) {
                 true -> {
                     ProfileManager.instance.get(ProfileInfo.ListStringIntType.PersonalizedVideos)?.run {
-                        if (this.find { it.second == level } == null) {
-                            calculatePersonalizedVideosFor(level)
+                        if (this.find { it.second == week } == null) {
+                            calculatePersonalizedVideosFor(week)
                         }
-                    } ?: calculatePersonalizedVideosFor(level)
+                    } ?: calculatePersonalizedVideosFor(week)
                 }
                 false -> {
                     ProfileManager.instance.get(ProfileInfo.ListIntStringIntType.StandardVideos)?.run {
-                        if (this.find { it.third == level } == null) {
-                            calculateStandardVideosFor(level)
+                        if (this.find { it.third == week } == null) {
+                            calculateStandardVideosFor(week)
                         }
-                    } ?: calculateStandardVideosFor(level)
+                    } ?: calculateStandardVideosFor(week)
                 }
             }
         }
     }
 
-    private fun calculateStandardVideosFor(level: Int){
+    private fun calculateStandardVideosFor(week: Int){
         val standardVideosNumberList = mutableListOf<Triple<Int, String, Int>>()
-        val cycle = level-1
+        val cycle = week-1
         val fibers = (calculateTargetFibersFor(cycle))
 
-        fun <T> Array<T>.filterStandardVideosForLevel(fiber: ProfileManager.TargetFibersValues){
+        fun <T> Array<T>.filterStandardVideos(fiber: ProfileManager.TargetFibersValues){
             (this.filterIsInstance<VideoExerciseIntervals.WeekStandardVideo>()).filter {
-                it.week <= level
+                it.week <= week
             }.run {
                 for (interval in this){
                     for (videoNumber in interval.videos){
-                        standardVideosNumberList.add(Triple(videoNumber, fiber.name, interval.week))
+                        val video = Triple(videoNumber, fiber.name, interval.week)
+                        if (!standardVideosNumberList.contains(video)) {
+                            standardVideosNumberList.add(Triple(videoNumber, fiber.name, interval.week))
+                        }
                     }
                 }
             }
         }
 
-        VideoExerciseIntervals.StandardVideo.values().filterStandardVideosForLevel(fibers)
+        VideoExerciseIntervals.StandardVideo.values().filterStandardVideos(fibers)
         ProfileManager.instance.set(ProfileInfo.ListIntStringIntType.StandardVideos, standardVideosNumberList)
     }
 
-    private fun calculatePersonalizedVideosFor(level: Int){
+    private fun calculatePersonalizedVideosFor(week: Int){
         val personalizedVideoCodeNameList = mutableListOf<Pair<String, Int>>()
-        val cycle = level-1
+        val cycle = week-1
         val fibers = (calculateTargetFibersFor(cycle))
 
-        fun <T> Array<T>.filterPersonalizedVideosForLevel(){
+        fun <T> Array<T>.filterPersonalizedVideos(){
             (this.filterIsInstance<VideoExerciseIntervals.WeekPersonalizedVideo>()).filter {
                 it.week <= getTrainingWeek()
             }.run {
@@ -146,14 +149,14 @@ object TrainingManager {
 
         when (fibers){
             ProfileManager.TargetFibersValues.Slow -> {
-                VideoExerciseIntervals.PersonalizedVideo.Slow.values().filterPersonalizedVideosForLevel()
+                VideoExerciseIntervals.PersonalizedVideo.Slow.values().filterPersonalizedVideos()
             }
             ProfileManager.TargetFibersValues.Fast -> {
-                VideoExerciseIntervals.PersonalizedVideo.Fast.values().filterPersonalizedVideosForLevel()
+                VideoExerciseIntervals.PersonalizedVideo.Fast.values().filterPersonalizedVideos()
             }
             ProfileManager.TargetFibersValues.Both -> {
-                VideoExerciseIntervals.PersonalizedVideo.Slow.values().filterPersonalizedVideosForLevel()
-                VideoExerciseIntervals.PersonalizedVideo.Fast.values().filterPersonalizedVideosForLevel()
+                VideoExerciseIntervals.PersonalizedVideo.Slow.values().filterPersonalizedVideos()
+                VideoExerciseIntervals.PersonalizedVideo.Fast.values().filterPersonalizedVideos()
             }
         }
 
