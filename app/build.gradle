@@ -7,7 +7,7 @@ apply plugin: 'realm-android'
 
 android {
     compileSdkVersion 28
-    buildToolsVersion '28.0.2'
+    buildToolsVersion '28.0.3'
     defaultConfig {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
@@ -51,6 +51,7 @@ dependencies {
     implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
     implementation 'com.squareup.okhttp3:okhttp:3.10.0'
     testImplementation 'junit:junit:4.12'
+  
     kapt 'com.jakewharton:butterknife-compiler:8.8.1'
     kapt "io.realm:realm-gradle-plugin:$realm_version"
     kapt 'com.github.vicpinm:krealmextensions:2.2.0'

@@ -15,7 +15,7 @@ apply plugin: 'com.github.dcendents.android-maven'
 
 android {
     compileSdkVersion 27
-    buildToolsVersion '28.0.2'
+    buildToolsVersion '28.0.3'
     // resourcePrefix 'mpcht'
     defaultConfig {
         minSdkVersion 19
