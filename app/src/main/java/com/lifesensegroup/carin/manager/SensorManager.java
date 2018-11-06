@@ -402,6 +402,28 @@ public class SensorManager {
         return delay;
     }
 
+    private boolean validateEvent()
+    {
+        boolean retVal = false;
+
+        if  (sensorEvent.EventType != null)
+        {
+            if (sensorEvent.date != null)
+            {
+                retVal = true;
+            }
+            if (sensorEvent.EventType.contains("LEAK"))
+            {
+                retVal = false;
+                if ((sensorEvent.activity != -1) && (sensorEvent.quantity != -1))                   // null was not possible for int types !?
+                {
+                    retVal = true;
+                }
+            }
+        }
+
+        return retVal;
+    }
 
     public boolean processSensorInput(String input) {
 
@@ -410,8 +432,9 @@ public class SensorManager {
         int delay = 1;
         if (input.contains("CUR_EVT")) {
             // was busy with event
-            if (readingOutEvent) {
-                createEventEntryInLocalDB();
+            if ((readingOutEvent) && (validateEvent())) {
+                if ((sensorEvent.EventType.contains("LEAK")) || (sensorEvent.EventType.contains("DRY")))
+                    createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
                 SensorManagerExternals.increaseExpectedEvent();
             }
             // clear event
