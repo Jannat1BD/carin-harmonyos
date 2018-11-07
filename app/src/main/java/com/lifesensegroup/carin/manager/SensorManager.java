@@ -366,7 +366,7 @@ public class SensorManager {
                 leakType = 10;
             }
 
-            SensorManagerExternals.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+            SensorManagerExternals.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SensorManagerExternals.getLastCycleNumber()));
             // DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
         }
 
@@ -425,9 +425,7 @@ public class SensorManager {
         return retVal;
     }
 
-    public boolean processSensorInput(String input) {
-
-        boolean eventSendToLocalDB = false;                                                         // only for test framework
+    public void processSensorInput(String input) {
 
         int delay = 1;
         if (input.contains("CUR_EVT")) {
@@ -458,7 +456,7 @@ public class SensorManager {
         }
         readValue(delay);
 
-        return eventSendToLocalDB;
+        return;
     }
 
 
