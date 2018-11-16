@@ -15,8 +15,8 @@ import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.VideoExercise
-import com.lifesensegroup.carin.util.ButtonEntity
-import com.lifesensegroup.carin.util.ListEntity
+import com.lifesensegroup.carin.model.ButtonEntity
+import com.lifesensegroup.carin.model.ListEntity
 import kotlinx.android.synthetic.main.activity_exercises.*
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread

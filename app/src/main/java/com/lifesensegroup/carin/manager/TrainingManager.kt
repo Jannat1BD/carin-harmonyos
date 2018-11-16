@@ -2,8 +2,9 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.model.PersonalizedVideoExercise
-import com.lifesensegroup.carin.model.StandardVideoExercise
+import com.lifesensegroup.carin.model.PersonalizedVideoJsonInfo
+import com.lifesensegroup.carin.model.StandardVideoJsonInfo
+import com.lifesensegroup.carin.model.VideoExercise
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -86,15 +87,15 @@ object TrainingManager {
             val cycle = week - 1
             when (didDetectLeaksFor(cycle)) {
                 true -> {
-                    ProfileManager.instance.get(ProfileInfo.ListStringIntType.PersonalizedVideos)?.run {
-                        if (this.find { it.second == week } == null) {
+                    ProfileManager.instance.get(ProfileInfo.PersonalizedVideos()).takeIf { it.isNotEmpty() }?.run {
+                        if (this.find { it.week == week } == null) {
                             calculatePersonalizedVideosFor(week)
                         }
                     } ?: calculatePersonalizedVideosFor(week)
                 }
                 false -> {
-                    ProfileManager.instance.get(ProfileInfo.ListIntStringIntType.StandardVideos)?.run {
-                        if (this.find { it.third == week } == null) {
+                    ProfileManager.instance.get(ProfileInfo.PersonalizedVideos()).takeIf { it.isNotEmpty() }?.run {
+                        if (this.find { it.week == week } == null) {
                             calculateStandardVideosFor(week)
                         }
                     } ?: calculateStandardVideosFor(week)
@@ -104,19 +105,19 @@ object TrainingManager {
     }
 
     private fun calculateStandardVideosFor(week: Int){
-        val standardVideosNumberList = mutableListOf<Triple<Int, String, Int>>()
+        val standardVideosCodesList = mutableListOf<StandardVideoJsonInfo>()
         val cycle = week-1
         val fibers = (calculateTargetFibersFor(cycle))
 
         fun <T> Array<T>.filterStandardVideos(fiber: ProfileManager.TargetFibersValues){
-            (this.filterIsInstance<VideoExerciseIntervals.WeekStandardVideo>()).filter {
+            (this.filterIsInstance<VideoExerciseIntervals.WeekVideo>()).filter {
                 it.week <= week
             }.run {
                 for (interval in this){
-                    for (videoNumber in interval.videos){
-                        val video = Triple(videoNumber, fiber.name, interval.week)
-                        if (!standardVideosNumberList.contains(video)) {
-                            standardVideosNumberList.add(Triple(videoNumber, fiber.name, interval.week))
+                    for (code in interval.videos){
+                        val video = StandardVideoJsonInfo(code, interval.week, fiber.name)
+                        if (!standardVideosCodesList.contains(video)) {
+                            standardVideosCodesList.add(video)
                         }
                     }
                 }
@@ -124,23 +125,23 @@ object TrainingManager {
         }
 
         VideoExerciseIntervals.StandardVideo.values().filterStandardVideos(fibers)
-        ProfileManager.instance.set(ProfileInfo.ListIntStringIntType.StandardVideos, standardVideosNumberList)
+        ProfileManager.instance.set(ProfileInfo.StandardVideos(), standardVideosCodesList)
     }
 
     private fun calculatePersonalizedVideosFor(week: Int){
-        val personalizedVideoCodeNameList = mutableListOf<Pair<String, Int>>()
+        val personalizedVideosCodesList = mutableListOf<PersonalizedVideoJsonInfo>()
         val cycle = week-1
         val fibers = (calculateTargetFibersFor(cycle))
 
         fun <T> Array<T>.filterPersonalizedVideos(){
-            (this.filterIsInstance<VideoExerciseIntervals.WeekPersonalizedVideo>()).filter {
+            (this.filterIsInstance<VideoExerciseIntervals.WeekVideo>()).filter {
                 it.week <= getTrainingWeek()
             }.run {
                 for (interval in this){
-                    for (videoCode in interval.videos){
-                        val video = Pair(videoCode, interval.week)
-                        if (!personalizedVideoCodeNameList.contains(video)){
-                            personalizedVideoCodeNameList.add(video)
+                    for (code in interval.videos){
+                        val video = PersonalizedVideoJsonInfo(code, interval.week)
+                        if (!personalizedVideosCodesList.contains(video)){
+                            personalizedVideosCodesList.add(video)
                         }
                     }
                 }
@@ -160,10 +161,10 @@ object TrainingManager {
             }
         }
 
-        ProfileManager.instance.set(ProfileInfo.ListStringIntType.PersonalizedVideos, personalizedVideoCodeNameList)
+        ProfileManager.instance.set(ProfileInfo.PersonalizedVideos(), personalizedVideosCodesList)
     }
 
-    fun getStandardVideoExercises(new: Boolean) : List<StandardVideoExercise> {
+    fun getStandardVideoExercises(new: Boolean) : List<VideoExercise> {
         fun getDescriptionKey(video: JSONObject, targetFibersValues: ProfileManager.TargetFibersValues) : String {
             return when(targetFibersValues){
                 ProfileManager.TargetFibersValues.Slow -> {
@@ -178,33 +179,32 @@ object TrainingManager {
             }
         }
 
-        val videosList = mutableListOf<StandardVideoExercise>()
-        ProfileManager.instance.get(ProfileInfo.ListIntStringIntType.StandardVideos)?.let { savedVideos ->
-
+        val videosList = mutableListOf<VideoExercise>()
+        ProfileManager.instance.get(ProfileInfo.StandardVideos()).takeIf { it.isNotEmpty() }?.run {
             val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesStandardJsonUri)).bufferedReader(Charsets.UTF_8).use {
                 it.readText()
             }
-            val videosArray = try {
+            val videosArray: JSONArray = try {
                 JSONArray(videosString)
             } catch (e: JSONException){
                 e.printStackTrace()
                 return videosList
             }
 
-            for (savedVideo in savedVideos){
+            for (savedVideo in this){
                 savedVideo.takeIf {
-                    if (new) savedVideo.third == getTrainingWeek() else savedVideo.third < getTrainingWeek()
+                    if (new) savedVideo.week == getTrainingWeek() else savedVideo.week < getTrainingWeek()
                 }?.run {
                     for (index in 0 until videosArray.length()){
                         val videoObject = videosArray[index] as JSONObject
-                        if (videoObject.getInt("number") == savedVideo.first){
-                            val video = StandardVideoExercise(
-                                    videoObject.getInt("number"),
+                        if (videoObject.getString("code") == savedVideo.code){
+                            val video = VideoExercise(
+                                    videoObject.getString("code"),
                                     videoObject.getString("title"),
-                                    videoObject.getString(getDescriptionKey(videoObject, calculateTargetFibersFor(getTrainingWeek()-1))),
+                                    videoObject.getString(getDescriptionKey(videoObject, calculateTargetFibersFor(getTrainingWeek() - 1))),
                                     videoObject.getString("link"),
                                     videoObject.getString("thumb"),
-                                    savedVideo.third
+                                    savedVideo.week
                             )
                             videosList.add(video)
                         }
@@ -215,10 +215,10 @@ object TrainingManager {
         return videosList
     }
 
-    fun getPersonalizedVideoExercises(new: Boolean) : List<PersonalizedVideoExercise> {
-        val videosList = mutableListOf<PersonalizedVideoExercise>()
-        ProfileManager.instance.get(ProfileInfo.ListStringIntType.PersonalizedVideos)?.let { savedVideos ->
+    fun getPersonalizedVideoExercises(new: Boolean) : List<VideoExercise> {
+        val videosList = mutableListOf<VideoExercise>()
 
+        ProfileManager.instance.get(ProfileInfo.PersonalizedVideos()).takeIf { it.isNotEmpty() }?.run {
             val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesPersonalizedJsonUri)).bufferedReader(Charsets.UTF_8).use {
                 it.readText()
             }
@@ -229,19 +229,20 @@ object TrainingManager {
                 return videosList
             }
 
-            for (savedVideo in savedVideos){
+            for (savedVideo in this){
                 savedVideo.takeIf {
-                    if (new) savedVideo.second == getTrainingWeek() else savedVideo.second < getTrainingWeek()
+                    if (new) savedVideo.week == getTrainingWeek() else savedVideo.week < getTrainingWeek()
                 }?.run {
                     for (index in 0 until videosArray.length()){
                         val videoObject = videosArray[index] as JSONObject
-                        if (videoObject.getString("code") == savedVideo.first){
-                            val video = PersonalizedVideoExercise(
+                        if (videoObject.getString("code") == savedVideo.code){
+                            val video = VideoExercise(
                                     videoObject.getString("code"),
                                     videoObject.getString("title"),
+                                    videoObject.getString("description"),
                                     videoObject.getString("link"),
                                     videoObject.getString("thumb"),
-                                    savedVideo.second
+                                    savedVideo.week
                             )
                             videosList.add(video)
                         }

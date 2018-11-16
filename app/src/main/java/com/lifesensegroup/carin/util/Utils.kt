@@ -301,9 +301,9 @@ object Utils {
         fun setLocalizedExercisesStandard() {
             SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
                 if (supportedStandardExercisesLanguages.contains(language)){
-                    "${language}_standard_video_exercises.json"
+                    "${language}_standard_exercises.json"
                 } else {
-                    "en_standard_video_exercises.json"
+                    "en_standard_exercises.json"
                 })
         }
 

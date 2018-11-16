@@ -1,10 +1,13 @@
 package com.lifesensegroup.carin.model
 
-import com.lifesensegroup.carin.util.ListEntity
-import com.lifesensegroup.carin.util.ListEntityEnum
-
-open class VideoExercise : ListEntity {
-    open val week: Int = 0
+class VideoExercise (
+        val code: String,
+        val title: String,
+        val description: String,
+        val link: String,
+        val thumb: String,
+        val week: Int
+) : ListEntity {
     override fun type(): ListEntityEnum {
         return ListEntityEnum.Video
     }

@@ -174,11 +174,7 @@
     <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
     <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
     <string name="daily_notifications_channel">Daily Notifications</string>
-    <string name="training">Training</string>
-    <string name="personalized">Personalized</string>
-    <string name="basic">Basic</string>
     <string name="see_history">See History</string>
-    <string name="level">Level %1$d</string>
     <string name="history">History</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">

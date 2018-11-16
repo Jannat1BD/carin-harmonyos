@@ -20,11 +20,7 @@ object ProfileInfo {
         UrineLossPeriod("urineLossPeriod", "")
     }
 
-    enum class ListStringIntType(val value: String, val default: String){
-        PersonalizedVideos("personalizedVideos", "") // CODE: String, WEEK: Int
-    }
+    data class StandardVideos(val value: String = "standardVideos", val default: String = "")
 
-    enum class ListIntStringIntType(val value: String, val default: String){
-        StandardVideos("standardVideos", "") // NUMBER: Int, FIBER: String, WEEK: Int
-    }
+    data class PersonalizedVideos(val value: String = "personalizedVideos", val default: String = "")
 }

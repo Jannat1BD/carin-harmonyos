@@ -7,6 +7,8 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.model.PersonalizedVideoJsonInfo
+import com.lifesensegroup.carin.model.StandardVideoJsonInfo
 import org.json.JSONException
 import org.json.JSONObject
 import java.lang.Exception
@@ -29,8 +31,6 @@ class ProfileManager {
         Fast,
         Both
     }
-
-    data class TargetFibers(val slow: Boolean, val fast: Boolean)
 
     fun initPrefs() {
         prefs = App.context().getSharedPreferences(USER_INFO_PREFS, 0)
@@ -64,15 +64,13 @@ class ProfileManager {
         editor.apply()
     }
 
-    fun set(type: ProfileInfo.ListStringIntType, value: List<Pair<String, Int>>){
-        val json = Gson().toJson(value)
-        editor.putString(type.value, json)
+    fun set(type: ProfileInfo.StandardVideos, value: List<StandardVideoJsonInfo>){
+        editor.putString(type.value, Gson().toJson(value))
         editor.apply()
     }
 
-    fun set(type: ProfileInfo.ListIntStringIntType, value: List<Triple<Int, String, Int>>){
-        val json = Gson().toJson(value)
-        editor.putString(type.value, json)
+    fun set(type: ProfileInfo.PersonalizedVideos, value: List<PersonalizedVideoJsonInfo>) {
+        editor.putString(type.value, Gson().toJson(value))
         editor.apply()
     }
 
@@ -110,28 +108,30 @@ class ProfileManager {
         return outputMap
     }
 
-    fun get(profileInfo: ProfileInfo.ListStringIntType) : List<Pair<String, Int>>? {
+    fun get(profileInfo: ProfileInfo.StandardVideos) : List<StandardVideoJsonInfo> {
+        var list = mutableListOf<StandardVideoJsonInfo>()
         try {
             prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
-                val type = object : TypeToken<List<Pair<String, Int>>>(){}.type
-                return Gson().fromJson(it, type)
-            } ?: return null
+                val type = object : TypeToken<List<StandardVideoJsonInfo>>(){}.type
+                list = Gson().fromJson(it, type)
+            }
         } catch (e: Exception){
             e.printStackTrace()
-            return null
         }
+        return list
     }
 
-    fun get(profileInfo: ProfileInfo.ListIntStringIntType) : List<Triple<Int, String, Int>>? {
+    fun get(profileInfo: ProfileInfo.PersonalizedVideos) : List<PersonalizedVideoJsonInfo> {
+        var list = mutableListOf<PersonalizedVideoJsonInfo>()
         try {
             prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
-                val type = object : TypeToken<List<Triple<Int, String, Int>>>(){}.type
-                return Gson().fromJson(it, type)
-            } ?: return null
+                val type = object : TypeToken<List<PersonalizedVideoJsonInfo>>(){}.type
+                list = Gson().fromJson(it, type)
+            }
         } catch (e: Exception){
             e.printStackTrace()
-            return null
         }
+        return list
     }
 
     data class UrineLossPeriod(private val leakDuring: HashMap<LeakDuring, Boolean>){

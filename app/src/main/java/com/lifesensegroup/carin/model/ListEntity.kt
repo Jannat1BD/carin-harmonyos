@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.model
 
 interface ListEntity {
     fun type() : ListEntityEnum

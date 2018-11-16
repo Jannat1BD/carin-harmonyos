@@ -8,8 +8,8 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.model.VideoExercise
-import com.lifesensegroup.carin.util.ListEntity
-import com.lifesensegroup.carin.util.HeaderEntity
+import com.lifesensegroup.carin.model.ListEntity
+import com.lifesensegroup.carin.model.HeaderEntity
 import kotlinx.android.synthetic.main.activity_exercises_history.*
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
