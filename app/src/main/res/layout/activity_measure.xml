@@ -73,7 +73,7 @@
             android:id="@+id/appBarFrame"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#550057"
+            android:background="@color/lifesense_light_purple"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </android.support.constraint.ConstraintLayout>

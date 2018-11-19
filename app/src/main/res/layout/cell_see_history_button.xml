@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <android.support.v7.widget.AppCompatButton
+    <android.support.design.button.MaterialButton
         android:id="@+id/btnSeeHistory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -17,6 +17,10 @@
         android:textColor="@android:color/white"
         app:backgroundTint="@color/lifesense_light_purple"
         android:layout_margin="28dp"
-        android:padding="16dp"/>
+        android:padding="10dp"
+        app:cornerRadius="28dp"
+        android:textAppearance="@style/Base.Theme.MaterialComponents"
+        android:textSize="16sp"
+        android:alpha="0.7"/>
 
 </android.support.constraint.ConstraintLayout>

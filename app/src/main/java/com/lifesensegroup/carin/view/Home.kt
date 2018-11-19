@@ -28,14 +28,9 @@ class Home : AppCompatActivity() {
     private val PROGRESS_DEMO = false
 
     /**
-     * VIDEO DEMO MODE that allows you to go to video section even if you haven't the sensor
-     */
-    private val VIDEO_DEMO = false
-
-    /**
      * FAB UNLOCKED to freely create cycles without waiting for their end
      */
-    private val FAB_UNLOCKED = true
+    private val FAB_UNLOCKED = false
 
     private var broadcastReceiver: BroadcastReceiver? = null
     private var intentFilter: IntentFilter? = null
