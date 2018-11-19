@@ -94,7 +94,7 @@ object TrainingManager {
         }
     }
 
-    fun calculateStandardVideosFor(week: Int){
+    private fun calculateStandardVideosFor(week: Int){
 
         fun getDescriptionKey(video: JSONObject, targetFibersValues: ProfileManager.TargetFibersValues) : String {
             return when(targetFibersValues){
@@ -138,7 +138,7 @@ object TrainingManager {
         }
     }
 
-    fun calculatePersonalizedVideosFor(week: Int){
+    private fun calculatePersonalizedVideosFor(week: Int){
 
         fun getIntervalsFor(week: Int, fibers: ProfileManager.TargetFibersValues) : Array<String> {
             return when (fibers){

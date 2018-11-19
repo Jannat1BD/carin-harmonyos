@@ -19,8 +19,4 @@ object ProfileInfo {
     enum class HashMapStringBooleanType(val value: String, val default: String){
         UrineLossPeriod("urineLossPeriod", "")
     }
-
-    data class StandardVideos(val value: String = "standardVideos", val default: String = "")
-
-    data class PersonalizedVideos(val value: String = "personalizedVideos", val default: String = "")
 }

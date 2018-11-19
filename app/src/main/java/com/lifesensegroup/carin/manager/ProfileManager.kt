@@ -64,16 +64,6 @@ class ProfileManager {
         editor.apply()
     }
 
-    fun set(type: ProfileInfo.StandardVideos, value: List<StandardVideoJsonInfo>){
-        editor.putString(type.value, Gson().toJson(value))
-        editor.apply()
-    }
-
-    fun set(type: ProfileInfo.PersonalizedVideos, value: List<PersonalizedVideoJsonInfo>) {
-        editor.putString(type.value, Gson().toJson(value))
-        editor.apply()
-    }
-
     //// GET
     fun get(profileInfo: ProfileInfo.IntType) : Int {
         return try { prefs.getInt(profileInfo.value, profileInfo.default) }
@@ -107,48 +97,6 @@ class ProfileManager {
         }
         return outputMap
     }
-
-    fun get(profileInfo: ProfileInfo.StandardVideos) : List<StandardVideoJsonInfo> {
-        var list = mutableListOf<StandardVideoJsonInfo>()
-        try {
-            prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
-                val type = object : TypeToken<List<StandardVideoJsonInfo>>(){}.type
-                list = Gson().fromJson(it, type)
-            }
-        } catch (e: Exception){
-            e.printStackTrace()
-        }
-        return list
-    }
-
-    fun get(profileInfo: ProfileInfo.PersonalizedVideos) : List<PersonalizedVideoJsonInfo> {
-        var list = mutableListOf<PersonalizedVideoJsonInfo>()
-        try {
-            prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
-                val type = object : TypeToken<List<PersonalizedVideoJsonInfo>>(){}.type
-                list = Gson().fromJson(it, type)
-            }
-        } catch (e: Exception){
-            e.printStackTrace()
-        }
-        return list
-    }
-
-    // OTHER
-    fun add(type: ProfileInfo.StandardVideos, value: List<StandardVideoJsonInfo>){
-        val list = get(ProfileInfo.StandardVideos()).toMutableList()
-        list.addAll(value)
-        editor.putString(type.value, Gson().toJson(list))
-        editor.apply()
-    }
-
-    fun add(type: ProfileInfo.PersonalizedVideos, value: List<PersonalizedVideoJsonInfo>) {
-        val list = get(ProfileInfo.PersonalizedVideos()).toMutableList()
-        list.addAll(value)
-        editor.putString(type.value, Gson().toJson(list))
-        editor.apply()
-    }
-
 
     data class UrineLossPeriod(private val leakDuring: HashMap<LeakDuring, Boolean>){
         override fun toString(): String {
