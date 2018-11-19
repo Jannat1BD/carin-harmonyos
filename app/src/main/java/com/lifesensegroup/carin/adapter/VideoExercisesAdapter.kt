@@ -73,7 +73,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
                     Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
                 }
             }
-            if (video.description.isEmpty()) {
+            if (video.description.isNullOrBlank()) {
                 holder.btnInfo.visibility = View.INVISIBLE
             } else {
                 holder.btnInfo.setOnClickListener {

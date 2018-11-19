@@ -134,6 +134,22 @@ class ProfileManager {
         return list
     }
 
+    // OTHER
+    fun add(type: ProfileInfo.StandardVideos, value: List<StandardVideoJsonInfo>){
+        val list = get(ProfileInfo.StandardVideos()).toMutableList()
+        list.addAll(value)
+        editor.putString(type.value, Gson().toJson(list))
+        editor.apply()
+    }
+
+    fun add(type: ProfileInfo.PersonalizedVideos, value: List<PersonalizedVideoJsonInfo>) {
+        val list = get(ProfileInfo.PersonalizedVideos()).toMutableList()
+        list.addAll(value)
+        editor.putString(type.value, Gson().toJson(list))
+        editor.apply()
+    }
+
+
     data class UrineLossPeriod(private val leakDuring: HashMap<LeakDuring, Boolean>){
         override fun toString(): String {
             val stringBuilder = StringBuilder()

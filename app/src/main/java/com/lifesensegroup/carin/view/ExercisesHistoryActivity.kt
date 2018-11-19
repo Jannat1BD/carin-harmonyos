@@ -29,13 +29,7 @@ class ExercisesHistoryActivity : AppCompatActivity() {
     private fun populateVideosLists(){
         showLoading(true)
         doAsync {
-            val videosList = mutableListOf<VideoExercise>()
-            videosList.addAll(TrainingManager.getStandardVideoExercises(false))
-            videosList.addAll(TrainingManager.getPersonalizedVideoExercises(false))
-            videosList.sortBy {
-                it.week
-            }
-            val entitiesList = createEntitiesList(videosList)
+            val entitiesList = createEntitiesList(TrainingManager.getVideoExercises(false))
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, LinearLayoutManager.VERTICAL, false)
@@ -57,7 +51,7 @@ class ExercisesHistoryActivity : AppCompatActivity() {
                     list.add(video)
                 }
             }
-         }
+        }
         return list
     }
 }

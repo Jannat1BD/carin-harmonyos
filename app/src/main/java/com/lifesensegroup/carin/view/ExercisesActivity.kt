@@ -81,10 +81,7 @@ class ExercisesActivity : AppCompatActivity() {
     private fun populateVideosLists(){
         showLoading(true)
         doAsync {
-            val videosList = mutableListOf<VideoExercise>()
-            videosList.addAll(TrainingManager.getStandardVideoExercises(true))
-            videosList.addAll(TrainingManager.getPersonalizedVideoExercises(true))
-            val entitiesList = createEntitiesList(videosList)
+            val entitiesList = createEntitiesList(TrainingManager.getVideoExercises(true))
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, LinearLayoutManager.VERTICAL, false)
