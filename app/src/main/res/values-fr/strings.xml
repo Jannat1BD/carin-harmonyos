@@ -89,8 +89,6 @@
     <string name="weight">Poids</string>
     <string name="you_have_leak_while">Vous avez une fuite quand&#8230;</string>
     <string name="multiple_choices">(Choix multiples)</string>
-    <string name="kilogram">kg</string>
-    <string name="pound">lb</string>
     <string name="answer_questions_message">Pour améliorer constamment nos produits et votre expérience, nous vous demandons de bien vouloir nous fournir des informations.</string>
     <string name="answer_more_questions_message">Pour améliorer constamment nos produits et votre expérience, nous vous demandons de bien vouloir nous fournir des informations.</string>
     <string name="sleeping">Vous dormez</string>
@@ -120,8 +118,6 @@
     <string name="sensor_type_question">Quel capteur avez-vous?</string>
     <string name="access_coarse_location_permission_reason">Carin a besoin de l\'<b>autorisation de localisation</b> pour utiliser le Bluetooth.\nPermet à Carin de se connecter à votre capteur.</string>
     <string name="write_external_storage_permission_reason">Carin a besoin d\'accéder à la <b>mémoire interne</b> de votre appareil pour enregistrer votre résumé.</string>
-    <string name="measuring_day_notifications_channel">null</string>
-    <string name="daily_notifications_channel">null</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

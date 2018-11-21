@@ -1,6 +1,6 @@
 package com.lifesensegroup.carin.enumeration
 
-object VideoExerciseIntervals {
+object WeeklyVideoExercises {
 
     interface WeekVideo {
         val week: Int
@@ -24,9 +24,9 @@ object VideoExerciseIntervals {
             Week3(3, arrayOf("3.1.1s", "3.1.2s")),
             Week4(4, arrayOf("3.2s", "3.3s")),
             Week5(5, arrayOf("3.4s", "3.5s")),
-            Week6(6, arrayOf("4.2s")),
-            Week7(7, arrayOf("4.3s", "4.4s")),
-            Week8(8, arrayOf("4.5s"))
+            Week6(6, arrayOf("4.2")),
+            Week7(7, arrayOf("4.3", "4.4")),
+            Week8(8, arrayOf("4.5"))
         }
         enum class Fast(override val week: Int, override val videos: Array<String>) : WeekVideo {
             Week2(2, arrayOf("1.1")),
@@ -34,8 +34,8 @@ object VideoExerciseIntervals {
             Week4(4, arrayOf("3.1.1f", "3.1.2f")),
             Week5(5, arrayOf("3.2f", "3.3f")),
             Week6(6, arrayOf("3.4f", "3.5f")),
-            Week7(7, arrayOf("5.1f", "5.2f")),
-            Week8(8, arrayOf("5.3f", "5.4f"))
+            Week7(7, arrayOf("5.1", "5.2")),
+            Week8(8, arrayOf("5.3", "5.4"))
         }
     }
 }

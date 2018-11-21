@@ -89,8 +89,6 @@
     <string name="weight">Gewicht</string>
     <string name="you_have_leak_while">Je druppeld tijdens&#8230;</string>
     <string name="multiple_choices">(Er zijn meerdere opties)</string>
-    <string name="kilogram">kilogram</string>
-    <string name="pound">pond</string>
     <string name="answer_questions_message">Om onze produkten te verbeteren, vragen we wat informatie.</string>
     <string name="answer_more_questions_message">Om onze produkten te verbeteren, vragen we wat meer informatie.</string>
     <string name="sleeping">slapen</string>
@@ -120,8 +118,9 @@
     <string name="sensor_type_question">Welke sensor heb je?</string>
     <string name="access_coarse_location_permission_reason">Carin heeft de <b>lokatie permissie nodig</b> om Bluetooth te gebruiken.\nLaat  Carin connecten naar de  sensor.</string>
     <string name="write_external_storage_permission_reason">Carin heeft toegang nodig tot<b>het interne geheugen</b> van je telefoon om de samenvatting op te slaan.</string>
-    <string name="measuring_day_notifications_channel">null</string>
-    <string name="daily_notifications_channel">null</string>
+    <string name="exercises">Oefeningen</string>
+    <string name="see_history">Bekijk Geschiedenis</string>
+    <string name="history">Geschiedenis</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

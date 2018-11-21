@@ -110,7 +110,7 @@ object TrainingManager {
             }
         }
 
-        VideoExerciseIntervals.StandardVideo.values().find { it.week == week }?.run {
+        WeeklyVideoExercises.StandardVideo.values().find { it.week == week }?.run {
             val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesStandardJsonUri)).bufferedReader(Charsets.UTF_8).use {
                 it.readText()
             }
@@ -143,14 +143,14 @@ object TrainingManager {
         fun getIntervalsFor(week: Int, fibers: ProfileManager.TargetFibersValues) : Array<String> {
             return when (fibers){
                 ProfileManager.TargetFibersValues.Slow -> {
-                    VideoExerciseIntervals.PersonalizedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
+                    WeeklyVideoExercises.PersonalizedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
                 }
                 ProfileManager.TargetFibersValues.Fast -> {
-                    VideoExerciseIntervals.PersonalizedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
+                    WeeklyVideoExercises.PersonalizedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
                 }
                 ProfileManager.TargetFibersValues.Both -> {
-                    val slowVideos = VideoExerciseIntervals.PersonalizedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
-                    val fastVideos = VideoExerciseIntervals.PersonalizedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
+                    val slowVideos = WeeklyVideoExercises.PersonalizedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
+                    val fastVideos = WeeklyVideoExercises.PersonalizedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
                     val list = slowVideos.toMutableList()
                     list.addAllIfNotExist(fastVideos.toMutableList())
                     list.toTypedArray()
