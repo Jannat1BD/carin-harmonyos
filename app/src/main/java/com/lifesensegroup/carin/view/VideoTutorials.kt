@@ -6,7 +6,9 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoTutorial
 import kotlinx.android.synthetic.main.activity_video_tutorials.*
@@ -46,12 +48,15 @@ class VideoTutorials : AppCompatActivity() {
         for (i in 0..(jsonArray.length()-1)){
             val videoJson = jsonArray[i] as JSONObject
 
-            val linkString = if (videoJson.has("link")){
-                videoJson.getString("link")
-            } else {
-                videoJson.getString("link_android")
+            var linkKey = "link"
+            if (!videoJson.has(linkKey)){
+                linkKey += "_" + ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+                if (!videoJson.has(linkKey)){
+                    linkKey += "_android"
+                }
             }
-            val video = VideoTutorial(videoJson.getString("title"), linkString)
+
+            val video = VideoTutorial(videoJson.getString("title"), videoJson.getString(linkKey))
 
             videoTutorialsList.add(video)
         }

@@ -118,9 +118,8 @@
     <string name="sensor_type_question">Welke sensor heb je?</string>
     <string name="access_coarse_location_permission_reason">Carin heeft de <b>lokatie permissie nodig</b> om Bluetooth te gebruiken.\nLaat  Carin connecten naar de  sensor.</string>
     <string name="write_external_storage_permission_reason">Carin heeft toegang nodig tot<b>het interne geheugen</b> van je telefoon om de samenvatting op te slaan.</string>
-    <string name="exercises">Oefeningen</string>
-    <string name="see_history">Bekijk Geschiedenis</string>
     <string name="history">Geschiedenis</string>
+    <string name="exercises">Oefeningen</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">
