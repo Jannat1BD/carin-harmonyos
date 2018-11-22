@@ -315,8 +315,9 @@ public class Measure extends AppCompatActivity {
 
         //Creates the sets, each used for a different type of drink
         ArrayList<IScatterDataSet> dataSets = new ArrayList<>();
-        ScatterDataSet firstDropsSet = null;
-        ScatterDataSet fullLeakSet = null;
+        //ScatterDataSet firstDropsSet = null;
+        //ScatterDataSet fullLeakSet = null;
+        ScatterDataSet leaksSet = null;
 
         ArrayList<IScatterDataSet> activitySets = new ArrayList<>();
         ScatterDataSet activitySet = null;
@@ -336,16 +337,27 @@ public class Measure extends AppCompatActivity {
             for (Leak leak : leaks) {
                 leakDate.setTime(leak.getStartDate());
                 CycleDay cycleDay = cycleDays.get(leak.getCycleDay());
-                if(leak.isDroplet()){
+                cell.addLeak();
+                /*if(leak.isDroplet()){
                     cell.add(LeakType.Droplet);
                 }
                 else{
                     cell.add(LeakType.Trickle);
-                }
+                }*/
                 int interval = (int) ((leakDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
                 interval = (interval / 60) / 15;
                 Entry entry = new Entry(1.0f, interval);
-                if (leak.isDroplet()) {
+
+                cycleDay.addLeak();
+                if (leaksSet != null){
+                    leaksSet.addEntry(entry);
+                } else {
+                    ArrayList<Entry> entries = new ArrayList<>();
+                    entries.add(entry);
+                    leaksSet = new ScatterDataSet(entries, "");
+                    leaksSet.setDrawValues(false);
+                }
+                /*if (leak.isDroplet()) {
                     cycleDay.add(LeakType.Droplet);
                     if (firstDropsSet != null) {
                         firstDropsSet.addEntry(entry);
@@ -365,7 +377,7 @@ public class Measure extends AppCompatActivity {
                         fullLeakSet = new ScatterDataSet(entries, "");
                         fullLeakSet.setDrawValues(false);
                     }
-                }
+                }*/
                 if(leak.getActivity() <= ActivityLevel.Low.getMax()) {
                     ArrayList<Entry> lowEntries = new ArrayList<>();
                     ArrayList<Entry> highEntries = new ArrayList<>();
@@ -428,6 +440,12 @@ public class Measure extends AppCompatActivity {
 
             //let barSpacing: CGFloat = 10
             float barSpacing = 0f;
+            if (leaksSet != null){
+                dataSets.add(leaksSet);
+                leaksSet.setScatterShape(ScatterChart.ScatterShape.DROP);
+                leaksSet.setColor(R.color.lifesense_dark_green);
+            }
+            /*
             if (firstDropsSet != null) {
                 dataSets.add(firstDropsSet);
                 firstDropsSet.setScatterShape(ScatterChart.ScatterShape.HALFDROP);
@@ -441,7 +459,7 @@ public class Measure extends AppCompatActivity {
                 //int i = R.color.lifesense_dark_green;
                 fullLeakSet.setColor(R.color.lifesense_dark_green);
                 //fullLeakSet.setBarSpacePercent(barSpacing);
-            }
+            }*/
 
 
             float activityBarSize = 12.0f;

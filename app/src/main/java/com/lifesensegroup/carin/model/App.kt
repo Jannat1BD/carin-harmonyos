@@ -41,17 +41,16 @@ class App : Application() {
 
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
-                .schemaVersion(4)
+                .schemaVersion(5)
                 .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
 
         //// Initializations
+        SettingsManager()
         if (Utils.sharedPreferencesFileDoesExist()){
-            SettingsManager()
             SettingsManager.instance.migrate()
         } else {
-            SettingsManager()
             SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
         }
 

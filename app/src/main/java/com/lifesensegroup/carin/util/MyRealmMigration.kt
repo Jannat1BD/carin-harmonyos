@@ -254,5 +254,21 @@ class MyRealmMigration : RealmMigration {
                 schema.get("VideoExercise")!!.addPrimaryKey("code")
             }
         }
+
+        if (oldVersion < 5) {
+            schema.get("Cycle")?.let {
+                it.addField("wetTime", Int::class.javaObjectType)
+                it.transform { obj ->
+                    val dropletWetTime = obj.getInt("dropletWetTime")
+                    val trickleWetTime = obj.getInt("tickleWetTime")
+                    obj.set("wetTime", dropletWetTime+trickleWetTime)
+                }
+                it.removeField("dropletWetTime")
+                it.removeField("trickleWetTime")
+            }
+            schema.get("Leak")?.let {
+                it.removeField("isDroplet")
+            }
+        }
     }
 }

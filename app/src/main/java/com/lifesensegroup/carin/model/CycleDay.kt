@@ -25,8 +25,10 @@ class CycleDay(val number: Int) {
     var waterQuantity = 0
     var alcoholQuantity = 0
 
-    var numDroplets = 0
-    var numTrickles = 0
+    var numLeaks = 0
+
+    //var numDroplets = 0
+    //var numTrickles = 0
 
     fun add(drinkType: Utils.DrinkType){
         when(drinkType){
@@ -50,10 +52,15 @@ class CycleDay(val number: Int) {
         }
     }
 
+    fun addLeak(){
+        numLeaks++
+    }
+
+    /*
     fun add(leakType: Utils.LeakType){
         when(leakType){
             Utils.LeakType.Droplet -> numDroplets++
             Utils.LeakType.Trickle -> numTrickles++
         }
-    }
+    }*/
 }

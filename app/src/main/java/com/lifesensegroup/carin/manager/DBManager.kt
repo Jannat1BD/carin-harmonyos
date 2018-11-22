@@ -33,9 +33,9 @@ class DBManager {
         drink.save()
     }
 
-    fun addLeakToLastCycle(startDate: Date, isDroplet: Boolean, activity: Int){
+    fun addLeakToLastCycle(startDate: Date,/* isDroplet: Boolean,*/ activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, isDroplet, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity,/* isDroplet,*/ SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         leak.save()
     }
 
@@ -144,8 +144,8 @@ class DBManager {
                     .append(";")
                     .append(leak.activity)
                     .append(";")
-                    .append(if (leak.isDroplet) "droplet" else "trickle")
-                    .append(";")
+                    //.append(if (leak.isDroplet) "droplet" else "trickle")
+                    //.append(";")
                     .append(duration)
                     .append("\n")
             csv.append(leakValues)
@@ -192,11 +192,12 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         lastLeak.endDate = date
         lastLeak.save()
-        if (lastLeak.isDroplet){
+        lastCycle.wetTime += getWetTimeFor(lastLeak).toInt()
+        /*if (lastLeak.isDroplet){
             lastCycle.dropletWetTime += getWetTimeFor(lastLeak).toInt()
         } else {
             lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()
-        }
+        }*/
         lastCycle.save()
         createDBEntry(DBEntryType.Dry, 0, date, "")
     }
@@ -215,13 +216,15 @@ class DBManager {
     fun getProgressForLastCycle() : Int {
         val lastCycle = getLastCycle() ?: return 0
         var totalWetTime = 0
-        val currentWetTime = lastCycle.dropletWetTime + lastCycle.trickleWetTime
+        val currentWetTime = lastCycle.wetTime
+        //val currentWetTime = lastCycle.dropletWetTime + lastCycle.trickleWetTime
 
         // Get previous cycles
         val previousCycles = getPreviousCycles().takeIf { it.isNotEmpty() } ?: return 0
         for (cycle in previousCycles){
-            totalWetTime += cycle.dropletWetTime
-            totalWetTime += cycle.trickleWetTime
+            totalWetTime += cycle.wetTime
+            /*totalWetTime += cycle.dropletWetTime
+            totalWetTime += cycle.trickleWetTime*/
         }
         totalWetTime /= previousCycles.size
         if (totalWetTime == 0){

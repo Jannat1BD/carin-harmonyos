@@ -372,7 +372,7 @@ public class SensorManager {
             leakDate = new Date(getEventDate(leakParams.get(0)));
         }
 
-        DBManager.instance.addLeakToLastCycle(leakDate, isDroplet, activity);
+        DBManager.instance.addLeakToLastCycle(leakDate, activity);
 
         int leakType;
         if (isDroplet) {

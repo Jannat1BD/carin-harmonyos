@@ -83,21 +83,15 @@
                 android:id="@+id/dryTimeBar"
                 android:background="#ffffff"
                 android:visibility="visible"
-                android:layout_weight="33" />
+                android:layout_weight="50" />
 
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:id="@+id/dropletTimeBar"
-                android:background="#91cac6"
-                android:layout_weight="34" />
-
-            <FrameLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:id="@+id/trickleTimeBar"
-                android:layout_weight="33"
-                android:background="#25b1af" />
+                android:id="@+id/leaksTimeBar"
+                android:background="?colorAccent"
+                android:visibility="visible"
+                android:layout_weight="50" />
         </LinearLayout>
 
         <android.support.v7.widget.AppCompatTextView
@@ -127,52 +121,44 @@
         android:layout_below="@+id/Header"
         android:weightSum="100"
         android:id="@+id/body"
-        android:visibility="gone">
+        android:visibility="gone"
+         >
 
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="10"
-            android:gravity="fill_horizontal|center_vertical"
+            android:gravity="center_horizontal|center_vertical"
             android:background="#EFEFF4">
 
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:id="@+id/imageView14"
+                android:src="@mipmap/trickle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:text="@string/leaks"
+                android:id="@+id/dropletString"
+                android:textStyle="bold"
+                android:textColor="@color/lifesense_light_green"
+                android:layout_marginRight="5dp"
+                android:layout_marginLeft="5dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:id="@+id/txtLeaksCount"
+                android:textStyle="normal"
+                android:text="0"
+                android:textColor="#000000" />
+
             <!--
-            <RelativeLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="20">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:text="@string/DAY"
-                    android:id="@+id/textView16"
-                    android:textColor="@color/lifesense_dark_purple"
-                    android:layout_weight="20"
-                    android:layout_marginLeft="20dp"
-                    android:layout_gravity="center_vertical"
-                    android:layout_alignParentLeft="false"
-                    android:layout_alignParentTop="false"
-                    android:layout_centerVertical="true" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:text="0"
-                    android:id="@+id/lblDayNumber"
-                    android:textColor="@color/lifesense_dark_purple"
-                    android:layout_weight="20"
-                    android:layout_gravity="center_vertical"
-                    android:layout_centerVertical="true"
-                    android:layout_toEndOf="@id/textView16"
-                    android:layout_marginLeft="5dp" />
-
-            </RelativeLayout>
-            -->
-
             <LinearLayout
                 android:orientation="horizontal"
                 android:layout_width="0dp"
@@ -239,6 +225,7 @@
                     android:text="0"
                     android:textColor="#000000" />
             </LinearLayout>
+            -->
 
         </LinearLayout>
 

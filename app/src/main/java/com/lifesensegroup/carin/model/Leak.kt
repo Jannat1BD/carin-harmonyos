@@ -17,7 +17,7 @@ import java.util.*
 @AutoIncrementPK
 open class Leak  (
         var activity: Int? = null,
-        var isDroplet: Boolean = true,
+        //var isDroplet: Boolean = true,
         var cycleNumber: Int? = null,
         var cycleDay: Int? = null,
         var startDate: Date? = null

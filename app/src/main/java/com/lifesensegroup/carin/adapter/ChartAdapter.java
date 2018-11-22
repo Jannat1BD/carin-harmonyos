@@ -62,16 +62,21 @@ public class ChartAdapter extends ArrayAdapter {
 
         //Wet Time bars
         View dryBar = row.findViewById(R.id.dryTimeBar);
-        View dropletBar = row.findViewById(R.id.dropletTimeBar);
-        View trickleBar = row.findViewById(R.id.trickleTimeBar);
+        View leakBar = row.findViewById(R.id.leaksTimeBar);
+        //View dropletBar = row.findViewById(R.id.dropletTimeBar);
+        //View trickleBar = row.findViewById(R.id.trickleTimeBar);
         long dryWeight;
-        long dropletWeight;
-        long trickleWeight;
-        dropletWeight =  ((long) cycle.getDropletWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE);
-        trickleWeight =  ((long) cycle.getTrickleWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE);
-        dryWeight = 100 - (dropletWeight + trickleWeight);
-        trickleBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, trickleWeight));
-        dropletBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, dropletWeight));
+        long leaksWeight;
+        //long dropletWeight;
+        //long trickleWeight;
+        leaksWeight = (long)cycle.getWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE;
+        //dropletWeight =  ((long) cycle.getDropletWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE);
+        //trickleWeight =  ((long) cycle.getTrickleWetTime() * 100 / CycleManager.MILLIS_IN_CYCLE);
+        //dryWeight = 100 - (dropletWeight + trickleWeight);
+        dryWeight = 100 - leaksWeight;
+        //trickleBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, trickleWeight));
+        //dropletBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, dropletWeight));
+        leakBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, leaksWeight));
         dryBar.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, dryWeight));
 
         TextView progress = row.findViewById(R.id.lblProgress);
@@ -94,10 +99,11 @@ public class ChartAdapter extends ArrayAdapter {
         //Old PB
         leaksBar.setRotation(180);
         leaksBar.setMax(40);
-        leaksBar.setProgress(cell.getNumLeaks());
-        ((TextView) row.findViewById(R.id.lblLeakCount)).setText(String.valueOf(cell.getNumLeaks()));
-        ((TextView) row.findViewById(R.id.txtDropletCount)).setText(String.valueOf(cell.getNumDroplets()));
-        ((TextView) row.findViewById(R.id.txtTrickleCount)).setText(String.valueOf(cell.getNumTrickles()));
+        leaksBar.setProgress(cell.getLeaksNumber());
+        ((TextView) row.findViewById(R.id.lblLeakCount)).setText(String.valueOf(cell.getLeaksNumber()));
+        ((TextView) row.findViewById(R.id.txtLeaksCount)).setText(String.valueOf(cell.getLeaksNumber()));
+        //((TextView) row.findViewById(R.id.txtDropletCount)).setText(String.valueOf(cell.getNumDroplets()));
+        //((TextView) row.findViewById(R.id.txtTrickleCount)).setText(String.valueOf(cell.getNumTrickles()));
 
         if (Locale.getDefault().getLanguage().equals("ja")){
             ((TextView) row.findViewById(R.id.txtDay)).setText(String.valueOf(cell.getCycleNumber()) + context.getResources().getString(R.string.day));
