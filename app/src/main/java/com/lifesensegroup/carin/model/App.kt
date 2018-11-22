@@ -41,7 +41,7 @@ class App : Application() {
 
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
-                .schemaVersion(3)
+                .schemaVersion(4)
                 .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)

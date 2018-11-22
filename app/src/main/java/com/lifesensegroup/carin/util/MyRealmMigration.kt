@@ -7,10 +7,6 @@
 
 package com.lifesensegroup.carin.util
 
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.SettingsManager
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -243,6 +239,19 @@ class MyRealmMigration : RealmMigration {
                 it.removeField("extraInfo")
                         .renameField("newExtraInfo", "extraInfo")
                 //
+            }
+        }
+
+        if (oldVersion < 4) {
+            if (!schema.contains("VideoExercise")) {
+                schema.create("VideoExercise")
+                        .addField("code", String::class.javaObjectType)
+                        .addField("title", String::class.javaObjectType)
+                        .addField("description", String::class.javaObjectType)
+                        .addField("link", String::class.javaObjectType)
+                        .addField("thumb", String::class.javaObjectType)
+                        .addField("value", Int::class.javaObjectType)
+                schema.get("VideoExercise")!!.addPrimaryKey("code")
             }
         }
     }
