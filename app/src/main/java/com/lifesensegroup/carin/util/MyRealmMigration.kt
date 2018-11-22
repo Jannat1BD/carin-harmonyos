@@ -250,7 +250,7 @@ class MyRealmMigration : RealmMigration {
                         .addField("description", String::class.javaObjectType)
                         .addField("link", String::class.javaObjectType)
                         .addField("thumb", String::class.javaObjectType)
-                        .addField("value", Int::class.javaObjectType)
+                        .addField("week", Int::class.javaObjectType)
                 schema.get("VideoExercise")!!.addPrimaryKey("code")
             }
         }
