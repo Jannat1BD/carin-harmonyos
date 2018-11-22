@@ -144,8 +144,6 @@ class DBManager {
                     .append(";")
                     .append(leak.activity)
                     .append(";")
-                    //.append(if (leak.isDroplet) "droplet" else "trickle")
-                    //.append(";")
                     .append(duration)
                     .append("\n")
             csv.append(leakValues)
@@ -193,11 +191,6 @@ class DBManager {
         lastLeak.endDate = date
         lastLeak.save()
         lastCycle.wetTime += getWetTimeFor(lastLeak).toInt()
-        /*if (lastLeak.isDroplet){
-            lastCycle.dropletWetTime += getWetTimeFor(lastLeak).toInt()
-        } else {
-            lastCycle.trickleWetTime += getWetTimeFor(lastLeak).toInt()
-        }*/
         lastCycle.save()
         createDBEntry(DBEntryType.Dry, 0, date, "")
     }
@@ -217,14 +210,11 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return 0
         var totalWetTime = 0
         val currentWetTime = lastCycle.wetTime
-        //val currentWetTime = lastCycle.dropletWetTime + lastCycle.trickleWetTime
 
         // Get previous cycles
         val previousCycles = getPreviousCycles().takeIf { it.isNotEmpty() } ?: return 0
         for (cycle in previousCycles){
             totalWetTime += cycle.wetTime
-            /*totalWetTime += cycle.dropletWetTime
-            totalWetTime += cycle.trickleWetTime*/
         }
         totalWetTime /= previousCycles.size
         if (totalWetTime == 0){

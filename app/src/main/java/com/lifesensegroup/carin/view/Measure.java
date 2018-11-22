@@ -58,12 +58,6 @@ public class Measure extends AppCompatActivity {
 
     private AppCompatImageButton btnClose, btnSettings;
 
-    // Butterknife gives error here, why?
-    /*
-    @BindView(R.id.chtDrinks) BarChart drinksChart;
-    @BindView(R.id.chtLeaks) ScatterChart leaksChart;
-    @BindView(R.id.chtActivity) ScatterChart activityChart;
-    */
     private static ArrayList<MeasureCell> cells;
 
     @Override
@@ -77,8 +71,6 @@ public class Measure extends AppCompatActivity {
         imgConnected = findViewById(R.id.imgConnected);
         btnClose = findViewById(R.id.btnClose);
         btnSettings = findViewById(R.id.btnSettings);
-        // Butterknife gives error here, why?
-        // ButterKnife.bind(this);
         cells = new ArrayList<>();
         Utils.init(this);
         loadCharts();
@@ -258,26 +250,21 @@ public class Measure extends AppCompatActivity {
 
             if (waterSet != null) {
                 dataSets.add(waterSet);
-                //waterSet.setColor(R.color.lifesense_water);
-                //set.barSpace = barSpacing
                 waterSet.setColor(Color.rgb(141,170,175));
                 waterSet.setBarSpacePercent(barSpacing);
             }
             if (teaSet != null) {
                 dataSets.add(teaSet);
-                //teaSet.setColor(R.color.lifesense_tea);
                 teaSet.setColor(Color.rgb(83,74,84));
                 teaSet.setBarSpacePercent(barSpacing);
             }
             if (carbonatedSet != null) {
                 dataSets.add(carbonatedSet);
-                //carbonatedSet.setColor(R.color.lifesense_carbonated);
                 carbonatedSet.setColor(Color.rgb(91, 88, 91));
                 carbonatedSet.setBarSpacePercent(barSpacing);
             }
             if (nonCarbonatedSet != null) {
                 dataSets.add(nonCarbonatedSet);
-                //nonCarbonatedSet.setColor(R.color.lifesense_nonCarbonated);
                 nonCarbonatedSet.setColor(Color.rgb(103,35,102));
                 nonCarbonatedSet.setBarSpacePercent(barSpacing);
             }
@@ -289,7 +276,6 @@ public class Measure extends AppCompatActivity {
             }
             if (coffeeSet != null) {
                 dataSets.add(coffeeSet);
-                //coffeeSet.setColor(R.color.lifesense_coffee);
                 coffeeSet.setColor(Color.rgb(88,51,91));
                 coffeeSet.setBarSpacePercent(barSpacing);
             }
@@ -315,8 +301,6 @@ public class Measure extends AppCompatActivity {
 
         //Creates the sets, each used for a different type of drink
         ArrayList<IScatterDataSet> dataSets = new ArrayList<>();
-        //ScatterDataSet firstDropsSet = null;
-        //ScatterDataSet fullLeakSet = null;
         ScatterDataSet leaksSet = null;
 
         ArrayList<IScatterDataSet> activitySets = new ArrayList<>();
@@ -338,12 +322,7 @@ public class Measure extends AppCompatActivity {
                 leakDate.setTime(leak.getStartDate());
                 CycleDay cycleDay = cycleDays.get(leak.getCycleDay());
                 cell.addLeak();
-                /*if(leak.isDroplet()){
-                    cell.add(LeakType.Droplet);
-                }
-                else{
-                    cell.add(LeakType.Trickle);
-                }*/
+
                 int interval = (int) ((leakDate.getTimeInMillis() - cycleDate.getTimeInMillis()) / 1000);
                 interval = (interval / 60) / 15;
                 Entry entry = new Entry(1.0f, interval);
@@ -357,27 +336,7 @@ public class Measure extends AppCompatActivity {
                     leaksSet = new ScatterDataSet(entries, "");
                     leaksSet.setDrawValues(false);
                 }
-                /*if (leak.isDroplet()) {
-                    cycleDay.add(LeakType.Droplet);
-                    if (firstDropsSet != null) {
-                        firstDropsSet.addEntry(entry);
-                    } else {
-                        ArrayList<Entry> entries = new ArrayList<>();
-                        entries.add(entry);
-                        firstDropsSet = new ScatterDataSet(entries, "");
-                        firstDropsSet.setDrawValues(false);
-                    }
-                } else {
-                    cycleDay.add(LeakType.Trickle);
-                    if (fullLeakSet != null) {
-                        fullLeakSet.addEntry(entry);
-                    } else {
-                        ArrayList<Entry> entries = new ArrayList<>();
-                        entries.add(entry);
-                        fullLeakSet = new ScatterDataSet(entries, "");
-                        fullLeakSet.setDrawValues(false);
-                    }
-                }*/
+
                 if(leak.getActivity() <= ActivityLevel.Low.getMax()) {
                     ArrayList<Entry> lowEntries = new ArrayList<>();
                     ArrayList<Entry> highEntries = new ArrayList<>();
@@ -445,33 +404,15 @@ public class Measure extends AppCompatActivity {
                 leaksSet.setScatterShape(ScatterChart.ScatterShape.DROP);
                 leaksSet.setColor(R.color.lifesense_dark_green);
             }
-            /*
-            if (firstDropsSet != null) {
-                dataSets.add(firstDropsSet);
-                firstDropsSet.setScatterShape(ScatterChart.ScatterShape.HALFDROP);
-                firstDropsSet.setColor(R.color.lifesense_light_green);
-                //firstDropsSet.setBarSpacePercent(barSpacing);
-            }
-            if (fullLeakSet != null) {
-                dataSets.add(fullLeakSet);
-                fullLeakSet.setScatterShape(ScatterChart.ScatterShape.DROP);
-                //set.barSpace = barSpacing
-                //int i = R.color.lifesense_dark_green;
-                fullLeakSet.setColor(R.color.lifesense_dark_green);
-                //fullLeakSet.setBarSpacePercent(barSpacing);
-            }*/
-
 
             float activityBarSize = 12.0f;
             if (noActivitySet != null) {
                 activitySets.add(noActivitySet);
-                // carbonatedSet.setColor(R.color.lifesense_carbonated);
                 noActivitySet.setColor(Color.rgb(209, 209, 209));
                 noActivitySet.setScatterShapeSize(activityBarSize);
             }
             if (activitySet != null) {
                 activitySets.add(activitySet);
-                //nonCarbonatedSet.setColor(R.color.lifesense_nonCarbonated);
                 activitySet.setColor(Color.rgb(99,51,84));
                 activitySet.setScatterShapeSize(activityBarSize);
             }

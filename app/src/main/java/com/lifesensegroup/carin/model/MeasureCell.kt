@@ -15,8 +15,6 @@ import com.lifesensegroup.carin.util.Utils
 class MeasureCell {
 
     var cycleNumber: Int? = null
-    //var numDroplets: Int = 0
-    //var numTrickles: Int = 0
     private var numLeaks: Int = 0
 
     var drinksData: BarData? = null
@@ -36,20 +34,7 @@ class MeasureCell {
         numLeaks++
     }
 
-    /*
-    fun add(leakType: Utils.LeakType){
-        when(leakType){
-            Utils.LeakType.Droplet -> numDroplets++
-            Utils.LeakType.Trickle -> numTrickles++
-        }
-    }*/
-
     fun getLeaksNumber() : Int {
         return numLeaks
     }
-
-    /*
-    fun getNumLeaks() : Int {
-        return numDroplets + numTrickles
-    }*/
 }

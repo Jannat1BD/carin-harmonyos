@@ -257,10 +257,10 @@ class MyRealmMigration : RealmMigration {
 
         if (oldVersion < 5) {
             schema.get("Cycle")?.let {
-                it.addField("wetTime", Int::class.javaObjectType)
+                it.addField("wetTime", Int::class.java)
                 it.transform { obj ->
                     val dropletWetTime = obj.getInt("dropletWetTime")
-                    val trickleWetTime = obj.getInt("tickleWetTime")
+                    val trickleWetTime = obj.getInt("trickleWetTime")
                     obj.set("wetTime", dropletWetTime+trickleWetTime)
                 }
                 it.removeField("dropletWetTime")
