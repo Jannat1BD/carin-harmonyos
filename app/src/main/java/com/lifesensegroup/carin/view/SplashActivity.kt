@@ -16,7 +16,7 @@ class SplashActivity : AppCompatActivity() {
     /**
      *  FAKE_TEST_SENSOR
      */
-    private val FAKE_TEST_SENSOR = false
+    private val FAKE_TEST_SENSOR = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

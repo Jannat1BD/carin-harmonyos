@@ -30,7 +30,7 @@ class Home : AppCompatActivity() {
     /**
      * FAB UNLOCKED to freely create cycles without waiting for their end
      */
-    private val FAB_UNLOCKED = false
+    private val FAB_UNLOCKED = true
 
     private var broadcastReceiver: BroadcastReceiver? = null
     private var intentFilter: IntentFilter? = null

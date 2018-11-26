@@ -272,7 +272,7 @@ object Utils {
 
     object FilesLocalization {
         private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
-        private val supportedStandardExercisesLanguages = listOf("en")
+        private val supportedStandardExercisesLanguages = listOf("en", "ja", "nl")
         private val supportedPersonalizedExercisesLanguages = listOf("en", "sv")
         private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
