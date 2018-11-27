@@ -7,6 +7,8 @@
 
 package com.lifesensegroup.carin.util
 
+import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.manager.TrainingManager
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -269,6 +271,24 @@ class MyRealmMigration : RealmMigration {
             schema.get("Leak")?.let {
                 it.removeField("isDroplet")
             }
+        }
+
+        if (oldVersion < 6) {
+
+            schema.get("VideoExercise")?.let { videoObj ->
+                videoObj.addField("fibers", String::class.javaObjectType)
+                        .transform {
+                            val week = it.getInt("week")
+                            it.set("fibers", TrainingManager.calculateTargetFibersFor(week-1).name)
+                        }
+                        .removeField("title")
+                        .removeField("description")
+                        .removeField("link")
+                        .removeField("thumb")
+
+
+            }
+            schema.rename("VideoExercise", "VideoExerciseReference")
         }
     }
 }

@@ -9,17 +9,12 @@ package com.lifesensegroup.carin.model
 
 import android.app.Application
 import android.content.Context
-import android.content.SharedPreferences
-import android.content.res.Configuration
-import android.preference.PreferenceManager
-import android.util.Log
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
-import java.util.*
 
 class App : Application() {
 
@@ -41,7 +36,7 @@ class App : Application() {
 
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
-                .schemaVersion(5)
+                .schemaVersion(6)
                 .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
@@ -63,13 +58,6 @@ class App : Application() {
         Utils.FilesLocalization.setAllLocalizedFiles()
 
         Utils.createUUIDIfNecessary()
-
-        /*
-        val config = Configuration()
-        config.setLocale(Locale("fr"))
-        resources.updateConfiguration(config, resources.displayMetrics)
-        */
-        //createConfigurationContext(config)
     }
 
     override fun onTerminate() {
