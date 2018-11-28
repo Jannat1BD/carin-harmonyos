@@ -7,11 +7,6 @@
 
 package com.lifesensegroup.carin.util
 
-import android.util.Log
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.TrainingManager
-import com.lifesensegroup.carin.model.VideoExerciseReference
-import com.vicpin.krealmextensions.save
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -277,59 +272,12 @@ class MyRealmMigration : RealmMigration {
         }
 
         if (oldVersion < 6) {
-
             schema.create("VideoExerciseReference")
                     .addField("code", String::class.javaObjectType)
                     .addField("week", Int::class.javaObjectType)
                     .addField("fibers", String::class.javaObjectType)
                     .addPrimaryKey("code")
-
-            schema.get("VideoExercise")?.transform {
-                val week = it.getInt("week")
-                val videoExerciseReference = VideoExerciseReference(
-                        it.getString("code"),
-                        it.getInt("week"),
-                        TrainingManager.calculateTargetFibersFor(week-1).name
-                )
-                videoExerciseReference.save()
-            }
-
             schema.remove("VideoExercise")
-/*
-            schema.get("VideoExercise")?.let {
-                schema.create("VideoExerciseReference")
-
-            }
-
-            schema.get("VideoExercise")?.let { videoObj ->
-                with(videoObj){
-                    addField("fibers", String::class.javaObjectType)
-                    removeField("title")
-                    removeField("description")
-                    removeField("link")
-                    removeField("thumb")
-                }
-                /*
-                videoObj.addField("fibers", String::class.javaObjectType)
-                        .transform {
-                            val week = it.getInt("week")
-                            it.set("fibers", TrainingManager.calculateTargetFibersFor(week-1).name)
-                        }
-                        .removeField("title")
-                        .removeField("description")
-                        .removeField("link")
-                        .removeField("thumb")
-*/
-
-            }
-
-            schema.rename("VideoExercise", "VideoExerciseReference")
-            schema.get("VideoExerciseReference")?.let { obj ->
-                    obj.transform {
-                    val week = it.getInt("week")
-                    it.set("fibers", TrainingManager.calculateTargetFibersFor(week-1).name)
-                }
-            }*/
         }
     }
 }
