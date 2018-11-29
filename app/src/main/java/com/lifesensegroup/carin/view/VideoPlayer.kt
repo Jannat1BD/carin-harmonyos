@@ -16,13 +16,11 @@ class VideoPlayer : AppCompatActivity() {
     val MINIMUM_SECS_FOR_DBENTRY = 15
 
     private lateinit var openedVideoDate: Date
-    //private var isVideoExercise = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_video_player)
 
-        //isVideoExercise = intent.getBooleanExtra("exercise", false)
         openedVideoDate = Date()
         openVideo(intent.getStringExtra("uri"))
     }
@@ -48,11 +46,12 @@ class VideoPlayer : AppCompatActivity() {
         super.onDestroy()
 
         if (intent.getBooleanExtra("exercise", false)) {
-            val videoNumber = intent.getIntExtra("number", 0)
+            val videoCode = intent.getStringExtra("code")
             val videoTitle = intent.getStringExtra("title")
             val watchedTime = (Date().time - openedVideoDate.time) / 1000
             if (watchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
-                DBManager.instance.createDBEntry(DBEntryType.Video, videoNumber, openedVideoDate, videoTitle)
+                val secondWatched = (watchedTime/1000).toInt()
+                DBManager.instance.createDBEntry(DBEntryType.Video, secondWatched, openedVideoDate, "$videoCode - $videoTitle")
             }
         }
     }

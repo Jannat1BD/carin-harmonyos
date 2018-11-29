@@ -68,7 +68,12 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             holder.tvTitle.text = video.title
             holder.btnPlay.setOnClickListener {
                 if (Utils.isConnectedToInternet()){
-                    context.startActivity<VideoPlayer>("uri" to video.link)
+                    context.startActivity<VideoPlayer>(
+                            "uri" to video.link,
+                            "exercise" to true,
+                            "code" to video.code,
+                            "title" to video.title
+                    )
                 } else {
                     Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
                 }

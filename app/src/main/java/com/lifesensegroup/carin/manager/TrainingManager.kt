@@ -184,6 +184,7 @@ object TrainingManager {
                 val videoObject = videosArray[i] as JSONObject
                 if (videoObject.getString("code") == video.code){
                     val videoModel = VideoExercise(
+                            videoObject.getString("code"),
                             videoObject.getString("title"),
                             videoObject.getString(getDescriptionKey(videoObject, ProfileManager.TargetFibersValues.valueOf(video.fibers!!))), // I have already checked that "fibers" is not null
                             videoObject.getString("link"),
@@ -223,6 +224,7 @@ object TrainingManager {
                 val videoObject = videosArray[i] as JSONObject
                 if (videoObject.getString("code") == video.code){
                     val videoModel = VideoExercise(
+                            videoObject.getString("code"),
                             videoObject.getString("title"),
                             videoObject.getString("description"),
                             videoObject.getString("link"),
