@@ -50,6 +50,12 @@
     <string name="ok_http" translatable="false">OkHttp</string>
     <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
     <string name="ok_http_link" translatable="false">http://square.github.io/okhttp/</string>
+    <string name="anko" translatable="false">Anko</string>
+    <string name="anko_copyright" translatable="false">Copyright &#169; 2014 Jetbrains</string>
+    <string name="anko_link" translatable="false">https://github.com/Kotlin/anko</string>
+    <string name="picasso" translatable="false">Picasso</string>
+    <string name="picasso_copyright" translatable="false">Copyright &#169; 2013 Square, Inc.</string>
+    <string name="picasso_link" translatable="false">http://square.github.io/picasso/</string>
     <!---->
 
 
