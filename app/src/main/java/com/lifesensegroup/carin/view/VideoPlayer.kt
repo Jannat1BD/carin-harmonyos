@@ -13,7 +13,8 @@ import java.util.*
 
 class VideoPlayer : AppCompatActivity() {
 
-    val MINIMUM_SECS_FOR_DBENTRY = 15
+    // FEEL FREE TO CHANGE the minimum watching time
+    private val MINIMUM_SECS_FOR_DBENTRY = 15
 
     private lateinit var openedVideoDate: Date
 
@@ -21,7 +22,10 @@ class VideoPlayer : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_video_player)
 
-        openedVideoDate = Date()
+        if (intent.getBooleanExtra("exercise", false)) {
+            openedVideoDate = Date()
+        }
+
         openVideo(intent.getStringExtra("uri"))
     }
 
