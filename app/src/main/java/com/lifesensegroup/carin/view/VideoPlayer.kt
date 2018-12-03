@@ -52,10 +52,9 @@ class VideoPlayer : AppCompatActivity() {
         if (intent.getBooleanExtra("exercise", false)) {
             val videoCode = intent.getStringExtra("code")
             val videoTitle = intent.getStringExtra("title")
-            val watchedTime = (Date().time - openedVideoDate.time) / 1000
+            val watchedTime = ((Date().time - openedVideoDate.time) / 1000).toInt() // seconds watched
             if (watchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
-                val secondWatched = (watchedTime/1000).toInt()
-                DBManager.instance.createDBEntry(DBEntryType.Video, secondWatched, openedVideoDate, "$videoCode - $videoTitle")
+                DBManager.instance.createDBEntry(DBEntryType.Video, watchedTime, openedVideoDate, "$videoCode - $videoTitle")
             }
         }
     }
