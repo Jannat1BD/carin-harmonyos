@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
 import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.model.App
 import kotlinx.android.synthetic.main.fragment_weight_question.view.*
 
 
@@ -41,12 +42,15 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
 
         txtWeight.addTextChangedListener(
                 object : TextWatcher {
-                    override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                        weightFieldFilled = count != 0
+                    override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
+                    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+                    override fun afterTextChanged(s: Editable) {
+                        if (s.toString() == "0") {
+                            s.delete(0, 1)
+                        }
+                        weightFieldFilled = s.isNotEmpty()
                         setNextButton()
                     }
-                    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
-                    override fun afterTextChanged(s: Editable) {}
                 }
         )
 
@@ -58,7 +62,7 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
 
         setNextButton()
 
-        val arrayAdapter = ArrayAdapter.createFromResource(this.context,
+        val arrayAdapter = ArrayAdapter.createFromResource(App.context(),
                 R.array.weight_units, android.R.layout.simple_spinner_item)
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerWeightUnit.adapter = arrayAdapter
