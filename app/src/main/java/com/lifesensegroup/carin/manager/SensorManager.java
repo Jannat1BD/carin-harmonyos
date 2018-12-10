@@ -30,6 +30,8 @@ import com.lifesensegroup.carin.util.SensorManagerExternals;
 
 import com.lifesensegroup.carin.enumeration.DBEntryType;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -425,10 +427,52 @@ public class SensorManager {
         return retVal;
     }
 
+
+    private String chopOffBadCharacters(String input) {
+        byte[] byteArr = input.getBytes();
+
+        int cnt = 0;
+        for (int c : byteArr) {
+            if (c > 31) {
+                cnt++;
+            }
+        }
+        byte[] byteArr2 = new byte[cnt];
+        System.arraycopy(byteArr, 0, byteArr2, 0, cnt);
+
+        String str = new String(byteArr2);
+        if (!str.contains("}")) {
+            return str + "}";  // new timer value is to long so } is missing in {"TMR":"12344"}
+        }
+        return str;
+    }
+
+    public JSONObject parseJson(String input)
+    {
+        String str1 = input.replace("\'", "\"");
+        String str2 = chopOffBadCharacters(str1);
+
+        JSONObject obj;
+
+         try {
+             obj = new JSONObject(str2);
+         }
+         catch (Exception i)
+         {
+//            Log.d(TAG, "parseJson: Error");
+            return null;
+         }
+         return obj;
+    }
+
     public void processSensorInput(String input) {
 
         int delay = 1;
-        if (input.contains("CUR_EVT")) {
+
+        JSONObject obj = parseJson(input);
+
+
+        if (obj.has("CUR_EVT")) {
             // was busy with event
             if ((readingOutEvent) && (validateEvent())) {
                 if ((sensorEvent.EventType.contains("LEAK")) || (sensorEvent.EventType.contains("DRY")))
@@ -439,8 +483,16 @@ public class SensorManager {
             sensorEvent = null;                                                                     // delete object
             readingOutEvent = false;
 
+            int currentEventFromSensor = 0;
             // Eventnr < curent eventnr -> start readout event
-            int currentEventFromSensor = Integer.parseInt(input.split(":")[1]);
+            try {
+                currentEventFromSensor = obj.getInt("CUR_EVT");
+            }
+            catch (Exception i )
+            {
+                return;
+            }
+
             if ( SensorManagerExternals.getExpectedEvent() <= currentEventFromSensor) {
                 sensorEvent = new SensorEvent();                                                    // create object
                 requestExpectedEvent();
@@ -452,7 +504,7 @@ public class SensorManager {
 
         } else {
             if (sensorEvent != null)
-                sensorEvent.Add(input);
+                sensorEvent.Add(obj.toString());
         }
         readValue(delay);
 

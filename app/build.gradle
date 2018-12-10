@@ -52,6 +52,7 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:3.10.0'
     testImplementation 'junit:junit:4.12'
     testImplementation "com.google.truth:truth:0.42"
+    testImplementation 'org.json:json:20180130'
   
     kapt 'com.jakewharton:butterknife-compiler:8.8.1'
     kapt "io.realm:realm-gradle-plugin:$realm_version"

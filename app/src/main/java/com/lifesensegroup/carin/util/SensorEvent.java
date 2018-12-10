@@ -11,7 +11,7 @@ public class SensorEvent {
         public  String  EventType;
         public  long    epochTime;
         public  int     quantity = -1;
-        public  int     activity = 1;
+        public  int     activity = -1;
         public  Date    date;
 
 //        private Long getEventDate(String sensorDateString){
@@ -34,6 +34,7 @@ public class SensorEvent {
                         String key = sensorInputString.split(":")[0];
                         String value = sensorInputString.split(":")[1];
                         value = value.replace("\"", "");
+                        value = value.replace("}","");
 
                         if (key.contains("EVENT")) {
 
