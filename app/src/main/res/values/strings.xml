@@ -6,7 +6,7 @@
     <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
     <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
     <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE(Y/M/D);START TIME;END DATE(Y/M/D);FINISHED;NUM LEAKS;NUM DRINKS\n</string>
-    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;TYPE;LEAK DURATION\n</string>
+    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;DURATION\n</string>
     <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE(Y/M/D);TIME;QUANTITY;TYPE\n</string>
     <string name="email_attachment_name" translatable="false">carin_data_</string>
     <!-- Licenses -->
@@ -50,6 +50,12 @@
     <string name="ok_http" translatable="false">OkHttp</string>
     <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
     <string name="ok_http_link" translatable="false">http://square.github.io/okhttp/</string>
+    <string name="anko" translatable="false">Anko</string>
+    <string name="anko_copyright" translatable="false">Copyright &#169; 2014 Jetbrains</string>
+    <string name="anko_link" translatable="false">https://github.com/Kotlin/anko</string>
+    <string name="picasso" translatable="false">Picasso</string>
+    <string name="picasso_copyright" translatable="false">Copyright &#169; 2013 Square, Inc.</string>
+    <string name="picasso_link" translatable="false">http://square.github.io/picasso/</string>
     <!---->
 
 
@@ -174,7 +180,6 @@
     <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
     <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
     <string name="daily_notifications_channel">Daily Notifications</string>
-    <string name="see_history">See History</string>
     <string name="history">History</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">

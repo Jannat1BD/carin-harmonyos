@@ -8,19 +8,21 @@
         android:id="@+id/btnSeeHistory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/see_history"
+        android:text="@string/history"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         android:fontFamily="@font/futura_std_medium"
         android:textColor="@android:color/white"
+        android:textAlignment="center"
         app:backgroundTint="@color/lifesense_light_purple"
         android:layout_margin="28dp"
         android:padding="10dp"
         app:cornerRadius="28dp"
         android:textAppearance="@style/Base.Theme.MaterialComponents"
         android:textSize="16sp"
-        android:alpha="0.7"/>
+        android:alpha="0.7"
+        android:minWidth="60dp"/>
 
 </android.support.constraint.ConstraintLayout>

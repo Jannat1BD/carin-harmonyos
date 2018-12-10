@@ -352,7 +352,10 @@ public class SensorManager {
         }
         boolean isDroplet = false;
 
+
         if (sensorEvent.EventType.contains("LEAK")) {
+
+
 
             if (sensorEvent.quantity == 10)
                 isDroplet = true;

@@ -17,12 +17,10 @@ import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 
-import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.App
 import io.realm.DynamicRealm
@@ -274,13 +272,13 @@ object Utils {
 
     object FilesLocalization {
         private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
-        private val supportedStandardExercisesLanguages = listOf("en")
-        private val supportedPersonalizedExercisesLanguages = listOf("en")
+        private val supportedStandardExercisesLanguages = listOf("en", "ja", "nl", "sv")
+        private val supportedPersonalizedExercisesLanguages = listOf("en", "ja", "sv")
         private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
         val language = Locale.getDefault().language
 
-        fun setLocalizedDailyNotifications() {
+        private fun setLocalizedDailyNotifications() {
             SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
                 if (supportedNotificationsLanguages.contains(language)) {
                     "${language}_daily_notifications.json"
@@ -289,7 +287,7 @@ object Utils {
                 })
         }
 
-        fun setLocalizedMeasureDayNotifications() {
+        private fun setLocalizedMeasureDayNotifications() {
             SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
                 if (supportedNotificationsLanguages.contains(language)) {
                     "${language}_measure_day_notifications.json"
@@ -298,7 +296,7 @@ object Utils {
                 })
         }
 
-        fun setLocalizedExercisesStandard() {
+        private fun setLocalizedExercisesStandard() {
             SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
                 if (supportedStandardExercisesLanguages.contains(language)){
                     "${language}_standard_exercises.json"
@@ -307,7 +305,7 @@ object Utils {
                 })
         }
 
-        fun setLocalizedExercisesPersonalized() {
+        private fun setLocalizedExercisesPersonalized() {
             SettingsManager.instance.set(Setting.StringType.ExercisesPersonalizedJsonUri,
                 if(supportedPersonalizedExercisesLanguages.contains(language)){
                     "${language}_personalized_exercises.json"
@@ -317,16 +315,12 @@ object Utils {
         }
 
         fun setLocalizedTutorials() {
-            ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorType ->
-                SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri,
-                    if (supportedTutorialsLanguages.contains(language)){
-                        "${language}_video_tutorials_carin$sensorType.json"
-                    } else {
-                        "en_video_tutorials_carin$sensorType.json"
-                    })
-            } ?: run {
-                SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri, "en_video_tutorials_carinV2_1.json")
-            }
+            SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri,
+                if (supportedTutorialsLanguages.contains(language)){
+                    "${language}_video_tutorials.json"
+                } else {
+                    "en_video_tutorials.json"
+                })
         }
 
         fun setAllLocalizedFiles(){

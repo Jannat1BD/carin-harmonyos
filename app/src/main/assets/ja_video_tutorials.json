@@ -1,24 +1,30 @@
 [
     {
         "title": "カリンセットの中身を確認しましょう",
-        "link": "https://player.vimeo.com/external/286151463.hd.mp4?s=461d0de7734e62a421534efe7572a669c3d4afae&profile_id=175"
+        "link_V2_0": "https://player.vimeo.com/external/267996702.hd.mp4?s=c0c77e563303f7c326c4fbcae54a48091c12136c&profile_id=175",
+        "link_V2_1": "https://player.vimeo.com/external/286151463.hd.mp4?s=461d0de7734e62a421534efe7572a669c3d4afae&profile_id=175"
     },
     {
         "title": "センサーをスマホ/タブレットに接続しましょう",
-        "link_android": "https://player.vimeo.com/external/286151593.hd.mp4?s=7b1bc9ac0977e5ca5b9498633a9f824e35e0259d&profile_id=175",
-        "link_ios": "https://player.vimeo.com/external/286151661.hd.mp4?s=9383779cffdb9387c823ce6e37c83133c1c30ca2&profile_id=175"
+        "link_V2_0_android": "https://player.vimeo.com/external/267997321.hd.mp4?s=390081068cb3bd6e4a82ddde34f31dfbb022bd81&profile_id=175",
+        "link_V2_0_ios": "https://player.vimeo.com/external/267997486.hd.mp4?s=7219f4a6f2955379ac899fc55c353bb4bc921458&profile_id=175",
+        "link_V2_1_android": "https://player.vimeo.com/external/286151593.hd.mp4?s=7b1bc9ac0977e5ca5b9498633a9f824e35e0259d&profile_id=175",
+        "link_V2_1_ios": "https://player.vimeo.com/external/286151661.hd.mp4?s=9383779cffdb9387c823ce6e37c83133c1c30ca2&profile_id=175"
     },
     {
         "title": "ショーツを替える時はセンサーも付替えましょう",
-        "link": "https://player.vimeo.com/external/286151839.hd.mp4?s=0464727b2b9e3dab21222dee126eab425c2e9503&profile_id=175"
+        "link_V2_0": "https://player.vimeo.com/external/267997568.hd.mp4?s=9e51e22943413a6d6200878582c352a6e0dae9c2&profile_id=175",
+        "link_V2_1": "https://player.vimeo.com/external/286151839.hd.mp4?s=0464727b2b9e3dab21222dee126eab425c2e9503&profile_id=175"
     },
     {
         "title": "センサーをョーツにとめましょう",
-        "link": "https://player.vimeo.com/external/286151778.hd.mp4?s=687ea5c4f2d1aa4043eccbc32c032231c93a0728&profile_id=175"
+        "link_V2_0": "https://player.vimeo.com/external/267997535.hd.mp4?s=4ae8dab58c841b4d9b8be4892569b1e35cd7d97d&profile_id=175",
+        "link_V2_1": "https://player.vimeo.com/external/286151778.hd.mp4?s=687ea5c4f2d1aa4043eccbc32c032231c93a0728&profile_id=175"
     },
     {
         "title": "測定が終わったら（センサーの取外し・改善度確認・保管）",
-        "link": "https://player.vimeo.com/external/286151905.hd.mp4?s=7e58241f0cbb59c1e655f1d26511d6ecd008ee30&profile_id=175"
+        "link_V2_0": "https://player.vimeo.com/external/267997594.hd.mp4?s=f6db4fd4d6cdc745c3f9f578fd3b6c20c2679def&profile_id=175",
+        "link_V2_1": "https://player.vimeo.com/external/286151905.hd.mp4?s=7e58241f0cbb59c1e655f1d26511d6ecd008ee30&profile_id=175"
     },
     {
         "title": "測定を開始しましょう",

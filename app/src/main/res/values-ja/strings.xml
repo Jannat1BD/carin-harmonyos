@@ -51,10 +51,10 @@
     <string name="linked_since">接続開始は:</string>
     <string name="never_linked">接続したことがありません</string>
     <string name="carin_sensor">カリンセンサー</string>
-    <string name="connected">接続しています</string>
-    <string name="not_connected">接続していません</string>
+    <string name="connected">ペアリングしています</string>
+    <string name="not_connected">ペアリングしていません</string>
     <string name="leak">漏れ</string>
-    <string name="leaks">null</string>
+    <string name="leaks">漏れ</string>
     <string name="start_measuring">測定開始しますか？</string>
     <string name="start">開始</string>
     <string name="cancel">キャンセル</string>
@@ -74,14 +74,14 @@
     <string name="progress_not_available">改善度は2回目の測定が終わってから表示されます</string>
     <string name="no_sensor_found">センサーが見つかりません</string>
     <string name="connect_new_sensor">新しいセンサーに接続してください</string>
-    <string name="connect">接続</string>
+    <string name="connect">ペアリング</string>
     <string name="blinking">点滅</string>
-    <string name="connecting">接続</string>
+    <string name="connecting">ペアリング</string>
     <string name="later">あとで</string>
-    <string name="blink">点滅</string>
-    <string name="sensor_connection_guide_sensor_v2.0">Bluetoothはオンになっていますか？\n-カリンセンサーを台からはずします。\n-センサーを選択します（いくつかのセンサーがある場合は点滅しているものを選びます）\n-「同期」をタップします。
+    <string name="blink">点滅させる</string>
+    <string name="sensor_connection_guide_sensor_v2.0">Bluetoothはオンになっていますか？\n-カリンセンサーを台からはずします。\n-使用するセンサーを選択します（いくつかのセンサーがある場合は点滅しているものを選びます）\n-「ペアリング」をタップします。
 </string>
-    <string name="sensor_connection_guide_sensor_v2.1">Bluetooth はオンになっていますか？\n-カリンセンサーをカリンショーツに取付けます？\n-センサーを選択します（いくつかのセンサーがある場合は点滅しているものを選びます）\n-「同期」をタップします。</string>
+    <string name="sensor_connection_guide_sensor_v2.1">Bluetooth はオンになっていますか？\n-カリンセンサーをカリンショーツに取付けます？\n-使用するセンサーを選んでください。（いくつかのセンサーが表示されている場合は点滅しているものを選びます）\n-「ペアリング」をタップします。</string>
     <string name="none">接続しているセンサーがありません</string>
     <string name="got_it">了解</string>
     <string name="get_started">開始</string>
@@ -90,10 +90,8 @@
     <string name="weight">体重</string>
     <string name="you_have_leak_while">漏れるのは・・</string>
     <string name="multiple_choices">（複数回答可）</string>
-    <string name="kilogram">kg</string>
-    <string name="pound">lb</string>
-    <string name="answer_questions_message">製品の品質向上のため、以下の質問にお答えください</string>
-    <string name="answer_more_questions_message">製品の品質向上のため、以下の質問にお答えください</string>
+    <string name="answer_questions_message">サービス向上のため、以下の質問にお答えください</string>
+    <string name="answer_more_questions_message">サービス向上のため、以下の質問にお答えください</string>
     <string name="sleeping">寝ている時</string>
     <string name="sneezing">くしゃみした時</string>
     <string name="exercising">運動している時</string>
@@ -118,11 +116,11 @@
     <string name="minutes">分</string>
     <string name="seconds">秒</string>
     <string name="country">国</string>
-    <string name="sensor_type_question">センサーを選んでください</string>
+    <string name="sensor_type_question">使用するセンサーを選んでください</string>
     <string name="access_coarse_location_permission_reason">カリンアプリに<b>位置情報の使用を許可</b> してください。\nカリンアプリをカリンセンサーに接続してください</string>
     <string name="write_external_storage_permission_reason">カリンアプリはこのスマホの<b>内部メモリ</b> に測定データを保存します</string>
-    <string name="measuring_day_notifications_channel">null</string>
-    <string name="daily_notifications_channel">null</string>
+    <string name="history">以前のビデオを見る</string>
+    <string name="exercises">エクササイズ</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

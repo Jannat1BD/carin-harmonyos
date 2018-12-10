@@ -56,11 +56,13 @@ class AboutActivity : AppCompatActivity() {
             )
         }
 
+        btnAnko.setOnClickListener { openUriWithResource(R.string.anko_link) }
         btnButterKnife.setOnClickListener { openUriWithResource(R.string.butter_knife_link) }
         btnKotlinRealmExtensions.setOnClickListener { openUriWithResource(R.string.kotlin_realm_extensions_link) }
         btnMaterialCalendarView.setOnClickListener { openUriWithResource(R.string.material_calendar_view_link) }
         btnMPAndroidChart.setOnClickListener { openUriWithResource(R.string.mp_android_chart_link) }
         btnOkHttp.setOnClickListener { openUriWithResource(R.string.ok_http_link) }
+        btnPicasso.setOnClickListener { openUriWithResource(R.string.picasso_link) }
         btnRealm.setOnClickListener { openUriWithResource(R.string.realm_link) }
     }
 
