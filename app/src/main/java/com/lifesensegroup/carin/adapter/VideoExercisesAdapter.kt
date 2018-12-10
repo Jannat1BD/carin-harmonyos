@@ -14,7 +14,7 @@ import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.cell_week_header.view.*
-import kotlinx.android.synthetic.main.cell_see_history_button.view.*
+import kotlinx.android.synthetic.main.cell_history_button.view.*
 import kotlinx.android.synthetic.main.cell_exercise_video.view.*
 import org.jetbrains.anko.startActivity
 
@@ -56,7 +56,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
         return when(viewType){
             VIDEO -> VideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_exercise_video, parent, false))
             WEEK_HEADER -> WeekHeaderViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_week_header, parent, false))
-            SEE_HISTORY_BUTTON -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_see_history_button, parent, false))
+            SEE_HISTORY_BUTTON -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_history_button, parent, false))
             else -> return object: RecyclerView.ViewHolder(View(parent.context)){} // is it right to do like this?
         }
     }
@@ -68,7 +68,12 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             holder.tvTitle.text = video.title
             holder.btnPlay.setOnClickListener {
                 if (Utils.isConnectedToInternet()){
-                    context.startActivity<VideoPlayer>("uri" to video.link)
+                    context.startActivity<VideoPlayer>(
+                            "uri" to video.link,
+                            "exercise" to true,
+                            "code" to video.code,
+                            "title" to video.title
+                    )
                 } else {
                     Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
                 }

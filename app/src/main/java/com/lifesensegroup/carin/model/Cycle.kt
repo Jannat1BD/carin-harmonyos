@@ -22,8 +22,7 @@ open class Cycle (
         var startDate: Date? = null
         ) : RealmObject() {
 
-    var dropletWetTime = 0
-    var trickleWetTime = 0
+    var wetTime: Int = 0
     var progress = 0
     var isFinished = false
     var endDate: Date? = null

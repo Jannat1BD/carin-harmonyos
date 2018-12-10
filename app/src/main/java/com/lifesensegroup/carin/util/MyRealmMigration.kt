@@ -7,10 +7,6 @@
 
 package com.lifesensegroup.carin.util
 
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.SettingsManager
 import io.realm.DynamicRealm
 import io.realm.RealmMigration
 import java.util.*
@@ -244,6 +240,44 @@ class MyRealmMigration : RealmMigration {
                         .renameField("newExtraInfo", "extraInfo")
                 //
             }
+        }
+
+        if (oldVersion < 4) {
+            if (!schema.contains("VideoExercise")) {
+                schema.create("VideoExercise")
+                        .addField("code", String::class.javaObjectType)
+                        .addField("title", String::class.javaObjectType)
+                        .addField("description", String::class.javaObjectType)
+                        .addField("link", String::class.javaObjectType)
+                        .addField("thumb", String::class.javaObjectType)
+                        .addField("week", Int::class.javaObjectType)
+                schema.get("VideoExercise")!!.addPrimaryKey("code")
+            }
+        }
+
+        if (oldVersion < 5) {
+            schema.get("Cycle")?.let {
+                it.addField("wetTime", Int::class.java)
+                it.transform { obj ->
+                    val dropletWetTime = obj.getInt("dropletWetTime")
+                    val trickleWetTime = obj.getInt("trickleWetTime")
+                    obj.set("wetTime", dropletWetTime+trickleWetTime)
+                }
+                it.removeField("dropletWetTime")
+                it.removeField("trickleWetTime")
+            }
+            schema.get("Leak")?.let {
+                it.removeField("isDroplet")
+            }
+        }
+
+        if (oldVersion < 6) {
+            schema.create("VideoExerciseReference")
+                    .addField("code", String::class.javaObjectType)
+                    .addField("week", Int::class.javaObjectType)
+                    .addField("fibers", String::class.javaObjectType)
+                    .addPrimaryKey("code")
+            schema.remove("VideoExercise")
         }
     }
 }

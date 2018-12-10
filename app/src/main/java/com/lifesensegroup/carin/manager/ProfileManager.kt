@@ -1,17 +1,12 @@
 package com.lifesensegroup.carin.manager
 
 import android.content.SharedPreferences
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.model.PersonalizedVideoJsonInfo
-import com.lifesensegroup.carin.model.StandardVideoJsonInfo
 import org.json.JSONException
 import org.json.JSONObject
-import java.lang.Exception
 
 class ProfileManager {
 
