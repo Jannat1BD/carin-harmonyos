@@ -2,7 +2,9 @@ package com.lifesensegroup.carin.util
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
@@ -77,12 +79,6 @@ object Utils {
 
     enum class LiquidVolumeUnit {
         Ml, FlOzUS, FlOzIU
-    }
-
-    enum class ActivityLevel(val min: Int?, val max: Int?) {
-        Low(null, 10),
-        Medium(11, 99),
-        High(100, null)
     }
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
@@ -277,47 +273,57 @@ object Utils {
     }
 
     object FilesLocalization {
-        val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
-        val supportedExercisesLanguages = listOf("en", "ja", "nl")
-        val supportedTutorialsLanguages = listOf("en", "ja", "nl")
+        private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
+        private val supportedStandardExercisesLanguages = listOf("en")
+        private val supportedPersonalizedExercisesLanguages = listOf("en")
+        private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
         val language = Locale.getDefault().language
 
         fun setLocalizedDailyNotifications() {
             SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
-                    if (supportedNotificationsLanguages.contains(language)) {
-                        "${language}_daily_notifications.json"
-                    } else {
-                        "en_daily_notifications.json"
-                    })
+                if (supportedNotificationsLanguages.contains(language)) {
+                    "${language}_daily_notifications.json"
+                } else {
+                    "en_daily_notifications.json"
+                })
         }
 
         fun setLocalizedMeasureDayNotifications() {
             SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
-                    if (supportedNotificationsLanguages.contains(language)) {
-                        "${language}_measure_day_notifications.json"
-                    } else {
-                        "en_measure_day_notifications.json"
-                    })
+                if (supportedNotificationsLanguages.contains(language)) {
+                    "${language}_measure_day_notifications.json"
+                } else {
+                    "en_measure_day_notifications.json"
+                })
         }
 
         fun setLocalizedExercisesStandard() {
             SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
-                    if (supportedExercisesLanguages.contains(language)){
-                        "${language}_standard_exercise_videos_general.json"
-                    } else {
-                        "en_standard_exercise_videos_general.json"
-                    })
+                if (supportedStandardExercisesLanguages.contains(language)){
+                    "${language}_standard_exercises.json"
+                } else {
+                    "en_standard_exercises.json"
+                })
+        }
+
+        fun setLocalizedExercisesPersonalized() {
+            SettingsManager.instance.set(Setting.StringType.ExercisesPersonalizedJsonUri,
+                if(supportedPersonalizedExercisesLanguages.contains(language)){
+                    "${language}_personalized_exercises.json"
+                } else {
+                    "en_personalized_exercises.json"
+                })
         }
 
         fun setLocalizedTutorials() {
             ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorType ->
                 SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri,
-                        if (supportedTutorialsLanguages.contains(language)){
-                            "${language}_video_tutorials_carin$sensorType.json"
-                        } else {
-                            "en_video_tutorials_carin$sensorType.json"
-                        })
+                    if (supportedTutorialsLanguages.contains(language)){
+                        "${language}_video_tutorials_carin$sensorType.json"
+                    } else {
+                        "en_video_tutorials_carin$sensorType.json"
+                    })
             } ?: run {
                 SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri, "en_video_tutorials_carinV2_1.json")
             }
@@ -327,6 +333,7 @@ object Utils {
             setLocalizedDailyNotifications()
             setLocalizedMeasureDayNotifications()
             setLocalizedExercisesStandard()
+            setLocalizedExercisesPersonalized()
             setLocalizedTutorials()
         }
     }
@@ -344,34 +351,14 @@ object Utils {
         }
         activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
     }
-/*
-    fun setLargePopupDimensions(activity: Activity){
-        val dm = DisplayMetrics()
-        activity.windowManager.defaultDisplay.getMetrics(dm)
-        val windowWidth = dm.widthPixels
-        val windowHeight = dm.heightPixels
-
-        val popupWidth = {
-            val maxWidth = 1000
-            val minHorizontalMargin = 80*2
-            if (windowWidth-minHorizontalMargin < maxWidth)
-                windowWidth-minHorizontalMargin
-            else maxWidth
-        }
-
-        val popupHeight = {
-            val maxHeight = (windowHeight*0.8f).toInt()
-            val minVerticalMargin = 230*2
-            if (windowHeight-minVerticalMargin < maxHeight)
-                Constraints.LayoutParams.WRAP_CONTENT
-            else
-                windowHeight-minVerticalMargin
-        }
-
-        activity.window.setLayout(popupWidth.invoke(), Constraints.LayoutParams.WRAP_CONTENT)
-    }*/
 
     fun setCompactPopupDimensions(activity: Activity){
         activity.window.setLayout(Constraints.LayoutParams.WRAP_CONTENT, Constraints.LayoutParams.WRAP_CONTENT)
+    }
+
+    fun isConnectedToInternet() : Boolean {
+        val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val netInfo = cm.activeNetworkInfo
+        return (netInfo != null && netInfo.isConnected)
     }
 }

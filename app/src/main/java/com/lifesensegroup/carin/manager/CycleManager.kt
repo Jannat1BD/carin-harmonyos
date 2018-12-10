@@ -34,12 +34,11 @@ class CycleManager {
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
         DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
 
-        SensorManager.getInstance().SendStopCycle(lastCycle.number!!)
-        SensorManager.getInstance().SendClrFlash()
+        SensorManager.getInstance().sendStopCycle(lastCycle.number!!)
+        SensorManager.getInstance().sendClearFlash()
     }
 
-    fun getCurrentTimeInCycle() : Int
-    {
+    fun getCurrentTimeInCycle() : Int {
         DBManager.instance.getLastCycle()?.let { cycle ->
             return ((Date().time - cycle.startDate!!.time)/1000).toInt()
         } ?: return 0

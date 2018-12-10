@@ -45,3 +45,25 @@ fun AlertDialog.customized() {
     this.getButton(AlertDialog.BUTTON_NEGATIVE)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
     this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
 }
+
+fun <E> MutableCollection<E>.addIfNotExists(element: E){
+    if (!this.contains(element)){
+        this.add(element)
+    }
+}
+
+fun <E> MutableCollection<E>.addAllIfNotExist(elements: Collection<E>) {
+    for (element in elements){
+        if (!this.contains(element)){
+            this.add(element)
+        }
+    }
+}
+
+fun <E> MutableList<E>.addAllIfNotExist(elements: Collection<E>) {
+    for (element in elements){
+        if (!this.contains(element)){
+            this.add(element)
+        }
+    }
+}

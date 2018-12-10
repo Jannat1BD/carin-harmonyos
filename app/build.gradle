@@ -12,8 +12,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 19
         targetSdkVersion 28
-        versionCode 49
-        versionName "2.2.21"
+        versionCode 50
+        versionName "2.3.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
@@ -50,6 +50,8 @@ dependencies {
     implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
     implementation 'com.squareup.okhttp3:okhttp:3.10.0'
+    implementation 'com.squareup.picasso:picasso:2.71828'
+    implementation 'com.google.code.gson:gson:2.8.5'
     testImplementation 'junit:junit:4.12'
     testImplementation "com.google.truth:truth:0.42"
     testImplementation 'org.json:json:20180130'

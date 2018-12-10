@@ -30,6 +30,7 @@ object Setting {
         DailyNotificationsJsonUri("dailyNotificationsJsonUri", ""),
         MeasureDayNotificationsJsonUri("measureDayNotificationsJsonUri", ""),
         ExercisesStandardJsonUri("exercisesStandardJsonUri", ""),
+        ExercisesPersonalizedJsonUri("exercisesPersonalizedJsonUri", ""),
         TutorialsJsonUri("tutorialsJsonUri", "")
     }
 

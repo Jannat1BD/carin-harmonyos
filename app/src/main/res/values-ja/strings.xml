@@ -11,7 +11,7 @@
     <string name="no_drink_type">種類を入力してください</string>
     <string name="trickles">少量</string>
     <string name="droplets">ごく少量</string>
-    <string name="week">週</string>
+    <string name="week">%1$d週</string>
     <string name="day">日目</string>
     <string name="stop_measure_header">測定を中断する</string>
     <string name="data_summary_header">測定データ</string>

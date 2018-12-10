@@ -1,15 +1,17 @@
 package com.lifesensegroup.carin.manager
 
-import android.annotation.SuppressLint
 import android.content.SharedPreferences
-import android.util.Log
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.model.PersonalizedVideoJsonInfo
+import com.lifesensegroup.carin.model.StandardVideoJsonInfo
 import org.json.JSONException
 import org.json.JSONObject
-import kotlin.math.abs
+import java.lang.Exception
 
 class ProfileManager {
 
@@ -30,9 +32,6 @@ class ProfileManager {
         Both
     }
 
-    data class TargetFibers(val slow: Boolean, val fast: Boolean)
-
-    @SuppressLint("CommitPrefEdits")
     fun initPrefs() {
         prefs = App.context().getSharedPreferences(USER_INFO_PREFS, 0)
         editor = prefs.edit()
@@ -61,7 +60,6 @@ class ProfileManager {
     }
 
     fun set(type: ProfileInfo.HashMapStringBooleanType, value: HashMap<LeakDuring, Boolean>){
-        Log.d("hashmap", value.toString())
         editor.putString(type.value, value.toString())
         editor.apply()
     }
@@ -76,7 +74,7 @@ class ProfileManager {
     }
 
     fun get(profileInfo: ProfileInfo.StringType) : String {
-        return try { prefs.getString(profileInfo.value, profileInfo.default) }
+        return try { prefs.getString(profileInfo.value, profileInfo.default) ?: "" }
         catch (e: ClassCastException){
             e.printStackTrace()
             profileInfo.default
@@ -86,7 +84,7 @@ class ProfileManager {
     fun get(profileInfo: ProfileInfo.HashMapStringBooleanType) : HashMap<LeakDuring, Boolean>? {
         val outputMap = HashMap<LeakDuring, Boolean>()
         try {
-            prefs.getString(profileInfo.value, "").takeIf { it.isNotBlank() }?.let {
+            prefs.getString(profileInfo.value, profileInfo.default)?.takeIf { it.isNotBlank() }?.let {
                 val jsonObject = JSONObject(it)
                 for (key in jsonObject.keys()){
                     val value = jsonObject.getBoolean(key)
@@ -98,42 +96,6 @@ class ProfileManager {
             return null
         }
         return outputMap
-    }
-
-    ///////
-    fun calculateFibersType(answers: HashMap<LeakDuring, Boolean>) : TargetFibers {
-
-        val targetFibers: TargetFibers
-
-        var slowFibersScore = 0
-        var fastFibersScore = 0
-
-        if (answers[LeakDuring.Sleeping]!!){
-            slowFibersScore += 1
-        }
-        if (answers[LeakDuring.Sneezing]!!){
-            fastFibersScore += 1
-        }
-        if (answers[LeakDuring.Exercising]!!){
-            slowFibersScore += 1
-            fastFibersScore += 1
-        }
-        if (answers[LeakDuring.StayingStill]!!){
-            slowFibersScore += 1
-        }
-
-        val fibersScoreDifference = abs(slowFibersScore - fastFibersScore)
-        if (fibersScoreDifference <= 1 && (slowFibersScore != 0 && fastFibersScore != 0)){
-            targetFibers = TargetFibers(true, true)
-        } else {
-            if (slowFibersScore > fastFibersScore){
-                targetFibers = TargetFibers(true, false)
-            } else {
-                targetFibers = TargetFibers(false, true)
-            }
-        }
-
-        return targetFibers
     }
 
     data class UrineLossPeriod(private val leakDuring: HashMap<LeakDuring, Boolean>){

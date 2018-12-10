@@ -1,18 +1,17 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
-import android.content.Intent
-import android.net.ConnectivityManager
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.model.VideoTutorial
+import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.VideoPlayer
 import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
+import org.jetbrains.anko.startActivity
 
 class VideoTutorialsAdapter(val context: Context, val videoTutorialsList: List<VideoTutorial>) : RecyclerView.Adapter<VideoTutorialsAdapter.MyViewHolder>(){
 
@@ -30,12 +29,8 @@ class VideoTutorialsAdapter(val context: Context, val videoTutorialsList: List<V
 
         holder.tvTitle.text = video.title
         holder.btnPlay.setOnClickListener {
-            val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            val netInfo = cm.activeNetworkInfo
-            if(netInfo != null && netInfo.isConnected) {
-                val i = Intent(context.applicationContext, VideoPlayer::class.java)
-                i.putExtra("uri", video.link)
-                context.startActivity(i)
+            if(Utils.isConnectedToInternet()) {
+                context.startActivity<VideoPlayer>("uri" to video.link)
             } else {
                 Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
             }

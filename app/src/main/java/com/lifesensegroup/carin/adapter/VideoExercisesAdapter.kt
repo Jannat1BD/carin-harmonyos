@@ -1,0 +1,99 @@
+package com.lifesensegroup.carin.adapter
+
+import android.content.Context
+import android.support.v7.app.AlertDialog
+import android.support.v7.widget.*
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.model.*
+import com.lifesensegroup.carin.util.*
+import com.lifesensegroup.carin.view.ExercisesHistoryActivity
+import com.lifesensegroup.carin.view.VideoPlayer
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.cell_week_header.view.*
+import kotlinx.android.synthetic.main.cell_see_history_button.view.*
+import kotlinx.android.synthetic.main.cell_exercise_video.view.*
+import org.jetbrains.anko.startActivity
+
+class VideoExercisesAdapter(private val context: Context, private val entitiesList: List<ListEntity>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    private val VIDEO = 0
+    private val WEEK_HEADER = 1
+    private val SEE_HISTORY_BUTTON = 2
+
+    inner class VideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
+        val tvTitle: AppCompatTextView = view.tvTitle
+        val imgThumb: AppCompatImageView = view.imgThumb
+        val btnPlay: AppCompatButton = view.btnPlay
+        val btnInfo: AppCompatImageButton = view.btnInfo
+    }
+
+    inner class SeeHistoryButtonViewHolder(view: View): RecyclerView.ViewHolder(view){
+        val btnSeeHistory: AppCompatButton = view.btnSeeHistory
+    }
+
+    inner class WeekHeaderViewHolder(view: View) : RecyclerView.ViewHolder(view){
+        val tvWeek: AppCompatTextView = view.tvWeekHeader
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        val entity = entitiesList[position]
+        return when (entity.type()){
+            ListEntityEnum.Video -> VIDEO
+            ListEntityEnum.Header -> WEEK_HEADER
+            ListEntityEnum.Button -> SEE_HISTORY_BUTTON
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return entitiesList.count()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        return when(viewType){
+            VIDEO -> VideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_exercise_video, parent, false))
+            WEEK_HEADER -> WeekHeaderViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_week_header, parent, false))
+            SEE_HISTORY_BUTTON -> SeeHistoryButtonViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_see_history_button, parent, false))
+            else -> return object: RecyclerView.ViewHolder(View(parent.context)){} // is it right to do like this?
+        }
+    }
+
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        val entity = entitiesList[position]
+        if (holder is VideoExerciseViewHolder){
+            val video = entity as VideoExercise
+            holder.tvTitle.text = video.title
+            holder.btnPlay.setOnClickListener {
+                if (Utils.isConnectedToInternet()){
+                    context.startActivity<VideoPlayer>("uri" to video.link)
+                } else {
+                    Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                }
+            }
+            if (video.description.isNullOrBlank()) {
+                holder.btnInfo.visibility = View.INVISIBLE
+            } else {
+                holder.btnInfo.setOnClickListener {
+                    AlertDialog.Builder(context)
+                            .setMessage(video.description)
+                            .setPositiveButton(R.string.got_it){ dialog, _ ->
+                                dialog.dismiss()
+                            }.show()
+                            .customized()
+                }
+            }
+            Picasso.get().load(video.thumb).into(holder.imgThumb)
+        }
+        if(holder is WeekHeaderViewHolder){
+            holder.tvWeek.text = context.resources.getString(R.string.week, (entity as HeaderEntity).week)
+        }
+        if(holder is SeeHistoryButtonViewHolder){
+            holder.btnSeeHistory.setOnClickListener {
+                context.startActivity<ExercisesHistoryActivity>()
+            }
+        }
+    }
+}

@@ -1,18 +1,19 @@
-/*
- * Created by Francesco Narese on 08/06/18 15:21
- * Copyright (c) 2018 LifeSense Group. All rights reserved.
- *
- * Last modified on 08/06/18 15:21
- */
-
 package com.lifesensegroup.carin.model
 
-class VideoExercise {
-    var duration: String? = null
-    var title: String? = null
-    var description: String? = null
-    var thumb: String? = null
-    var link: String? = null
-    var number: Int? = null
-    var cycle: Int? = null
+import io.realm.RealmObject
+import io.realm.annotations.PrimaryKey
+import io.realm.annotations.RealmClass
+
+@RealmClass
+open class VideoExercise (
+        @PrimaryKey var code: String? = null,
+        var title: String? = null,
+        var description: String? = null,
+        var link: String? = null,
+        var thumb: String? = null,
+        var week: Int? = null
+) : ListEntity, RealmObject() {
+    override fun type(): ListEntityEnum {
+        return ListEntityEnum.Video
+    }
 }

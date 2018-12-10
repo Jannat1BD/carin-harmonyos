@@ -64,7 +64,7 @@
     <string name="no_drink_type">You have not selected a drink type</string>
     <string name="trickles">Trickles</string>
     <string name="droplets">Droplets</string>
-    <string name="week">Week</string>
+    <string name="week">Week %1$d</string>
     <string name="day">day</string>
     <string name="stop_measure_header">Stop measuring day</string>
     <string name="data_summary_header">Data summary</string>
@@ -82,6 +82,7 @@
     <string name="add_drink">Add Drink</string>
     <string name="measure">Measure</string>
     <string name="exercise">Exercise</string>
+    <string name="exercises">Exercises</string>
     <string name="calendar">Calendar</string>
     <string name="enter">Enter</string>
     <string name="next">Next</string>
@@ -115,7 +116,7 @@
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Internet connection is required to watch the videos</string>
     <string name="no_measuring">You\'re not measuring</string>
-    <string name="stop_measure_confirmation">Are sure you want to stop the current measuring day? All the related data will be deleted.</string>
+    <string name="stop_measure_confirmation">Are you sure you want to stop the current measuring day? All the related data will be deleted.</string>
     <string name="stop">Stop</string>
     <string name="stop_measure">Stop current measuring day</string>
     <string name="information">information</string>
@@ -173,6 +174,8 @@
     <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary.</string>
     <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
     <string name="daily_notifications_channel">Daily Notifications</string>
+    <string name="see_history">See History</string>
+    <string name="history">History</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">
         <item name="ml">ml</item>

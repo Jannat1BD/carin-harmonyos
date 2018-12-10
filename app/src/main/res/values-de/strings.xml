@@ -11,7 +11,7 @@
     <string name="no_drink_type">Kein Typ</string>
     <string name="trickles">Tröpfeln</string>
     <string name="droplets">Tropfen</string>
-    <string name="week">Woche</string>
+    <string name="week">Woche %1$d</string>
     <string name="day">Tag</string>
     <string name="stop_measure_header">Messtag</string>
     <string name="data_summary_header">Datensumme</string>

@@ -6,23 +6,17 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
-import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoTutorial
-import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_video_tutorials.*
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.util.*
 
 class VideoTutorials : AppCompatActivity() {
 
     private var videoTutorialsList = emptyList<VideoTutorial>().toMutableList()
-
-    private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

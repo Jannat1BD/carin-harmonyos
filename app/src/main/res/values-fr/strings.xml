@@ -11,7 +11,7 @@
     <string name="no_drink_type">Vous n\'avez pas sélectioné un type de boisson</string>
     <string name="trickles">Gouttes</string>
     <string name="droplets">Gouttelettes</string>
-    <string name="week">Semaine</string>
+    <string name="week">Semaine %1$d</string>
     <string name="day">journée</string>
     <string name="stop_measure_header">Jour d\'arrêt de prise de mesures</string>
     <string name="data_summary_header">Résumé des données</string>

@@ -13,6 +13,11 @@ import org.jetbrains.anko.uiThread
 
 class SplashActivity : AppCompatActivity() {
 
+    /**
+     *  FAKE_TEST_SENSOR
+     */
+    private val FAKE_TEST_SENSOR = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
@@ -22,6 +27,11 @@ class SplashActivity : AppCompatActivity() {
             // because they weren't deleted in the version before
             SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
                 DBManager.instance.deleteAllLogs()
+            }
+
+            if (FAKE_TEST_SENSOR && SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()){
+                SettingsManager.instance.set(Setting.StringType.SensorName, "TEST SENSOR")
+                SettingsManager.instance.set(Setting.StringType.SensorAddress, "TE:ST:SE:NS:OR:XD")
             }
 
             // I create DBEntry for app_installed or app_updated, if necessary
