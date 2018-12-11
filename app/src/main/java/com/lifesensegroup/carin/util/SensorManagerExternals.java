@@ -99,7 +99,7 @@ public final  class SensorManagerExternals {
     static public void addLeakToLastCycle(Date date, boolean isDroplet, int activity)
     {
         if (!isInTestMode) {
-            DBManager.instance.addLeakToLastCycle(date, isDroplet, activity);
+            DBManager.instance.addLeakToLastCycle(date,  activity);
         }
         else
         {

@@ -47,11 +47,6 @@ class Home : AppCompatActivity() {
 
         NotificationsManager.getInstance().init(App.context())
 
-        if (SettingsManager.instance.get(Setting.BooleanType.IsBuildingLeak)){
-            SettingsManager.instance.decreaseExpectedEvent()
-            SettingsManager.instance.set(Setting.BooleanType.IsBuildingLeak, false)
-        }
-
         setButtonsListeners()
     }
 
@@ -193,6 +188,7 @@ class Home : AppCompatActivity() {
 
         fabStartMeasure.hide()
         setProgressChart()
+        SensorManager.getInstance().clearAllOutstandingCommands()
         SensorManager.getInstance().setSensorCommunication()
         val epoch = Date().time / 1000
         SensorManager.getInstance().sendTimerValue(epoch)
