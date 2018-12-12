@@ -25,7 +25,12 @@ import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.Utils;
+import com.lifesensegroup.carin.util.SensorEvent;
+import com.lifesensegroup.carin.util.SensorManagerExternals;
+
 import com.lifesensegroup.carin.enumeration.DBEntryType;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -83,7 +88,7 @@ public class SensorManager {
     private SensorAction sensorAction;
     public boolean autoReconnect = false;
 
-    private ArrayList<String> leakParams = new ArrayList<String>();
+    //private ArrayList<String> leakParams = new ArrayList<String>();
 
     private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
 
@@ -96,6 +101,10 @@ public class SensorManager {
 
     private boolean readingOutEvent = false;
 
+    public SensorEvent sensorEvent;
+
+    private boolean isInTestMode = false;
+
     public BluetoothManager bluetoothManager;
     public BluetoothAdapter bluetoothAdapter;
 
@@ -103,6 +112,12 @@ public class SensorManager {
 
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
+
+    public void setTestMode()
+    {
+        SensorManagerExternals.setTestMode();
+        isInTestMode = true;
+    }
 
     public void scanForSensors(){
         broadcastReceiver = new BroadcastReceiver() {
@@ -308,34 +323,14 @@ public class SensorManager {
         bluetoothGattForCommunication = sensor.connectGatt(context, true, callback);
     }
 
-    private boolean isBuildingLeak(){
-        return SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingLeak);
-    }
-
-    private boolean isBuildingDry(){
-        return SettingsManager.getInstance().get(Setting.BooleanType.IsBuildingDry);
-    }
-
-    private void setBuildingLeak(boolean value){
-        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingLeak, value);
-    }
-
-    private void setBuildingDry(boolean value){
-        SettingsManager.getInstance().set(Setting.BooleanType.IsBuildingDry, value);
-    }
-
-    private int getExpectedEvent(){
-        return SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
-    }
-
     private boolean isCycleFinished()
     {
         return DBManager.instance.getLastCycle().isFinished();
     }
 
-    private void addDryToLastLeak(Date dryDate) {
-        DBManager.instance.addDryToLastLeak(dryDate);
-    }
+  //  private void addDryToLastLeak(Date dryDate) {
+  //      DBManager.instance.addDryToLastLeak(dryDate);
+  //  }
 
     private Date getEndDate() {
         return DBManager.instance.getLastCycle().getEndDate();
@@ -345,183 +340,194 @@ public class SensorManager {
         return DBManager.instance.getLastCycle().getStartDate();
     }
 
-    private Long getEventDate(String sensorDateString){
-        return DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
-    }
+ //   private Long getEventDate(String sensorDateString){
+ //       return DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
+ //   }
 
     private void createEventEntryInLocalDB(){
-        boolean isDroplet;
-        switch(leakParams.get(1)) {
-            case "true":
+
+        if (sensorEvent == null) {
+            Log.d(TAG, "createEventEntryInLocalDB: sensorEvent is NULL");                         // should not happen
+            return;
+        }
+        boolean isDroplet = false;
+
+
+        if (sensorEvent.EventType.contains("LEAK")) {
+
+
+
+            if (sensorEvent.quantity == 10)
                 isDroplet = true;
-                break;
-            case "false":
-                isDroplet = false;
-                break;
-            default:
-                isDroplet = true;
-                break;
+
+            SensorManagerExternals.addLeakToLastCycle(sensorEvent.date, isDroplet, sensorEvent.activity);
+
+            //DBManager.instance.addLeakToLastCycle(sensorEvent.date, isDroplet, sensorEvent.activity);
+
+            int leakType;
+            if (isDroplet) {
+                leakType = 1;
+            } else {
+                leakType = 10;
+            }
+
+            SensorManagerExternals.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SensorManagerExternals.getLastCycleNumber()));
+            // DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
         }
 
-        int activity = Integer.valueOf(leakParams.get(2));
-        Date leakDate;
-        try {
-            long epoch =  Long.parseLong( leakParams.get(0), 10);
-            leakDate = new Date(epoch * 1000L);
-        } catch (Exception e) {
-            leakDate = new Date(getEventDate(leakParams.get(0)));
+        if (sensorEvent.EventType.contains("DRY"))
+        {
+            SensorManagerExternals.addDryToLastLeak(sensorEvent.date);
         }
-
-        DBManager.instance.addLeakToLastCycle(leakDate, activity);
-
-        int leakType;
-        if (isDroplet) {
-            leakType = 1;
-        } else {
-            leakType = 10;
-        }
-
-        DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, leakDate, "Activity: " + activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
     }
 
-    private void processSensorInput(String input){
+    private int sendCommandsIfNeeded() {
+
+        int delay = 0;
+
+        if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
+        {
+            sendClearFlashNow();
+            delay += 10;
+            sendClrF = 0;
+        } else if (sendTimer > 0) {
+            sendTimerValueNow();
+            delay += 10;
+            sendTimer = 0;
+        } else if (sendStart > 0) {
+            sendStartCycleNow();
+            delay += 10;
+            sendStart = 0;
+        } else if (sendStop > 0) {
+            sendStopCycleNow();
+            delay += 10;
+            sendStop = 0;
+        }
+
+        return delay;
+    }
+
+    private boolean validateEvent()
+    {
+        boolean retVal = false;
+
+        if  (sensorEvent.EventType != null)
+        {
+            if (sensorEvent.date != null)
+            {
+                retVal = true;
+            }
+            if (sensorEvent.EventType.contains("LEAK"))
+            {
+                retVal = false;
+                if ((sensorEvent.activity != -1) && (sensorEvent.quantity != -1))                   // null was not possible for int types !?
+                {
+                    retVal = true;
+                }
+            }
+        }
+
+        return retVal;
+    }
+
+
+    private String chopOffBadCharacters(String input) {
+        byte[] byteArr = input.getBytes();
+
+        int cnt = 0;
+        for (int c : byteArr) {
+            if (c > 31) {
+                cnt++;
+            }
+        }
+        byte[] byteArr2 = new byte[cnt];
+        System.arraycopy(byteArr, 0, byteArr2, 0, cnt);
+
+        String str = new String(byteArr2);
+        if (!str.contains("}")) {
+            return str + "}";  // new timer value is to long so } is missing in {"TMR":"12344"}
+        }
+        return str;
+    }
+
+    public JSONObject parseJson(String input)
+    {
+        String str1 = input.replace("\'", "\"");
+        String str2 = chopOffBadCharacters(str1);
+
+        JSONObject obj;
+
+         try {
+             obj = new JSONObject(str2);
+         }
+         catch (Exception i)
+         {
+//            Log.d(TAG, "parseJson: Error");
+            return null;
+         }
+         return obj;
+    }
+
+    public void processSensorInput(String input) {
 
         int delay = 1;
-        if(input.contains("CUR_EVT")) {
-            if(isBuildingLeak()) {
-                setBuildingLeak(false);
-            }
-            String currentEvent = input.split(":")[1];
-            currentEvent = currentEvent.split("\\}")[0];
 
-            if (readingOutEvent) {
-                SettingsManager.getInstance().increaseExpectedEvent();
-                readingOutEvent = false;
+        JSONObject obj = parseJson(input);
+
+
+        if (obj.has("CUR_EVT")) {
+            // was busy with event
+            if ((readingOutEvent) && (validateEvent())) {
+                if ((sensorEvent.EventType.contains("LEAK")) || (sensorEvent.EventType.contains("DRY")))
+                    createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
+                SensorManagerExternals.increaseExpectedEvent();
+            }
+            // clear event
+            sensorEvent = null;                                                                     // delete object
+            readingOutEvent = false;
+
+            int currentEventFromSensor = 0;
+            // Eventnr < curent eventnr -> start readout event
+            try {
+                currentEventFromSensor = obj.getInt("CUR_EVT");
+            }
+            catch (Exception i )
+            {
+                return;
             }
 
-            if (getExpectedEvent() <= Integer.valueOf(currentEvent)) {
+            if ( SensorManagerExternals.getExpectedEvent() <= currentEventFromSensor) {
+                sensorEvent = new SensorEvent();                                                    // create object
                 requestExpectedEvent();
                 delay = 5;
                 readingOutEvent = true;
+            } else {
+                delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
             }
-        }else if(input.contains("LEAK")){
-            if(!isCycleFinished()){
-                setBuildingLeak(true);
-            }
-            leakParams.clear();
-        }else if(input.contains("DRY")){
-            if(!isCycleFinished()){
-                setBuildingDry(true);
-            }
-            leakParams.clear();
-        }else if(isBuildingDry()) {
-            if(input.contains("TMR")){
-                String sensorDateString = input.split("\"")[3];
 
-                Date dryDate;
-                try {
-                    long epoch = Long.parseLong(sensorDateString, 10);
-                    dryDate = new Date(epoch * 1000L);
-                    //String dateTimeAsString =dryDate.toString();
-                } catch (Exception e) {
-                    dryDate = new Date(getEventDate(sensorDateString));
-                }
-
-                leakParams.add(sensorDateString);
-
-                addDryToLastLeak(dryDate);
-                setBuildingDry(false);
-            }
-        }else if(isBuildingLeak()) {
-            if(input.contains("TMR")){
-                String sensorDateString = input.split("\"")[3];
-
-                Date leakDate;
-
-                try {
-                    long epoch =  Long.parseLong(sensorDateString, 10);
-                    if (epoch < 1535708025) // before aug 2018
-                    {
-                        // probably the set timer was not send to the sensor
-                        // so get current time and add the second
-                        long epoch2 = getStartDate().getTime() / 1000;
-                        epoch = epoch + epoch2;
-                        sensorDateString = String.valueOf(epoch);
-                    }
-                    leakDate = new Date(epoch * 1000L);
-                } catch (Exception e) {
-                    leakDate = new Date(getEventDate(sensorDateString));
-                }
-
-                if (leakDate.before(getEndDate()) && leakDate.after(getStartDate()))
-                {
-                    leakParams.add(sensorDateString);
-                } else {
-                    setBuildingLeak(false);
-                }
-
-                if (leakDate.after(getEndDate())) {
-                    leakParams.add(sensorDateString);
-                }
-                addDryToLastLeak(leakDate);
-            }
-            if(input.contains("QTY"))
-            {
-                switch(input.split("\"")[3]){
-                    case "1":
-                        leakParams.add("false");
-                        break;
-                    case "10":
-                        leakParams.add("true");
-                        break;
-                    default:
-                        break;
-                }
-            }
-            if(input.contains("ACT")){
-                String activityString = input.split("\"")[3];
-                leakParams.add(activityString);
-
-                createEventEntryInLocalDB();
-                setBuildingLeak(false);
-            }
+        } else {
+            if (sensorEvent != null)
+                sensorEvent.Add(obj.toString());
         }
-
-        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_1.name())) {
-            if (readingOutEvent) {
-                // do nothing until event reading is done
-            } else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
-            {
-                sendClearFlashNow();
-                delay += 10;
-                sendClrF = 0;
-            } else if (sendTimer > 0) {
-                sendTimerValueNow();
-                delay += 10;
-                sendTimer = 0;
-            } else if (sendStart > 0) {
-                sendStartCycleNow();
-                delay += 10;
-                sendStart = 0;
-            } else if (sendStop > 0) {
-                sendStopCycleNow();
-                delay += 10;
-                sendStop = 0;
-            }
-        }
-
         readValue(delay);
+
+        return;
     }
+
 
     private void startReading(){
         readValue(1);
     }
 
     private void requestExpectedEvent(){
-        int expectedEvent = SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
-        characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
-        Log.d(TAG, "Requesting event " + expectedEvent);
-        bluetoothGattForCommunication.writeCharacteristic(characteristic);
+
+        int expectedEvent =  SensorManagerExternals.getExpectedEvent();
+
+        if (!isInTestMode) {
+            characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
+            Log.d(TAG, "Requesting event " + expectedEvent);
+            bluetoothGattForCommunication.writeCharacteristic(characteristic);
+        }
     }
 
     private void readValue(int seconds){
