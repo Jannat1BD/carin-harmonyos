@@ -13,6 +13,7 @@ import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
@@ -68,7 +69,8 @@ class Home : AppCompatActivity() {
         } else {
             setProgressChart()
         }
-        setFabVisibility()
+
+        setFABVisibility()
         SensorManager.getInstance().setSensorCommunication()
     }
 
@@ -113,17 +115,20 @@ class Home : AppCompatActivity() {
         }
     }
 
-    // FRA: Floating Action Button made visible or not depending on the state of the current cycle (if a cycle is running, you can't start a new one)
-    // FRA: Note: You must set the whole fabLayout visibility, if you set just the fab visibility some problems occur
-    private fun setFabVisibility(){
-        /////
-        if (FAB_UNLOCKED){
+    private fun setFABVisibility() {
+        if (FAB_UNLOCKED) {
             fabStartMeasure.show()
             return
         }
-        /////
 
-        if (CycleManager.instance.isMeasuring()){
+        DBManager.instance.getLastCycle()?.let { lastCycle ->
+            if (lastCycle.number!! == CycleManager.MAX_MEASURING_DAYS) {
+                fabStartMeasure.hide()
+                return
+            }
+        }
+
+        if (CycleManager.instance.isMeasuring()) {
             fabStartMeasure.hide()
         } else {
             fabStartMeasure.show()
