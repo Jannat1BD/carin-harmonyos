@@ -14,6 +14,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.regex.Pattern
@@ -66,4 +67,14 @@ fun <E> MutableList<E>.addAllIfNotExist(elements: Collection<E>) {
             this.add(element)
         }
     }
+}
+
+fun JSONObject.hasValid(keys: List<String>) : Boolean {
+    var isValid = true
+    for (key in keys) {
+        if (!this.has(key)) {
+            isValid = false
+        }
+    }
+    return isValid
 }
