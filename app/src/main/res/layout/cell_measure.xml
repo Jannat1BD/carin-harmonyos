@@ -252,7 +252,7 @@
                         android:layout_alignParentStart="false"
                         android:layout_centerVertical="true"
                         android:layout_marginBottom="5dp"
-                        android:background="@color/lifesense_coffee"
+                        android:background="@color/coffee"
                         android:layout_alignParentBottom="true"
                         android:id="@+id/lytColor" />
 
@@ -307,7 +307,7 @@
                         android:layout_alignParentStart="false"
                         android:layout_centerVertical="true"
                         android:layout_marginBottom="5dp"
-                        android:background="@color/lifesense_tea"
+                        android:background="@color/tea"
                         android:layout_alignParentBottom="true"
                         android:id="@+id/frameLayout11" />
 
@@ -370,7 +370,7 @@
                         android:layout_alignParentStart="false"
                         android:layout_centerVertical="true"
                         android:layout_marginBottom="5dp"
-                        android:background="@color/lifesense_carbonated"
+                        android:background="@color/carbonated"
                         android:layout_alignParentBottom="true"
                         android:id="@+id/frameLayout12" />
 
@@ -425,7 +425,7 @@
                         android:layout_alignParentStart="false"
                         android:layout_centerVertical="true"
                         android:layout_marginBottom="5dp"
-                        android:background="@color/lifesense_alcohol"
+                        android:background="@color/alcohol"
                         android:layout_alignParentBottom="true"
                         android:id="@+id/frameLayout13" />
 
@@ -488,7 +488,7 @@
                         android:layout_alignParentStart="false"
                         android:layout_centerVertical="true"
                         android:layout_marginBottom="5dp"
-                        android:background="@color/lifesense_nonCarbonated"
+                        android:background="@color/non_carbonated"
                         android:layout_alignParentBottom="true"
                         android:id="@+id/frameLayout14" />
 
@@ -543,7 +543,7 @@
                         android:layout_alignParentStart="false"
                         android:layout_centerVertical="true"
                         android:layout_marginBottom="5dp"
-                        android:background="@color/lifesense_water"
+                        android:background="@color/water"
                         android:layout_alignParentBottom="true"
                         android:id="@+id/frameLayout15" />
 

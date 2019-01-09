@@ -157,7 +157,7 @@
                             android:layout_width="10dp"
                             android:layout_height="match_parent"
                             android:layout_centerVertical="true"
-                            android:background="#57335b"
+                            android:background="@color/coffee"
                             android:id="@+id/frameLayout"/>
 
                         <android.support.v7.widget.AppCompatTextView
@@ -212,7 +212,7 @@
                             android:layout_width="10dp"
                             android:layout_height="match_parent"
                             android:layout_centerVertical="true"
-                            android:background="#524853"
+                            android:background="@color/tea"
                             android:id="@+id/frameLayout4"
                             android:layout_alignParentEnd="true" />
 
@@ -275,7 +275,7 @@
                             android:layout_width="10dp"
                             android:layout_height="match_parent"
                             android:layout_centerVertical="true"
-                            android:background="#6b696c"
+                            android:background="@color/carbonated"
                             android:id="@+id/frameLayout2" />
 
                         <android.support.v7.widget.AppCompatTextView
@@ -336,7 +336,7 @@
                             android:layout_width="10dp"
                             android:layout_height="match_parent"
                             android:layout_centerVertical="true"
-                            android:background="#b45173"
+                            android:background="@color/alcohol"
                             android:id="@+id/frameLayout5"
                             android:layout_alignParentEnd="true" />
 
@@ -398,7 +398,7 @@
                             android:layout_width="10dp"
                             android:layout_height="match_parent"
                             android:layout_centerVertical="true"
-                            android:background="#652464"
+                            android:background="@color/non_carbonated"
                             android:id="@+id/frameLayout3" />
 
                         <android.support.v7.widget.AppCompatTextView
@@ -482,7 +482,7 @@
                             android:layout_width="10dp"
                             android:layout_height="match_parent"
                             android:layout_centerVertical="true"
-                            android:background="#87a5a9"
+                            android:background="@color/water"
                             android:id="@+id/frameLayout6"
                             android:layout_alignParentEnd="true" />
 

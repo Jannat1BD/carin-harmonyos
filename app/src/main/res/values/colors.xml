@@ -33,4 +33,13 @@
     <color name="lifesense_nonCarbonated">#FF652464</color>
     <color name="lifesense_coffee">#FF57335A</color>
     <color name="lifesense_alcohol">#FFB45174</color>
+
+    <!-- DRINKS -->
+    <color name="alcohol">#B03580</color>
+    <color name="carbonated">#068C28</color>
+    <color name="coffee">#47180C</color>
+    <color name="non_carbonated">#C75610</color>
+    <color name="tea">#B2B12F</color>
+    <color name="water">#4FADAD</color>
+
 </resources>
