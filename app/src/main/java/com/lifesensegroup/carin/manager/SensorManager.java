@@ -17,14 +17,11 @@ import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
 
-import com.lifesensegroup.carin.enumeration.ProfileInfo;
-import com.lifesensegroup.carin.enumeration.SensorType;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
-import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.util.SensorEvent;
 import com.lifesensegroup.carin.util.SensorManagerExternals;
 
@@ -350,33 +347,19 @@ public class SensorManager {
             Log.d(TAG, "createEventEntryInLocalDB: sensorEvent is NULL");                         // should not happen
             return;
         }
-        boolean isDroplet = false;
 
 
         if (sensorEvent.EventType.contains("LEAK")) {
+            SensorManagerExternals.addLeakToLastCycle(sensorEvent.date, sensorEvent.activity);
 
-
-
-            if (sensorEvent.quantity == 10)
-                isDroplet = true;
-
-            SensorManagerExternals.addLeakToLastCycle(sensorEvent.date, isDroplet, sensorEvent.activity);
-
-            //DBManager.instance.addLeakToLastCycle(sensorEvent.date, isDroplet, sensorEvent.activity);
-
-            int leakType;
-            if (isDroplet) {
-                leakType = 1;
-            } else {
-                leakType = 10;
-            }
-
-            SensorManagerExternals.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SensorManagerExternals.getLastCycleNumber()));
-            // DBManager.instance.createDBEntry(DBEntryType.Leak, leakType, sensorEvent.date, "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+            SensorManagerExternals.createDBEntry(
+                    DBEntryType.Leak,
+                    sensorEvent.date,
+                    "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SensorManagerExternals.getLastCycleNumber())
+            );
         }
 
-        if (sensorEvent.EventType.contains("DRY"))
-        {
+        if (sensorEvent.EventType.contains("DRY")) {
             SensorManagerExternals.addDryToLastLeak(sensorEvent.date);
         }
     }
@@ -407,20 +390,16 @@ public class SensorManager {
         return delay;
     }
 
-    private boolean validateEvent()
-    {
+    private boolean validateEvent() {
         boolean retVal = false;
 
-        if  (sensorEvent.EventType != null)
-        {
-            if (sensorEvent.date != null)
-            {
+        if  (sensorEvent.EventType != null) {
+            if (sensorEvent.date != null) {
                 retVal = true;
             }
-            if (sensorEvent.EventType.contains("LEAK"))
-            {
+            if (sensorEvent.EventType.contains("LEAK")) {
                 retVal = false;
-                if ((sensorEvent.activity != -1) && (sensorEvent.quantity != -1))                   // null was not possible for int types !?
+                if ((sensorEvent.activity != -1) && (sensorEvent.quantity != -1))    // null was not possible for int types !?
                 {
                     retVal = true;
                 }
@@ -450,8 +429,7 @@ public class SensorManager {
         return str;
     }
 
-    public JSONObject parseJson(String input)
-    {
+    public JSONObject parseJson(String input) {
         String str1 = input.replace("\'", "\"");
         String str2 = chopOffBadCharacters(str1);
 
@@ -459,9 +437,7 @@ public class SensorManager {
 
          try {
              obj = new JSONObject(str2);
-         }
-         catch (Exception i)
-         {
+         } catch (Exception i) {
 //            Log.d(TAG, "parseJson: Error");
             return null;
          }
@@ -469,11 +445,9 @@ public class SensorManager {
     }
 
     public void processSensorInput(String input) {
-
         int delay = 1;
 
         JSONObject obj = parseJson(input);
-
 
         if (obj.has("CUR_EVT")) {
             // was busy with event
@@ -491,8 +465,7 @@ public class SensorManager {
             try {
                 currentEventFromSensor = obj.getInt("CUR_EVT");
             }
-            catch (Exception i )
-            {
+            catch (Exception i ) {
                 return;
             }
 
@@ -510,8 +483,6 @@ public class SensorManager {
                 sensorEvent.Add(obj.toString());
         }
         readValue(delay);
-
-        return;
     }
 
 

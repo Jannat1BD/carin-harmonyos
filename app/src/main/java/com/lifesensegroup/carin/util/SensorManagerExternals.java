@@ -1,15 +1,11 @@
 package com.lifesensegroup.carin.util;
 
-import android.util.Log;
-
 import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 
 import java.util.Date;
-
-import static android.content.ContentValues.TAG;
 
 public final  class SensorManagerExternals {
 
@@ -19,8 +15,7 @@ public final  class SensorManagerExternals {
     static public int          currentLeakAmount = -1;
     static public int          currentActivity = -1;
 
-    public static void resetTestVars()
-    {
+    public static void resetTestVars() {
         currentDate = null;
         currentEventType = null;
         currentLeakAmount = -1;
@@ -37,25 +32,21 @@ public final  class SensorManagerExternals {
         isInTestMode = true;
     }
 
-    static public Long getEventDate(String sensorDateString){
+    static public Long getEventDate(String sensorDateString) {
         long epoch = 0L;
 
-        if (isInTestMode)
-        {
+        if (isInTestMode) {
             epoch = getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
-        }
-        else {
+        } else {
             epoch = DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
         }
         return epoch;
     }
 
     static public  Date getStartDate() {
-        if (isInTestMode)
-        {
-            Date d = new Date(System.currentTimeMillis());
-            return d;
-        }else {
+        if (isInTestMode) {
+            return new Date(System.currentTimeMillis());
+        } else {
             return DBManager.instance.getLastCycle().getStartDate();
         }
     }
@@ -63,70 +54,55 @@ public final  class SensorManagerExternals {
     static public int getExpectedEvent(){
         int retVal = 1;  // just to make sure
 
-        if (isInTestMode)
-        {
+        if (isInTestMode) {
             retVal = expectedEventNr;
-        }
-        else {
+        } else {
             retVal = SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
         }
         return retVal;
     }
 
     static public void increaseExpectedEvent(){
-
-        if (isInTestMode)
-        {
+        if (isInTestMode) {
             expectedEventNr++;
-        }
-        else {
+        } else {
             SettingsManager.getInstance().increaseExpectedEvent();
         }
     }
 
-    static public int getLastCycleNumber(){
+    static public int getLastCycleNumber() {
         int retVal = 0;
-        if (isInTestMode)
-        {
+        if (isInTestMode) {
             retVal = 1; // just any number will do
-        }
-        else {
+        } else {
             retVal = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
         }
         return retVal;
     }
 
-    static public void addLeakToLastCycle(Date date, boolean isDroplet, int activity)
-    {
+    static public void addLeakToLastCycle(Date date, int activity) {
         if (!isInTestMode) {
-            DBManager.instance.addLeakToLastCycle(date,  activity);
-        }
-        else
-        {
+            DBManager.instance.addLeakToLastCycle(date, activity);
+        } else {
             currentDate = date;
             currentActivity = activity;
         }
     }
 
-    static public void createDBEntry( DBEntryType dbEntry, int leakAmount,  Date date, String extraInfo )
-    {
-        if (!isInTestMode)
-            DBManager.instance.createDBEntry(dbEntry, leakAmount, date, extraInfo);
-        else
-        {
+    static public void createDBEntry( DBEntryType dbEntry,  Date date, String extraInfo ) {
+        if (!isInTestMode) {
+            DBManager.instance.createDBEntry(dbEntry, 0, date, extraInfo);
+        } else {
             currentEventType = dbEntry;
-            currentLeakAmount = leakAmount;
             // date is already saved in addLeakToLastCycle
             //
-
         }
     }
 
     static public void addDryToLastLeak(Date dryDate) {
-        if (!isInTestMode)
+        if (!isInTestMode) {
             DBManager.instance.addDryToLastLeak(dryDate);
-        else
-        {
+        } else {
             currentEventType = DBEntryType.Dry;
             currentDate = dryDate;
         }
