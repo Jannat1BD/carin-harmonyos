@@ -6,10 +6,10 @@
     android:layout_height="wrap_content"
     android:gravity="center"
     android:text="Week"
-    android:paddingTop="28dp"
+    android:paddingTop="32dp"
     android:paddingBottom="4dp"
     android:fontFamily="@font/futura_std_medium"
-    android:textSize="16sp"
+    android:textSize="18sp"
     android:textAllCaps="true">
 
 </android.support.v7.widget.AppCompatTextView>

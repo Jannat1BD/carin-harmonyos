@@ -13,7 +13,6 @@ import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
-import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
