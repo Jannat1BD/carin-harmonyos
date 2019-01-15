@@ -54,7 +54,6 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:background="?android:selectableItemBackground"
-                android:onClick="settingsTapped"
                 android:padding="14dp"
                 android:scaleType="fitXY"
                 android:tint="@color/lifesense_light_purple"
@@ -134,7 +133,8 @@
                             android:id="@+id/btnCoffee"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="?android:selectableItemBackground"/>
+                            android:background="?android:selectableItemBackground"
+                            android:onClick="drinkPressed" />
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -195,7 +195,8 @@
                             android:id="@+id/btnTea"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="?android:selectableItemBackground"/>
+                            android:background="?android:selectableItemBackground"
+                            android:onClick="drinkPressed" />
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -258,7 +259,8 @@
                             android:id="@+id/btnCarbonated"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="?android:selectableItemBackground"/>
+                            android:background="?android:selectableItemBackground"
+                            android:onClick="drinkPressed" />
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -319,7 +321,8 @@
                             android:id="@+id/btnAlcohol"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="?android:selectableItemBackground"/>
+                            android:background="?android:selectableItemBackground"
+                            android:onClick="drinkPressed" />
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -382,7 +385,8 @@
                             android:id="@+id/btnNonCarbonated"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="?android:selectableItemBackground"/>
+                            android:background="?android:selectableItemBackground"
+                            android:onClick="drinkPressed" />
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -453,7 +457,8 @@
                             android:id="@+id/btnWater"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="?android:selectableItemBackground"/>
+                            android:background="?android:selectableItemBackground"
+                            android:onClick="drinkPressed" />
 
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -616,7 +621,7 @@
                                 <TimePicker
                                     android:layout_width="wrap_content"
                                     android:layout_height="100dp"
-                                    android:id="@+id/drinkDate"
+                                    android:id="@+id/pickerDrinkDate"
                                     android:layout_alignParentEnd="true"
                                     android:timePickerMode="spinner"
                                     android:fontFamily="@font/futura_std_medium"
@@ -692,17 +697,6 @@
         </LinearLayout>
 
         </LinearLayout>
-
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/lytKeyboard"
-        android:layout_alignParentEnd="false"
-        android:layout_alignParentStart="false"
-        android:layout_alignParentBottom="true"
-        android:visibility="gone"
-        android:background="@android:color/white" />
 
 </RelativeLayout>
 
