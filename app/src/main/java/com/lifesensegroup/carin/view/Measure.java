@@ -28,6 +28,7 @@ import com.github.mikephil.charting.utils.Utils;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.ChartAdapter;
 import com.lifesensegroup.carin.enumeration.ActivityLevel;
+import com.lifesensegroup.carin.enumeration.DrinkType;
 import com.lifesensegroup.carin.manager.CycleManager;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
@@ -37,7 +38,6 @@ import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.MeasureCell;
 import com.lifesensegroup.carin.enumeration.Broadcast;
-import com.lifesensegroup.carin.util.Utils.*;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -250,33 +250,32 @@ public class Measure extends AppCompatActivity {
 
             if (waterSet != null) {
                 dataSets.add(waterSet);
-                waterSet.setColor(Color.rgb(141,170,175));
+                waterSet.setColor(DrinkType.Water.getColor());
                 waterSet.setBarSpacePercent(barSpacing);
             }
             if (teaSet != null) {
                 dataSets.add(teaSet);
-                teaSet.setColor(Color.rgb(83,74,84));
+                teaSet.setColor(DrinkType.Tea.getColor());
                 teaSet.setBarSpacePercent(barSpacing);
             }
             if (carbonatedSet != null) {
                 dataSets.add(carbonatedSet);
-                carbonatedSet.setColor(Color.rgb(91, 88, 91));
+                carbonatedSet.setColor(DrinkType.Carbonated.getColor());
                 carbonatedSet.setBarSpacePercent(barSpacing);
             }
             if (nonCarbonatedSet != null) {
                 dataSets.add(nonCarbonatedSet);
-                nonCarbonatedSet.setColor(Color.rgb(103,35,102));
+                nonCarbonatedSet.setColor(DrinkType.NonCarbonated.getColor());
                 nonCarbonatedSet.setBarSpacePercent(barSpacing);
             }
             if (alcoholSet != null) {
                 dataSets.add(alcoholSet);
-                //alcoholSet.setColor(R.color.lifesense_alcohol);
-                alcoholSet.setColor(Color.rgb(186,82,119));
+                alcoholSet.setColor(DrinkType.Alcohol.getColor());
                 alcoholSet.setBarSpacePercent(barSpacing);
             }
             if (coffeeSet != null) {
                 dataSets.add(coffeeSet);
-                coffeeSet.setColor(Color.rgb(88,51,91));
+                coffeeSet.setColor(DrinkType.Coffee.getColor());
                 coffeeSet.setBarSpacePercent(barSpacing);
             }
 

@@ -58,19 +58,6 @@ object Utils {
 
     data class DateInterval(val start: Date, val end: Date)
 
-    enum class DrinkType {
-        Water,
-        Alcohol,
-        Coffee,
-        Tea,
-        Carbonated,
-        NonCarbonated,
-    }
-
-    enum class LeakType {
-        Droplet, Trickle
-    }
-
     enum class WeightUnit {
         Kg, Lbs
     }

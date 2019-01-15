@@ -29,6 +29,7 @@ import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.DBEntryType;
+import com.lifesensegroup.carin.enumeration.DrinkType;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
@@ -42,7 +43,7 @@ import java.util.Date;
 
 public class AddDrink extends AppCompatActivity {
 
-    private String drinkTapped = "";
+    private DrinkType drinkTapped = null;
 
     private View viewTapped;
 
@@ -190,7 +191,7 @@ public class AddDrink extends AppCompatActivity {
     }
 
     private void clearAllDrinks(){
-        drinkTapped = "";
+        drinkTapped = null;
         if(viewTapped != null) {
             viewTapped.setBackgroundColor(Color.WHITE);
         }
@@ -200,37 +201,37 @@ public class AddDrink extends AppCompatActivity {
 
     public void coffeeTapped() {
         clearAllDrinks();
-        drinkTapped = "Coffee";
+        drinkTapped = DrinkType.Coffee;
         coffeeLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
         viewTapped = coffeeLayout;
     }
     public void teaTapped() {
         clearAllDrinks();
-        drinkTapped = "Tea";
+        drinkTapped = DrinkType.Tea;
         teaLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
         viewTapped = teaLayout;
     }
     public void carbonatedTapped() {
         clearAllDrinks();
-        drinkTapped = "Carbonated";
+        drinkTapped = DrinkType.Carbonated;
         carbonatedLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
         viewTapped = carbonatedLayout;
     }
     public void alcoholTapped() {
         clearAllDrinks();
-        drinkTapped = "Alcohol";
+        drinkTapped = DrinkType.Alcohol;
         alcoholLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
         viewTapped = alcoholLayout;
     }
     public void nonCarbonatedTapped() {
         clearAllDrinks();
-        drinkTapped = "NonCarbonated";
+        drinkTapped = DrinkType.NonCarbonated;
         nonCarbonatedLayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
         viewTapped = nonCarbonatedLayout;
     }
     public void waterTapped() {
         clearAllDrinks();
-        drinkTapped = "Water";
+        drinkTapped = DrinkType.Water;
         waterlayout.setBackgroundColor(Color.parseColor("#FFE5E5E5"));
         viewTapped = waterlayout;
     }
@@ -286,8 +287,8 @@ public class AddDrink extends AppCompatActivity {
                 Date dateNow = now.getTime();
                 // FRA: It checks if you're adding a drink in a hour after the start of the current cycle
                 if(dateNow.after(DBManager.instance.getLastCycle().getStartDate())){
-                    DBManager.instance.addDrinkToLastCycle(drinkTapped, quantity, dateNow);
-                    DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateNow, "Type: " + drinkTapped + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
+                    DBManager.instance.addDrinkToLastCycle(drinkTapped.name(), quantity, dateNow);
+                    DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateNow, "Type: " + drinkTapped.name() + " - Day: " + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)));
                 }
                 SettingsManager.getInstance().set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.getSelectedItemPosition());
 

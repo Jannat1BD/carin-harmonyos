@@ -7,7 +7,7 @@
 
 package com.lifesensegroup.carin.model
 
-import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.enumeration.DrinkType
 
 class CycleDay(val number: Int) {
 
@@ -27,25 +27,25 @@ class CycleDay(val number: Int) {
 
     var numLeaks = 0
 
-    fun add(drinkType: Utils.DrinkType){
+    fun add(drinkType: DrinkType){
         when(drinkType){
-            Utils.DrinkType.Water -> numWater++
-            Utils.DrinkType.Alcohol -> numAlcohol++
-            Utils.DrinkType.Coffee -> numCoffee++
-            Utils.DrinkType.Tea -> numTea++
-            Utils.DrinkType.Carbonated -> numCarbonated++
-            Utils.DrinkType.NonCarbonated -> numNonCarbonated++
+            DrinkType.Water -> numWater++
+            DrinkType.Alcohol -> numAlcohol++
+            DrinkType.Coffee -> numCoffee++
+            DrinkType.Tea -> numTea++
+            DrinkType.Carbonated -> numCarbonated++
+            DrinkType.NonCarbonated -> numNonCarbonated++
         }
     }
 
-    fun increaseQuantityOf(drinkType: Utils.DrinkType, quantity: Int){
+    fun increaseQuantityOf(drinkType: DrinkType, quantity: Int){
         when(drinkType){
-            Utils.DrinkType.Water -> waterQuantity += quantity
-            Utils.DrinkType.Alcohol -> alcoholQuantity += quantity
-            Utils.DrinkType.Coffee -> coffeeQuantity += quantity
-            Utils.DrinkType.Tea -> teaQuantity += quantity
-            Utils.DrinkType.Carbonated -> carbonatedQuantity += quantity
-            Utils.DrinkType.NonCarbonated -> nonCarbonatedQuantity += quantity
+            DrinkType.Water -> waterQuantity += quantity
+            DrinkType.Alcohol -> alcoholQuantity += quantity
+            DrinkType.Coffee -> coffeeQuantity += quantity
+            DrinkType.Tea -> teaQuantity += quantity
+            DrinkType.Carbonated -> carbonatedQuantity += quantity
+            DrinkType.NonCarbonated -> nonCarbonatedQuantity += quantity
         }
     }
 
