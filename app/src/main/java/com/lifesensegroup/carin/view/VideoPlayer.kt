@@ -4,26 +4,37 @@ import android.net.Uri
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.view.View
+import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.ExoPlayerFactory
 import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.android.exoplayer2.source.ExtractorMediaSource
-import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
+import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
 import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_video_player.*
 import java.util.*
 
 class VideoPlayer : AppCompatActivity() {
+
+    // Saved instance state keys.
+    private val KEY_TRACK_SELECTOR_PARAMETERS = "track_selector_parameters"
+    private val KEY_POSITION = "position"
 
     // FEEL FREE TO CHANGE the minimum watching time
     private val MINIMUM_SECS_FOR_DBENTRY = 15
 
     private lateinit var openedVideoDate: Date
 
-    private lateinit var player: SimpleExoPlayer
+    private var player: SimpleExoPlayer? = null
+    private var videoSource : ExtractorMediaSource? = null
+    private lateinit var videoUri : Uri
+    private var trackSelector : DefaultTrackSelector? = null
+    private var trackSelectorParameters : DefaultTrackSelector.Parameters? = null
+    private var startPosition : Long = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,24 +44,59 @@ class VideoPlayer : AppCompatActivity() {
             openedVideoDate = Date()
         }
 
-        openVideo(intent.getStringExtra("uri"))
+        videoUri = Uri.parse(intent.getStringExtra("uri"))
+
+        savedInstanceState?.let {
+            trackSelectorParameters = it.getParcelable(KEY_TRACK_SELECTOR_PARAMETERS)
+            startPosition = savedInstanceState.getLong(KEY_POSITION)
+        } ?: run {
+            trackSelectorParameters = DefaultTrackSelector.ParametersBuilder().build()
+            clearStartPosition()
+        }
     }
 
-    private fun openVideo(link: String) {
-        player = ExoPlayerFactory.newSimpleInstance(this)
-        playerView.player = player
-
-        val dataSourceFactory = DefaultDataSourceFactory(this, Util.getUserAgent(this, "@string/app_short_name"))
-
-        val videoUri = Uri.parse(link)
-        val videoSource = ExtractorMediaSource.Factory(dataSourceFactory).createMediaSource(videoUri)
-        player.prepare(videoSource)
-        player.playWhenReady = true
-        player.addListener(PlayerEventListener())
+    override fun onSaveInstanceState(outState: Bundle?) {
+        super.onSaveInstanceState(outState)
+        updateTrackSelectorParameters()
+        updateStartPosition()
+        outState?.putParcelable(KEY_TRACK_SELECTOR_PARAMETERS, trackSelectorParameters)
+        outState?.putLong(KEY_POSITION, startPosition)
     }
 
-    private fun showLoading(show: Boolean) {
-        progressBar.visibility = if (show) View.VISIBLE else View.INVISIBLE
+    override fun onStart() {
+        super.onStart()
+        if (Util.SDK_INT > 23) {
+            initializePlayer()
+            if (playerView != null) {
+                playerView.onResume()
+                player?.seekTo(startPosition)
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (Util.SDK_INT <= 23 || player == null) {
+            initializePlayer()
+            playerView.onResume()
+            player?.seekTo(startPosition)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (Util.SDK_INT <= 23) {
+            playerView.onPause()
+            releasePlayer()
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (Util.SDK_INT > 23) {
+            playerView.onPause()
+            releasePlayer()
+        }
     }
 
     override fun onDestroy() {
@@ -64,8 +110,53 @@ class VideoPlayer : AppCompatActivity() {
                 DBManager.instance.createDBEntry(DBEntryType.Video, watchedTime, openedVideoDate, "$videoCode - $videoTitle")
             }
         }
+    }
 
-        player.release()
+    private fun initializePlayer() {
+        if (player == null) {
+            videoSource = ExtractorMediaSource.Factory(Utils.getDataSourceFactory()).createMediaSource(videoUri)
+            trackSelector = DefaultTrackSelector()
+            trackSelector?.parameters = trackSelectorParameters
+            player = ExoPlayerFactory.newSimpleInstance(this, trackSelector)
+        }
+
+        with(player!!){
+            playWhenReady = true
+            addListener(PlayerEventListener())
+            playerView.player = player
+            prepare(videoSource)
+        }
+    }
+
+    private fun releasePlayer() {
+        if (player != null) {
+            updateTrackSelectorParameters()
+            updateStartPosition()
+            player?.release()
+            player = null
+            videoSource = null
+            trackSelector = null
+        }
+    }
+
+    private fun showLoading(show: Boolean) {
+        progressBar.visibility = if (show) View.VISIBLE else View.INVISIBLE
+    }
+
+    private fun updateTrackSelectorParameters() {
+        trackSelector?.let {
+            trackSelectorParameters = it.parameters
+        }
+    }
+
+    private fun updateStartPosition() {
+        player?.let {
+            startPosition = Math.max(0, it.contentPosition)
+        }
+    }
+
+    private fun clearStartPosition() {
+        startPosition = C.TIME_UNSET
     }
 
     inner class PlayerEventListener : Player.EventListener {
