@@ -9,6 +9,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import kotlinx.android.synthetic.main.activity_video_player.*
+import java.lang.NullPointerException
 import java.util.*
 
 class VideoPlayer : AppCompatActivity() {
@@ -34,9 +35,10 @@ class VideoPlayer : AppCompatActivity() {
         val controller = MediaController(this)
         controller.setAnchorView(videoView)
         controller.setMediaPlayer(videoView)
+        val videoUri = Uri.parse(link)
         with(videoView) {
             setMediaController(controller)
-            setVideoURI(Uri.parse(link))
+            setVideoURI(videoUri)
             start()
             setOnPreparedListener { showLoading(false) }
         }
