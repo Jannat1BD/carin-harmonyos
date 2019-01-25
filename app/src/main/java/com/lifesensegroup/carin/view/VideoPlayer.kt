@@ -4,12 +4,16 @@ import android.net.Uri
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.view.View
-import android.widget.MediaController
+import com.google.android.exoplayer2.ExoPlayerFactory
+import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.source.ExtractorMediaSource
+import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
+import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import kotlinx.android.synthetic.main.activity_video_player.*
-import java.lang.NullPointerException
 import java.util.*
 
 class VideoPlayer : AppCompatActivity() {
@@ -18,6 +22,8 @@ class VideoPlayer : AppCompatActivity() {
     private val MINIMUM_SECS_FOR_DBENTRY = 15
 
     private lateinit var openedVideoDate: Date
+
+    private lateinit var player: SimpleExoPlayer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,17 +37,16 @@ class VideoPlayer : AppCompatActivity() {
     }
 
     private fun openVideo(link: String) {
-        showLoading(true)
-        val controller = MediaController(this)
-        controller.setAnchorView(videoView)
-        controller.setMediaPlayer(videoView)
+        player = ExoPlayerFactory.newSimpleInstance(this)
+        playerView.player = player
+
+        val dataSourceFactory = DefaultDataSourceFactory(this, Util.getUserAgent(this, "@string/app_short_name"))
+
         val videoUri = Uri.parse(link)
-        with(videoView) {
-            setMediaController(controller)
-            setVideoURI(videoUri)
-            start()
-            setOnPreparedListener { showLoading(false) }
-        }
+        val videoSource = ExtractorMediaSource.Factory(dataSourceFactory).createMediaSource(videoUri)
+        player.prepare(videoSource)
+        player.playWhenReady = true
+        player.addListener(PlayerEventListener())
     }
 
     private fun showLoading(show: Boolean) {
@@ -57,6 +62,20 @@ class VideoPlayer : AppCompatActivity() {
             val watchedTime = ((Date().time - openedVideoDate.time) / 1000).toInt() // seconds watched
             if (watchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
                 DBManager.instance.createDBEntry(DBEntryType.Video, watchedTime, openedVideoDate, "$videoCode - $videoTitle")
+            }
+        }
+
+        player.release()
+    }
+
+    inner class PlayerEventListener : Player.EventListener {
+        override fun onPlayerStateChanged(playWhenReady: Boolean, playbackState: Int) {
+            super.onPlayerStateChanged(playWhenReady, playbackState)
+
+            when (playbackState) {
+                Player.STATE_BUFFERING -> showLoading(true)
+                Player.STATE_READY -> showLoading(false)
+                else -> showLoading(false)
             }
         }
     }
