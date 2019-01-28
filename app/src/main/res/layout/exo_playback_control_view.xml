@@ -14,12 +14,12 @@
         android:background="@drawable/exo_close_bt"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"
-        android:alpha="0.5"/>
+        app:srcCompat="@drawable/ic_round_close_24px"
+        app:tint="@android:color/white"/>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#CC000000"
+        android:background="#55000000"
         android:gravity="bottom"
         android:orientation="vertical"
         android:paddingTop="4dp"
