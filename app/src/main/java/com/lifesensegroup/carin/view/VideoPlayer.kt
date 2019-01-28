@@ -16,6 +16,8 @@ import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_video_player.*
+import kotlinx.android.synthetic.main.exo_playback_control_view.*
+import org.jetbrains.anko.sdk25.coroutines.onClick
 import java.util.*
 
 class VideoPlayer : AppCompatActivity() {
@@ -45,6 +47,8 @@ class VideoPlayer : AppCompatActivity() {
         }
 
         videoUri = Uri.parse(intent.getStringExtra("uri"))
+
+        exo_close.onClick { finish() }
 
         savedInstanceState?.let {
             trackSelectorParameters = it.getParcelable(KEY_TRACK_SELECTOR_PARAMETERS)
