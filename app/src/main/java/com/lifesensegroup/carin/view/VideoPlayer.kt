@@ -38,6 +38,10 @@ class VideoPlayer : AppCompatActivity() {
     private var trackSelectorParameters : DefaultTrackSelector.Parameters? = null
     private var startPosition : Long = 0
 
+    private var totalWatchedTime = 0  // seconds
+    private lateinit var partialWatchedStartDate : Date
+    private lateinit var partialWatchedEndDate : Date
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_video_player)
@@ -80,6 +84,8 @@ class VideoPlayer : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        partialWatchedStartDate = Date()
+
         if (Util.SDK_INT <= 23 || player == null) {
             initializePlayer()
             playerView.onResume()
@@ -89,6 +95,10 @@ class VideoPlayer : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
+        partialWatchedEndDate = Date()
+        val partialWatchedTime = ((partialWatchedEndDate.time - partialWatchedStartDate.time) / 1000 ).toInt()
+        totalWatchedTime += partialWatchedTime
+
         if (Util.SDK_INT <= 23) {
             playerView.onPause()
             releasePlayer()
@@ -109,9 +119,8 @@ class VideoPlayer : AppCompatActivity() {
         if (intent.getBooleanExtra("exercise", false)) {
             val videoCode = intent.getStringExtra("code")
             val videoTitle = intent.getStringExtra("title")
-            val watchedTime = ((Date().time - openedVideoDate.time) / 1000).toInt() // seconds watched
-            if (watchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
-                DBManager.instance.createDBEntry(DBEntryType.Video, watchedTime, openedVideoDate, "$videoCode - $videoTitle")
+            if (totalWatchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
+                DBManager.instance.createDBEntry(DBEntryType.Video, totalWatchedTime, openedVideoDate, "$videoCode - $videoTitle")
             }
         }
     }
