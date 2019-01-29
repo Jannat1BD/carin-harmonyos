@@ -8,13 +8,13 @@ import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.ExoPlayerFactory
 import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
-import com.google.android.exoplayer2.source.ExtractorMediaSource
+import com.google.android.exoplayer2.source.MediaSource
 import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
 import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.manager.VideoDownloadManager
 import kotlinx.android.synthetic.main.activity_video_player.*
 import kotlinx.android.synthetic.main.exo_playback_control_view.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
@@ -32,7 +32,7 @@ class VideoPlayer : AppCompatActivity() {
     private lateinit var openedVideoDate: Date
 
     private var player: SimpleExoPlayer? = null
-    private var videoSource : ExtractorMediaSource? = null
+    private var videoSource : MediaSource? = null
     private lateinit var videoUri : Uri
     private var trackSelector : DefaultTrackSelector? = null
     private var trackSelectorParameters : DefaultTrackSelector.Parameters? = null
@@ -127,7 +127,7 @@ class VideoPlayer : AppCompatActivity() {
 
     private fun initializePlayer() {
         if (player == null) {
-            videoSource = ExtractorMediaSource.Factory(Utils.getDataSourceFactory()).createMediaSource(videoUri)
+            videoSource = VideoDownloadManager.instance.getMediaSourceFrom(videoUri)
             trackSelector = DefaultTrackSelector()
             trackSelector?.parameters = trackSelectorParameters
             player = ExoPlayerFactory.newSimpleInstance(this, trackSelector)

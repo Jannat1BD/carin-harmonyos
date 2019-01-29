@@ -33,7 +33,7 @@ class DBManager {
         drink.save()
     }
 
-    fun addLeakToLastCycle(startDate: Date,/* isDroplet: Boolean,*/ activity: Int){
+    fun addLeakToLastCycle(startDate: Date, activity: Int){
         val lastCycle = getLastCycle() ?: return
         val leak = Leak(activity,/* isDroplet,*/ SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         leak.save()

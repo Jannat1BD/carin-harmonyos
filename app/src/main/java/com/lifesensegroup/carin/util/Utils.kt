@@ -15,6 +15,7 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.google.android.exoplayer2.upstream.DataSource
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
+import com.google.android.exoplayer2.upstream.cache.CacheDataSourceFactory
 import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
@@ -25,6 +26,7 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.manager.VideoDownloadManager
 import com.lifesensegroup.carin.model.App
 import io.realm.DynamicRealm
 import org.json.JSONException
@@ -58,10 +60,6 @@ object Utils {
     const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
     const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
-
-    fun getDataSourceFactory() : DefaultDataSourceFactory {
-        return DefaultDataSourceFactory(App.context(), Util.getUserAgent(App.context(), "@string/app_short_name"))
-    }
 
     data class DateInterval(val start: Date, val end: Date)
 

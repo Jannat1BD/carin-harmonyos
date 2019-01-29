@@ -9,6 +9,7 @@ package com.lifesensegroup.carin.model
 
 import android.app.Application
 import android.content.Context
+import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
@@ -29,6 +30,8 @@ class App : Application() {
         fun context() : Context {
             return instance
         }
+
+        val userAgent = Util.getUserAgent(App.context(), "carin")
     }
 
     override fun onCreate() {
@@ -54,6 +57,7 @@ class App : Application() {
         DBManager()
         CycleManager()
         DataManager()
+        VideoDownloadManager()
 
         Utils.FilesLocalization.setAllLocalizedFiles()
 
