@@ -1,10 +1,14 @@
 package com.lifesensegroup.carin.view
 
+import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.support.v4.content.ContextCompat
 import android.support.v4.content.LocalBroadcastManager
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.LinearLayoutManager
@@ -17,6 +21,7 @@ import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.model.ButtonEntity
 import com.lifesensegroup.carin.model.ListEntity
+import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_exercises.*
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
@@ -34,6 +39,10 @@ class ExercisesActivity : AppCompatActivity() {
         btnClose.setOnClickListener {finish()}
         calculateExercises {
             populateVideosLists()
+        }
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED && Build.VERSION.SDK_INT >= 23) {
+            Utils.askForWriteExternalStoragePermission(this)
         }
     }
 

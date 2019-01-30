@@ -1,12 +1,14 @@
 package com.lifesensegroup.carin.manager
 
+import android.Manifest
+import android.app.Activity
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
+import android.support.v4.content.ContextCompat
 import com.google.android.exoplayer2.source.ExtractorMediaSource
 import com.google.android.exoplayer2.source.MediaSource
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
-import com.google.android.exoplayer2.upstream.DefaultHttpDataSourceFactory
-import com.google.android.exoplayer2.upstream.HttpDataSource
 import com.google.android.exoplayer2.upstream.cache.Cache
 import com.google.android.exoplayer2.upstream.cache.CacheDataSourceFactory
 import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvictor
@@ -50,9 +52,16 @@ class VideoDownloadManager {
         return CacheDataSourceFactory(downloadCache, upstreamDataSourceFactory)
     }
 
-    fun getMediaSourceFrom(videoUri: Uri) : MediaSource {
-        val extractorMediaSource = ExtractorMediaSource.Factory(getCacheDataSourceFactory())
-        extractorMediaSource.setCustomCacheKey("carin_cache")
-        return extractorMediaSource.createMediaSource(videoUri)
+    fun getMediaSource(videoUri: Uri, activity: Activity) : MediaSource {
+
+        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+            val extractorMediaSourceFactory = ExtractorMediaSource.Factory(getCacheDataSourceFactory())
+                    .setCustomCacheKey("carin_cache")
+            return extractorMediaSourceFactory.createMediaSource(videoUri)
+        } else {
+            val defaultDataSourceFactory = DefaultDataSourceFactory(App.context(), userAgent)
+            val extractorMediaSourceFactory = ExtractorMediaSource.Factory(defaultDataSourceFactory)
+            return extractorMediaSourceFactory.createMediaSource(videoUri)
+        }
     }
 }

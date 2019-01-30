@@ -76,21 +76,22 @@ object Utils {
         {
             val dialog = AlertDialog.Builder(activity)
                     .setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
-                    .setPositiveButton(App.context().resources.getText(R.string.got_it), { _ , _ ->
+                    .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _ , _ ->
                         ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
-                    }).show()
+                    }.show()
             dialog.customized()
         }
     }
-    fun askForWriteExternalStoragePermission(activity:Activity) {
+
+    fun askForWriteExternalStoragePermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
         {
             val dialog = AlertDialog.Builder(activity)
-            .setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
-            .setPositiveButton(App.context().resources.getText(R.string.got_it), { _ , _ ->
-                    ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS)
-                }
-            ).show()
+                    .setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
+                    .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _,_ ->
+                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS)
+                    }
+                    .show()
             dialog.customized()
         }
     }

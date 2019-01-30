@@ -127,7 +127,7 @@ class VideoPlayer : AppCompatActivity() {
 
     private fun initializePlayer() {
         if (player == null) {
-            videoSource = VideoDownloadManager.instance.getMediaSourceFrom(videoUri)
+            videoSource = VideoDownloadManager.instance.getMediaSource(videoUri, this)
             trackSelector = DefaultTrackSelector()
             trackSelector?.parameters = trackSelectorParameters
             player = ExoPlayerFactory.newSimpleInstance(this, trackSelector)

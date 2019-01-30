@@ -130,7 +130,6 @@ public class Settings extends AppCompatActivity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        //if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
         if(requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS){
             if((grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
                 try {
