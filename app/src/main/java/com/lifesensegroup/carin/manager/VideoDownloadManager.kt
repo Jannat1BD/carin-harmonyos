@@ -56,7 +56,6 @@ class VideoDownloadManager {
 
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
             val extractorMediaSourceFactory = ExtractorMediaSource.Factory(getCacheDataSourceFactory())
-                    .setCustomCacheKey("carin_cache")
             return extractorMediaSourceFactory.createMediaSource(videoUri)
         } else {
             val defaultDataSourceFactory = DefaultDataSourceFactory(App.context(), userAgent)

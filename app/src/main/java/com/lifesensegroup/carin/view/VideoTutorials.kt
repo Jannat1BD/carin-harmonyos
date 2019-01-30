@@ -1,7 +1,11 @@
 package com.lifesensegroup.carin.view
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.v4.content.ContextCompat
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
@@ -11,6 +15,7 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoTutorial
+import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_video_tutorials.*
 import org.json.JSONArray
 import org.json.JSONException
@@ -31,6 +36,10 @@ class VideoTutorials : AppCompatActivity() {
         rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
         btnClose.setOnClickListener { finish() }
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED && Build.VERSION.SDK_INT >= 23) {
+            Utils.askForWriteExternalStoragePermission(this)
+        }
     }
 
     private fun readVideoTutorialsJson(){
