@@ -30,8 +30,6 @@ class App : Application() {
         fun context() : Context {
             return instance
         }
-
-        val userAgent = Util.getUserAgent(App.context(), "carin")
     }
 
     override fun onCreate() {

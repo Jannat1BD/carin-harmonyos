@@ -11,12 +11,14 @@ import com.google.android.exoplayer2.upstream.cache.Cache
 import com.google.android.exoplayer2.upstream.cache.CacheDataSourceFactory
 import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvictor
 import com.google.android.exoplayer2.upstream.cache.SimpleCache
+import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.model.App
 import java.io.File
 
 class VideoDownloadManager {
 
+    private var userAgent: String
     private var downloadCache: Cache
     private var upstreamDataSourceFactory: DefaultDataSourceFactory
     private var cacheDirectory: File
@@ -24,15 +26,16 @@ class VideoDownloadManager {
     companion object {
         lateinit var instance: VideoDownloadManager
 
-        private const val MAX_CACHE_SIZE: Long = 1024 * 30
+        private const val MAX_CACHE_SIZE: Long = 1024 * 1024 * 50
     }
 
     init {
         instance = this
 
+        userAgent = Util.getUserAgent(App.context(), "@string/app_short_name")
         cacheDirectory = getCacheDirectory()
         downloadCache = SimpleCache(cacheDirectory, LeastRecentlyUsedCacheEvictor(MAX_CACHE_SIZE))
-        upstreamDataSourceFactory = DefaultDataSourceFactory(App.context(), App.userAgent)
+        upstreamDataSourceFactory = DefaultDataSourceFactory(App.context(), userAgent)
     }
 
     private fun getCacheDirectory() : File {
@@ -45,10 +48,6 @@ class VideoDownloadManager {
 
     private fun getCacheDataSourceFactory() : CacheDataSourceFactory {
         return CacheDataSourceFactory(downloadCache, upstreamDataSourceFactory)
-    }
-
-    private fun getHttpDataSource() : HttpDataSource.Factory {
-        return DefaultHttpDataSourceFactory(App.userAgent)
     }
 
     fun getMediaSourceFrom(videoUri: Uri) : MediaSource {
