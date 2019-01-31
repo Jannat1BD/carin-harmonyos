@@ -350,13 +350,7 @@ public class SensorManager {
 
 
         if (sensorEvent.EventType.contains("LEAK")) {
-            SensorManagerExternals.addLeakToLastCycle(sensorEvent.date, sensorEvent.activity);
-
-            SensorManagerExternals.createDBEntry(
-                    DBEntryType.Leak,
-                    sensorEvent.date,
-                    "Activity: " + sensorEvent.activity + " - Day: " + String.valueOf(SensorManagerExternals.getLastCycleNumber())
-            );
+               SensorManagerExternals.addLeakToCycle(sensorEvent.date, sensorEvent.activity);
         }
 
         if (sensorEvent.EventType.contains("DRY")) {
