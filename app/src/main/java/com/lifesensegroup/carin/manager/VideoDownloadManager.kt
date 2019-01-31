@@ -8,6 +8,7 @@ import android.os.Environment
 import android.support.v4.content.ContextCompat
 import com.google.android.exoplayer2.source.ExtractorMediaSource
 import com.google.android.exoplayer2.source.MediaSource
+import com.google.android.exoplayer2.trackselection.*
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
 import com.google.android.exoplayer2.upstream.cache.Cache
 import com.google.android.exoplayer2.upstream.cache.CacheDataSourceFactory
@@ -62,5 +63,10 @@ class VideoDownloadManager {
             val extractorMediaSourceFactory = ExtractorMediaSource.Factory(defaultDataSourceFactory)
             return extractorMediaSourceFactory.createMediaSource(videoUri)
         }
+    }
+
+    fun getTrackSelector() : DefaultTrackSelector {
+        val videoTrackSelectionFactory = AdaptiveTrackSelection.Factory(1000, 1000, 1000, 0.5F)
+        return DefaultTrackSelector(videoTrackSelectionFactory)
     }
 }
