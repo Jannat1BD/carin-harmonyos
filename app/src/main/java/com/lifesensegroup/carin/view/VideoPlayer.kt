@@ -123,6 +123,8 @@ class VideoPlayer : AppCompatActivity() {
                 DBManager.instance.createDBEntry(DBEntryType.Video, totalWatchedTime, openedVideoDate, "$videoCode - $videoTitle")
             }
         }
+
+        VideoDownloadManager.instance.clearVideoCache()
     }
 
     private fun initializePlayer() {

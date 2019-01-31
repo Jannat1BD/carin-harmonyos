@@ -26,10 +26,12 @@ class VideoDownloadManager {
     private var upstreamDataSourceFactory: DefaultDataSourceFactory
     private var cacheDirectory: File
 
+    private val MAX_CACHE_SIZE: Long = 1024 * 1024 * 60
+
+    private val cacheDir = File(Environment.getExternalStorageDirectory(), "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
+
     companion object {
         lateinit var instance: VideoDownloadManager
-
-        private const val MAX_CACHE_SIZE: Long = 1024 * 1024 * 50
     }
 
     init {
@@ -42,11 +44,10 @@ class VideoDownloadManager {
     }
 
     private fun getCacheDirectory() : File {
-        val dir = File(Environment.getExternalStorageDirectory(), "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
-        if (!dir.exists()){
-            dir.mkdir()
+        if (!cacheDir.exists()){
+            cacheDir.mkdir()
         }
-        return dir
+        return cacheDir
     }
 
     private fun getCacheDataSourceFactory() : CacheDataSourceFactory {
@@ -55,18 +56,26 @@ class VideoDownloadManager {
 
     fun getMediaSource(videoUri: Uri, activity: Activity) : MediaSource {
 
+        val extractorMediaSourceFactory: ExtractorMediaSource.Factory
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-            val extractorMediaSourceFactory = ExtractorMediaSource.Factory(getCacheDataSourceFactory())
-            return extractorMediaSourceFactory.createMediaSource(videoUri)
+            extractorMediaSourceFactory = ExtractorMediaSource.Factory(getCacheDataSourceFactory())
         } else {
             val defaultDataSourceFactory = DefaultDataSourceFactory(App.context(), userAgent)
-            val extractorMediaSourceFactory = ExtractorMediaSource.Factory(defaultDataSourceFactory)
-            return extractorMediaSourceFactory.createMediaSource(videoUri)
+            extractorMediaSourceFactory = ExtractorMediaSource.Factory(defaultDataSourceFactory)
         }
+        return extractorMediaSourceFactory.createMediaSource(videoUri)
     }
 
     fun getTrackSelector() : DefaultTrackSelector {
         val videoTrackSelectionFactory = AdaptiveTrackSelection.Factory(1000, 1000, 1000, 0.5F)
         return DefaultTrackSelector(videoTrackSelectionFactory)
+    }
+
+    fun clearVideoCache() {
+        if (cacheDir.exists()){
+            for (file in cacheDir.listFiles()) {
+                file.delete()
+            }
+        }
     }
 }
