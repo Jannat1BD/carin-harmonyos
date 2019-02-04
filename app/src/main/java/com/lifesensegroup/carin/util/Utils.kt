@@ -33,6 +33,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.lang.Exception
 import java.nio.charset.Charset
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -347,5 +348,15 @@ object Utils {
         val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val netInfo = cm.activeNetworkInfo
         return (netInfo != null && netInfo.isConnected)
+    }
+
+    @Throws(ArrayIndexOutOfBoundsException::class)
+    fun getSensorDataKeyFrom(string: String) : String {
+        return string.split(":")[0].replace("{", "").replace("\"", "")
+    }
+
+    @Throws(ArrayIndexOutOfBoundsException::class)
+    fun getSensorDataValueFrom(string: String) : String {
+        return string.split(":")[1].replace("}", "").replace("\"", "")
     }
 }
