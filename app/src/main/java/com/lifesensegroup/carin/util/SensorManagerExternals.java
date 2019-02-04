@@ -4,6 +4,8 @@ import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.model.Leak;
 
 import java.util.Date;
 
@@ -80,9 +82,55 @@ public final  class SensorManagerExternals {
         return retVal;
     }
 
-    static public void addLeakToLastCycle(Date date, int activity) {
+    static private boolean tryPutLeakInthisCycle(Cycle cycle, Date date, int activity)
+    {
+        boolean retVal = false;
+
+        if (cycle != null)
+        {
+            if (date.before(cycle.getEndDate()) && date.after(cycle.getStartDate())) {
+
+                // check if it already exists
+                long secondsOfThisEvent = (date.getTime()-cycle.getStartDate().getTime())/1000;
+                long secondsOfEventInDb = 0;
+                boolean foundDublicate = false;
+                for (Leak leak : DBManager.instance.getLeaks()) {
+
+                    Cycle leakCycle = DBManager.instance.getCycle(leak.getCycleNumber());
+                    secondsOfEventInDb = (leak.getStartDate().getTime() - leakCycle.getStartDate().getTime())/1000;
+                    if (secondsOfEventInDb == secondsOfThisEvent)
+                        foundDublicate = true;
+                }
+                if (!foundDublicate) {
+
+                    DBManager.instance.addLeakToCycle(date, activity, cycle);
+                    retVal = true;
+
+                    SensorManagerExternals.createDBEntry(
+                            DBEntryType.Leak,
+                            date,
+                            "Activity: " + activity + " - Day: " + String.valueOf(SensorManagerExternals.getLastCycleNumber())
+                    );
+                }
+            }
+        }
+        return retVal;
+    }
+
+    static public void addLeakToCycle(Date date, int activity) {
         if (!isInTestMode) {
-            DBManager.instance.addLeakToLastCycle(date, activity);
+
+            Cycle lastCycle = DBManager.instance.getLastCycle();
+            if (!tryPutLeakInthisCycle(lastCycle, date, activity))
+            {
+                lastCycle = DBManager.instance.getLastFinishedCycle();
+                if (!tryPutLeakInthisCycle(lastCycle, date, activity))
+                {
+                    // something wrong with the date of this leak or maybe a very old leak ?
+                }
+            }
+
+
         } else {
             currentDate = date;
             currentActivity = activity;

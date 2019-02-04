@@ -15,6 +15,7 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
+import java.lang.Math.abs
 import java.util.*
 
 class DBManager {
@@ -36,6 +37,11 @@ class DBManager {
     fun addLeakToLastCycle(startDate: Date, activity: Int){
         val lastCycle = getLastCycle() ?: return
         val leak = Leak(activity,/* isDroplet,*/ SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        leak.save()
+    }
+
+    fun addLeakToCycle(startDate: Date,/* isDroplet: Boolean,*/ activity: Int, cycle: Cycle){
+        val leak = Leak(activity,/* isDroplet,*/ SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, cycle), startDate)
         leak.save()
     }
 
@@ -188,11 +194,15 @@ class DBManager {
     fun addDryToLastLeak(date: Date){
         val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return
         val lastCycle = getLastCycle() ?: return
-        lastLeak.endDate = date
-        lastLeak.save()
-        lastCycle.wetTime += getWetTimeFor(lastLeak).toInt()
-        lastCycle.save()
-        createDBEntry(DBEntryType.Dry, 0, date, "")
+        lastLeak.startDate?.let { leakStartDate ->
+            if (abs(date.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
+                lastLeak.endDate = date
+                lastLeak.save()
+                lastCycle.wetTime += getWetTimeFor(lastLeak).toInt()
+                lastCycle.save()
+                createDBEntry(DBEntryType.Dry, 0, date, "")
+            }
+        }
     }
 
     fun createDBEntry(type: DBEntryType, value: Int, date: Date, extraInfo: String){
