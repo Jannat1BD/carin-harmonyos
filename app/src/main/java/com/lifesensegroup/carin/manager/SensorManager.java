@@ -17,6 +17,7 @@ import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
 
+import com.lifesensegroup.carin.enumeration.SensorData;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
@@ -24,8 +25,6 @@ import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.SensorEvent;
 import com.lifesensegroup.carin.util.SensorManagerExternals;
-
-import com.lifesensegroup.carin.enumeration.DBEntryType;
 
 import org.json.JSONObject;
 
@@ -349,12 +348,12 @@ public class SensorManager {
         }
 
 
-        if (sensorEvent.EventType.contains("LEAK")) {
-               SensorManagerExternals.addLeakToCycle(sensorEvent.date, sensorEvent.activity);
+        if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
+               SensorManagerExternals.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
         }
 
-        if (sensorEvent.EventType.contains("DRY")) {
-            SensorManagerExternals.addDryToLastLeak(sensorEvent.date);
+        if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
+            SensorManagerExternals.addDryToLastLeak(sensorEvent.getDate());
         }
     }
 
@@ -387,13 +386,13 @@ public class SensorManager {
     private boolean validateEvent() {
         boolean retVal = false;
 
-        if  (sensorEvent.EventType != null) {
-            if (sensorEvent.date != null) {
+        if  (sensorEvent.getEventType() != null) {
+            if (sensorEvent.getDate() != null) {
                 retVal = true;
             }
-            if (sensorEvent.EventType.contains("LEAK")) {
+            if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
                 retVal = false;
-                if ((sensorEvent.activity != -1) && (sensorEvent.quantity != -1))    // null was not possible for int types !?
+                if ((sensorEvent.getActivity() != -1) && (sensorEvent.getQuantity() != -1))    // null was not possible for int types !?
                 {
                     retVal = true;
                 }
@@ -446,7 +445,7 @@ public class SensorManager {
         if (obj.has("CUR_EVT")) {
             // was busy with event
             if ((readingOutEvent) && (validateEvent())) {
-                if ((sensorEvent.EventType.contains("LEAK")) || (sensorEvent.EventType.contains("DRY")))
+                if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name())))
                     createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
                 SensorManagerExternals.increaseExpectedEvent();
             }
@@ -474,7 +473,7 @@ public class SensorManager {
 
         } else {
             if (sensorEvent != null)
-                sensorEvent.Add(obj.toString());
+                sensorEvent.add(obj.toString());
         }
         readValue(delay);
     }

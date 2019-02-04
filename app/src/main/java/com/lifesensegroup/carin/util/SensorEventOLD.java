@@ -5,7 +5,7 @@ import com.lifesensegroup.carin.util.Utils;
 
 import java.util.Date;
 
-public class SensorEvent {
+public class SensorEventOLD {
 
 
         public  String  EventType;
