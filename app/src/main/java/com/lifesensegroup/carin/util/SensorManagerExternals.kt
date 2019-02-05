@@ -8,7 +8,7 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.Cycle
 import java.util.*
 
-object SensorManagerExternalsK {
+object SensorManagerExternals {
 
     ///// START only for testing
     var currentDate: Date? = null
@@ -32,11 +32,11 @@ object SensorManagerExternalsK {
         isInTestMode = true
     }
 
-    fun getEventDateFrom(dateSensorDateString: String) : Long {
+    fun getEventDateFrom(sensorDateString: String) : Long {
         return if (isInTestMode) {
-            getStartDate()?.time ?: 0 + Utils.getMillisFromDateStringHMS(dateSensorDateString)
+            getStartDate()?.time ?: 0 + Utils.getMillisFromDateStringHMS(sensorDateString)
         } else {
-            DBManager.instance.getLastCycle()?.startDate?.time ?: 0 + Utils.getMillisFromDateStringHMS(dateSensorDateString)
+            DBManager.instance.getLastCycle()?.startDate?.time ?: 0 + Utils.getMillisFromDateStringHMS(sensorDateString)
         }
     }
 
@@ -64,7 +64,7 @@ object SensorManagerExternalsK {
         }
     }
 
-    fun getLastCycleNumber() : Int {
+    private fun getLastCycleNumber() : Int {
         return if (isInTestMode) {
             1
         } else {
@@ -76,7 +76,7 @@ object SensorManagerExternalsK {
         var retVal = false
 
         if (date.before(cycle.endDate!!) && date.after(cycle.startDate!!)) {
-            val secondsOfThisEvent = date.time - cycle.startDate!!.time / 1000
+            val secondsOfThisEvent = (date.time - cycle.startDate!!.time) / 1000
             var foundDuplicate = false
             for (leak in DBManager.instance.getLeaks()) {
                 DBManager.instance.getCycle(leak.cycleNumber!!)?.let { leakCycle ->
@@ -97,7 +97,7 @@ object SensorManagerExternalsK {
     }
 
     fun addLeakToCycle(date: Date, activity: Int) {
-        if (isInTestMode) {
+        if (!isInTestMode) {
             DBManager.instance.getLastCycle()?.let { lastCycle ->
                 if (!shouldPutLeakIn(lastCycle, date, activity)) {
                     DBManager.instance.getLastFinishedCycle()?.let { lastFinishedCycle ->
@@ -110,10 +110,11 @@ object SensorManagerExternalsK {
         } else {
             currentDate = date
             currentActivity = activity
+            currentEventType = DBEntryType.Leak
         }
     }
 
-    fun createDBEntry(dbEntry: DBEntryType, date: Date, extraInfo: String) {
+    private fun createDBEntry(dbEntry: DBEntryType, date: Date, extraInfo: String) {
         if (!isInTestMode) {
             DBManager.instance.createDBEntry(dbEntry, 0, date, extraInfo)
         } else {

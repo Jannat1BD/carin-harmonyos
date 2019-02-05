@@ -24,7 +24,7 @@ import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.util.SensorEvent;
-import com.lifesensegroup.carin.util.SensorManagerExternalsK;
+import com.lifesensegroup.carin.util.SensorManagerExternals;
 
 import org.json.JSONObject;
 
@@ -111,7 +111,7 @@ public class SensorManager {
 
     public void setTestMode()
     {
-        SensorManagerExternalsK.INSTANCE.enableTestMode();
+        SensorManagerExternals.INSTANCE.enableTestMode();
         isInTestMode = true;
     }
 
@@ -349,11 +349,11 @@ public class SensorManager {
 
 
         if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-               SensorManagerExternalsK.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
+               SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
         }
 
         if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
-            SensorManagerExternalsK.INSTANCE.addDryToLastLeak(sensorEvent.getDate());
+            SensorManagerExternals.INSTANCE.addDryToLastLeak(sensorEvent.getDate());
         }
     }
 
@@ -447,7 +447,7 @@ public class SensorManager {
             if ((readingOutEvent) && (validateEvent())) {
                 if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name())))
                     createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
-                SensorManagerExternalsK.INSTANCE.increaseExpectedEvent();
+                SensorManagerExternals.INSTANCE.increaseExpectedEvent();
             }
             // clear event
             sensorEvent = null;                                                                     // delete object
@@ -462,7 +462,7 @@ public class SensorManager {
                 return;
             }
 
-            if ( SensorManagerExternalsK.INSTANCE.getExpectedEvent() <= currentEventFromSensor) {
+            if ( SensorManagerExternals.INSTANCE.getExpectedEvent() <= currentEventFromSensor) {
                 sensorEvent = new SensorEvent();                                                    // create object
                 requestExpectedEvent();
                 delay = 5;
@@ -485,7 +485,7 @@ public class SensorManager {
 
     private void requestExpectedEvent(){
 
-        int expectedEvent =  SensorManagerExternalsK.INSTANCE.getExpectedEvent();
+        int expectedEvent =  SensorManagerExternals.INSTANCE.getExpectedEvent();
 
         if (!isInTestMode) {
             characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
