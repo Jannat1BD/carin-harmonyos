@@ -1,0 +1,133 @@
+package com.lifesensegroup.carin.util
+
+import android.util.Log
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.model.Cycle
+import java.util.*
+
+object SensorManagerExternalsK {
+
+    ///// START only for testing
+    var currentDate: Date? = null
+    var currentEventType: DBEntryType? = null
+    var currentLeakAmount = -1
+    var currentActivity = -1
+
+    fun resetTestVars() {
+        currentDate = null
+        currentEventType = null
+        currentLeakAmount = -1
+        currentActivity = -1
+    }
+    // END only for testing
+
+    private var isInTestMode = false
+    private var expectedEventNumber = 1
+
+    fun enableTestMode() {
+        isInTestMode = true
+    }
+
+    fun getEventDateFrom(dateSensorDateString: String) : Long {
+        return if (isInTestMode) {
+            getStartDate()?.time ?: 0 + Utils.getMillisFromDateStringHMS(dateSensorDateString)
+        } else {
+            DBManager.instance.getLastCycle()?.startDate?.time ?: 0 + Utils.getMillisFromDateStringHMS(dateSensorDateString)
+        }
+    }
+
+    fun getStartDate() : Date? {
+        return if (isInTestMode) {
+            Date(System.currentTimeMillis())
+        } else {
+            DBManager.instance.getLastCycle()?.startDate
+        }
+    }
+
+    fun getExpectedEvent() : Int {
+        return if (isInTestMode) {
+            expectedEventNumber
+        } else {
+            SettingsManager.instance.get(Setting.IntType.ExpectedEvent)
+        }
+    }
+
+    fun increaseExpectedEvent() {
+        if (isInTestMode) {
+            expectedEventNumber++
+        } else {
+            SettingsManager.instance.increaseExpectedEvent()
+        }
+    }
+
+    fun getLastCycleNumber() : Int {
+        return if (isInTestMode) {
+            1
+        } else {
+            SettingsManager.instance.get(Setting.IntType.LastCycleNumber)
+        }
+    }
+
+    private fun shouldPutLeakIn(cycle: Cycle, date: Date, activity: Int) : Boolean {
+        var retVal = false
+
+        if (date.before(cycle.endDate!!) && date.after(cycle.startDate!!)) {
+            val secondsOfThisEvent = date.time - cycle.startDate!!.time / 1000
+            var foundDuplicate = false
+            for (leak in DBManager.instance.getLeaks()) {
+                DBManager.instance.getCycle(leak.cycleNumber!!)?.let { leakCycle ->
+                    val secondsOfEventInDB = (leak.startDate!!.time - leakCycle.startDate!!.time) / 1000
+                    if (secondsOfEventInDB == secondsOfThisEvent) {
+                        foundDuplicate = true
+                    }
+                }
+            }
+            if (!foundDuplicate){
+                DBManager.instance.addLeakToCycle(date, activity, cycle)
+                retVal = true
+
+                createDBEntry(DBEntryType.Leak, date, "Activity: " + activity + " - Day: " + getLastCycleNumber())
+            }
+        }
+        return retVal
+    }
+
+    fun addLeakToCycle(date: Date, activity: Int) {
+        if (isInTestMode) {
+            DBManager.instance.getLastCycle()?.let { lastCycle ->
+                if (!shouldPutLeakIn(lastCycle, date, activity)) {
+                    DBManager.instance.getLastFinishedCycle()?.let { lastFinishedCycle ->
+                        if (!shouldPutLeakIn(lastFinishedCycle, date, activity)) {
+                            Log.d("Error", "Something wrong with the date of this leak or maybe a very old leak")
+                        }
+                    }
+                }
+            }
+        } else {
+            currentDate = date
+            currentActivity = activity
+        }
+    }
+
+    fun createDBEntry(dbEntry: DBEntryType, date: Date, extraInfo: String) {
+        if (!isInTestMode) {
+            DBManager.instance.createDBEntry(dbEntry, 0, date, extraInfo)
+        } else {
+            currentEventType = dbEntry
+            // date is already saved in addLeakToLastCycle
+        }
+    }
+
+    fun addDryToLastLeak(dryDate: Date) {
+        if (!isInTestMode) {
+            DBManager.instance.addDryToLastLeak(dryDate)
+        } else {
+            currentEventType = DBEntryType.Dry
+            currentDate = dryDate
+        }
+    }
+
+}

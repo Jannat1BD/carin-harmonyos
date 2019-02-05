@@ -21,9 +21,8 @@ class SensorEvent {
             when {
                 key.contains(SensorData.EVENT.name) -> eventType = value
                 key.contains(SensorData.TMR.name) -> {
-                    var epochTime: Long
                     try {
-                        epochTime = value.toLong(10)
+                        var epochTime = value.toLong(10)
                         if (epochTime < 1535708025) { // before aug 2018
                             // probably the set timer was not send to the sensor
                             // so get current time and add the second
