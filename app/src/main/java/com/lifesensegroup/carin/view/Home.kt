@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.view
 
+import android.app.Dialog
 import android.content.*
 import android.os.Bundle
 import android.os.Handler
@@ -7,6 +8,7 @@ import android.support.v4.content.LocalBroadcastManager
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
 import android.view.View
+import android.widget.Toast
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.DBEntryType
@@ -53,7 +55,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -104,13 +106,23 @@ class Home : AppCompatActivity() {
             }
         }
         fabStartMeasure.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setMessage(R.string.start_measuring)
-                .setPositiveButton(R.string.start){ _,_-> startMeasure() }
-                .setNegativeButton(R.string.cancel){ dialog,_ -> dialog.dismiss() }
-                .setCancelable(false)
-                .show()
-                .customized()
+            if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
+                AlertDialog.Builder(this)
+                        .setMessage(R.string.start_measuring)
+                        .setPositiveButton(R.string.start) { _, _ -> startMeasure() }
+                        .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                        .show()
+                        .customized()
+            } else {
+                Dialog(this)
+                AlertDialog.Builder(this)
+                        .setMessage(R.string.start_measuring_no_sensor)
+                        .setPositiveButton(R.string.pair_and_start) {_,_ -> startActivity<ConnectNewSensor>() }
+                        .setNegativeButton(R.string.start_without_sensor) { _, _ -> startMeasure() }
+                        .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                        .show()
+                        .customized()
+            }
         }
     }
 

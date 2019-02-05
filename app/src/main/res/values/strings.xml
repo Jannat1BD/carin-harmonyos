@@ -116,7 +116,10 @@
     <string name="leak">Leak</string>
     <string name="leaks">Leaks</string>
     <string name="start_measuring">Start measuring?</string>
+    <string name="start_measuring_no_sensor">You have not paired a sensor with Carin.\nWith a sensor you can log your leaks and unlock the training videos week per week.\n\nWhat do you want to do?</string>
     <string name="start">Start</string>
+    <string name="pair_and_start">Pair a sensor and start</string>
+    <string name="start_without_sensor">Start without a sensor</string>
     <string name="cancel">Cancel</string>
     <string name="load_videos_error">Sorry, the videos cannot be loaded.\nTry again later.</string>
     <string name="milliliter">ml</string>
