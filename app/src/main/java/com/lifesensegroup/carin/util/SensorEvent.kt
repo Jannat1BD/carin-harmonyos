@@ -1,7 +1,6 @@
 package com.lifesensegroup.carin.util
 
 import com.lifesensegroup.carin.enumeration.SensorData
-import com.lifesensegroup.carin.util.SensorManagerExternalsK
 import java.lang.Exception
 import java.util.*
 
@@ -27,7 +26,7 @@ class SensorEvent {
                         if (epochTime < 1535708025) { // before aug 2018
                             // probably the set timer was not send to the sensor
                             // so get current time and add the second
-                            val epoch2 = SensorManagerExternals.getStartDate().time / 1000
+                            val epoch2 = SensorManagerExternalsK.getStartDate()?.time ?: System.currentTimeMillis() / 1000
                             epochTime += epoch2
                         }
                         date = Date(epochTime * 1000)
