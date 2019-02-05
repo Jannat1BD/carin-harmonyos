@@ -24,6 +24,7 @@ object SensorManagerExternalsK {
     }
     // END only for testing
 
+    // set to true and nothing will be saved/set except test variables
     private var isInTestMode = false
     private var expectedEventNumber = 1
 

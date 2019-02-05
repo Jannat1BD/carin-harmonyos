@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.util
 
 import com.lifesensegroup.carin.enumeration.SensorData
+import com.lifesensegroup.carin.util.SensorManagerExternalsK
 import java.lang.Exception
 import java.util.*
 
@@ -31,7 +32,7 @@ class SensorEvent {
                         }
                         date = Date(epochTime * 1000)
                     } catch (e: Exception) {
-                        date = Date(SensorManagerExternals.getEventDate(value))
+                        date = Date(SensorManagerExternalsK.getEventDateFrom(value))
                     }
                 }
                 key.contains(SensorData.QTY.name) -> quantity = value.toInt()
