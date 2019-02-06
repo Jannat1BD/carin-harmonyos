@@ -78,7 +78,7 @@
         android:layout_height="0dp">
 
         <android.support.v7.widget.RecyclerView
-            android:id="@+id/sensors_list"
+            android:id="@+id/rvSensorsList"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
@@ -106,10 +106,10 @@
             style="?android:attr/progressBarStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintLeft_toLeftOf="@+id/sensors_list"
-            app:layout_constraintRight_toRightOf="@+id/sensors_list"
-            app:layout_constraintTop_toTopOf="@+id/sensors_list"
-            app:layout_constraintBottom_toBottomOf="@+id/sensors_list"
+            app:layout_constraintLeft_toLeftOf="@+id/rvSensorsList"
+            app:layout_constraintRight_toRightOf="@+id/rvSensorsList"
+            app:layout_constraintTop_toTopOf="@+id/rvSensorsList"
+            app:layout_constraintBottom_toBottomOf="@+id/rvSensorsList"
             android:indeterminate="true"
             android:visibility="gone"/>
 

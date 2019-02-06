@@ -109,7 +109,7 @@ class Home : AppCompatActivity() {
             if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
                 AlertDialog.Builder(this)
                         .setMessage(R.string.start_measuring)
-                        .setPositiveButton(R.string.start) { _, _ -> startMeasure() }
+                        .setPositiveButton(R.string.start) { _, _ -> SensorManager.getInstance().startMeasure() }
                         .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                         .show()
                         .customized()
@@ -117,9 +117,9 @@ class Home : AppCompatActivity() {
                 Dialog(this)
                 AlertDialog.Builder(this)
                         .setMessage(R.string.start_measuring_no_sensor)
-                        .setPositiveButton(R.string.pair_and_start) {_,_ -> startActivity<ConnectNewSensor>() }
-                        .setNegativeButton(R.string.start_without_sensor) { _, _ -> startMeasure() }
-                        .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                        .setPositiveButton(R.string.pair_and_start) { _,_ -> startActivity<ConnectNewSensor>() }
+                        .setNegativeButton(R.string.start_without_sensor) { _,_ -> SensorManager.getInstance().startMeasure() }
+                        .setNeutralButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
                         .show()
                         .customized()
             }
@@ -184,7 +184,7 @@ class Home : AppCompatActivity() {
             progressDonut.progress = 1
         }
     }
-
+/*
     private fun startMeasure(){
         if (SettingsManager.instance.get(Setting.IntType.LastCycleNumber) != 0) {
             DBManager.instance.updateProgressForLastCycle()
@@ -202,14 +202,14 @@ class Home : AppCompatActivity() {
             SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
         }
 
-        fabStartMeasure.hide()
-        setProgressChart()
+        //fabStartMeasure.hide()
+        //setProgressChart()
         SensorManager.getInstance().clearAllOutstandingCommands()
         SensorManager.getInstance().setSensorCommunication()
         val epoch = Date().time / 1000
         SensorManager.getInstance().sendTimerValue(epoch)
         SensorManager.getInstance().sendStartCycle(measuringDayNumber)
-    }
+    }*/
 
     // FRA: For demo mode
     private fun setAnimatedProgress(startProgress: Int, endProgress: Int) {

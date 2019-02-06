@@ -17,12 +17,14 @@ import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
 
+import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.SensorData;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.SensorEvent;
 import com.lifesensegroup.carin.util.SensorManagerExternals;
 
@@ -660,5 +662,27 @@ public class SensorManager {
                 worker.schedule(task, 26, TimeUnit.SECONDS);
             }
         }
+    }
+
+    public void startMeasure() {
+        if (SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
+            DBManager.instance.updateProgressForLastCycle();
+        }
+        SettingsManager.getInstance().increaseLastCycleNumber();
+        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        DBManager.instance.createCycle(measuringDayNumber, new Date());
+        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
+        SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
+
+        NotificationsManager.getInstance().scheduleMeasureDayNotifications(App.context());
+        NotificationsManager.getInstance().scheduleDailyNotifications(App.context());
+
+        SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
+
+        clearAllOutstandingCommands();
+        setSensorCommunication();
+        long epoch = new Date().getTime() / 1000;
+        sendTimerValue(epoch);
+        sendStartCycle(measuringDayNumber);
     }
 }

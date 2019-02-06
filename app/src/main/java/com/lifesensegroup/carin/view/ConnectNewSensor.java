@@ -58,7 +58,7 @@ public class ConnectNewSensor extends AppCompatActivity implements SensorActionD
 
     private Boolean COMING_FROM_INTRO;
 
-    @BindView(R.id.sensors_list) RecyclerView sensorsRecyclerView;
+    @BindView(R.id.rvSensorsList) RecyclerView sensorsRecyclerView;
     //@BindView(R.id.tvNoSensorFound) TextView tvNoSensorFound;
     //@BindView(R.id.btnRefresh) AppCompatImageButton btnRefresh;
     @BindView(R.id.btnClose) AppCompatButton btnClose;
