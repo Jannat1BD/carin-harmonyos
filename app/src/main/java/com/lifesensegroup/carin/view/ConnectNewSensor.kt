@@ -31,19 +31,21 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_connect_new_sensor.*
 import org.jetbrains.anko.clearTop
+import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.sdk25.coroutines.onClick
+import org.jetbrains.anko.uiThread
 import java.util.*
 
-class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScannedSensorsDelegate {
+class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSensorsDelegate {
 
     companion object {
-        val EXTRA_DEVICE_NAME = "device_name"
-        val EXTRA_DEVICE_ADDRESS = "device_address"
-        val EXTRA_COMING_FROM_INTRO = "coming_from_intro"
-        val EXTRA_SHOULD_CONNECT_AFTER_CLOSING = "should_connect_after_closing"
+        const val EXTRA_DEVICE_NAME = "device_name"
+        const val EXTRA_DEVICE_ADDRESS = "device_address"
+        const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
+        const val EXTRA_SHOULD_CONNECT_AFTER_CLOSING = "should_connect_after_closing"
 
-        private val REQUEST_ENABLE_BT = 1
+        private const val REQUEST_ENABLE_BT = 1
     }
 
     private lateinit var sensorsRecyclerViewAdapter: SensorsRecyclerViewAdapter
@@ -53,17 +55,17 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
     private lateinit var sensorManager: SensorManager
     private var bluetoothAdapter: BluetoothAdapter? = null
 
-    private var startSavingTime: Date? = null
+    //private var startSavingTime: Date? = null
 
-    private var comingFromIntro = false
+    private var comingFromQuestions = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_connect_new_sensor)
 
-        comingFromIntro = intent.getBooleanExtra(EXTRA_COMING_FROM_INTRO, false)
+        comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
 
-        if (comingFromIntro) {
+        if (comingFromQuestions) {
             setFirstUseProperties()
         } else {
             setLaterTimeUseProperties()
@@ -86,7 +88,6 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
         btnConnect.onClick { saveNewSensorInfo() }
 
         shouldStartScanning()
-
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -95,7 +96,7 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startScanning()
             } else {
-                if (comingFromIntro) {
+                if (comingFromQuestions) {
                     startActivity(intentFor<Home>().clearTop())
                 } else {
                     finish()
@@ -127,10 +128,8 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
             if (!it.isEnabled) {
                 val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
                 startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT)
-            } else {
-                Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show()
             }
-        }
+        } ?: Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show()
     }
 
     private fun showConnectionGuide() {
@@ -148,32 +147,27 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
     }
 
     private fun saveNewSensorInfo() {
-        startSavingTime = Date()
+        val MIN_SAVING_TIME_MILLIS = 2000
+        val startSavingTime = Date().time
         sensorManager.sensorAction = SensorAction.SAVE
 
         showActionPopup()
 
-        for (sensor in sensorsRecyclerViewAdapter.sensorsList) {
-            if (sensor.isSelected) {
-                SettingsManager.instance.set(Setting.StringType.SensorName, sensor.name)
-                SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.macAddress)
-                break
+        doAsync {
+            for (sensor in sensorsRecyclerViewAdapter.sensorsList) {
+                if (sensor.isSelected) {
+                    SettingsManager.instance.set(Setting.StringType.SensorName, sensor.name)
+                    SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.macAddress)
+                    break
+                }
             }
-        }
-        shouldFinishActionInAtLeast(2000)
-    }
 
-    private fun shouldFinishActionInAtLeast(minTimeIntervalMillis: Long) {
-        val now = Date()
-        startSavingTime?.let {
-            val elapsedTime = now.time - it.time
-            if (minTimeIntervalMillis < elapsedTime) {
+            val timeToWait = MIN_SAVING_TIME_MILLIS - (Date().time - startSavingTime)
+            if (timeToWait > 0) {
+                Thread.sleep(timeToWait)
+            }
+            uiThread {
                 closeActionPopup()
-            } else {
-                Handler()
-                        .postDelayed( {
-                            closeActionPopup()
-                        }, minTimeIntervalMillis - elapsedTime)
             }
         }
     }
@@ -195,8 +189,13 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
         sensorActionPopup?.let {
             finishActivity(POPUP_REQUEST_CODE)
             if (sensorManager.sensorAction == SensorAction.SAVE) {
-                if (comingFromIntro) {
+                if (comingFromQuestions) {
                     startActivity(intentFor<Home>().clearTop())
+                }
+                if (intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)) {
+                    if (SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank()) {
+                        SensorManager.getInstance().startMeasure()
+                    }
                 }
                 finish()
             }
@@ -215,16 +214,17 @@ class ConnectNewSensorK : AppCompatActivity(), SensorActionDelegate, ShowScanned
         btnClose.onClick { finish() }
     }
 
+    fun enableConnectButton() {
+        btnConnect.isEnabled = true
+        btnConnect.alpha = 1f
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         bluetoothAdapter?.cancelDiscovery()
         sensorManager.unregisterReceiver()
         sensorManager.sensorActionDelegate = null
         sensorManager.showScannedSensorsDelegate = null
-
-        if (intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)) {
-            SensorManager.getInstance().startMeasure()
-        }
     }
 
     override fun actionStarted() {

@@ -32,6 +32,10 @@ private const val SKIP_QUESTIONS = false
 
 class IntroActivity : AppCompatActivity() {
 
+    companion object {
+        const val INTENT_FINISH_INTRO = "finish_intro"
+    }
+
     internal var introSwipeAdapter: IntroSwipeAdapter? = null
     private var counter = 0
 
@@ -91,10 +95,14 @@ class IntroActivity : AppCompatActivity() {
         // Receiving the command to kill herself when needed
         val broadCastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
-                finish()
+                intent?.let { i ->
+                    i.action?.takeIf { action ->
+                        action == INTENT_FINISH_INTRO
+                    }?.run { finish() }
+                }
             }
         }
-        registerReceiver(broadCastReceiver, IntentFilter("finish_intro_activity"))
+        registerReceiver(broadCastReceiver, IntentFilter(INTENT_FINISH_INTRO))
     }
 
     private inner class ScrollTimerTask : TimerTask() {

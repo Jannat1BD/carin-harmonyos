@@ -8,19 +8,17 @@ import android.support.v4.content.LocalBroadcastManager
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
 import android.view.View
-import android.widget.Toast
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
-import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
+import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
-import java.util.*
 
 class Home : AppCompatActivity() {
 
@@ -55,7 +53,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        //DataManager.instance.shouldSendLogsToDB()
+        DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -63,16 +61,20 @@ class Home : AppCompatActivity() {
         setConnectionStatusBroadcastReceiver()
         checkSensorConnectivity()
         CycleManager.instance.finishCyclesIfNeeded()
-
-        // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
-        if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
-            setProgressChartDefault()
-        } else {
-            setProgressChart()
-        }
-
-        setFABVisibility()
         SensorManager.getInstance().setSensorCommunication()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            setFABVisibility()
+            // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
+            if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
+                setProgressChartDefault()
+            } else {
+                setProgressChart()
+            }
+        }
     }
 
     override fun onPause() {
@@ -117,7 +119,7 @@ class Home : AppCompatActivity() {
                 Dialog(this)
                 AlertDialog.Builder(this)
                         .setMessage(R.string.start_measuring_no_sensor)
-                        .setPositiveButton(R.string.pair_and_start) { _,_ -> startActivity<ConnectNewSensor>() }
+                        .setPositiveButton(R.string.pair_and_start) { _,_ -> startActivity(intentFor<ConnectNewSensor>(ConnectNewSensor.EXTRA_SHOULD_CONNECT_AFTER_CLOSING to true)) }
                         .setNegativeButton(R.string.start_without_sensor) { _,_ -> SensorManager.getInstance().startMeasure() }
                         .setNeutralButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
                         .show()
@@ -184,32 +186,6 @@ class Home : AppCompatActivity() {
             progressDonut.progress = 1
         }
     }
-/*
-    private fun startMeasure(){
-        if (SettingsManager.instance.get(Setting.IntType.LastCycleNumber) != 0) {
-            DBManager.instance.updateProgressForLastCycle()
-        }
-        SettingsManager.instance.increaseLastCycleNumber()
-        val measuringDayNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber)
-        DBManager.instance.createCycle(measuringDayNumber, Date())
-        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, Date(), "")
-        SettingsManager.instance.set(Setting.IntType.ExpectedEvent, 1)
-
-        NotificationsManager.getInstance().scheduleMeasureDayNotifications(applicationContext)
-        NotificationsManager.getInstance().scheduleDailyNotifications(applicationContext)
-
-        if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
-            SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-        }
-
-        //fabStartMeasure.hide()
-        //setProgressChart()
-        SensorManager.getInstance().clearAllOutstandingCommands()
-        SensorManager.getInstance().setSensorCommunication()
-        val epoch = Date().time / 1000
-        SensorManager.getInstance().sendTimerValue(epoch)
-        SensorManager.getInstance().sendStartCycle(measuringDayNumber)
-    }*/
 
     // FRA: For demo mode
     private fun setAnimatedProgress(startProgress: Int, endProgress: Int) {

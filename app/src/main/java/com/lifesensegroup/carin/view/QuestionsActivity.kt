@@ -110,13 +110,13 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             val i: Intent
             if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
                 i = Intent(this, ConnectNewSensor::class.java)
-                i.putExtra("COMING_FROM_INTRO", true)
+                i.putExtra(ConnectNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
             } else {
                 i = Intent(this, Home::class.java)
             }
 
             /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
-            val finishIntroIntent = Intent("finish_intro_activity")
+            val finishIntroIntent = Intent(IntroActivity.INTENT_FINISH_INTRO)
             sendBroadcast(finishIntroIntent)
             ///
             i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -160,13 +160,12 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             resources.getString(R.string.answer_more_questions_message)
         }
 
-        val alert = AlertDialog.Builder(this)
+        AlertDialog.Builder(this)
                 .setMessage(message)
                 .setPositiveButton(R.string.got_it, ({ dialog, _ ->
                     dialog?.dismiss()
                 }))
                 .show()
-
-        alert.customized()
+                .customized()
     }
 }
