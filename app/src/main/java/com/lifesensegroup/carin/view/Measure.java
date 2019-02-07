@@ -6,10 +6,12 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.support.design.widget.FloatingActionButton;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.AppCompatImageButton;
 import android.support.v7.widget.AppCompatImageView;
+import android.support.v7.widget.LinearLayoutCompat;
 import android.util.Log;
 import android.view.View;
 import android.widget.ListView;
@@ -24,7 +26,6 @@ import com.github.mikephil.charting.data.ScatterData;
 import com.github.mikephil.charting.data.ScatterDataSet;
 import com.github.mikephil.charting.interfaces.datasets.IBarDataSet;
 import com.github.mikephil.charting.interfaces.datasets.IScatterDataSet;
-import com.github.mikephil.charting.utils.Utils;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.adapter.ChartAdapter;
 import com.lifesensegroup.carin.enumeration.ActivityLevel;
@@ -38,6 +39,7 @@ import com.lifesensegroup.carin.model.Drink;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.model.MeasureCell;
 import com.lifesensegroup.carin.enumeration.Broadcast;
+import com.lifesensegroup.carin.util.Utils;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -47,33 +49,29 @@ import io.realm.Sort;
 
 public class Measure extends AppCompatActivity {
 
-    private BarChart drinksChart;
-    private ScatterChart leaksChart;
-    private ScatterChart activityChart;
-
     private AppCompatImageView imgConnected;
 
     private BroadcastReceiver broadcastReceiver;
     private IntentFilter intentFilter;
 
     private AppCompatImageButton btnClose, btnSettings;
+    private LinearLayoutCompat linearLayoutNoDataToShow;
+    private FloatingActionButton fabStartMeasure;
 
-    private static ArrayList<MeasureCell> cells;
+    private ListView listViewMeasuringDays;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_measure);
 
-        drinksChart = findViewById(R.id.chtDrinks);
-        leaksChart = findViewById(R.id.chtLeaks);
-        activityChart = findViewById(R.id.chtActivity);
         imgConnected = findViewById(R.id.imgConnected);
         btnClose = findViewById(R.id.btnClose);
         btnSettings = findViewById(R.id.btnSettings);
-        cells = new ArrayList<>();
-        Utils.init(this);
-        loadCharts();
+        linearLayoutNoDataToShow = findViewById(R.id.linearLayoutNoDataToShow);
+        fabStartMeasure = findViewById(R.id.fabStartMeasure);
+        listViewMeasuringDays = findViewById(R.id.listViewcycleMeasuringDays);
+        com.github.mikephil.charting.utils.Utils.init(this);
 
         btnClose.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -89,11 +87,14 @@ public class Measure extends AppCompatActivity {
                 startActivity(i);
             }
         });
+
+        fabStartMeasure.setOnClickListener( (view) -> Utils.INSTANCE.showStartMeasuringDialog(Measure.this));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        setContent();
         setConnectionStatusBroadcastReceiver();
         checkSensorConnectivity();
     }
@@ -104,14 +105,32 @@ public class Measure extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            setContent();
+        }
+    }
+
+    private void setContent() {
+        if (DBManager.instance.getCycles(Sort.DESCENDING).size() > 0) {
+            linearLayoutNoDataToShow.setVisibility(View.GONE);
+            loadCharts();
+        } else {
+            listViewMeasuringDays.setAdapter(null);
+            linearLayoutNoDataToShow.setVisibility(View.VISIBLE);
+        }
+    }
+
     protected void populateList(ArrayList<MeasureCell> cells){
-        ChartAdapter adapter = new ChartAdapter(this, R.layout.cell_measure, cells);
-        ListView cellList = findViewById(R.id.cycleMeasureList);
-        cellList.setAdapter(adapter);
+        listViewMeasuringDays.setAdapter(null);
+        listViewMeasuringDays.setAdapter(new ChartAdapter(this, R.layout.cell_measure, cells));
     }
 
     //Load the charts for the 1st day of the cycle
     private void loadCharts(){
+        ArrayList<MeasureCell> cells = new ArrayList<>();
         List<Cycle> cycles = DBManager.instance.getCycles(Sort.DESCENDING);
         for(Cycle cycle: cycles) {
             MeasureCell cell = new MeasureCell();

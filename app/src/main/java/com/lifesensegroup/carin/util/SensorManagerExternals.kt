@@ -34,9 +34,9 @@ object SensorManagerExternals {
 
     fun getEventDateFrom(sensorDateString: String) : Long {
         return if (isInTestMode) {
-            getStartDate()?.time ?: 0 + Utils.getMillisFromDateStringHMS(sensorDateString)
+            (getStartDate()?.time ?: 0) + Utils.getMillisFromDateStringHMS(sensorDateString)
         } else {
-            DBManager.instance.getLastCycle()?.startDate?.time ?: 0 + Utils.getMillisFromDateStringHMS(sensorDateString)
+            (DBManager.instance.getLastCycle()?.startDate?.time ?: 0) + Utils.getMillisFromDateStringHMS(sensorDateString)
         }
     }
 

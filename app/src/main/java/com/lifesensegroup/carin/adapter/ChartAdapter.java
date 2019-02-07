@@ -38,7 +38,13 @@ public class ChartAdapter extends ArrayAdapter {
 
     private Context context;
     private int resource;
-    private ArrayList<MeasureCell> objects;
+    private ArrayList<MeasureCell> objects = new ArrayList<>();
+
+    public ChartAdapter(Context context, int resource) {
+        super(context, resource);
+        this.context = context;
+        this.resource = resource;
+    }
 
     public ChartAdapter(Context context, int resource, ArrayList<MeasureCell> objects) {
         super(context, resource, objects);
