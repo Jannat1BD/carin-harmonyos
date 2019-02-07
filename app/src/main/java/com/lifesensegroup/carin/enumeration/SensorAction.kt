@@ -7,7 +7,7 @@ package com.lifesensegroup.carin.enumeration
 enum class SensorAction {
 
     BLINK, // I blink the sensor
-    SAVE, // I save the sensor infos in the SettingsManager
+    PAIR, // I save the sensor infos in the SettingsManager
     CONNECT, // I create a connection with the sensor
     READ // I read the value of the characteristic from the sensor
 }

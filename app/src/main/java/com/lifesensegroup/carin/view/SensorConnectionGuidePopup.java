@@ -22,9 +22,9 @@ public class SensorConnectionGuidePopup extends AppCompatActivity {
 
         tvSensorConnectionGuide = findViewById(R.id.tvSensorConnectionGuide);
         if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
-            tvSensorConnectionGuide.setText(R.string.sensor_connection_guide_sensor_v2_0);
+            tvSensorConnectionGuide.setText(R.string.sensor_pairing_guide_sensor_v2_0);
         } else {
-            tvSensorConnectionGuide.setText(R.string.sensor_connection_guide_sensor_v2_1);
+            tvSensorConnectionGuide.setText(R.string.sensor_pairing_guide_sensor_v2_1);
         }
 
         setWindowSize();

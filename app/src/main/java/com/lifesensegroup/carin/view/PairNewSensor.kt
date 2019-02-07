@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
@@ -29,7 +28,7 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.SensorItem
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
-import kotlinx.android.synthetic.main.activity_connect_new_sensor.*
+import kotlinx.android.synthetic.main.activity_pair_new_sensor.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.intentFor
@@ -37,7 +36,7 @@ import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.uiThread
 import java.util.*
 
-class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSensorsDelegate {
+class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSensorsDelegate {
 
     companion object {
         const val EXTRA_DEVICE_NAME = "device_name"
@@ -61,7 +60,7 @@ class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedS
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_connect_new_sensor)
+        setContentView(R.layout.activity_pair_new_sensor)
 
         comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
 
@@ -134,9 +133,9 @@ class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedS
 
     private fun showConnectionGuide() {
         val message = if (ProfileManager.instance.get(ProfileInfo.StringType.SensorType) == SensorType.V2_0.name) {
-            resources.getString(R.string.sensor_connection_guide_sensor_v2_0)
+            resources.getString(R.string.sensor_pairing_guide_sensor_v2_0)
         } else {
-            resources.getString(R.string.sensor_connection_guide_sensor_v2_1)
+            resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
         }
 
         AlertDialog.Builder(this)
@@ -149,7 +148,7 @@ class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedS
     private fun saveNewSensorInfo() {
         val MIN_SAVING_TIME_MILLIS = 2000
         val startSavingTime = Date().time
-        sensorManager.sensorAction = SensorAction.SAVE
+        sensorManager.sensorAction = SensorAction.PAIR
 
         showActionPopup()
 
@@ -178,7 +177,7 @@ class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedS
             val i = Intent(this, SensorActionPopup::class.java)
             when (sensorAction) {
                 SensorAction.BLINK -> i.putExtra("actionName", resources.getString(R.string.blinking))
-                SensorAction.SAVE -> i.putExtra("actionName", resources.getString(R.string.connecting))
+                SensorAction.PAIR -> i.putExtra("actionName", resources.getString(R.string.pairing))
                 else -> Log.e("Sensor action", "Wrong value")
             }
             startActivityForResult(i, POPUP_REQUEST_CODE)
@@ -188,7 +187,7 @@ class ConnectNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedS
     private fun closeActionPopup() {
         sensorActionPopup?.let {
             finishActivity(POPUP_REQUEST_CODE)
-            if (sensorManager.sensorAction == SensorAction.SAVE) {
+            if (sensorManager.sensorAction == SensorAction.PAIR) {
                 if (comingFromQuestions) {
                     startActivity(intentFor<Home>().clearTop())
                 }

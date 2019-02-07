@@ -276,33 +276,25 @@ public class Settings extends AppCompatActivity {
             if (lastCycle.isFinished()){
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
-                AlertDialog dialog = new AlertDialog.Builder(this).create();
-                dialog.setMessage(getResources().getText(R.string.stop_measure_confirmation));
-                dialog.setButton(DialogInterface.BUTTON_POSITIVE, getResources().getText(R.string.stop), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-                        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStopped, measuringDayNumber, new Date(), "");
-                        DBManager.instance.removeCycle(measuringDayNumber);
-                        SettingsManager.getInstance().decreaseLastCycleNumber();
+                AlertDialog alertDialog = new AlertDialog.Builder(this)
+                        .setTitle(R.string.stop_measure_confirmation_title)
+                        .setMessage(R.string.stop_measure_confirmation_message)
+                        .setPositiveButton(R.string.stop, (dialog,which) -> {
+                            int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+                            DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStopped, measuringDayNumber, new Date(), "");
+                            DBManager.instance.removeCycle(measuringDayNumber);
+                            SettingsManager.getInstance().decreaseLastCycleNumber();
 
-                        // FRA: Canceling the notifications of the new system
-                        // I cancel them all, because with the new system the two types of notifications come together
-                        NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
+                            // FRA: Canceling the notifications of the new system
+                            // I cancel them all, because with the new system the two types of notifications come together
+                            NotificationsManager.getInstance().cancelAllAlarms(getApplicationContext());
 
-                        stopMeasureMask.setVisibility(View.VISIBLE);
-
-                        SensorManager.getInstance().interruptCommunication();
-                    }
-                });
-                dialog.setButton(DialogInterface.BUTTON_NEGATIVE, getResources().getText(R.string.cancel), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        // User cancelled the dialog
-                    }
-                });
-                dialog.show();
-                ExtensionsKt.customized(dialog);
+                            stopMeasureMask.setVisibility(View.VISIBLE);
+                            SensorManager.getInstance().interruptCommunication();
+                        })
+                        .setNegativeButton(R.string.cancel, (dialog,which) -> {})
+                        .show();
+                ExtensionsKt.customized(alertDialog);
             }
         } else {
             Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();

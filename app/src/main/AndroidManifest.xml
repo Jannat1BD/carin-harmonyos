@@ -97,7 +97,7 @@
             android:name=".view.LicensePopupActivity"
             android:theme="@style/AppCompatDialog" />
         <activity
-            android:name=".view.ConnectNewSensor"
+            android:name=".view.PairNewSensor"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
         <activity

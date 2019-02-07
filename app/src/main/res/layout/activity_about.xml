@@ -186,10 +186,10 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvSensorMacAddress"/>
 
                 <android.support.v7.widget.AppCompatButton
-                    android:id="@+id/btnConnectNewSensor"
+                    android:id="@+id/btnPairNewSensor"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/connect_new_sensor"
+                    android:text="@string/pair_new_sensor"
                     android:textAllCaps="true"
                     android:fontFamily="@font/futura_std_book"
                     android:textSize="12sp"
@@ -206,7 +206,7 @@
                     android:background="@color/violet"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/btnConnectNewSensor" />
+                    app:layout_constraintTop_toBottomOf="@+id/btnPairNewSensor" />
 
                 <android.support.v7.widget.AppCompatTextView
                     android:id="@+id/tvTermsAndConditions"

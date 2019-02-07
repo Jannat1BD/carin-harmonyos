@@ -12,7 +12,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.SensorItem;
 import com.lifesensegroup.carin.enumeration.SensorAction;
-import com.lifesensegroup.carin.view.ConnectNewSensor;
+import com.lifesensegroup.carin.view.PairNewSensor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,8 +78,8 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
                 sensorItem.setSelected(true);
                 notifyDataSetChanged();
 
-                if (context instanceof ConnectNewSensor){
-                    ((ConnectNewSensor) context).enableConnectButton();
+                if (context instanceof PairNewSensor){
+                    ((PairNewSensor) context).enableConnectButton();
                 }
             }
         });

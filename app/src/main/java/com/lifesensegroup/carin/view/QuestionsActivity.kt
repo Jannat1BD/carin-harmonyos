@@ -109,8 +109,8 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
             val i: Intent
             if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
-                i = Intent(this, ConnectNewSensor::class.java)
-                i.putExtra(ConnectNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
+                i = Intent(this, PairNewSensor::class.java)
+                i.putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
             } else {
                 i = Intent(this, Home::class.java)
             }

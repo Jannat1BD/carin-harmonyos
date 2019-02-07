@@ -3,37 +3,34 @@ package com.lifesensegroup.carin.util
 import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.support.v4.content.ContextCompat.startActivity
 import android.support.v7.app.AlertDialog
 import android.util.DisplayMetrics
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import com.google.android.exoplayer2.upstream.DataSource
-import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
-import com.google.android.exoplayer2.upstream.cache.CacheDataSourceFactory
-import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.CycleManager
-import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.manager.VideoDownloadManager
+import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.view.PairNewSensor
+import org.jetbrains.anko.intentFor
+import org.jetbrains.anko.startActivity
 import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
-import java.lang.Exception
 import java.nio.charset.Charset
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -348,6 +345,31 @@ object Utils {
         val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val netInfo = cm.activeNetworkInfo
         return (netInfo != null && netInfo.isConnected)
+    }
+
+    fun showStartMeasuringDialog(activity: Activity) {
+        if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
+            AlertDialog.Builder(activity)
+                    .setTitle(R.string.start_measuring)
+                    .setMessage(R.string.start_measuring_details)
+                    .setPositiveButton(R.string.start) { _, _ -> SensorManager.getInstance().startMeasure() }
+                    .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                    .show()
+                    .customized()
+        } else {
+            AlertDialog.Builder(activity)
+                    .setTitle(R.string.start_measuring)
+                    .setMessage(R.string.start_measuring_no_sensor_details)
+                    .setPositiveButton(R.string.pair_and_start) { _,_ ->
+                        val i = Intent(activity, PairNewSensor::class.java)
+                        i.putExtra(PairNewSensor.EXTRA_SHOULD_CONNECT_AFTER_CLOSING, true)
+                        activity.startActivity(i)
+                    }
+                    .setNegativeButton(R.string.start_without_sensor) { _,_ -> SensorManager.getInstance().startMeasure() }
+                    .setNeutralButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+                    .show()
+                    .customized()
+        }
     }
 
     @Throws(ArrayIndexOutOfBoundsException::class)

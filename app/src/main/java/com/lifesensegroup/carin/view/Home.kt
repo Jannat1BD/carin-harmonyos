@@ -1,6 +1,5 @@
 package com.lifesensegroup.carin.view
 
-import android.app.Dialog
 import android.content.*
 import android.os.Bundle
 import android.os.Handler
@@ -16,7 +15,6 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
-import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 
@@ -92,10 +90,11 @@ class Home : AppCompatActivity() {
                 startActivity<AddDrink>()
             } else {
                 AlertDialog.Builder(this)
-                    .setMessage(R.string.log_drinks_while_measuring)
-                    .setPositiveButton(R.string.got_it){ dialog,_ -> dialog.dismiss() }
-                    .show()
-                    .customized()
+                        .setTitle(R.string.not_now)
+                        .setMessage(R.string.log_drinks_while_measuring)
+                        .setPositiveButton(R.string.got_it){ dialog,_ -> dialog.dismiss() }
+                        .show()
+                        .customized()
             }
         }
         btnMeasure.setOnClickListener { startActivity<Measure>() }
@@ -108,23 +107,7 @@ class Home : AppCompatActivity() {
             }
         }
         fabStartMeasure.setOnClickListener {
-            if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
-                AlertDialog.Builder(this)
-                        .setMessage(R.string.start_measuring)
-                        .setPositiveButton(R.string.start) { _, _ -> SensorManager.getInstance().startMeasure() }
-                        .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-                        .show()
-                        .customized()
-            } else {
-                Dialog(this)
-                AlertDialog.Builder(this)
-                        .setMessage(R.string.start_measuring_no_sensor)
-                        .setPositiveButton(R.string.pair_and_start) { _,_ -> startActivity(intentFor<ConnectNewSensor>(ConnectNewSensor.EXTRA_SHOULD_CONNECT_AFTER_CLOSING to true)) }
-                        .setNegativeButton(R.string.start_without_sensor) { _,_ -> SensorManager.getInstance().startMeasure() }
-                        .setNeutralButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
-                        .show()
-                        .customized()
-            }
+            Utils.showStartMeasuringDialog(this)
         }
     }
 

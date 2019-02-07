@@ -7,7 +7,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:background="@android:color/white"
-    tools:context=".view.ConnectNewSensor">
+    tools:context=".view.PairNewSensor">
 
     <android.support.constraint.ConstraintLayout
         android:id="@+id/appBar"
@@ -24,12 +24,12 @@
             app:layout_constraintBottom_toBottomOf="parent"/>
 
         <android.support.v7.widget.AppCompatTextView
-            android:id="@+id/tvConnectNewSensorTitle"
+            android:id="@+id/tvPairNewSensorTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="6dp"
             android:fontFamily="@font/futura_std_heavy"
-            android:text="@string/connect_new_sensor"
+            android:text="@string/pair_new_sensor"
             android:textColor="@color/violet"
             android:textAllCaps="true"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -126,7 +126,7 @@
             android:layout_height="wrap_content"
             android:background="@color/persianGreen"
             android:backgroundTint="@color/persianGreen"
-            android:text="@string/connect"
+            android:text="@string/pair"
             android:textAllCaps="true"
             android:textColor="@android:color/white"
             android:fontFamily="@font/futura_std_heavy"

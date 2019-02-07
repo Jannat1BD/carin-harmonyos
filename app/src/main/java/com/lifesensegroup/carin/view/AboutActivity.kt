@@ -39,7 +39,7 @@ class AboutActivity : AppCompatActivity() {
 
     private fun setButtonsListeners(){
         btnClose.setOnClickListener { finish() }
-        btnConnectNewSensor.setOnClickListener { connectNewSensor() }
+        btnPairNewSensor.setOnClickListener { connectNewSensor() }
 
         tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
         tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
@@ -79,7 +79,7 @@ class AboutActivity : AppCompatActivity() {
     private fun connectNewSensor(){
         BluetoothAdapter.getDefaultAdapter()?.let {
             if (it.isEnabled){
-                startActivityForResult(Intent(this@AboutActivity, ConnectNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
+                startActivityForResult(Intent(this@AboutActivity, PairNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
             } else {
                 startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), REQUEST_ENABLE_BT)
             }
@@ -93,7 +93,7 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun launchDeviceSearch(){
-        startActivityForResult(Intent(this@AboutActivity, ConnectNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
+        startActivityForResult(Intent(this@AboutActivity, PairNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -101,8 +101,8 @@ class AboutActivity : AppCompatActivity() {
         when (requestCode){
             REQUEST_ENABLE_BT -> launchDeviceSearch()
             REQUEST_CONNECT_DEVICE_BT -> {
-                val name = data?.getStringExtra(ConnectNewSensor.EXTRA_DEVICE_NAME)
-                val address = data?.getStringExtra(ConnectNewSensor.EXTRA_DEVICE_ADDRESS)
+                val name = data?.getStringExtra(PairNewSensor.EXTRA_DEVICE_NAME)
+                val address = data?.getStringExtra(PairNewSensor.EXTRA_DEVICE_ADDRESS)
                 Log.d("Extra tvName", name)
                 Log.d("Extra tvAddress", address)
             }
