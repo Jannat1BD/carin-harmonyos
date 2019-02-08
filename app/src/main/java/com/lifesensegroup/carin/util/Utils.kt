@@ -136,13 +136,8 @@ object Utils {
     }
 
     fun elapsedDaysBetweenDate(minimumDays: Int, dateBefore: Date, dateAfter: Date) : Boolean {
-        val calDateBefore = GregorianCalendar(dateBefore.year, dateBefore.month, dateBefore.day)
-        val calDateAfter = GregorianCalendar(dateAfter.year, dateAfter.month, dateAfter.day)
-        val dateBeforeTime = calDateBefore.timeInMillis
-        val dateAfterTime = calDateAfter.timeInMillis
-        val dateDifference = dateAfterTime - dateBeforeTime
+        val dateDifference = dateAfter.time - dateBefore.time
         val minimumTimeDifference = minimumDays * Utils.MILLIS_IN_A_DAY
-
         return (dateDifference >= minimumTimeDifference)
     }
 
