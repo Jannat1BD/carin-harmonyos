@@ -20,6 +20,7 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.isEmail
 import kotlinx.android.synthetic.main.activity_intro.*
+import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 
 import java.util.Timer
 import java.util.TimerTask
@@ -53,6 +54,8 @@ class IntroActivity : AppCompatActivity() {
         txtEmail.onFocusChangeListener = View.OnFocusChangeListener{ v, hasFocus ->  
             if (!hasFocus){
                 Utils.hideKeyboard(v)
+                cleanEmailFromSpaces()
+                txtEmail.clearFocus()
             }
         }
 
@@ -61,8 +64,15 @@ class IntroActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 setStartButtonStatus()
             }
-            override fun afterTextChanged(s: Editable?) { }
+            override fun afterTextChanged(s: Editable?) {}
         })
+
+        KeyboardVisibilityEvent.setEventListener(this) { isOpen ->
+            if (!isOpen) {
+                cleanEmailFromSpaces()
+                txtEmail.clearFocus()
+            }
+        }
 
         setStartButtonStatus()
 
@@ -120,6 +130,10 @@ class IntroActivity : AppCompatActivity() {
         val enabled = txtEmail.text.toString().isEmail() && switchTerms.isChecked && switchPrivacyPolicy.isChecked
         btnStart.isEnabled = enabled
         btnStart.alpha = if (enabled) 1f else 0.3f
+    }
+
+    private fun cleanEmailFromSpaces() {
+        txtEmail.setText(txtEmail.text?.toString()?.replace(" ", "") ?: "")
     }
 
     override fun onDestroy() {

@@ -12,8 +12,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 21
         targetSdkVersion 28
-        versionCode 60
-        versionName "2.3.9"
+        versionCode 61
+        versionName "2.3.10"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
@@ -60,6 +60,7 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:3.12.1'
     implementation 'com.squareup.picasso:picasso:2.71828'
     implementation 'com.google.android.exoplayer:exoplayer:2.9.4'
+    implementation 'net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:2.2.1'
     testImplementation 'junit:junit:4.12'
     testImplementation "com.google.truth:truth:0.42"
     testImplementation 'org.json:json:20180130'
