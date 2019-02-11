@@ -1,6 +1,9 @@
 package com.lifesensegroup.carin.util
 
+import android.text.TextUtils.split
+import android.util.Log
 import com.lifesensegroup.carin.enumeration.SensorData
+import com.lifesensegroup.carin.manager.DBManager
 import java.lang.Exception
 import java.util.*
 
@@ -22,14 +25,34 @@ class SensorEvent {
                 key.contains(SensorData.EVENT.name) -> eventType = value
                 key.contains(SensorData.TMR.name) -> {
                     try {
-                        var epochTime = value.toLong(10)
-                        if (epochTime < 1535708025) { // before aug 2018
-                            // probably the set timer was not send to the sensor
-                            // so get current time and add the second
-                            val epoch2 = (SensorManagerExternals.getStartDate()?.time ?: System.currentTimeMillis()) / 1000
-                            epochTime += epoch2
+                         if (!(( SensorManagerExternals.getFWVersion() == 0) || (SensorManagerExternals.getFWVersion() > 20)))  // if reading of FW version went wrong version == 0
+                        {
+                            // old firmware with old timer format
+                            var millis: Long = 0
+                            //val dateComponents = dateString.split(":")
+
+                            var t = sensorInputString.split(":")[1].replace("{", "").replace("\"", "")
+                            millis += t.toInt() * Utils.MILLIS_IN_A_HOUR
+                            t = sensorInputString.split(":")[2].replace("{", "").replace("\"", "")
+                            millis += t.toInt() * Utils.MILLIS_IN_A_MINUTE
+                            t = sensorInputString.split(":")[3].replace("}", "").replace("\"", "")
+                            millis += t.toInt() * Utils.MILLIS_IN_A_SECOND
+
+                            date = Date((DBManager.instance.getLastCycle()?.startDate?.time ?: 0) + millis)
                         }
-                        date = Date(epochTime * 1000)
+                        else {
+                            var epochTime = value.toLong(10)
+                            if (epochTime < 1535708025) { // before aug 2018
+                                // probably the set timer was not send to the sensor
+                                // so get current time and add the second
+                                val epoch2 = (SensorManagerExternals.getStartDate()?.time
+                                        ?: System.currentTimeMillis()) / 1000
+                                epochTime += epoch2
+                            }
+                            date = Date(epochTime * 1000)
+                        }
+
+
                     } catch (e: Exception) {
                         date = Date(SensorManagerExternals.getEventDateFrom(value))
                     }

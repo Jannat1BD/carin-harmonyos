@@ -15,12 +15,14 @@ object SensorManagerExternals {
     var currentEventType: DBEntryType? = null
     var currentLeakAmount = -1
     var currentActivity = -1
+    var fwVersion = 0
 
     fun resetTestVars() {
         currentDate = null
         currentEventType = null
         currentLeakAmount = -1
         currentActivity = -1
+        fwVersion = 0
     }
     // END only for testing
 
@@ -130,6 +132,30 @@ object SensorManagerExternals {
             currentEventType = DBEntryType.Dry
             currentDate = dryDate
         }
+    }
+
+    fun setFWVersion(number : Int){
+
+        if (isInTestMode)
+        {
+            fwVersion = number
+        }
+        else {
+            SettingsManager.instance.set((Setting.IntType.SensorFirmwareVersion), number);
+        }
+    }
+
+    fun getFWVersion() : Int{
+
+        var retVal = 0
+        if (isInTestMode)
+        {
+            retVal = fwVersion;
+        }
+        else {
+            retVal = SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion);
+        }
+        return retVal;
     }
 
 }

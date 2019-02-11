@@ -17,6 +17,8 @@ object Setting {
         NotificationFilter("notificationFilter", 2),
         LastSavedAppBuild("lastSavedAppBuild", 0),
         FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit", 0),
+        SensorFirmwareVersion("sensorFirmwareVersion", 0),
+
         /////
         SETTINGS_VERSION("settingsVersion", 0)
     }

@@ -96,6 +96,8 @@ public class SensorManager {
     private int sendStop  = 0;
     private long sendTimer = 0;
     private int sendClrF  = 0;
+ 	private int sendCheckFW        = 0;
+	private int expectingFWversion = 0;
 
     private boolean readingOutEvent = false;
 
@@ -363,7 +365,11 @@ public class SensorManager {
 
         int delay = 0;
 
-        if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
+ 		if (sendCheckFW > 0) {
+            sendReadFWNow();
+            delay += 10;
+            sendCheckFW = 0;
+        }else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
         {
             sendClearFlashNow();
             delay += 10;
@@ -442,40 +448,64 @@ public class SensorManager {
     public void processSensorInput(String input) {
         int delay = 1;
 
-        JSONObject obj = parseJson(input);
+ 		if (!input.contains("{")) // no json format so no event
+        {
+            if (expectingFWversion == 1) {
+                expectingFWversion = 0;
+                String str2 = chopOffBadCharacters(input);
+                /* convert input hexidecimal text into a integer */
+                int number = 0;
+                for (int i = 0; i < str2.length() && ((str2.charAt(i) != '}')); i++) {
+                    if ((str2.charAt(i) >= '0') && (str2.charAt(i) <= '9')) {
+                        number = (number * 16) + (str2.charAt(i) - '0');
+                    }
+                    if ((str2.charAt(i) >= 'A') && (str2.charAt(i) <= 'F')) {
+                        number = (number * 16) + (str2.charAt(i) - 'A' + 10); // A = 10 F = 16
+                    }
+                }
 
-        if (obj.has("CUR_EVT")) {
-            // was busy with event
-            if ((readingOutEvent) && (validateEvent())) {
-                if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name())))
-                    createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
-                SensorManagerExternals.INSTANCE.increaseExpectedEvent();
+                if ((number > 0) && (number < 20000)) {
+                    SensorManagerExternals.INSTANCE.setFWVersion(number);
+                    Log.d(TAG, "Sensor Version :" + number);
+                }
             }
-            // clear event
-            sensorEvent = null;                                                                     // delete object
-            readingOutEvent = false;
+    	}
+        else {
+            JSONObject obj = parseJson(input);
 
-            int currentEventFromSensor = 0;
-            // Eventnr < curent eventnr -> start readout event
-            try {
-                currentEventFromSensor = obj.getInt("CUR_EVT");
-            }
-            catch (Exception i ) {
-                return;
-            }
+            if (obj.has("CUR_EVT")) {
+                // was busy with event
+                if ((readingOutEvent) && (validateEvent())) {
+                    if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name())))
+                        createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
+                    SensorManagerExternals.INSTANCE.increaseExpectedEvent();
+                }
+                // clear event
+                sensorEvent = null;                                                                     // delete object
+                readingOutEvent = false;
 
-            if ( SensorManagerExternals.INSTANCE.getExpectedEvent() <= currentEventFromSensor) {
-                sensorEvent = new SensorEvent();                                                    // create object
-                requestExpectedEvent();
-                delay = 5;
-                readingOutEvent = true;
+                int currentEventFromSensor = 0;
+                // Eventnr < curent eventnr -> start readout event
+                try {
+                    currentEventFromSensor = obj.getInt("CUR_EVT");
+                }
+                catch (Exception i ) {
+                    return;
+                }
+
+                if ( SensorManagerExternals.INSTANCE.getExpectedEvent() <= currentEventFromSensor) {
+                    sensorEvent = new SensorEvent();                                                    // create object
+                    requestExpectedEvent();
+                    delay = 5;
+                    readingOutEvent = true;
+                } else {
+                    delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
+                }
+
             } else {
-                delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
+                if (sensorEvent != null)
+                    sensorEvent.add(obj.toString());
             }
-
-        } else {
-            if (sensorEvent != null)
-                sensorEvent.add(obj.toString());
         }
         readValue(delay);
     }
@@ -571,16 +601,26 @@ public class SensorManager {
         }
     }
 
-    private void sendClearFlashNow(){
-        writeValue("{'CLR_FLH':1}","send clear flash command");
+ 	private void sendReadFWNow(){
+        writeValue("{'R_SW_V':1}","send read firmware command");
+        expectingFWversion = 1;
+    }
+    private void sendClearFlashNow() {
+        if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+        {
+            writeValue("{'CLR_FLH':1}", "send clear flash command");
+        }
     }
     public void sendClearFlash(){
         sendClrF = 1;
     }
 
     private void sendTimerValueNow() {
-        String timerString = "{'TMR':" + sendTimer + "}";
-        writeValue(timerString,"send timer command");
+       if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+       {
+              String timerString = "{'TMR':" + sendTimer + "}";
+              writeValue(timerString,"send timer command");
+       }
     }
 
     public void sendTimerValue(long value){
@@ -590,8 +630,11 @@ public class SensorManager {
     }
 
     private void sendStartCycleNow() {
-        String eventStartString = "{'W_EVT':'START'}";
-        writeValue(eventStartString,"send start command");
+        if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+        {
+            String eventStartString = "{'W_EVT':'START'}";
+            writeValue(eventStartString,"send start command");
+        }
     }
 
     public void sendStartCycle(int cycleNr) {
@@ -599,8 +642,11 @@ public class SensorManager {
     }
 
     private void sendStopCycleNow() {
-        String eventStopString = "{'W_EVT':'STOP'}";
-        writeValue(eventStopString,"send stop command");
+        if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+        {
+            String eventStopString = "{'W_EVT':'STOP'}";
+            writeValue(eventStopString,"send stop command");
+        }
     }
 
     public void sendStopCycle(int cycleNr) {
@@ -612,11 +658,26 @@ public class SensorManager {
         sendStop  = 0;
         sendTimer = 0;
         sendClrF  = 0;
+ 		sendCheckFW        = 0;
+        expectingFWversion = 0;
+		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0)
+            {
+            sendCheckFW = 1;
+        }
+        else
+        {
+            sendCheckFW = 0;
+        }
     }
 
     public boolean isConnected() { return connected; }
 
     public void setSensorAction(SensorAction sensorAction){
+        if (sensorAction == SensorAction.PAIR)
+        {
+            SensorManagerExternals.INSTANCE.setFWVersion(0); // check for FW version again
+            sendCheckFW = 1;
+        }
         this.sensorAction = sensorAction;
     }
 
@@ -650,8 +711,11 @@ public class SensorManager {
 
     public void interruptCommunication(){
         if(bluetoothGattForCommunication != null) {
-            sendStopCycle(1);
-            sendClearFlash();
+            if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+            {
+                sendStopCycle(1);
+                sendClearFlash();
+            }
 
             if (isConnected()) {
                 Runnable task = new Runnable() {
