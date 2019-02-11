@@ -451,7 +451,7 @@ public class SensorManager {
  		if (!input.contains("{")) // no json format so no event
         {
             if (expectingFWversion == 1) {
-                expectingFWversion = 0;
+                expectingFWversion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
                 String str2 = chopOffBadCharacters(input);
                 /* convert input hexidecimal text into a integer */
                 int number = 0;
@@ -461,6 +461,9 @@ public class SensorManager {
                     }
                     if ((str2.charAt(i) >= 'A') && (str2.charAt(i) <= 'F')) {
                         number = (number * 16) + (str2.charAt(i) - 'A' + 10); // A = 10 F = 16
+                    }
+                    if ((str2.charAt(i) >= 'a') && (str2.charAt(i) <= 'f')) {
+                        number = (number * 16) + (str2.charAt(i) - 'a' + 10); // A = 10 F = 16
                     }
                 }
 
@@ -660,6 +663,7 @@ public class SensorManager {
         sendClrF  = 0;
  		sendCheckFW        = 0;
         expectingFWversion = 0;
+        readingOutEvent = false;
 		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0)
             {
             sendCheckFW = 1;
