@@ -23,12 +23,6 @@ class SplashActivity : AppCompatActivity() {
         setContentView(R.layout.activity_splash_screen)
 
         doAsync {
-            // I remove all the logs, otherwise I would get tons of logs in the aws db,
-            // because they weren't deleted in the version before
-            SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
-                DBManager.instance.deleteAllLogs()
-            }
-
             if (FAKE_TEST_SENSOR && SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()){
                 SettingsManager.instance.set(Setting.StringType.SensorName, "TEST SENSOR")
                 SettingsManager.instance.set(Setting.StringType.SensorAddress, "TE:ST:SE:NS:OR:XD")

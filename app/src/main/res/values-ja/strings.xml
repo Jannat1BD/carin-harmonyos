@@ -55,14 +55,14 @@
     <string name="not_connected">ペアリングしていません</string>
     <string name="leak">漏れ</string>
     <string name="leaks">漏れ</string>
-    <string name="start_measuring">測定開始しますか？</string>
+    <string name="start_measuring">測定開始しますか</string>
     <string name="start">開始</string>
     <string name="cancel">キャンセル</string>
     <string name="load_videos_error">すみません。ビデオに接続できません。\n後でやり直してください。</string>
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">ビデオを見るにはインターネットに接続してください</string>
     <string name="no_measuring">測定していません</string>
-    <string name="stop_measure_confirmation">本当に測定を中断してもいいですか？今日のデータは消去されます。</string>
+    <string name="stop_measure_confirmation_message">本当に測定を中断してもいいですか？今日のデータは消去されます。</string>
     <string name="stop">中断</string>
     <string name="stop_measure">今日の測定は中断します</string>
     <string name="information">インフォメーション</string>
@@ -73,7 +73,7 @@
     <string name="email_subject">カリン-データエクスポート</string>
     <string name="progress_not_available">改善度は2回目の測定が終わってから表示されます</string>
     <string name="no_sensor_found">センサーが見つかりません</string>
-    <string name="connect_new_sensor">新しいセンサーに接続してください</string>
+    <string name="pair_new_sensor">新しいセンサーに接続してください</string>
     <string name="connect">ペアリング</string>
     <string name="blinking">点滅</string>
     <string name="connecting">ペアリング</string>

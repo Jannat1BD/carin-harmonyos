@@ -53,16 +53,16 @@
     <string name="carin_sensor">Carin Sensor</string>
     <string name="connected">verbonden</string>
     <string name="not_connected">niet verbonden</string>
-    <string name="leak">lekken</string>
-    <string name="leaks">null</string>
-    <string name="start_measuring">Start meten?</string>
+    <string name="leak">Lekken</string>
+    <string name="leaks">Lekken</string>
+    <string name="start_measuring">Start meten</string>
     <string name="start">Start</string>
     <string name="cancel">Cancel</string>
     <string name="load_videos_error">Sorry, de video\'s kunnen niet worden weergegeven.\nProbeer later opnieuw.</string>
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Internet connectie is nodig om de video\'s te bekijken</string>
     <string name="no_measuring">Je meet niet</string>
-    <string name="stop_measure_confirmation">Ben je zeker dat je de meetdag wil stoppen? Alle data zal worden verwijderd.</string>
+    <string name="stop_measure_confirmation_message">Ben je zeker dat je de meetdag wil stoppen? Alle data zal worden verwijderd.</string>
     <string name="stop">Stop</string>
     <string name="stop_measure">Stop huidige meetdag</string>
     <string name="information">informatie</string>
@@ -73,7 +73,7 @@
     <string name="email_subject">Carin - Data Export</string>
     <string name="progress_not_available">De vooruitgang is beschikbaar\nna de tweede meetdag</string>
     <string name="no_sensor_found">Geen sensor gevonden</string>
-    <string name="connect_new_sensor">Verbind een Nieuwe Sensor</string>
+    <string name="pair_new_sensor">Verbind een Nieuwe Sensor</string>
     <string name="connect">Verbind</string>
     <string name="blinking">Knipperen&#8230;</string>
     <string name="connecting">Verbinding maken&#8230;</string>
@@ -120,6 +120,7 @@
     <string name="write_external_storage_permission_reason">Carin heeft toegang nodig tot <b>het interne geheugen</b> van je smart device om de samenvatting en de videos op te slaan.</string>
     <string name="history">Geschiedenis</string>
     <string name="exercises">Oefeningen</string>
+    <string name="pair">Koppelen</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

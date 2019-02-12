@@ -277,7 +277,7 @@ public class Settings extends AppCompatActivity {
                 Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();
             } else {
                 AlertDialog alertDialog = new AlertDialog.Builder(this)
-                        .setTitle(R.string.stop_measure_confirmation_title)
+                        .setTitle(R.string.stop_measure)
                         .setMessage(R.string.stop_measure_confirmation_message)
                         .setPositiveButton(R.string.stop, (dialog,which) -> {
                             int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);

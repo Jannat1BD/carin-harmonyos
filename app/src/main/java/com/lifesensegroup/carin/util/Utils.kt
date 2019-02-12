@@ -116,11 +116,11 @@ object Utils {
 
     fun getDateFromString(string: String, dateFormat: SimpleDateFormat) : Date? {
         dateFormat.timeZone = TimeZone.getDefault()
-        try {
-            return dateFormat.parse(string)
+        return try {
+            dateFormat.parse(string)
         } catch (e : ParseException){
             e.printStackTrace()
-            return null
+            null
         }
     }
 
@@ -342,7 +342,17 @@ object Utils {
         return (netInfo != null && netInfo.isConnected)
     }
 
-    fun showStartMeasuringDialog(activity: Activity) {
+    fun showStartMeasuringDialogOld(activity: Activity) {
+        AlertDialog.Builder(activity)
+                .setMessage(R.string.start_measuring)
+                .setPositiveButton(R.string.start){ _,_-> SensorManager.getInstance().startMeasure() }
+                .setNegativeButton(R.string.cancel){ dialog,_ -> dialog.dismiss() }
+                .setCancelable(false)
+                .show()
+                .customized()
+    }
+
+    fun showStartMeasuringDialogNew(activity: Activity) {
         if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             AlertDialog.Builder(activity)
                     .setTitle(R.string.start_measuring)

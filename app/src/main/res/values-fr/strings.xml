@@ -55,14 +55,14 @@
     <string name="not_connected">non connecté</string>
     <string name="leak">Fuite</string>
     <string name="leaks">De fuites</string>
-    <string name="start_measuring">Commencer à prendre vos mesures?</string>
+    <string name="start_measuring">Commencer à prendre vos mesures</string>
     <string name="start">Commencer</string>
     <string name="cancel">Annuler</string>
     <string name="load_videos_error">Désolé, les vidéos n\'ont pu être téléchargées.\nRéessayez plus tard</string>
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Une connection internet est requise pour regarder les vidéos des exercices</string>
     <string name="no_measuring">Vous n\'êtes pas en train de mesurer.</string>
-    <string name="stop_measure_confirmation">Êtes-vous sûr de vouloir arrêter cette journée de mesure? Toutes les données relatives seront supprimées.</string>
+    <string name="stop_measure_confirmation_message">Êtes-vous sûr de vouloir arrêter cette journée de mesure? Toutes les données relatives seront supprimées.</string>
     <string name="stop">Stop</string>
     <string name="stop_measure">Arrêter le jour de mesure actuel</string>
     <string name="information">informations</string>
@@ -73,7 +73,7 @@
     <string name="email_subject">Carin - exporter les données</string>
     <string name="progress_not_available">Les progrès seront visibles\naprès le deuxième jour de mesures.</string>
     <string name="no_sensor_found">Aucun capteur trouvé</string>
-    <string name="connect_new_sensor">Connecter un nouveau capteur</string>
+    <string name="pair_new_sensor">Connecter un nouveau capteur</string>
     <string name="connect">Connecter</string>
     <string name="blinking">En train de clignoter</string>
     <string name="connecting">En train de se connecter</string>

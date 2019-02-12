@@ -55,14 +55,14 @@
     <string name="not_connected">nicht verbunden</string>
     <string name="leak">Leck/auslaufen</string>
     <string name="leaks">Leckagen</string>
-    <string name="start_measuring">Messung gestartet?</string>
+    <string name="start_measuring">Messung gestartet</string>
     <string name="start">Start</string>
     <string name="cancel">Gelöscht</string>
     <string name="load_videos_error">Sorry, aber die Videos können nicht hochgeladen werden. Bitte versuchen Sie es später nochmals.</string>
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Internetverbindung ist angefordert, um die Übungen zu sehen.</string>
     <string name="no_measuring">Du misst nicht.</string>
-    <string name="stop_measure_confirmation">Bist Du Dir sicher, dass Du den Messvorgang für den ersten Tag stoppen möchest? Alle Daten werden gelöscht.</string>
+    <string name="stop_measure_confirmation_message">Bist Du Dir sicher, dass Du den Messvorgang für den ersten Tag stoppen möchest? Alle Daten werden gelöscht.</string>
     <string name="stop">Stopp</string>
     <string name="stop_measure">Stoppe aktuellen Messtag</string>
     <string name="information">Information</string>
@@ -73,7 +73,7 @@
     <string name="email_subject">Carin - Datenexport</string>
     <string name="progress_not_available">Der Fortschritte ist nach\nder zweiten Messung verfügbar</string>
     <string name="no_sensor_found">Keine Anweisungen gefunden</string>
-    <string name="connect_new_sensor">Verbinden Sie einen neuen Sensor</string>
+    <string name="pair_new_sensor">Verbinden Sie einen neuen Sensor</string>
     <string name="connect">Verbinden</string>
     <string name="blinking">Blinkt</string>
     <string name="connecting">Verbindung…</string>
@@ -120,6 +120,7 @@
     <string name="write_external_storage_permission_reason">Carin benötigt Zugriff auf die <b>internen Speicher</b> Ihres Geräts, um Ihre Zusammenfassung zu speichern.</string>
     <string name="history">Verlauf</string>
     <string name="exercises">Übungen</string>
+    <string name="pair">Koppeln</string>
 
     <!-- Arrays -->
     <string-array name="intro_titles">

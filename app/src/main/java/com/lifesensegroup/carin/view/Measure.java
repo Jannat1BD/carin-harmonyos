@@ -55,8 +55,8 @@ public class Measure extends AppCompatActivity {
     private IntentFilter intentFilter;
 
     private AppCompatImageButton btnClose, btnSettings;
-    private LinearLayoutCompat linearLayoutNoDataToShow;
-    private FloatingActionButton fabStartMeasure;
+    //private LinearLayoutCompat linearLayoutNoDataToShow;
+    //private FloatingActionButton fabStartMeasure;
 
     private ListView listViewMeasuringDays;
 
@@ -68,8 +68,8 @@ public class Measure extends AppCompatActivity {
         imgConnected = findViewById(R.id.imgConnected);
         btnClose = findViewById(R.id.btnClose);
         btnSettings = findViewById(R.id.btnSettings);
-        linearLayoutNoDataToShow = findViewById(R.id.linearLayoutNoDataToShow);
-        fabStartMeasure = findViewById(R.id.fabStartMeasure);
+        //linearLayoutNoDataToShow = findViewById(R.id.linearLayoutNoDataToShow);
+        //fabStartMeasure = findViewById(R.id.fabStartMeasure);
         listViewMeasuringDays = findViewById(R.id.listViewcycleMeasuringDays);
         com.github.mikephil.charting.utils.Utils.init(this);
 
@@ -88,7 +88,7 @@ public class Measure extends AppCompatActivity {
             }
         });
 
-        fabStartMeasure.setOnClickListener( (view) -> Utils.INSTANCE.showStartMeasuringDialog(Measure.this));
+        //fabStartMeasure.setOnClickListener( (view) -> Utils.INSTANCE.showStartMeasuringDialogOld(this));
     }
 
     @Override
@@ -115,11 +115,11 @@ public class Measure extends AppCompatActivity {
 
     private void setContent() {
         if (DBManager.instance.getCycles(Sort.DESCENDING).size() > 0) {
-            linearLayoutNoDataToShow.setVisibility(View.GONE);
+            //linearLayoutNoDataToShow.setVisibility(View.GONE);
             loadCharts();
         } else {
             listViewMeasuringDays.setAdapter(null);
-            linearLayoutNoDataToShow.setVisibility(View.VISIBLE);
+            //linearLayoutNoDataToShow.setVisibility(View.VISIBLE);
         }
     }
 

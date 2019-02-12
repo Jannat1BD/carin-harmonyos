@@ -126,7 +126,7 @@
             android:layout_height="wrap_content"
             android:background="@color/persianGreen"
             android:backgroundTint="@color/persianGreen"
-            android:text="@string/pair"
+            android:text="@string/connect"
             android:textAllCaps="true"
             android:textColor="@android:color/white"
             android:fontFamily="@font/futura_std_heavy"

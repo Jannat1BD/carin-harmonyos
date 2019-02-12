@@ -55,14 +55,14 @@
     <string name="not_connected">inte ansluten</string>
     <string name="leak">Läckage</string>
     <string name="leaks">Läckage</string>
-    <string name="start_measuring">Starta mätningen?</string>
+    <string name="start_measuring">Starta mätningen</string>
     <string name="start">Start</string>
     <string name="cancel">Stäng</string>
     <string name="load_videos_error">Tyvärr kan videon inte laddas just nu.\nFörsök igen senare</string>
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Du måste ha internetförbindelse för att kunna se träningsvideor</string>
     <string name="no_measuring">Du mäter inte</string>
-    <string name="stop_measure_confirmation">Är du säker på att du vill stoppa den aktuella mätdagen. Alla data kommer att raderas</string>
+    <string name="stop_measure_confirmation_message">Är du säker på att du vill stoppa den aktuella mätdagen. Alla data kommer att raderas</string>
     <string name="stop">Stop</string>
     <string name="stop_measure">Stanna aktuell mätdag</string>
     <string name="information">information</string>
@@ -73,7 +73,7 @@
     <string name="email_subject">Carin - Data Export</string>
     <string name="progress_not_available">Framstegen kommer att synas\nefter andra mätdagen</string>
     <string name="no_sensor_found">Ingen sensor hittad</string>
-    <string name="connect_new_sensor">Anslut en ny sensor</string>
+    <string name="pair_new_sensor">Anslut en ny sensor</string>
     <string name="connect">Anslut</string>
     <string name="blinking">Blinkning&#8230;</string>
     <string name="connecting">Anslut till&#8230;</string>

@@ -90,7 +90,7 @@ class Home : AppCompatActivity() {
                 startActivity<AddDrink>()
             } else {
                 AlertDialog.Builder(this)
-                        .setTitle(R.string.not_now)
+                        //.setTitle(R.string.not_now) // TODO enable when string is translated
                         .setMessage(R.string.log_drinks_while_measuring)
                         .setPositiveButton(R.string.got_it){ dialog,_ -> dialog.dismiss() }
                         .show()
@@ -107,7 +107,7 @@ class Home : AppCompatActivity() {
             }
         }
         fabStartMeasure.setOnClickListener {
-            Utils.showStartMeasuringDialog(this)
+            Utils.showStartMeasuringDialogOld(this)
         }
     }
 
