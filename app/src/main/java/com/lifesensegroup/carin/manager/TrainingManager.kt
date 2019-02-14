@@ -30,10 +30,12 @@ object TrainingManager {
         var mediumHighActivityDuration: Long = 0
         DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && it.getLeaks().isNotEmpty() }?.run {
             for (leak in this.getLeaks()) {
-                if (ActivityLevel.isLow(leak.activity!!)) {
-                    lowActivityDuration += DBManager.instance.getWetTimeFor(leak)
-                } else {
-                    mediumHighActivityDuration += DBManager.instance.getWetTimeFor(leak)
+                DBManager.instance.getWetTimeFor(leak)?.let { wetTime ->
+                    if (ActivityLevel.isLow(leak.activity!!)) {
+                        lowActivityDuration += wetTime
+                    } else {
+                        mediumHighActivityDuration += wetTime
+                    }
                 }
             }
             return if (mediumHighActivityDuration > lowActivityDuration) {

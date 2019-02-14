@@ -90,11 +90,11 @@ class DBManager {
         return newCycle
     }
 
-    fun removeLeaksForCycle(number: Int){
+    private fun removeLeaksForCycle(number: Int){
         Leak().delete { equalTo("cycleNumber", number) }
     }
 
-    fun removeDrinksForCycle(number: Int){
+    private fun removeDrinksForCycle(number: Int){
         Drink().delete { equalTo("cycleNumber", number) }
     }
 
@@ -108,17 +108,15 @@ class DBManager {
         val csv = StringBuilder()
 
         // Cycles
-        csv.append(App.context().resources.getString(R.string.csv_labels_cycles))
+        csv.append("MEASURING DAY;START (yyyy/MM/dd - HH:mm);END (yyyy/MM/dd - HH:mm);FINISHED;NUM LEAKS;NUM DRINKS\n")
         val cycles = getCycles(Sort.ASCENDING)
         for (cycle in cycles){
             val cycleValues = StringBuilder()
                     .append(cycle.number)
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.startDate!!, Utils.csvDateFormatYMD))
+                    .append("${Utils.getStringFromDate(cycle.startDate!!, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(cycle.startDate!!, Utils.csvHourFormatHM)}")
                     .append(";")
-                    .append(Utils.getStringFromDate(cycle.startDate!!, Utils.csvHourFormatHM))
-                    .append(";")
-                    .append(Utils.getStringFromDate(cycle.endDate!!, Utils.csvDateFormatYMD))
+                    .append("${Utils.getStringFromDate(cycle.endDate!!, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(cycle.endDate!!, Utils.csvHourFormatHM)}")
                     .append(";")
                     .append(cycle.isFinished)
                     .append(";")
@@ -131,44 +129,52 @@ class DBManager {
 
         // Leaks
         csv.append("\n\n")
-        csv.append(App.context().resources.getString(R.string.csv_labels_leaks))
+        csv.append("LEAK;MEASURING DAY;START (yyyy/MM/dd - HH:mm);END (yyyy/MM/dd - HH:mm);DURATION (HH:mm:ss);ACTIVITY\n")
         val leaks = getLeaks()
         for(leak in leaks){
-            var duration = "Unfinished"
-            if (leak.endDate != null){
-                val wetTime = getWetTimeFor(leak)
-                //duration = DateUtils.formatElapsedTime(wetTime)
-                duration = Utils.getTimeIntervalHMSfrom(wetTime)
-            }
+
+            val startDate = leak.startDate?.let { date ->
+                "${Utils.getStringFromDate(date, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(date, Utils.csvHourFormatHM)}"
+            } ?: "Unknown"
+            val endDate = leak.endDate?.let { date ->
+                "${Utils.getStringFromDate(date, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(date, Utils.csvHourFormatHM)}"
+            } ?: "Unfinished"
+            val duration = getWetTimeFor(leak)?.let { seconds ->
+                Utils.getTimeIntervalHMSfrom(seconds)
+            } ?: "Unfinished"
+
             val leakValues = StringBuilder()
                     .append(leak.id.toString())
                     .append(";")
                     .append(leak.cycleNumber)
                     .append(";")
-                    .append(Utils.getStringFromDate(leak.startDate!!, Utils.csvDateFormatYMD))
+                    .append(startDate)
                     .append(";")
-                    .append(Utils.getStringFromDate(leak.startDate!!, Utils.csvHourFormatHM))
-                    .append(";")
-                    .append(leak.activity)
+                    .append(endDate)
                     .append(";")
                     .append(duration)
+                    .append(";")
+                    .append(leak.activity)
                     .append("\n")
             csv.append(leakValues)
         }
 
         // Drinks
         csv.append("\n\n")
-        csv.append(App.context().resources.getString(R.string.csv_labels_drinks))
+        csv.append("DRINK;MEASURING DAY;DATE (yyyy/MM/dd - HH:mm);QUANTITY;TYPE\n")
         val drinks = getDrinks()
         for (drink in drinks){
+
+            val date = drink.date?.let {
+                "${Utils.getStringFromDate(it, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(it, Utils.csvHourFormatHM)}"
+            } ?: "Unknown"
+
             val drinkValues = StringBuilder()
                     .append(drink.id)
                     .append(";")
                     .append(drink.cycleNumber)
                     .append(";")
-                    .append(Utils.getStringFromDate(drink.date!!, Utils.csvDateFormatYMD))
-                    .append(";")
-                    .append(Utils.getStringFromDate(drink.date!!, Utils.csvHourFormatHM))
+                    .append(date)
                     .append(";")
                     .append(drink.quantity)
                     .append(";")
@@ -180,11 +186,13 @@ class DBManager {
         return csv.toString()
     }
 
-    fun getWetTimeFor(leak: Leak) : Long {
+    fun getWetTimeFor(leak: Leak) : Long? {
         val minimumLeakDuration: Long = 60 * 1000
-        var leakDuration = leak.endDate?.let {
-            it.time - leak.startDate!!.time
-        } ?: return 0
+        var leakDuration = leak.startDate?.let { startDate ->
+            leak.endDate?.let { endDate ->
+                endDate.time - startDate.time
+            } ?: return null
+        } ?: return null
         if (leakDuration < minimumLeakDuration){
             leakDuration = minimumLeakDuration
         }
@@ -199,7 +207,7 @@ class DBManager {
             if (abs(date.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
                 lastLeak.endDate = date
                 lastLeak.save()
-                lastCycle.wetTime += getWetTimeFor(lastLeak).toInt()
+                lastCycle.wetTime += getWetTimeFor(lastLeak)?.toInt() ?: 0
                 lastCycle.save()
                 createDBEntry(DBEntryType.Dry, 0, date, "")
             }
