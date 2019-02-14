@@ -18,6 +18,7 @@ import android.text.Editable
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.model.App
 import kotlinx.android.synthetic.main.fragment_weight_question.view.*
+import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 
 
 class WeightQuestionFragment : Fragment(), QuestionDelegate {
@@ -57,6 +58,12 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
         txtWeight.onFocusChangeListener = View.OnFocusChangeListener{ v, hasFocus ->
             if (!hasFocus){
                 Utils.hideKeyboard(v)
+            }
+        }
+
+        KeyboardVisibilityEvent.setEventListener(this.activity) { isOpen ->
+            if (!isOpen) {
+                txtWeight.clearFocus()
             }
         }
 

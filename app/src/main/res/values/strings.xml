@@ -5,9 +5,9 @@
     <string name="video_source" translatable="false">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
     <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
     <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
-    <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE(Y/M/D);START TIME;END DATE(Y/M/D);FINISHED;NUM LEAKS;NUM DRINKS\n</string>
-    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE(Y/M/D);TIME;ACTIVITY;DURATION\n</string>
-    <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE(Y/M/D);TIME;QUANTITY;TYPE\n</string>
+    <string name="csv_labels_cycles" translatable="false">CYCLE;START DATE (YYYY/MM/DD);START TIME (HH:mm);END DATE(YYYY/MM/DD);FINISHED;NUM LEAKS;NUM DRINKS\n</string>
+    <string name="csv_labels_leaks" translatable="false">LEAK;CYCLE;DATE (YYYY/MM/DD);TIME (HH:mm);ACTIVITY;DURATION (HH:mm:ss)\n</string>
+    <string name="csv_labels_drinks" translatable="false">DRINK;CYCLE;DATE (YYYY/MM/DD);TIME (HH:mm);QUANTITY;TYPE\n</string>
     <string name="email_attachment_name" translatable="false">carin_data_</string>
     <!-- Licenses -->
     <string name="apache_license" translatable="false">Apache 2.0 License</string>

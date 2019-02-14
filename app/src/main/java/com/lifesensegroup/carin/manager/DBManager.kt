@@ -137,7 +137,8 @@ class DBManager {
             var duration = "Unfinished"
             if (leak.endDate != null){
                 val wetTime = getWetTimeFor(leak)
-                duration = DateUtils.formatElapsedTime(wetTime)
+                //duration = DateUtils.formatElapsedTime(wetTime)
+                duration = Utils.getTimeIntervalHMSfrom(wetTime)
             }
             val leakValues = StringBuilder()
                     .append(leak.id.toString())

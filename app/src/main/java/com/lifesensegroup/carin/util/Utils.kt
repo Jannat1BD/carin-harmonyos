@@ -10,7 +10,6 @@ import android.support.constraint.Constraints
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
-import android.support.v4.content.ContextCompat.startActivity
 import android.support.v7.app.AlertDialog
 import android.util.DisplayMetrics
 import android.view.View
@@ -24,8 +23,6 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.view.PairNewSensor
-import org.jetbrains.anko.intentFor
-import org.jetbrains.anko.startActivity
 import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
@@ -35,6 +32,7 @@ import java.nio.charset.Charset
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
+import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
 object Utils {
@@ -385,5 +383,12 @@ object Utils {
     @Throws(ArrayIndexOutOfBoundsException::class)
     fun getSensorDataValueFrom(string: String) : String {
         return string.split(":")[1].replace("}", "").replace("\"", "")
+    }
+
+    fun getTimeIntervalHMSfrom(seconds: Long) : String {
+        val hh = TimeUnit.SECONDS.toHours(seconds)
+        val mm = TimeUnit.SECONDS.toMinutes(seconds - TimeUnit.HOURS.toSeconds(hh))
+        val ss = TimeUnit.SECONDS.toSeconds(seconds - TimeUnit.HOURS.toSeconds(hh) - TimeUnit.MINUTES.toSeconds(mm))
+        return String.format("%02d:%02d:%02d", hh, mm, ss)
     }
 }

@@ -469,7 +469,7 @@ public class SensorManager {
 
                 if ((number > 0) && (number < 20000)) {
                     SensorManagerExternals.INSTANCE.setFWVersion(number);
-                    Log.d(TAG, "Sensor Version :" + number);
+                    Log.d(TAG, "Sensor Version: " + number);
                 }
             }
     	}
@@ -479,8 +479,9 @@ public class SensorManager {
             if (obj.has("CUR_EVT")) {
                 // was busy with event
                 if ((readingOutEvent) && (validateEvent())) {
-                    if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name())))
+                    if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name()))) {
                         createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
+                    }
                     SensorManagerExternals.INSTANCE.increaseExpectedEvent();
                 }
                 // clear event
