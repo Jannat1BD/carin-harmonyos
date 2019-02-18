@@ -204,12 +204,14 @@ class DBManager {
         val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return
         val lastCycle = getLastCycle() ?: return
         lastLeak.startDate?.let { leakStartDate ->
-            if (abs(date.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
-                lastLeak.endDate = date
-                lastLeak.save()
-                lastCycle.wetTime += getWetTimeFor(lastLeak)?.toInt() ?: 0
-                lastCycle.save()
-                createDBEntry(DBEntryType.Dry, 0, date, "")
+            if (lastLeak.endDate == null) {
+                if (abs(date.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
+                    lastLeak.endDate = date
+                    lastLeak.save()
+                    lastCycle.wetTime += getWetTimeFor(lastLeak)?.toInt() ?: 0
+                    lastCycle.save()
+                    createDBEntry(DBEntryType.Dry, 0, date, "")
+                }
             }
         }
     }
