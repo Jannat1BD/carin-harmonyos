@@ -1,0 +1,79 @@
+{
+	"day1": [{
+			"name": "ntf_msr_d1_n1",
+			"request_code": 111,
+			"text": "規劃一個量測日？將感測器吸附入內褲。按照您的使用情況更換內褲！祝您好運！"
+		},
+		{
+			"name": "ntf_day_d1_n2",
+			"request_code": 112,
+			"text": "今天量測完了嗎？找一個安全的地方，將感測器存放置好以便下次使用。"
+		}
+	],
+	"day2": [{
+			"name": "ntf_msr_d2_n1",
+			"request_code": 121,
+			"text": "是時候開始運動了！這是您的第二個量測日。將感測器吸附在內褲上然後持續訓練！"
+		},
+		{
+			"name": "ntf_day_d2_n2",
+			"request_code": 122,
+			"text": "很快的。您剛剛結束了量測日。我們畫面上會顯示您訓練的進度。希望這能激勵您繼續訓練！"
+		}
+	],
+	"day3": [{
+			"name": "ntf_msr_d3_n1",
+			"request_code": 131,
+			"text": "是的，運動時間到了！。請準備好您的Carin感測器進行量測。"
+		},
+		{
+			"name": "ntf_day_d3_n2",
+			"request_code": 132,
+			"text": "完成！在螢幕的啟動畫面中檢查您的進度。如果您想要深入瞭解細節，請點選應用程式中的內褲按鈕。"
+		}
+	],
+	"day4": [{
+			"name": "ntf_msr_d4_n1",
+			"request_code": 141,
+			"text": "嘿!是時候了。拿起您的感測器和內褲。準備好第四週訓練了嗎？加油！"
+		},
+		{
+			"name": "ntf_day_d4_n2",
+			"request_code": 142,
+			"text": "好的，是時候檢查一下您的進度，看看您的表現如何！"
+		}
+	],
+	"day5": [{
+			"name": "ntf_msr_d5_n1",
+			"request_code": 151,
+			"text": "對您的進步感到開心嗎？太好了！今天是第五週的量測日！"
+		},
+		{
+			"name": "ntf_day_d5_n2",
+			"request_code": 152,
+			"text": "結果如何？您現在可以取出感測器。"
+		}
+	],
+	"day6": [{
+			"name": "ntf_msr_d6_n1",
+			"request_code": 161,
+			"text": "是時候量測了！"
+		},
+		{
+			"name": "ntf_day_d6_n2",
+			"request_code": 162,
+			"text": "量測時間結束了，您可以將感測器取下來了。"
+		}
+	],
+	"day7": [{
+			"name": "ntf_msr_d7_n1",
+			"request_code": 171,
+			"text": "最後一次的量測！"
+		},
+		{
+			"name": "ntf_day_d7_n2",
+			"request_code": 172,
+			"text": "恭喜您完成訓練了！您的訓練進度已經100%，請脫下感測器並存放起來。如果進度還沒有完成，請查看 https://carinwear.com/contact/ 上的常見問題解答"
+		}
+	]
+}

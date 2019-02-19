@@ -1,0 +1,194 @@
+{
+	"week1": [{
+			"name": "ntf_day_w1_d1",
+			"request_code": 211,
+			"text": "這是您第一天的測量,一起來運動吧!"
+		},
+		{
+			"name": "ntf_day_w1_d2",
+			"request_code": 212,
+			"text": "在接下來的一週，別忘了每天至少花10分鐘進行練習。祝您好運！在接下來的一週，別忘了每天至少花10分鐘進行練習。祝您好運！在接下來的一週，別忘了每天至少花10分鐘進行練習。祝您好運！"
+		},
+		{
+			"name": "ntf_day_w1_d3",
+			"request_code": 213,
+			"text": "已經是第三天了！您能感受到您的骨盆底肌群了嗎？"
+		},
+		{
+			"name": "ntf_day_w1_d4",
+			"request_code": 214,
+			"text": "只是好奇地問，您今天練習了嗎？"
+		},
+		{
+			"name": "ntf_day_w1_d5",
+			"request_code": 215,
+			"text": "繼續加油！本週只剩下兩天了！"
+		},
+		{
+			"name": "ntf_day_w1_d6",
+			"request_code": 216,
+			"text": "咚咚咚！別忘了花時間在骨盆底肌群訓練。如果您已經做了，非常好！"
+		},
+		{
+			"name": "ntf_day_w1_d7",
+			"request_code": 217,
+			"text": "恭喜您完成了本週最後一天的練習。請繼續計劃下一個量測日。如果由於某種原因，您想延後量測，沒關係！不要等太久，因為您已經做得很好了。"
+		}
+	],
+	"week2": [{
+			"name": "ntf_day_w2_d3",
+			"request_code": 223,
+			"text": "積少成多！每天持續10分鐘練習，保持進度。加油加油！積少成多！每天持續10分鐘練習，保持進度。加油加油！積少成多！每天持續10分鐘練習，保持進度。加油加油！"
+		},
+		{
+			"name": "ntf_day_w2_d4",
+			"request_code": 224,
+			"text": "做得好！本週您已完成一半了。真棒。"
+		},
+		{
+			"name": "ntf_day_w2_d5",
+			"request_code": 225,
+			"text": "您今天練習了嗎？ 如果沒有，別忘了…要持續鍛鍊喔！"
+		},
+		{
+			"name": "ntf_day_w2_d6",
+			"request_code": 226,
+			"text": "是啊！明天是本週練習的最後一天。"
+		},
+		{
+			"name": "ntf_day_w2_d7",
+			"request_code": 227,
+			"text": "哇，您剛剛完成了第二週！我們為您的堅持感到自豪！太棒了。祝您下週好運！"
+		}
+	],
+	"week3": [{
+			"name": "ntf_day_w3_d3",
+			"request_code": 233,
+			"text": "您練習得怎樣？"
+		},
+		{
+			"name": "ntf_day_w3_d4",
+			"request_code": 234,
+			"text": "嗨！只是跟您打個招呼…嗨！只是跟您打個招呼…"
+		},
+		{
+			"name": "ntf_day_w3_d5",
+			"request_code": 235,
+			"text": "每次收縮骨盆底肌群都很重要！"
+		},
+		{
+			"name": "ntf_day_w3_d6",
+			"request_code": 236,
+			"text": "您快要完成本週的進度了。"
+		},
+		{
+			"name": "ntf_day_w3_d7",
+			"request_code": 237,
+			"text": "哇！這週您已經達標了。持續下去！"
+		}
+	],
+	"week4": [{
+			"name": "ntf_day_w4_d3",
+			"request_code": 243,
+			"text": "沒有強健的身體，一切夢想都是空談，請先照顧好自己！沒有強健的身體，一切夢想都是空談，請先照顧好自己！"
+		},
+		{
+			"name": "ntf_day_w4_d4",
+			"request_code": 244,
+			"text": "在車內或浴室的空檔，隨時進行練習吧。您需要做的就是收縮和放鬆您的骨盆底肌群。試試吧！"
+		},
+		{
+			"name": "ntf_day_w4_d5",
+			"request_code": 245,
+			"text": "將墊子或毛巾平鋪在地面上做練習。"
+		},
+		{
+			"name": "ntf_day_w4_d6",
+			"request_code": 246,
+			"text": "給勤於Carin練習的您一個獎勵吧！您今天做得如何？"
+		},
+		{
+			"name": "ntf_day_w4_d7",
+			"request_code": 247,
+			"text": "是的，最後一天！"
+		}
+	],
+	"week5": [{
+			"name": "ntf_day_w5_d3",
+			"request_code": 253,
+			"text": "哈囉！您這週的練習如何呢？"
+		},
+		{
+			"name": "ntf_day_w5_d4",
+			"request_code": 254,
+			"text": "如果您正在使用健身球進行練習，可以把它放在地毯或墊子上，防止它滾開。如果您正在使用健身球進行練習，可以把它放在地毯或墊子上，防止它滾開。"
+		},
+		{
+			"name": "ntf_day_w5_d5",
+			"request_code": 255,
+			"text": "您的骨盆底肌群訓練得如何了？"
+		},
+		{
+			"name": "ntf_day_w5_d6",
+			"request_code": 256,
+			"text": "快完成這週的進度囉！"
+		},
+		{
+			"name": "ntf_day_w5_d7",
+			"request_code": 257,
+			"text": "太棒了！下週的訓練您準備好了嗎？"
+		}
+	],
+	"week6": [{
+			"name": "ntf_day_w6_d3",
+			"request_code": 263,
+			"text": "勤勞的最佳回報是自信的回歸日常生活中。祝您本週好運！"
+		},
+		{
+			"name": "ntf_day_w6_d4",
+			"request_code": 264,
+			"text": "這是對您骨盆底運動的每日提醒。"
+		},
+		{
+			"name": "ntf_day_w6_d5",
+			"request_code": 265,
+			"text": "哈囉, 您還好嗎…"
+		},
+		{
+			"name": "ntf_day_w6_d6",
+			"request_code": 266,
+			"text": "您今天練習了嗎？"
+		},
+		{
+			"name": "ntf_day_w6_d7",
+			"request_code": 267,
+			"text": "恭喜!最後一天的進度完成了！"
+		}
+	],
+	"week7": [{
+			"name": "ntf_day_w7_d3",
+			"request_code": 273,
+			"text": "祝您好運！！離終點不遠囉！"
+		},
+		{
+			"name": "ntf_day_w7_d4",
+			"request_code": 274,
+			"text": "哇，您知道您快完成了嗎？"
+		},
+		{
+			"name": "ntf_day_w7_d5",
+			"request_code": 275,
+			"text": "把最好的留到最後，讓這一天成為您美好的紀念日！"
+		},
+		{
+			"name": "ntf_day_w7_d6",
+			"request_code": 276,
+			"text": "您快完成了！努力耕耘一定會有收穫！"
+		},
+		{
+			"name": "ntf_day_w7_d7",
+			"request_code": 277,
+			"text": "這是您訓練的最後一天！我們為您感到驕傲！記得要經常保持骨盆底肌群的強度。祝您一切順利！！ Carin 團隊"
+		}
+	]
+}
