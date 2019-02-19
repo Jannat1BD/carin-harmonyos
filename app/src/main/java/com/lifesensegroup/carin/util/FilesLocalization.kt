@@ -6,7 +6,7 @@ import java.util.*
 
 object FilesLocalization {
     private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv", "zh")
-    private val supportedStandardExercisesLanguages = listOf("en", "ja", "nl", "zh")
+    private val supportedStandardExercisesLanguages = listOf("en", "ja", "nl", "sv", "zh")
     private val supportedPersonalizedExercisesLanguages = listOf("en", "ja", "sv", "zh")
     private val supportedTutorialsLanguages = listOf("en", "ja", "nl", "zh")
 
