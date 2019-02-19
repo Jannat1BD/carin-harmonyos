@@ -79,8 +79,8 @@
     <string name="pairing">Pairing&#8230;</string>
     <string name="later">稍後</string>
     <string name="blink">閃爍</string>
-    <string name="sensor_pairing_guide_sensor_v2.0">- 請確認已打開藍牙，\n從底座取下感測器，\n選擇感測器（如果看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接- 請確認已打開藍牙，\n從底座取下感測器，\n選擇感測器（如果看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接- 請確認已打開藍牙，\n從底座取下感測器，\n選擇感測器（如果看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接- 請確認已打開藍牙，\n從底座取下感測器，\n選擇感測器（如果看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接</string>
-    <string name="sensor_pairing_guide_sensor_v2.1">- 請確認已打開藍牙，\n將感測器卡入內褲中，\n選擇感測器（如果您看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接- 請確認已打開藍牙，\n將感測器卡入內褲中，\n選擇感測器（如果您看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接- 請確認已打開藍牙，\n將感測器卡入內褲中，\n選擇感測器（如果您看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接- 請確認已打開藍牙，\n將感測器卡入內褲中，\n選擇感測器（如果您看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接</string>
+    <string name="sensor_pairing_guide_sensor_v2.0">- 請確認已打開藍牙，\n從底座取下感測器，\n選擇感測器（如果看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接</string>
+    <string name="sensor_pairing_guide_sensor_v2.1">- 請確認已打開藍牙，\n將感測器卡入內褲中，\n選擇感測器（如果您看到很多感測器，請確認選擇正確的感測器使其閃爍），\n按下連接</string>
     <string name="none">沒有</string>
     <string name="got_it">知道了</string>
     <string name="get_started">開始</string>
