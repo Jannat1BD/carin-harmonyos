@@ -9,10 +9,8 @@
     <string name="done">Terminé</string>
     <string name="no_drink_quantity">Vous n\'avez entré aucune quantité</string>
     <string name="no_drink_type">Vous n\'avez pas sélectioné un type de boisson</string>
-    <string name="trickles">Gouttes</string>
-    <string name="droplets">Gouttelettes</string>
     <string name="week">Semaine %1$d</string>
-    <string name="day">journée</string>
+    <string name="day">journée %1$d</string>
     <string name="stop_measure_header">Jour d\'arrêt de prise de mesures</string>
     <string name="data_summary_header">Résumé des données</string>
     <string name="notifications_settings_header">Paramètres de notifications</string>
@@ -120,7 +118,8 @@
     <string name="write_external_storage_permission_reason">Carin a besoin d\'accéder à la <b>mémoire interne</b> de votre appareil pour enregistrer votre résumé.</string>
     <string name="history">Historique</string>
     <string name="exercises">Exercices</string>
-
+    <string name="apache_license">Licence Apache 2.0</string>
+    <string name="mit_license">Licence MIT</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Ressentez votre\nplanchez pelvien</item>

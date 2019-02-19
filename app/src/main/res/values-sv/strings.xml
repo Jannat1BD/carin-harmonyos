@@ -9,10 +9,8 @@
     <string name="done">Klar</string>
     <string name="no_drink_quantity">Du har inte anget kvantitet</string>
     <string name="no_drink_type">Du har inte valt typ av dyck</string>
-    <string name="trickles">Sipprar</string>
-    <string name="droplets">Droppar</string>
     <string name="week">Vecka %1$d</string>
-    <string name="day">dag</string>
+    <string name="day">dag %1$d</string>
     <string name="stop_measure_header">Sista mätdag</string>
     <string name="data_summary_header">Sammanställning av data</string>
     <string name="notifications_settings_header">Inställningar meddelande</string>
@@ -120,7 +118,8 @@
     <string name="write_external_storage_permission_reason">Carin kräver åtkomst till din enhets <b>interna minne</b> för att kunna spara din sammanställning.</string>
     <string name="history">Historik</string>
     <string name="exercises">Övningar</string>
-
+    <string name="apache_license">Apache License 2.0</string>
+    <string name="mit_license">MIT-licens</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Känn din\nbäckenbotten</item>

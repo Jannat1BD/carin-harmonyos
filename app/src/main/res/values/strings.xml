@@ -7,8 +7,6 @@
     <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
     <string name="email_attachment_name" translatable="false">carin_data_</string>
     <!-- Licenses -->
-    <string name="apache_license" translatable="false">Apache 2.0 License</string>
-    <string name="mit_license" translatable="false">MIT License</string>
     <string name="apache_license_text" translatable="false">
         Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n<a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
         \n\nUnless required by applicable law or agreed to in writing, software
@@ -66,7 +64,7 @@
     <string name="no_drink_quantity">You have not entered a quantity</string>
     <string name="no_drink_type">You have not selected a drink type</string>
     <string name="week">Week %1$d</string>
-    <string name="day">day</string>
+    <string name="day">day %1$d</string>
     <string name="stop_measure_header">Stop measuring day</string>
     <string name="data_summary_header">Data summary</string>
     <string name="notifications_settings_header">Notifications settings</string>
@@ -185,6 +183,8 @@
     <string name="not_now">Not now</string>
     <string name="stop_measure_confirmation_title">Stop measuring?</string>
     <string name="no_data_to_show">No data to show.\nPress to start measuring.</string>
+    <string name="apache_license">Apache 2.0 License</string>
+    <string name="mit_license">MIT License</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">
         <item name="ml">ml</item>

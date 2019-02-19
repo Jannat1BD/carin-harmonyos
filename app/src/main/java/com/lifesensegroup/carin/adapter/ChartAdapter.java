@@ -28,7 +28,6 @@ import com.lifesensegroup.carin.view.CustomAxisFormatter;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Locale;
 
 /**
  * Created by Enric Mayas Márquez on 26/01/16.
@@ -39,12 +38,6 @@ public class ChartAdapter extends ArrayAdapter {
     private Context context;
     private int resource;
     private ArrayList<MeasureCell> objects = new ArrayList<>();
-
-    public ChartAdapter(Context context, int resource) {
-        super(context, resource);
-        this.context = context;
-        this.resource = resource;
-    }
 
     public ChartAdapter(Context context, int resource, ArrayList<MeasureCell> objects) {
         super(context, resource, objects);
@@ -99,13 +92,7 @@ public class ChartAdapter extends ArrayAdapter {
         leaksBar.setProgress(cell.getLeaksNumber());
         ((TextView) row.findViewById(R.id.lblLeakCount)).setText(String.valueOf(cell.getLeaksNumber()));
         ((TextView) row.findViewById(R.id.txtLeaksCount)).setText(String.valueOf(cell.getLeaksNumber()));
-
-        if (Locale.getDefault().getLanguage().equals("ja")){
-            ((TextView) row.findViewById(R.id.txtDay)).setText(String.valueOf(cell.getCycleNumber()) + context.getResources().getString(R.string.day));
-        } else {
-            ((TextView) row.findViewById(R.id.txtDay)).setText(context.getResources().getString(R.string.day) + " " + String.valueOf(cell.getCycleNumber()));
-        }
-
+        ((TextView) row.findViewById(R.id.txtDay)).setText(String.format(context.getResources().getString(R.string.day), cell.getCycleNumber()));
 
         Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[SettingsManager.getInstance().get(Setting.IntType.FavouriteLiquidVolumeUnit)];
         String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units_chart)[myFavouriteUnit.ordinal()];

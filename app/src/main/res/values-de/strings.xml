@@ -9,10 +9,8 @@
     <string name="done">Erledigt</string>
     <string name="no_drink_quantity">Keine Angaben</string>
     <string name="no_drink_type">Kein Typ</string>
-    <string name="trickles">Tröpfeln</string>
-    <string name="droplets">Tropfen</string>
     <string name="week">Woche %1$d</string>
-    <string name="day">Tag</string>
+    <string name="day">Tag %1$d</string>
     <string name="stop_measure_header">Messtag</string>
     <string name="data_summary_header">Datensumme</string>
     <string name="notifications_settings_header">Mitteilung geben</string>
@@ -121,7 +119,8 @@
     <string name="history">Verlauf</string>
     <string name="exercises">Übungen</string>
     <string name="pair">Koppeln</string>
-
+    <string name="apache_license">Apache-Lizenz 2.0</string>
+    <string name="mit_license">MIT-Lizenz</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Fühle deinen\nBeckenboden</item>

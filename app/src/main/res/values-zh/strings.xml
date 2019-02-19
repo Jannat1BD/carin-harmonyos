@@ -10,7 +10,7 @@
     <string name="no_drink_quantity">您尚未輸入數量</string>
     <string name="no_drink_type">您尚未選擇飲料類型</string>
     <string name="week">%1$d週</string>
-    <string name="day">測量日</string>
+    <string name="day">測量日%1$d</string>
     <string name="stop_measure_header">停止量測日</string>
     <string name="data_summary_header">數據摘要</string>
     <string name="notifications_settings_header">通知設定</string>
@@ -116,8 +116,8 @@
     <string name="seconds">秒</string>
     <string name="country">國家</string>
     <string name="sensor_type_question">您用的是哪款感測器？</string>
-    <string name="access_coarse_location_permission_reason">Carin需要<b>位置權限</ b>才能使用藍牙。\ n允許Carin連接到您的感測器。</string>
-    <string name="write_external_storage_permission_reason">Carin需要存取設備的<b>內部記憶體</ b>才能保存摘要。</string>
+    <string name="access_coarse_location_permission_reason">Carin需要<b>位置權限</b>才能使用藍牙。\n允許Carin連接到您的感測器。</string>
+    <string name="write_external_storage_permission_reason">Carin需要存取設備的<b>內部記憶體</b>才能保存摘要。</string>
     <string name="measuring_day_notifications_channel">量測日通知</string>
     <string name="daily_notifications_channel">每日通知</string>
     <string name="history">歷史資料</string>
@@ -125,6 +125,8 @@
     <string name="not_now">Not now</string>
     <string name="stop_measure_confirmation_title">Stop measuring?</string>
     <string name="no_data_to_show">No data to show.\nPress to start measuring.</string>
+    <string name="apache_license">Apache许可证2.0</string>
+    <string name="mit_license">MIT许可协议</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units_spinner">
         <item name="ml">毫升</item>

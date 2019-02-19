@@ -254,68 +254,6 @@ object Utils {
         return file.exists()
     }
 
-    object FilesLocalization {
-        private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv")
-        private val supportedStandardExercisesLanguages = listOf("en", "ja", "nl", "sv")
-        private val supportedPersonalizedExercisesLanguages = listOf("en", "ja", "sv")
-        private val supportedTutorialsLanguages = listOf("en", "ja", "nl")
-
-        val language = Locale.getDefault().language
-
-        private fun setLocalizedDailyNotifications() {
-            SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,
-                if (supportedNotificationsLanguages.contains(language)) {
-                    "${language}_daily_notifications.json"
-                } else {
-                    "en_daily_notifications.json"
-                })
-        }
-
-        private fun setLocalizedMeasureDayNotifications() {
-            SettingsManager.instance.set(Setting.StringType.MeasureDayNotificationsJsonUri,
-                if (supportedNotificationsLanguages.contains(language)) {
-                    "${language}_measure_day_notifications.json"
-                } else {
-                    "en_measure_day_notifications.json"
-                })
-        }
-
-        private fun setLocalizedExercisesStandard() {
-            SettingsManager.instance.set(Setting.StringType.ExercisesStandardJsonUri,
-                if (supportedStandardExercisesLanguages.contains(language)){
-                    "${language}_standard_exercises.json"
-                } else {
-                    "en_standard_exercises.json"
-                })
-        }
-
-        private fun setLocalizedExercisesPersonalized() {
-            SettingsManager.instance.set(Setting.StringType.ExercisesPersonalizedJsonUri,
-                if(supportedPersonalizedExercisesLanguages.contains(language)){
-                    "${language}_personalized_exercises.json"
-                } else {
-                    "en_personalized_exercises.json"
-                })
-        }
-
-        fun setLocalizedTutorials() {
-            SettingsManager.instance.set(Setting.StringType.TutorialsJsonUri,
-                if (supportedTutorialsLanguages.contains(language)){
-                    "${language}_video_tutorials.json"
-                } else {
-                    "en_video_tutorials.json"
-                })
-        }
-
-        fun setAllLocalizedFiles(){
-            setLocalizedDailyNotifications()
-            setLocalizedMeasureDayNotifications()
-            setLocalizedExercisesStandard()
-            setLocalizedExercisesPersonalized()
-            setLocalizedTutorials()
-        }
-    }
-
     fun setPopupDimensions(activity: Activity){
         val dm = DisplayMetrics()
         activity.windowManager.defaultDisplay.getMetrics(dm)

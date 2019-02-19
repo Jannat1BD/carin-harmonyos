@@ -9,10 +9,8 @@
     <string name="done">Klaar</string>
     <string name="no_drink_quantity">Je hebt geen hoeveelheid ingevoerd</string>
     <string name="no_drink_type">Je hebt geen drankje geselecteerd</string>
-    <string name="trickles">Druppels</string>
-    <string name="droplets">Druppel</string>
     <string name="week">Week %1$d</string>
-    <string name="day">dag</string>
+    <string name="day">dag %1$d</string>
     <string name="stop_measure_header">Stop meetdag</string>
     <string name="data_summary_header">Samenvatting data</string>
     <string name="notifications_settings_header">Notificaties instellingen</string>
@@ -121,7 +119,8 @@
     <string name="history">Geschiedenis</string>
     <string name="exercises">Oefeningen</string>
     <string name="pair">Koppelen</string>
-
+    <string name="apache_license">Apache-licentie 2.0</string>
+    <string name="mit_license">MIT-licentie</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Voel\njouw bekkenbodem</item>
