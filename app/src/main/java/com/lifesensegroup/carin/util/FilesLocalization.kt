@@ -8,7 +8,7 @@ object FilesLocalization {
     private val supportedNotificationsLanguages = listOf("en", "fr", "ja", "nl", "sv", "zh")
     private val supportedStandardExercisesLanguages = listOf("en", "it", "ja", "nl", "sv", "zh")
     private val supportedPersonalizedExercisesLanguages = listOf("en", "ja", "sv", "zh")
-    private val supportedTutorialsLanguages = listOf("en", "ja", "nl", "zh")
+    private val supportedTutorialsLanguages = listOf("en", "it", "ja", "nl", "zh")
 
     private val language = Locale.getDefault().language
 
