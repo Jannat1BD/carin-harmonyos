@@ -295,6 +295,7 @@ public class Settings extends AppCompatActivity {
                         .setNegativeButton(R.string.cancel, (dialog,which) -> {})
                         .show();
                 ExtensionsKt.customized(alertDialog);
+                alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(getResources().getColor(android.R.color.holo_red_light));
             }
         } else {
             Toast.makeText(this, R.string.no_measuring, Toast.LENGTH_LONG).show();

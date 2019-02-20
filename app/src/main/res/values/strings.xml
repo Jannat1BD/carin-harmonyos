@@ -128,7 +128,7 @@
     <string name="app_uses_libraries">This app used the following open-source libraries:</string>
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
-    <string name="progress_not_available">The progress will be available\nafter the 2° measuring day</string>
+    <string name="progress_not_available">The progress will be available\nafter the 2<small><sup>nd</sup></small> measuring day</string>
     <string name="no_sensor_found">No sensor found</string>
     <string name="pair_new_sensor">Pair a New Sensor</string>
     <string name="connect">connect</string>
