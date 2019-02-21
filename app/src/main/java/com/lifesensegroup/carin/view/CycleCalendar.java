@@ -331,11 +331,7 @@ class TextSpan implements LineBackgroundSpan {
             paint.setColor(color);
         }
 
-        if (Locale.getDefault().getLanguage().equals("ja")){
-            canvas.drawText(String.valueOf(cycleNumber) + context.getResources().getString(R.string.day), (left + 8 * density), (top - 8 * density), paint);//26
-        } else {
-            canvas.drawText(context.getResources().getString(R.string.day) + " " + String.valueOf(cycleNumber), (left + 8 * density), (top - 8 * density), paint);//26
-        }
+        canvas.drawText(String.format(context.getResources().getString(R.string.day), cycleNumber), (left + 8 * density), (top - 8 * density), paint);
         paint.setColor(oldColor);
     }
 }

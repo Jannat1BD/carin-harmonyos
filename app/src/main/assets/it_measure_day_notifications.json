@@ -1,0 +1,79 @@
+{
+	"day1": [{
+			"name": "ntf_msr_d1_n1",
+			"request_code": 111,
+			"text": "Stai programmando un giorno di misurazione? Aggancia il sensore allo slip. Cambia lo slip tutte le volte che vuoi! Buona fortuna!"
+		},
+		{
+			"name": "ntf_day_d1_n2",
+			"request_code": 112,
+			"text": "Misurazioni finite per oggi? Riponi il sensore in un luogo sicuro fino al prossimo utilizzo."
+		}
+	],
+	"day2": [{
+			"name": "ntf_msr_d2_n1",
+			"request_code": 121,
+			"text": "È tempo di mettersi qualcosa di sportivo e iniziare! È il tuo secondo giorno di misurazione. Aggancia il sensore allo slip e via!"
+		},
+		{
+			"name": "ntf_day_d2_n2",
+			"request_code": 122,
+			"text": "Velocissimo. Il giorno di misurazione è finito. Abbiamo calcolato i progressi fatti, li trovi nella schermata iniziale. Speriamo che questo ti motivi a continuare l’allenamento!"
+		}
+	],
+	"day3": [{
+			"name": "ntf_msr_d3_n1",
+			"request_code": 131,
+			"text": "È di nuovo arrivato il momento. Sì, di nuovo. Prepara il sensore Carin per la misurazione. È il momento di allenarsi!"
+		},
+		{
+			"name": "ntf_day_d3_n2",
+			"request_code": 132,
+			"text": "Fatto! Controlla i progressi nella schermata iniziale. Se vuoi scavare a fondo nei dettagli, clicca l’icona dello slip nella app."
+		}
+	],
+	"day4": [{
+			"name": "ntf_msr_d4_n1",
+			"request_code": 141,
+			"text": "Ehilà! È ora. Prendi sensore e slip. Pronta per la quarta settimana? Allora vai!"
+		},
+		{
+			"name": "ntf_day_d4_n2",
+			"request_code": 142,
+			"text": "Bene, è tempo di controllare i progressi e vedere quanto stai andando bene!"
+		}
+	],
+	"day5": [{
+			"name": "ntf_msr_d5_n1",
+			"request_code": 151,
+			"text": "Curiosa di vedere i tuoi progressi? Benissimo! Perché oggi è il giorno di misurazioni della quinta settimana!"
+		},
+		{
+			"name": "ntf_day_d5_n2",
+			"request_code": 152,
+			"text": "Vuoi vedere il risultato? Ora puoi rimuovere il sensore."
+		}
+	],
+	"day6": [{
+			"name": "ntf_msr_d6_n1",
+			"request_code": 161,
+			"text": "È ora di iniziare la misurazione!"
+		},
+		{
+			"name": "ntf_day_d6_n2",
+			"request_code": 162,
+			"text": "Il giorno di misurazione è finito. Puoi riporre il sensore."
+		}
+	],
+	"day7": [{
+			"name": "ntf_msr_d7_n1",
+			"request_code": 171,
+			"text": "Ultima misurazione! Sfruttala al massimo!"
+		},
+		{
+			"name": "ntf_day_d7_n2",
+			"request_code": 172,
+			"text": "Hai finito! Ora che hai recuperato al 100% puoi smettere di indossare il sensore. Mettilo via! Congratulazioni! In caso contrario, leggi le FAQ su https://carinwear.com/contact/"
+		}
+	]
+}

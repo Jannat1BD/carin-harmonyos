@@ -1,0 +1,194 @@
+{
+	"week1": [{
+			"name": "ntf_day_w1_d1",
+			"request_code": 211,
+			"text": "È il tuo primo giorno! Ricordati di essere attiva. Divertiti!"
+		},
+		{
+			"name": "ntf_day_w1_d2",
+			"request_code": 212,
+			"text": "Nel corso di questa settimana, non dimenticarti di esercitarti almeno 10 minuti al giorno. Buona fortuna! Divertiti!"
+		},
+		{
+			"name": "ntf_day_w1_d3",
+			"request_code": 213,
+			"text": "Siamo già al terzo giorno! Riesci a percepire il tuo pavimento pelvico?"
+		},
+		{
+			"name": "ntf_day_w1_d4",
+			"request_code": 214,
+			"text": "Hai fatto i tuoi esercizi oggi?"
+		},
+		{
+			"name": "ntf_day_w1_d5",
+			"request_code": 215,
+			"text": "Continua così! Mancano solo due giorni per finire la settimana!"
+		},
+		{
+			"name": "ntf_day_w1_d6",
+			"request_code": 216,
+			"text": "Toc toc? Non dimenticarti di dedicare un po’ di tempo al tuo pavimento pelvico. Se l’hai già fatto, ottimo!"
+		},
+		{
+			"name": "ntf_day_w1_d7",
+			"request_code": 217,
+			"text": "Complimenti per aver concluso l’ultimo giorno di questa settimana di esercizi. Pianifica il tuo prossimo giorno di misurazione. Se per qualsiasi ragione vuoi posporre la misurazione, puoi farlo! Non aspettare troppo, però, perché stai andando benissimo."
+		}
+	],
+	"week2": [{
+			"name": "ntf_day_w2_d3",
+			"request_code": 223,
+			"text": "Ogni cosa, per quanto piccola, conta! Continua a fare progressi dedicando giusto 10 minuti al giorno ai tuoi esercizi. Vai così!"
+		},
+		{
+			"name": "ntf_day_w2_d4",
+			"request_code": 224,
+			"text": "Ottimo lavoro! Sei già a metà settimana. Fantastico."
+		},
+		{
+			"name": "ntf_day_w2_d5",
+			"request_code": 225,
+			"text": "Hai fatto gli esercizi oggi? Non dimenticarteli... Continua a impegnarti!"
+		},
+		{
+			"name": "ntf_day_w2_d6",
+			"request_code": 226,
+			"text": "Evvai! Domani è l’ultimo giorno di questa settimana di esercizi."
+		},
+		{
+			"name": "ntf_day_w2_d7",
+			"request_code": 227,
+			"text": "Wow, hai appena finito la seconda settimana! Siamo orgogliosi della tua perseveranza! Fantastico. Buona fortuna per la prossima settimana!"
+		}
+	],
+	"week3": [{
+			"name": "ntf_day_w3_d3",
+			"request_code": 233,
+			"text": "Come va con gli esercizi?"
+		},
+		{
+			"name": "ntf_day_w3_d4",
+			"request_code": 234,
+			"text": "Pssss, controllo solo come va..."
+		},
+		{
+			"name": "ntf_day_w3_d5",
+			"request_code": 235,
+			"text": "Ogni singola volta che contrai il pavimento pelvico conta!"
+		},
+		{
+			"name": "ntf_day_w3_d6",
+			"request_code": 236,
+			"text": "Hai quasi finito questa settimana."
+		},
+		{
+			"name": "ntf_day_w3_d7",
+			"request_code": 237,
+			"text": "Wow! Questa settimana sei stata fenomenale. Continua così!"
+		}
+	],
+	"week4": [{
+			"name": "ntf_day_w4_d3",
+			"request_code": 243,
+			"text": "Non puoi funzionare se hai le pile scariche. Per prima cosa, prenditi cura di te!"
+		},
+		{
+			"name": "ntf_day_w4_d4",
+			"request_code": 244,
+			"text": "Stai al passo coi tuoi esercizi mentre aspetti in macchina o nella doccia. Proprio così! Tutto ciò che devi fare è contrarre e rilassare i muscoli del tuo pavimento pelvico. Prova!"
+		},
+		{
+			"name": "ntf_day_w4_d5",
+			"request_code": 245,
+			"text": "Prepara il tappetino o l’asciugamano per gli esercizi."
+		},
+		{
+			"name": "ntf_day_w4_d6",
+			"request_code": 246,
+			"text": "Premiati per gli esercizi pelvici di oggi! Che ti prendi?"
+		},
+		{
+			"name": "ntf_day_w4_d7",
+			"request_code": 247,
+			"text": "Eh sì, ultimo giorno!"
+		}
+	],
+	"week5": [{
+			"name": "ntf_day_w5_d3",
+			"request_code": 253,
+			"text": "Controllo! Come va con gli esercizi questa settimana?"
+		},
+		{
+			"name": "ntf_day_w5_d4",
+			"request_code": 254,
+			"text": "Se usi una fit ball puoi evitare che rotoli via facendo gli esercizi su un tappeto o un tappetino."
+		},
+		{
+			"name": "ntf_day_w5_d5",
+			"request_code": 255,
+			"text": "Come sta il tuo pavimento pelvico?"
+		},
+		{
+			"name": "ntf_day_w5_d6",
+			"request_code": 256,
+			"text": "Hai quasi finito per questa settimana! Manca poco!"
+		},
+		{
+			"name": "ntf_day_w5_d7",
+			"request_code": 257,
+			"text": "Ottimo lavoro! Pronta per la settimana prossima?"
+		}
+	],
+	"week6": [{
+			"name": "ntf_day_w6_d3",
+			"request_code": 263,
+			"text": "La ricompensa migliore per il tuo duro lavoro è tornare a vivere la vita di tutti i giorni sicura di te stessa. Buona fortuna per questa settimana!"
+		},
+		{
+			"name": "ntf_day_w6_d4",
+			"request_code": 264,
+			"text": "Promemoria quotidiano: allena il pavimento pelvico. Evviva!"
+		},
+		{
+			"name": "ntf_day_w6_d5",
+			"request_code": 265,
+			"text": "Ehilà, controllo solo come va..."
+		},
+		{
+			"name": "ntf_day_w6_d6",
+			"request_code": 266,
+			"text": "Hai dedicato un po’ di tempo agli esercizi oggi?"
+		},
+		{
+			"name": "ntf_day_w6_d7",
+			"request_code": 267,
+			"text": "Hai completato l’ultimo giorno! Congratulazioni!"
+		}
+	],
+	"week7": [{
+			"name": "ntf_day_w7_d3",
+			"request_code": 273,
+			"text": "Buona fortuna per oggi!! Coraggio, sono gli ultimi giorni!"
+		},
+		{
+			"name": "ntf_day_w7_d4",
+			"request_code": 274,
+			"text": "Wow, sai che hai quasi finito?"
+		},
+		{
+			"name": "ntf_day_w7_d5",
+			"request_code": 275,
+			"text": "Lascia il meglio per ultimo e fai di oggi il gran giorno del tuo pavimento pelvico!"
+		},
+		{
+			"name": "ntf_day_w7_d6",
+			"request_code": 276,
+			"text": "Hai quasi finito! Che risultati ha dato il duro lavoro?"
+		},
+		{
+			"name": "ntf_day_w7_d7",
+			"request_code": 277,
+			"text": "Ultimo giorno! Hai finito! Siamo orgogliosi di te! Ricordati di mantenere forte il tuo pavimento pelvico esercitandoti ogni tanto. Ti auguriamo il meglio!! Il team di Carin"
+		}
+	]
+}
