@@ -73,6 +73,7 @@
     <string name="no_sensor_found">センサーが見つかりません</string>
     <string name="pair_new_sensor">新しいセンサーに接続してください</string>
     <string name="connect">ペアリング</string>
+    <string name="pair">ペアリング</string>
     <string name="blinking">点滅</string>
     <string name="connecting">ペアリング</string>
     <string name="later">あとで</string>

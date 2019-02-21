@@ -73,6 +73,7 @@
     <string name="no_sensor_found">Ingen sensor hittad</string>
     <string name="pair_new_sensor">Anslut en ny sensor</string>
     <string name="connect">Anslut</string>
+    <string name="pair">Anslut</string>
     <string name="blinking">Blinkning&#8230;</string>
     <string name="connecting">Anslut till&#8230;</string>
     <string name="later">Senare</string>

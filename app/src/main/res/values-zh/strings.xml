@@ -74,6 +74,7 @@
     <string name="no_sensor_found">找不到感測器</string>
     <string name="pair_new_sensor">連接新感測器</string>
     <string name="connect">連接</string>
+    <string name="pair">連接</string>
     <string name="blinking">閃爍中&#8230;</string>
     <string name="connecting">連接&#8230;</string>
     <string name="pairing">Pairing&#8230;</string>
@@ -121,10 +122,7 @@
     <string name="measuring_day_notifications_channel">量測日通知</string>
     <string name="daily_notifications_channel">每日通知</string>
     <string name="history">歷史資料</string>
-    <string name="pair">Pair</string>
     <string name="not_now">Not now</string>
-    <string name="stop_measure_confirmation_title">Stop measuring?</string>
-    <string name="no_data_to_show">No data to show.\nPress to start measuring.</string>
     <string name="apache_license">Apache许可证2.0</string>
     <string name="mit_license">MIT许可协议</string>
     <!-- Arrays -->

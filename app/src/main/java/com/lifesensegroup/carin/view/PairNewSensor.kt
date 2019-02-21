@@ -84,7 +84,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
         sensorManager.sensorActionDelegate = this
 
         btnInfo.onClick { showConnectionGuide() }
-        btnConnect.onClick { saveNewSensorInfo() }
+        btnPair.onClick { saveNewSensorInfo() }
 
         shouldStartScanning()
     }
@@ -214,8 +214,8 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
     }
 
     fun enableConnectButton() {
-        btnConnect.isEnabled = true
-        btnConnect.alpha = 1f
+        btnPair.isEnabled = true
+        btnPair.alpha = 1f
     }
 
     override fun onDestroy() {

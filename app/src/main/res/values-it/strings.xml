@@ -21,7 +21,7 @@
     <string name="yes">sì</string>
     <string name="no">no</string>
     <string name="email_error">Impossibile inviare l’e-mail</string>
-    <string name="link_sensor">Per favore, connetti il sensore</string>
+    <string name="link_sensor">Collega il sensore</string>
     <string name="amount">Quantità</string>
     <string name="time">Ora</string>
     <string name="add_drink">Aggiungi Bevanda</string>
@@ -77,7 +77,7 @@
     <string name="progress_not_available">I progressi saranno disponibil\ndopo il 2° giorno di misurazione</string>
     <string name="no_sensor_found">Nessun sensore rilevato</string>
     <string name="pair_new_sensor">Associa un nuovo sensore</string>
-    <string name="connect">associa</string>
+    <string name="connect">connetti</string>
     <string name="blinking">Lampeggiando&#8230;</string>
     <string name="connecting">Connettendo&#8230;</string>
     <string name="pairing">Associando&#8230;</string>
@@ -88,7 +88,7 @@
     <string name="none">Nessuno</string>
     <string name="got_it">OK</string>
     <string name="get_started">Inizia</string>
-    <string name="welcome_to_carin">Benvanuta in Carin!</string>
+    <string name="welcome_to_carin">Benvenuta in Carin!</string>
     <string name="birthday">Compleanno</string>
     <string name="weight">Peso</string>
     <string name="you_have_leak_while">Hai una perdita quando&#8230;</string>

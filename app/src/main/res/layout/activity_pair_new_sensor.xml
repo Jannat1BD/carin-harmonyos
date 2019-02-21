@@ -121,12 +121,12 @@
         android:layout_height="wrap_content">
 
         <android.support.v7.widget.AppCompatButton
-            android:id="@+id/btnConnect"
+            android:id="@+id/btnPair"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@color/persianGreen"
             android:backgroundTint="@color/persianGreen"
-            android:text="@string/connect"
+            android:text="@string/pair"
             android:textAllCaps="true"
             android:textColor="@android:color/white"
             android:fontFamily="@font/futura_std_heavy"
