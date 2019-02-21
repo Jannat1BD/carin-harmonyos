@@ -25,8 +25,9 @@ import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
+import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.util.SensorEvent;
-import com.lifesensegroup.carin.util.SensorManagerExternals;
 
 import org.json.JSONObject;
 
@@ -351,13 +352,20 @@ public class SensorManager {
             return;
         }
 
-
         if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-               SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
+            Cycle currentCycle = DBManager.instance.getLastCycle();
+            List leaks = currentCycle.getLeaks();
+            if (!leaks.isEmpty()) {
+                Leak lastLeak = (Leak) leaks.get(leaks.size()-1);
+                if (lastLeak.getEndDate() == null) {
+                    SensorManagerExternals.INSTANCE.finishLastLeak(sensorEvent.getDate(), false);
+                }
+            }
+            SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
         }
 
         if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
-            SensorManagerExternals.INSTANCE.addDryToLastLeak(sensorEvent.getDate());
+            SensorManagerExternals.INSTANCE.finishLastLeak(sensorEvent.getDate(), true);
         }
     }
 

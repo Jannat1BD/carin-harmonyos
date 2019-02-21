@@ -1,9 +1,8 @@
 package com.lifesensegroup.carin.util
 
-import android.text.TextUtils.split
-import android.util.Log
 import com.lifesensegroup.carin.enumeration.SensorData
 import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.SensorManagerExternals
 import java.lang.Exception
 import java.util.*
 

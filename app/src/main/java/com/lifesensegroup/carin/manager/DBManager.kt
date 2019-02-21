@@ -200,17 +200,19 @@ class DBManager {
         return leakDuration / 1000
     }
 
-    fun addDryToLastLeak(date: Date){
+    fun finishLastLeak(endDate: Date, didDry: Boolean){
         val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return
         val lastCycle = getLastCycle() ?: return
         lastLeak.startDate?.let { leakStartDate ->
             if (lastLeak.endDate == null) {
-                if (abs(date.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
-                    lastLeak.endDate = date
+                if (abs(endDate.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
+                    lastLeak.endDate = endDate
                     lastLeak.save()
                     lastCycle.wetTime += getWetTimeFor(lastLeak)?.toInt() ?: 0
                     lastCycle.save()
-                    createDBEntry(DBEntryType.Dry, 0, date, "")
+                    if (didDry) {
+                        createDBEntry(DBEntryType.Dry, 0, endDate, "")
+                    }
                 }
             }
         }

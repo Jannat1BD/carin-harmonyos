@@ -1,11 +1,10 @@
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.manager
 
 import android.util.Log
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.util.Utils
 import java.util.*
 
 object SensorManagerExternals {
@@ -125,27 +124,28 @@ object SensorManagerExternals {
         }
     }
 
-    fun addDryToLastLeak(dryDate: Date) {
+    fun finishLastLeak(endDate: Date, didDry: Boolean) {
         if (!isInTestMode) {
-            DBManager.instance.addDryToLastLeak(dryDate)
+            DBManager.instance.finishLastLeak(endDate, didDry)
         } else {
-            currentEventType = DBEntryType.Dry
-            currentDate = dryDate
+            if (didDry) {
+                currentEventType = DBEntryType.Dry
+                currentDate = endDate
+            }
         }
     }
 
     fun setFWVersion(number : Int){
 
-        if (isInTestMode)
-        {
+        if (isInTestMode) {
             fwVersion = number
         }
         else {
-            SettingsManager.instance.set((Setting.IntType.SensorFirmwareVersion), number);
+            SettingsManager.instance.set((Setting.IntType.SensorFirmwareVersion), number)
         }
     }
 
-    fun getFWVersion() : Int{
+    fun getFWVersion() : Int {
 
         var retVal = 0
         if (isInTestMode)

@@ -53,10 +53,10 @@ open class Cycle (
     }
 
     fun getDrinks() : List<Drink> {
-        return Drink().query { equalTo("cycleNumber", number) }
+        return Drink().query { equalTo("cycleNumber", number) }.sortedBy { it.date }
     }
 
     fun getLeaks() : List<Leak> {
-        return Leak().query { equalTo("cycleNumber", number) }
+        return Leak().query { equalTo("cycleNumber", number) }.sortedBy { it.startDate }
     }
 }

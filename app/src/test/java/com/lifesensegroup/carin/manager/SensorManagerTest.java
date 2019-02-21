@@ -2,7 +2,6 @@ package com.lifesensegroup.carin.manager;
 
 
 import com.lifesensegroup.carin.enumeration.DBEntryType;
-import com.lifesensegroup.carin.util.SensorManagerExternals;
 
 import org.junit.After;
 import org.junit.Before;
