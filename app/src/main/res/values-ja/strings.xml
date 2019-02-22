@@ -78,9 +78,9 @@
     <string name="connecting">ペアリング</string>
     <string name="later">あとで</string>
     <string name="blink">点滅させる</string>
-    <string name="sensor_connection_guide_sensor_v2.0">Bluetoothはオンになっていますか？\n-カリンセンサーを台からはずします。\n-使用するセンサーを選択します（いくつかのセンサーがある場合は点滅しているものを選びます）\n-「ペアリング」をタップします。
+    <string name="sensor_pairing_guide_sensor_v2_0">- Bluetoothはオンになっていますか？\n-カリンセンサーを台からはずします。\n-使用するセンサーを選択します（いくつかのセンサーがある場合は点滅しているものを選びます）\n-「ペアリング」をタップします。
 </string>
-    <string name="sensor_connection_guide_sensor_v2.1">Bluetooth はオンになっていますか？\n-カリンセンサーをカリンショーツに取付けます？\n-使用するセンサーを選んでください。（いくつかのセンサーが表示されている場合は点滅しているものを選びます）\n-「ペアリング」をタップします。</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">- Bluetooth はオンになっていますか？\n-カリンセンサーをカリンショーツに取付けます？\n-使用するセンサーを選んでください。（いくつかのセンサーが表示されている場合は点滅しているものを選びます）\n-「ペアリング」をタップします。</string>
     <string name="none">接続しているセンサーがありません</string>
     <string name="got_it">了解</string>
     <string name="get_started">開始</string>

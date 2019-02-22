@@ -77,8 +77,8 @@
     <string name="connecting">Verbindung…</string>
     <string name="later">Später</string>
     <string name="blink">Blinken</string>
-    <string name="sensor_connection_guide_sensor_v2.0">Vergewissern Sie sich, dass die Bluetooth Aktiviert ist \n-Trennen Sie der Sensor aus der base\n- wählen Sie Ihren Sensor (wenn Sie mehr Sensoren sehen, stellen Sie sicher , dass die richtige ist ausgewahlt, so dass es blinkt) \n-Drucken Sie die Verbindungstaste</string>
-    <string name="sensor_connection_guide_sensor_v2.1">Vergewissern Sie sich, dass die Bluetooth Aktiviert ist, Klicken Sie den Sensor in der Unterwasche\n- wählen Sie Ihren Sensor (wenn Sie mehr Sensoren sehen, stellen Sie sicher, dass Sie die richtige ist ausgewahlt , so dass es blinkt) \n Drucken Sie die Verbindungstaste</string>
+    <string name="sensor_pairing_guide_sensor_v2_0">- Vergewissern Sie sich, dass die Bluetooth Aktiviert ist \n-Trennen Sie der Sensor aus der base\n- Wählen Sie Ihren Sensor (wenn Sie mehr Sensoren sehen, stellen Sie sicher, dass die richtige ist ausgewahlt, so dass es blinkt)\n- Drucken Sie die Verbindenstaste</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">- Vergewissern Sie sich, dass die Bluetooth Aktiviert ist, Klicken Sie den Sensor in der Unterwasche\n- Wählen Sie Ihren Sensor (wenn Sie mehr Sensoren sehen, stellen Sie sicher, dass Sie die richtige ist ausgewahlt, so dass es blinkt\n- Drucken Sie die Verbindentaste</string>
     <string name="none">Keine</string>
     <string name="got_it">Ich hab es</string>
     <string name="get_started">Beginnen</string>
@@ -118,7 +118,7 @@
     <string name="write_external_storage_permission_reason">Carin benötigt Zugriff auf die <b>internen Speicher</b> Ihres Geräts, um Ihre Zusammenfassung zu speichern.</string>
     <string name="history">Verlauf</string>
     <string name="exercises">Übungen</string>
-    <string name="pair">Koppeln</string>
+    <string name="pair">Verbinden</string>
     <string name="apache_license">Apache-Lizenz 2.0</string>
     <string name="mit_license">MIT-Lizenz</string>
     <!-- Arrays -->

@@ -83,8 +83,8 @@
     <string name="pairing">Associando&#8230;</string>
     <string name="later">Più tardi</string>
     <string name="blink">Fai lampeggiare</string>
-    <string name="sensor_pairing_guide_sensor_v2.0">- Assicurati che il Bluetooth sia attivo\n- Sgancia il sensore dalla base\n- Seleziona il sensore (se ne appaiono diversi, assicurati di aver selezionato quello giusto facendolo lampeggiare)\n- Premi Associa</string>
-    <string name="sensor_pairing_guide_sensor_v2.1">- Assicurati che il Bluetooth sia attivo\n- Aggancia il sensore allo slip\n- Seleziona il sensore (se ne appaiono diversi, assicurati di aver selezionato quello giusto facendolo lampeggiare)\n- Premi Associa</string>
+    <string name="sensor_pairing_guide_sensor_v2_0">- Assicurati che il Bluetooth sia attivo\n- Sgancia il sensore dalla base\n- Seleziona il sensore (se ne appaiono diversi, assicurati di aver selezionato quello giusto facendolo lampeggiare)\n- Premi Associa</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">- Assicurati che il Bluetooth sia attivo\n- Aggancia il sensore allo slip\n- Seleziona il sensore (se ne appaiono diversi, assicurati di aver selezionato quello giusto facendolo lampeggiare)\n- Premi Associa</string>
     <string name="none">Nessuno</string>
     <string name="got_it">OK</string>
     <string name="get_started">Inizia</string>

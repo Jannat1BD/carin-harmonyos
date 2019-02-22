@@ -78,8 +78,8 @@
     <string name="connecting">Anslut till&#8230;</string>
     <string name="later">Senare</string>
     <string name="blink">Blink</string>
-    <string name="sensor_connection_guide_sensor_v2.0">- Säkerställ att Bluetooth är aktiverad\n- Knäpp loss sensorn från laddaren\n- Välj din sensor (om du ser fler än en sensor, säkerställ att du väljer rätt genom att få den att blinka)\n- Tryck anslut</string>
-    <string name="sensor_connection_guide_sensor_v2.1">- Säkerställ att Bluetooth är aktiverad\n- Knäpp fast sensorn i trosan\n- Välj din sensor (om du ser fler än en sensor, säkerställ att du väljer rätt genom att få den att blinka)\n- Tryck anslut</string>
+    <string name="sensor_pairing_guide_sensor_v2_0">- Säkerställ att Bluetooth är aktiverad\n- Knäpp loss sensorn från laddaren\n- Välj din sensor (om du ser fler än en sensor, säkerställ att du väljer rätt genom att få den att blinka)\n- Tryck anslut</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">- Säkerställ att Bluetooth är aktiverad\n- Knäpp fast sensorn i trosan\n- Välj din sensor (om du ser fler än en sensor, säkerställ att du väljer rätt genom att få den att blinka)\n- Tryck anslut</string>
     <string name="none">Ingen</string>
     <string name="got_it">Jag fattar</string>
     <string name="get_started">Kom igång</string>

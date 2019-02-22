@@ -9,7 +9,7 @@ import android.view.View;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.enumeration.ProfileInfo;
-import com.lifesensegroup.carin.enumeration.SensorType;
+import com.lifesensegroup.carin.enumeration.SensorVersion;
 
 public class SensorConnectionGuidePopup extends AppCompatActivity {
 
@@ -21,7 +21,7 @@ public class SensorConnectionGuidePopup extends AppCompatActivity {
         setContentView(R.layout.activity_sensor_connection_guide_popup);
 
         tvSensorConnectionGuide = findViewById(R.id.tvSensorConnectionGuide);
-        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorType.V2_0.name())){
+        if (ProfileManager.getInstance().get(ProfileInfo.StringType.SensorType).equals(SensorVersion.V2_0.name())){
             tvSensorConnectionGuide.setText(R.string.sensor_pairing_guide_sensor_v2_0);
         } else {
             tvSensorConnectionGuide.setText(R.string.sensor_pairing_guide_sensor_v2_1);

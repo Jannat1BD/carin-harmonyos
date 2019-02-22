@@ -18,7 +18,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.SensorAction
-import com.lifesensegroup.carin.enumeration.SensorType
+import com.lifesensegroup.carin.enumeration.SensorVersion
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate
@@ -53,8 +53,6 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
 
     private lateinit var sensorManager: SensorManager
     private var bluetoothAdapter: BluetoothAdapter? = null
-
-    //private var startSavingTime: Date? = null
 
     private var comingFromQuestions = false
 
@@ -132,11 +130,12 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
     }
 
     private fun showConnectionGuide() {
-        val message = if (ProfileManager.instance.get(ProfileInfo.StringType.SensorType) == SensorType.V2_0.name) {
-            resources.getString(R.string.sensor_pairing_guide_sensor_v2_0)
-        } else {
-            resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
-        }
+        val message = SensorVersion.values().find { it.name == ProfileManager.instance.get(ProfileInfo.StringType.SensorType) }?.let { sensorVersion ->
+            when (sensorVersion) {
+                SensorVersion.V2_0 -> resources.getString(R.string.sensor_pairing_guide_sensor_v2_0)
+                SensorVersion.V2_1 -> resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
+            }
+        } ?: resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
 
         AlertDialog.Builder(this)
                 .setMessage(message)

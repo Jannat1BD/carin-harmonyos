@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.SensorType
+import com.lifesensegroup.carin.enumeration.SensorVersion
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import kotlinx.android.synthetic.main.fragment_sensor_type_question.view.*
@@ -20,7 +20,7 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
     override var nextButtonDelegate: NextButtonDelegate? = null
 
     private var sensorSelected = false
-    private var sensorType: SensorType? = null
+    private var sensorType: SensorVersion? = null
     private lateinit var buttonsList: List<AppCompatImageButton>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -29,8 +29,8 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
 
         buttonsList = listOf(view.btnSensor_2_0, view.btnSensor_2_1)
 
-        view.btnSensor_2_0.tag = SensorType.V2_0.name
-        view.btnSensor_2_1.tag = SensorType.V2_1.name
+        view.btnSensor_2_0.tag = SensorVersion.V2_0.name
+        view.btnSensor_2_1.tag = SensorVersion.V2_1.name
 
         ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorTypeString ->
             setButtonsImages(buttonsList.single { button ->
@@ -42,7 +42,7 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
         val buttonListener = View.OnClickListener {button ->
             sensorSelected = true
             setNextButton()
-            sensorType = SensorType.valueOf(button.tag.toString())
+            sensorType = SensorVersion.valueOf(button.tag.toString())
             setButtonsImages(button as AppCompatImageButton)
         }
 
@@ -55,9 +55,9 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
 
     private fun setButtonsImages(selectedButton: AppCompatImageButton){
         for (button in buttonsList){
-            button.setImageResource(SensorType.valueOf(button.tag.toString()).defaultIconRes)
+            button.setImageResource(SensorVersion.valueOf(button.tag.toString()).defaultIconRes)
         }
-        selectedButton.setImageResource(SensorType.valueOf(selectedButton.tag.toString()).filledIconRes)
+        selectedButton.setImageResource(SensorVersion.valueOf(selectedButton.tag.toString()).filledIconRes)
     }
 
     override fun saveSetting() {
