@@ -500,7 +500,7 @@ public class SensorManager {
                 readingOutEvent = false;
 
                 int currentEventFromSensor = 0;
-                // Eventnr < curent eventnr -> start readout event
+                // Event nr < current event nr -> start readout event
                 try {
                     currentEventFromSensor = obj.getInt("CUR_EVT");
                 }

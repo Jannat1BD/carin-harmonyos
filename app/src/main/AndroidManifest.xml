@@ -20,7 +20,7 @@
 
     <application
         android:name=".model.App"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/app_icon"
         android:label="@string/app_short_name"
         android:supportsRtl="true"

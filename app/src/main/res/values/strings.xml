@@ -203,7 +203,7 @@
     </string-array>
     <string-array name="weight_units">
         <item name="kg">kg</item>
-        <item name="lbs">lbs</item>
+        <item name="lb">lb</item>
     </string-array>
 
 </resources>

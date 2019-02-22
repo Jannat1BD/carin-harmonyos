@@ -143,6 +143,6 @@
     </string-array>
     <string-array name="weight_units">
         <item name="kg">公斤</item>
-        <item name="lbs">磅</item>
+        <item name="lb">磅</item>
     </string-array>
 </resources>
