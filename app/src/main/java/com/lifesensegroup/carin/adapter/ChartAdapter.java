@@ -95,7 +95,7 @@ public class ChartAdapter extends ArrayAdapter {
         ((TextView) row.findViewById(R.id.txtDay)).setText(String.format(context.getResources().getString(R.string.day), cell.getCycleNumber()));
 
         Utils.LiquidVolumeUnit myFavouriteUnit = Utils.LiquidVolumeUnit.values()[SettingsManager.getInstance().get(Setting.IntType.FavouriteLiquidVolumeUnit)];
-        String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units_chart)[myFavouriteUnit.ordinal()];
+        String myFavouriteUnitText = getContext().getResources().getStringArray(R.array.liquid_volume_units)[myFavouriteUnit.ordinal()];
 
         // COFFEE
         ((TextView) row.findViewById(R.id.tvLblCoffee)).setText(String.valueOf(cell.getCycleDays().get(0).getNumCoffee()));

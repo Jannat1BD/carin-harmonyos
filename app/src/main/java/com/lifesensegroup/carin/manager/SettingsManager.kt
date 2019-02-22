@@ -26,7 +26,7 @@ class SettingsManager {
     companion object {
         @JvmStatic
         val instance = SettingsManager()
-        val VERSION = 3
+        val VERSION = 4
     }
 
     init {
@@ -54,6 +54,12 @@ class SettingsManager {
         }
         if (get(Setting.IntType.SETTINGS_VERSION) < 3) {
             set(Setting.BooleanType.HasDoneLogin, !prefs.getBoolean("isFirstUse", true))
+        }
+        if (get(Setting.IntType.SETTINGS_VERSION) < 4) {
+            // If I see that the favourite unit is fl oz IU, I set it to 1, that is the new generic fl oz
+            if (get(Setting.IntType.FavouriteLiquidVolumeUnit) == 2) {
+                set(Setting.IntType.FavouriteLiquidVolumeUnit, 1)
+            }
         }
 
         set(Setting.IntType.SETTINGS_VERSION, VERSION)

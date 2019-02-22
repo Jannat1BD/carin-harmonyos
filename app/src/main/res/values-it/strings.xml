@@ -132,15 +132,9 @@
     <string name="apache_license">Licenza Apache 2.0</string>
     <string name="mit_license">Licenza MIT</string>
     <!-- Arrays -->
-    <string-array name="liquid_volume_units_spinner">
-        <item name="ml">ml</item>
-        <item name="fl_oz_US">fl&#160;oz (US)</item>
-        <item name="fl_oz_IU">fl&#160;oz (IU)</item>
-    </string-array>
-    <string-array name="liquid_volume_units_chart">
+    <string-array name="liquid_volume_units">
         <item name="ml">ml</item>
         <item name="fl_oz_US">fl&#160;oz</item>
-        <item name="fl_oz_IU">fl&#160;oz</item>
     </string-array>
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Senti il tuo\npavimento pelvico</item>

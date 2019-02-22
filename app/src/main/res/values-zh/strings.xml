@@ -126,15 +126,9 @@
     <string name="apache_license">Apache许可证2.0</string>
     <string name="mit_license">MIT许可协议</string>
     <!-- Arrays -->
-    <string-array name="liquid_volume_units_spinner">
-        <item name="ml">毫升</item>
-        <item name="fl_oz_US">液體盎司 (US)</item>
-        <item name="fl_oz_IU">液體盎司 (IU)</item>
-    </string-array>
-    <string-array name="liquid_volume_units_chart">
+    <string-array name="liquid_volume_units">
         <item name="ml">毫升</item>
         <item name="fl_oz_US">液體盎司</item>
-        <item name="fl_oz_IU">液體盎司</item>
     </string-array>
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">感受您的骨盆底</item>

@@ -82,7 +82,7 @@ class AddDrink : AppCompatActivity() {
     }
 
     private fun setSpinnerVolumeUnit() {
-        val arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units_spinner, R.layout.custom_spinner)
+        val arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units, R.layout.custom_spinner)
         spinnerVolumeUnit.adapter = arrayAdapter
         spinnerVolumeUnit.setSelection(SettingsManager.instance.get(Setting.IntType.FavouriteLiquidVolumeUnit))
     }
