@@ -40,6 +40,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import io.realm.Realm;
+import io.realm.RealmResults;
+import io.realm.Sort;
+
 /**
  * Created by Francesco on 05/03/2018.
  */
@@ -353,10 +357,9 @@ public class SensorManager {
         }
 
         if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-            Cycle currentCycle = DBManager.instance.getLastCycle();
-            List leaks = currentCycle.getLeaks();
+            List<Leak> leaks = SensorManagerExternals.INSTANCE.getLeaks();
             if (!leaks.isEmpty()) {
-                Leak lastLeak = (Leak) leaks.get(leaks.size()-1);
+                Leak lastLeak = leaks.get(leaks.size()-1);
                 if (lastLeak.getEndDate() == null) {
                     SensorManagerExternals.INSTANCE.finishLastLeak(sensorEvent.getDate(), false);
                 }

@@ -4,6 +4,7 @@ import android.util.Log
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.model.Leak
 import com.lifesensegroup.carin.util.Utils
 import java.util.*
 
@@ -156,6 +157,20 @@ object SensorManagerExternals {
             retVal = SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion);
         }
         return retVal;
+    }
+
+    fun getLeaks() : List<Leak> {
+        return if (!isInTestMode) {
+            DBManager.instance.getLeaks()
+        } else {
+            val leaks = mutableListOf<Leak>()
+            val leak1 = Leak(32,1,1, Date(1000))
+            leak1.endDate = Date(10000)
+            val leak2 = Leak(63, 1, 1, Date(50000))
+            leaks.add(leak1)
+            leaks.add(leak2)
+            leaks
+        }
     }
 
 }

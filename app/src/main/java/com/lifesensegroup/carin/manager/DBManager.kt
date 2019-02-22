@@ -7,8 +7,6 @@
 
 package com.lifesensegroup.carin.manager
 
-import android.text.format.DateUtils
-import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
@@ -36,12 +34,12 @@ class DBManager {
 
     fun addLeakToLastCycle(startDate: Date, activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity,/* isDroplet,*/ SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
         leak.save()
     }
 
     fun addLeakToCycle(startDate: Date, activity: Int, cycle: Cycle){
-        val leak = Leak(activity,/* isDroplet,*/ SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, cycle), startDate)
+        val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, cycle), startDate)
         leak.save()
     }
 
@@ -64,11 +62,11 @@ class DBManager {
     }
 
     fun getLeaks() : List<Leak> {
-        return Leak().queryAll()
+        return Leak().queryAll().sortedBy { it.startDate }
     }
 
     fun getDrinks() : List<Drink> {
-        return Drink().queryAll()
+        return Drink().queryAll().sortedBy { it.date }
     }
 
     fun getCycle(number: Int) : Cycle? {

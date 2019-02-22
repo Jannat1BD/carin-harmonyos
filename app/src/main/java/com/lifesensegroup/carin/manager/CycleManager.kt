@@ -28,7 +28,7 @@ class CycleManager {
     }
 
     fun finishCurrentCycle(){
-        DBManager.instance.addDryToLastLeak(Date())
+        DBManager.instance.finishLastLeak(Date(), true)
         val lastCycle = DBManager.instance.getLastCycle() ?: return
         lastCycle.isFinished = true
         lastCycle.save()
