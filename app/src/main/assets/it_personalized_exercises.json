@@ -125,16 +125,16 @@
 	"link": "https://player.vimeo.com/external/318502242.hd.mp4?s=c3fdfb48c4ff7383a1f37ffa202a80ff563a2d74&profile_id=175",
 	"thumb": "https://i.vimeocdn.com/video/716944701_900x510.png"
 },
-{
+/*{
 	"code": "4.1",
 	"title": "Gambe alternate posizione supina (pt\u00A01)",
 	"description": "",
 	"link": "https://player.vimeo.com/external/318502326.hd.mp4?s=3c7dd21fa8c806034acaa41413eb84d99eba095f&profile_id=175",
 	"thumb": "https://i.vimeocdn.com/video/740697090_900x510.jpg"
-},
+},*/
 {
 	"code": "4.2",
-	"title": "Gambe alternate posizione supina (pt\u00A02)",
+	"title": "Gambe alternate posizione supina",
 	"description": "",
 	"link": "https://player.vimeo.com/external/318502363.hd.mp4?s=a443d60c4a41beeb76cf0746eb1139f77ff99fde&profile_id=175",
 	"thumb": "https://i.vimeocdn.com/video/716944789_900x510.png"

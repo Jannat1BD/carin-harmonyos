@@ -125,16 +125,16 @@
 	"link": "https://player.vimeo.com/external/302010293.hd.mp4?s=7145bd25c2edbb399b0605cec7f1beb8cc52ae1d&profile_id=175",
 	"thumb": "https://i.vimeocdn.com/video/716944701_900x510.png"
 },
-{
+/*{
 	"code": "4.1",
 	"title": "Back Position Alternating Leg pt\u00A01",
 	"description": "",
 	"link": "https://player.vimeo.com/external/302010330.hd.mp4?s=9c963f282fe032ad6108408ea4d1990e434cdf9d&profile_id=175",
 	"thumb": "https://i.vimeocdn.com/video/740697090_900x510.jpg"
-},
+},*/
 {
 	"code": "4.2",
-	"title": "Back Position Alternating Leg pt\u00A02",
+	"title": "Back Position Alternating Leg",
 	"description": "",
 	"link": "https://player.vimeo.com/external/302010343.hd.mp4?s=049aee409012f21c6c93f835eade2d2d43e85c70&profile_id=175",
 	"thumb": "https://i.vimeocdn.com/video/716944789_900x510.png"
