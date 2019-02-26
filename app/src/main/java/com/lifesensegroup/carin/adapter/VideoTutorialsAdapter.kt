@@ -13,7 +13,7 @@ import com.lifesensegroup.carin.view.VideoPlayer
 import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
 import org.jetbrains.anko.startActivity
 
-class VideoTutorialsAdapter(val context: Context, val videoTutorialsList: List<VideoTutorial>) : RecyclerView.Adapter<VideoTutorialsAdapter.MyViewHolder>(){
+class VideoTutorialsAdapter(val context: Context, private val videoTutorialsList: List<VideoTutorial>) : RecyclerView.Adapter<VideoTutorialsAdapter.MyViewHolder>(){
 
     override fun getItemCount(): Int {
         return videoTutorialsList.count()
