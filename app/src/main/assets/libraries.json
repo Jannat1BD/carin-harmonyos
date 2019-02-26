@@ -2,61 +2,61 @@
 	{
 		"name": "Anko",
 		"link": "https://github.com/Kotlin/anko",
-		"copyright": "Copyright &#169; 2014 Jetbrains",
-		"library": "Apache"
+		"copyright": "Copyright @ 2014 Jetbrains",
+		"license": "Apache"
 	},
 	{
 		"name": "Butter Knife",
 		"link": "http://jakewharton.github.io/butterknife/",
-		"copyright": "Copyright &#169; 2013 Jake Wharton",
-		"library": "Apache"
+		"copyright": "Copyright @ 2013 Jake Wharton",
+		"license": "Apache"
     },
     {
 		"name": "ExoPlayer",
 		"link": "https://github.com/google/ExoPlayer",
-		"copyright": "Copyright &#169; Google",
-		"library": "Apache"
+		"copyright": "Copyright @ Google",
+		"license": "Apache"
     },
     {
 		"name": "KeyboardVisibilityEvent",
 		"link": "https://github.com/yshrsmz/KeyboardVisibilityEvent",
-		"copyright": "Copyright &#169; 2015&#8211;2017 Shimizu Yasuhiro (yshrsmz)",
-		"library": "Apache"
+		"copyright": "Copyright @ 2015-2017 Shimizu Yasuhiro (yshrsmz)",
+		"license": "Apache"
     },
 	{
 		"name": "Kotlin Realm Extensions",
 		"link": "https://github.com/vicpinm/Kotlin-Realm-Extensions",
-		"copyright": "Copyright &#169; vicpinm",
-		"library": "Apache"
+		"copyright": "Copyright @ vicpinm",
+		"license": "Apache"
 	},
 	{
 		"name": "Material Calendar View",
 		"link": "https://github.com/prolificinteractive/material-calendarview",
-		"copyright": "Copyright &#169; 2017 Prolific Interactive",
-		"library": "MIT"
+		"copyright": "Copyright @ 2017 Prolific Interactive",
+		"license": "MIT"
 	},
 	{
 		"name": "MPAndroidChart",
 		"link": "http://square.github.io/okhttp/",
-		"copyright": "Copyright &#169; 2016 Philipp Jahoda",
-		"library": "Apache"
+		"copyright": "Copyright @ 2016 Philipp Jahoda",
+		"license": "Apache"
 	},
 	{
 		"name": "OkHttp",
 		"link": "http://jakewharton.github.io/butterknife/",
-		"copyright": "Copyright &#169; 2016 Square, Inc.",
-		"library": "Apache"
+		"copyright": "Copyright @ 2016 Square, Inc.",
+		"license": "Apache"
 	},
 	{
 		"name": "Picasso",
 		"link": "http://square.github.io/picasso/",
-		"copyright": "Copyright &#169; 2013 Square, Inc.",
-		"library": "Apache"
+		"copyright": "Copyright @ 2013 Square, Inc.",
+		"license": "Apache"
 	},
 	{
 		"name": "Realm",
 		"link": "https://github.com/realm/realm-java",
-		"copyright": "Copyright &#169; 2014&#8211;2017 Realm",
-		"library": "Apache"
+		"copyright": "Copyright @ 2014-2017 Realm",
+		"license": "Apache"
 	}
 ]

@@ -4,19 +4,21 @@ import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.graphics.Paint
-import android.net.Uri
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.LinearLayoutManager
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.adapter.LibrariesAdapter
 import com.lifesensegroup.carin.enumeration.License
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.model.Library
 import kotlinx.android.synthetic.main.activity_about.*
 import org.jetbrains.anko.doAsync
+import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
 import org.json.JSONArray
@@ -40,7 +42,8 @@ class AboutActivity : AppCompatActivity() {
         tvAppVersion.text = BuildConfig.VERSION_NAME
 
         loadLibraries {
-            
+            rvLibraries.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            rvLibraries.adapter = LibrariesAdapter(this, librariesList)
         }
 
         setButtonsListeners()
@@ -53,7 +56,7 @@ class AboutActivity : AppCompatActivity() {
 
     private fun loadLibraries(onDidComplete: ()-> Unit) {
         doAsync {
-            val librariesTextFile = assets.open("libraries").bufferedReader().use {
+            val librariesTextFile = assets.open("libraries.json").bufferedReader().use {
                 it.readText()
             }
 
@@ -74,6 +77,7 @@ class AboutActivity : AppCompatActivity() {
                         )
                 librariesList.add(library)
             }
+
             uiThread {
                 onDidComplete()
             }
@@ -81,8 +85,8 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun setButtonsListeners(){
-        btnClose.setOnClickListener { finish() }
-        btnPairNewSensor.setOnClickListener { connectNewSensor() }
+        btnClose.onClick { finish() }
+        btnPairNewSensor.onClick { connectNewSensor() }
 
         tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
         tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
@@ -98,20 +102,6 @@ class AboutActivity : AppCompatActivity() {
                     "text" to resources.getString(R.string.mit_license_text)
             )
         }
-
-        btnAnko.setOnClickListener { openUriWithResource(R.string.anko_link) }
-        btnButterKnife.setOnClickListener { openUriWithResource(R.string.butter_knife_link) }
-        btnKotlinRealmExtensions.setOnClickListener { openUriWithResource(R.string.kotlin_realm_extensions_link) }
-        btnMaterialCalendarView.setOnClickListener { openUriWithResource(R.string.material_calendar_view_link) }
-        btnMPAndroidChart.setOnClickListener { openUriWithResource(R.string.mp_android_chart_link) }
-        btnOkHttp.setOnClickListener { openUriWithResource(R.string.ok_http_link) }
-        btnPicasso.setOnClickListener { openUriWithResource(R.string.picasso_link) }
-        btnRealm.setOnClickListener { openUriWithResource(R.string.realm_link) }
-    }
-
-    private fun openUriWithResource(res: Int){
-        val uri = Uri.parse(resources.getString(res))
-        startActivity(Intent(Intent.ACTION_VIEW, uri))
     }
 
     private fun setSensorMacAddress(){

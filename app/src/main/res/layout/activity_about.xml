@@ -57,7 +57,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ScrollView
+        <android.support.v4.widget.NestedScrollView
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintRight_toRightOf="parent"
@@ -208,29 +208,41 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/btnPairNewSensor" />
 
-                <android.support.v7.widget.AppCompatTextView
-                    android:id="@+id/tvTermsAndConditions"
-                    android:layout_width="wrap_content"
+                <android.support.v7.widget.LinearLayoutCompat
+                    android:id="@+id/layoutTermsAndConditions"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/terms_and_conditions"
                     app:layout_constraintTop_toBottomOf="@+id/frame2"
-                    android:layout_marginTop="16dp"
-                    android:fontFamily="@font/futura_std_heavy"
-                    android:padding="7dp"
-                    android:background="?android:selectableItemBackground"
-                    android:textSize="15sp"/>
+                    app:layout_constraintBottom_toTopOf="@+id/frame3"
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:divider="@drawable/linear_vertical_spacing_thin" >
 
-                <android.support.v7.widget.AppCompatTextView
-                    android:id="@+id/tvPrivacyPolicy"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/privacy_policy"
-                    app:layout_constraintTop_toBottomOf="@+id/tvTermsAndConditions"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="@font/futura_std_heavy"
-                    android:padding="7dp"
-                    android:background="?android:selectableItemBackground"
-                    android:textSize="15sp"/>
+                    <android.support.v7.widget.AppCompatTextView
+                        android:id="@+id/tvTermsAndConditions"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/terms_and_conditions"
+                        app:layout_constraintTop_toBottomOf="@+id/frame2"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/futura_std_heavy"
+                        android:padding="6dp"
+                        android:background="?android:selectableItemBackground"
+                        android:textSize="15sp"/>
+
+                    <android.support.v7.widget.AppCompatTextView
+                        android:id="@+id/tvPrivacyPolicy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/privacy_policy"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTermsAndConditions"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/futura_std_heavy"
+                        android:padding="6dp"
+                        android:background="?android:selectableItemBackground"
+                        android:textSize="15sp"/>
+
+                </android.support.v7.widget.LinearLayoutCompat>
 
                 <FrameLayout
                     android:id="@+id/frame3"
@@ -240,7 +252,7 @@
                     android:background="@color/violet"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvPrivacyPolicy" />
+                    app:layout_constraintTop_toBottomOf="@+id/layoutTermsAndConditions" />
 
                 <LinearLayout
                     android:id="@+id/librariesList"
@@ -250,9 +262,10 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/frame3"
                     android:orientation="vertical"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="20dp"
                     android:showDividers="middle"
-                    android:divider="@drawable/linear_vertical_spacing_thick">
+                    android:divider="@drawable/linear_vertical_spacing_thick"
+                    android:padding="6dp">
 
                     <android.support.v7.widget.AppCompatTextView
                         android:id="@+id/tvAppUsesLibraries"
@@ -261,453 +274,10 @@
                         android:text="@string/app_uses_libraries"
                         android:textSize="16sp" />
 
-                    <LinearLayout
-                        android:id="@+id/ankoLibrary"
+                    <android.support.v7.widget.RecyclerView
+                        android:id="@+id/rvLibraries"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvAnko"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:text="@string/anko"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvAnko"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnAnko"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvAnkoCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/anko_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvAnkoLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/butterKnifeLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvButterKnife"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:text="@string/butter_knife"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvButterKnife"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnButterKnife"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvButterKnifeCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/butter_knife_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvButterKnifeLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/kotlinRealmExtensionsLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvKotlinRealmExtensions"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/kotlin_realm_extensions"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvKotlinRealmExtensions"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnKotlinRealmExtensions"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvKotlinRealmExtensionsCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/kotlin_realm_extensions_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvKotlinRealmExtensionsLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/materialCalendarViewLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvMaterialCalendarView"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/material_calendar_view"
-                                android:textSize="14sp"
-                                android:textStyle="bold"/>
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvMaterialCalendarView"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnMaterialCalendarView"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvMaterialCalendarViewCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/material_calendar_view_copyright"
-                            android:textSize="14sp"/>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvMaterialCalendarViewLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/mit_license"
-                            android:textSize="14sp"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/mpAndroidChartLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvMPAndroidChart"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/mp_android_chart"
-                                android:textSize="14sp"
-                                android:textStyle="bold"/>
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvMPAndroidChart"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnMPAndroidChart"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvMPAndroidChartCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/mp_android_chart_copyright"
-                            android:textSize="14sp"/>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvMPAndroidChartLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/okHttpLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvOkHttp"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/ok_http"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvOkHttp"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnOkHttp"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvOkHttpCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ok_http_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvOkHttpLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/picassoLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvPicasso"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:text="@string/picasso"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvPicasso"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnPicasso"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvPicassoCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/picasso_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvPicassoLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/realmLibrary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:showDividers="middle"
-                        android:divider="@drawable/linear_vertical_spacing_thin">
-
-                        <android.support.constraint.ConstraintLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content">
-
-                            <android.support.v7.widget.AppCompatTextView
-                                android:id="@+id/tvRealm"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/realm"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <android.support.v7.widget.AppCompatImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                app:srcCompat="@drawable/ic_launch_black_24dp"
-                                app:layout_constraintStart_toEndOf="@+id/tvRealm"
-                                android:layout_marginStart="8dp"
-                                app:tint="@color/darkGrey"/>
-
-                            <android.support.v7.widget.AppCompatButton
-                                android:id="@+id/btnRealm"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                android:background="?android:selectableItemBackground"/>
-
-                        </android.support.constraint.ConstraintLayout>
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvRealmCopyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/realm_copyright"
-                            android:textSize="14sp" />
-
-                        <android.support.v7.widget.AppCompatTextView
-                            android:id="@+id/tvRealmLicense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/apache_license"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
+                        android:layout_height="wrap_content" />
 
                 </LinearLayout>
 
@@ -758,7 +328,8 @@
                 </LinearLayout>
 
             </android.support.constraint.ConstraintLayout>
-        </ScrollView>
+
+        </android.support.v4.widget.NestedScrollView>
 
     </android.support.constraint.ConstraintLayout>
 </LinearLayout>
