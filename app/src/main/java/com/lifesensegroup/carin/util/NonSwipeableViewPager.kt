@@ -2,7 +2,7 @@ package com.lifesensegroup.carin.util
 
 import android.content.Context
 import android.view.MotionEvent
-import android.support.v4.view.ViewPager
+import androidx.viewpager.widget.ViewPager
 import android.util.AttributeSet
 import android.view.animation.DecelerateInterpolator
 import android.widget.Scroller

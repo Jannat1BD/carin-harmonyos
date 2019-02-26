@@ -8,21 +8,21 @@
     android:weightSum="100"
     tools:context=".view.QuestionsActivity" >
 
-    <android.support.v4.view.ViewPager
+    <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="86"
         android:background="@color/grey242"/>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/navigationView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="14"
         android:background="@color/lifesense_dark_purple">
 
-        <android.support.v7.widget.AppCompatImageButton
+        <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/btnBack"
             app:srcCompat="@drawable/ic_round_keyboard_arrow_left_24px"
             android:background="?android:attr/selectableItemBackground"
@@ -37,7 +37,7 @@
             app:layout_constraintTop_toTopOf="@+id/dotsTabLayout"
             app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout" />
 
-        <android.support.design.widget.TabLayout
+        <com.google.android.material.tabs.TabLayout
             android:id="@+id/dotsTabLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -50,7 +50,7 @@
             app:tabGravity="center"
             app:tabMinWidth="32dp" />
 
-        <android.support.v7.widget.AppCompatImageButton
+        <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/btnNext"
             app:srcCompat="@drawable/ic_round_keyboard_arrow_right_24px"
             android:background="?android:attr/selectableItemBackground"
@@ -64,5 +64,5 @@
             app:layout_constraintTop_toTopOf="@+id/dotsTabLayout"
             app:layout_constraintBottom_toBottomOf="@+id/dotsTabLayout" />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

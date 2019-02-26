@@ -7,8 +7,8 @@
 
 package com.lifesensegroup.carin.util
 
-import android.support.v4.content.res.ResourcesCompat
-import android.support.v7.app.AlertDialog
+import androidx.core.content.res.ResourcesCompat
+import androidx.appcompat.app.AlertDialog
 import android.util.AttributeSet
 import android.widget.Button
 import android.widget.TextView

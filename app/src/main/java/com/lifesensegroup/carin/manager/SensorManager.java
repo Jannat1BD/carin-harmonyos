@@ -13,7 +13,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.support.v4.content.LocalBroadcastManager;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
 
@@ -25,7 +25,6 @@ import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
-import com.lifesensegroup.carin.model.Cycle;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.util.SensorEvent;
 
@@ -39,10 +38,6 @@ import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
-import io.realm.Realm;
-import io.realm.RealmResults;
-import io.realm.Sort;
 
 /**
  * Created by Francesco on 05/03/2018.

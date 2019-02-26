@@ -1,12 +1,13 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
-import android.support.v7.app.AlertDialog
-import android.support.v7.widget.*
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.*
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.*

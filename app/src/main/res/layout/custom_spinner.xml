@@ -6,7 +6,7 @@
   ~ Last modified on 06/06/18 10:50
   -->
 
-<android.support.v7.widget.AppCompatTextView
+<androidx.appcompat.widget.AppCompatTextView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

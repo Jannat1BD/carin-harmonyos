@@ -1,8 +1,8 @@
 package com.lifesensegroup.carin.view
 
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.LinearLayoutManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter

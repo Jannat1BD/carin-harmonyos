@@ -1,7 +1,7 @@
 package com.lifesensegroup.carin.view
 
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.TermsAndConditionsAdapter
 import com.lifesensegroup.carin.view.fragment.FragmentHtml

@@ -17,12 +17,12 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true">
 
-        <android.support.constraint.ConstraintLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/appBar"
             android:layout_width="match_parent"
             android:layout_height="?android:attr/actionBarSize" >
 
-            <android.support.v7.widget.AppCompatImageButton
+            <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/btnClose"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -37,7 +37,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent" />
 
-            <android.support.v7.widget.AppCompatTextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvAddDrinkTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -49,7 +49,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"/>
 
-            <android.support.v7.widget.AppCompatImageButton
+            <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/btnSettings"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -63,7 +63,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_carin_sensor" />
 
-            <android.support.v7.widget.AppCompatImageView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imgConnected"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -85,7 +85,7 @@
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent" />
 
-        </android.support.constraint.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout
             android:id="@+id/content"
@@ -98,7 +98,7 @@
                 android:layout_height="0dp"
                 android:layout_weight="9">
 
-                <android.support.v7.widget.AppCompatTextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvChooseYourDrink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -129,7 +129,7 @@
                         android:layout_weight="1"
                         android:id="@+id/coffeeLayout">
 
-                        <android.support.v7.widget.AppCompatButton
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnCoffee"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -160,7 +160,7 @@
                             android:background="@color/coffee"
                             android:id="@+id/frameLayout"/>
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -173,7 +173,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <android.support.v7.widget.AppCompatImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView6"
@@ -191,7 +191,7 @@
                         android:layout_weight="1"
                         android:id="@+id/teaLayout">
 
-                        <android.support.v7.widget.AppCompatButton
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnTea"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -217,7 +217,7 @@
                             android:id="@+id/frameLayout4"
                             android:layout_alignParentEnd="true" />
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -230,7 +230,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <android.support.v7.widget.AppCompatImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView9"
@@ -255,7 +255,7 @@
                         android:layout_weight="1"
                         android:id="@+id/carbonatedLayout">
 
-                        <android.support.v7.widget.AppCompatButton
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnCarbonated"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -280,7 +280,7 @@
                             android:background="@color/carbonated"
                             android:id="@+id/frameLayout2" />
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -293,7 +293,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <android.support.v7.widget.AppCompatImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView7"
@@ -317,7 +317,7 @@
                         android:layout_weight="1"
                         android:id="@+id/alcoholLayout">
 
-                        <android.support.v7.widget.AppCompatButton
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnAlcohol"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -343,7 +343,7 @@
                             android:id="@+id/frameLayout5"
                             android:layout_alignParentEnd="true" />
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -356,7 +356,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <android.support.v7.widget.AppCompatImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView10"
@@ -381,7 +381,7 @@
                         android:layout_weight="1"
                         android:id="@+id/nonCarbonatedLayout">
 
-                        <android.support.v7.widget.AppCompatButton
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnNonCarbonated"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -405,7 +405,7 @@
                             android:background="@color/non_carbonated"
                             android:id="@+id/frameLayout3" />
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -418,7 +418,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <android.support.v7.widget.AppCompatImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView8"
@@ -453,7 +453,7 @@
                         android:layout_weight="1"
                         android:id="@+id/waterLayout">
 
-                        <android.support.v7.widget.AppCompatButton
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnWater"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -491,7 +491,7 @@
                             android:id="@+id/frameLayout6"
                             android:layout_alignParentEnd="true" />
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -504,7 +504,7 @@
                             android:textSize="15sp"
                             android:textColor="@android:color/black" />
 
-                        <android.support.v7.widget.AppCompatImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:id="@+id/imageView11"
@@ -552,7 +552,7 @@
                         android:layout_weight="1"
                         android:gravity="center">
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -564,7 +564,7 @@
                             android:layout_marginLeft="20dp"
                             android:textColor="@color/grey" />
 
-                        <android.support.v7.widget.AppCompatEditText
+                        <androidx.appcompat.widget.AppCompatEditText
                             android:id="@+id/txtDrinkQuantity"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
@@ -594,7 +594,7 @@
                         android:layout_height="0dp"
                         android:layout_weight="1" >
 
-                        <android.support.v7.widget.AppCompatTextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -670,7 +670,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1" />
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnEnter"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"

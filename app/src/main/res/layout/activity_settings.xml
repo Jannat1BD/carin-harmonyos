@@ -10,12 +10,12 @@
     android:background="@android:color/white"
     tools:context=".view.Settings">
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="?android:attr/actionBarSize">
 
-        <android.support.v7.widget.AppCompatImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imgSensor"
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -28,7 +28,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_carin_sensor" />
 
-        <android.support.v7.widget.AppCompatImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imgConnected"
             android:layout_width="20dp"
             android:layout_height="20dp"
@@ -41,7 +41,7 @@
             app:layout_constraintTop_toTopOf="@+id/imgSensor"
             app:layout_constraintVertical_bias="0.3" />
 
-        <android.support.v7.widget.AppCompatImageButton
+        <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/btnClose"
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -56,7 +56,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent" />
 
-        <android.support.v7.widget.AppCompatTextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvSettingsTitle"
             style="@style/SectionTitle"
             android:layout_width="wrap_content"
@@ -74,14 +74,14 @@
             app:layout_constraintBottom_toBottomOf="parent"
             android:background="@color/lifesense_light_purple" />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="25">
 
-        <android.support.v7.widget.AppCompatTextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvCarinSensor"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -94,7 +94,7 @@
             app:layout_constraintBottom_toTopOf="@+id/tvConnectionStatus"
             app:layout_constraintVertical_chainStyle="packed"/>
 
-        <android.support.v7.widget.AppCompatTextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvConnectionStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -107,7 +107,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginTop="8dp"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
         android:orientation="vertical"
@@ -151,7 +151,7 @@
                     android:layout_height="match_parent"
                     android:background="#907d8f" />
 
-                <android.support.v7.widget.AppCompatTextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvSendAllNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -169,7 +169,7 @@
                     android:layout_marginEnd="20dp"
                     android:background="#EFEFF4">
 
-                    <android.support.v7.widget.AppCompatImageView
+                    <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/chkAllNotifs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -182,7 +182,7 @@
 
                 </FrameLayout>
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSendAllNotifs"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -201,7 +201,7 @@
                     android:layout_height="match_parent"
                     android:background="#d4d4d4" />
 
-                <android.support.v7.widget.AppCompatTextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvSendMeasureDayNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -219,7 +219,7 @@
                     android:layout_marginEnd="20dp"
                     android:background="#EFEFF4">
 
-                    <android.support.v7.widget.AppCompatImageView
+                    <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/chkReminders"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -230,7 +230,7 @@
                         android:visibility="invisible" />
                 </FrameLayout>
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSendMeasureDayNotifs"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -249,7 +249,7 @@
                     android:layout_height="match_parent"
                     android:background="#d47dbe" />
 
-                <android.support.v7.widget.AppCompatTextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvKeepItQuiet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -267,7 +267,7 @@
                     android:layout_marginEnd="20dp"
                     android:background="#EFEFF4">
 
-                    <android.support.v7.widget.AppCompatImageView
+                    <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/chkNoNotifs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -278,7 +278,7 @@
                         android:visibility="invisible" />
                 </FrameLayout>
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnKeepItQuiet"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -331,7 +331,7 @@
                     android:text="@string/send_summary"
                     style="@style/Settings_Normal_Row" />
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSendSummary"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -384,7 +384,7 @@
                     android:text="@string/stop_measure"
                     style="@style/Settings_Normal_Row" />
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnStopMeasure"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -447,7 +447,7 @@
                     android:layout_centerVertical="true"
                     style="@style/Settings_Normal_Row" />
 
-                <android.support.v7.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnAbout"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

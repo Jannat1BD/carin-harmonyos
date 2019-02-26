@@ -3,9 +3,9 @@ package com.lifesensegroup.carin.view
 import android.content.*
 import android.os.Bundle
 import android.os.Handler
-import android.support.v4.content.LocalBroadcastManager
-import android.support.v7.app.AlertDialog
-import android.support.v7.app.AppCompatActivity
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import android.view.View
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
@@ -51,7 +51,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {

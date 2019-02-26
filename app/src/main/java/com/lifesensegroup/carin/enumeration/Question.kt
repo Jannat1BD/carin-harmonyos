@@ -1,6 +1,6 @@
 package com.lifesensegroup.carin.enumeration
 
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import com.lifesensegroup.carin.view.fragment.*
 
 enum class Question(val settingsValue: String) {
