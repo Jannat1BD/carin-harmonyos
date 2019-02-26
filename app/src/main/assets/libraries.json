@@ -1,0 +1,62 @@
+[
+	{
+		"name": "Anko",
+		"link": "https://github.com/Kotlin/anko",
+		"copyright": "Copyright &#169; 2014 Jetbrains",
+		"library": "Apache"
+	},
+	{
+		"name": "Butter Knife",
+		"link": "http://jakewharton.github.io/butterknife/",
+		"copyright": "Copyright &#169; 2013 Jake Wharton",
+		"library": "Apache"
+    },
+    {
+		"name": "ExoPlayer",
+		"link": "https://github.com/google/ExoPlayer",
+		"copyright": "Copyright &#169; Google",
+		"library": "Apache"
+    },
+    {
+		"name": "KeyboardVisibilityEvent",
+		"link": "https://github.com/yshrsmz/KeyboardVisibilityEvent",
+		"copyright": "Copyright &#169; 2015&#8211;2017 Shimizu Yasuhiro (yshrsmz)",
+		"library": "Apache"
+    },
+	{
+		"name": "Kotlin Realm Extensions",
+		"link": "https://github.com/vicpinm/Kotlin-Realm-Extensions",
+		"copyright": "Copyright &#169; vicpinm",
+		"library": "Apache"
+	},
+	{
+		"name": "Material Calendar View",
+		"link": "https://github.com/prolificinteractive/material-calendarview",
+		"copyright": "Copyright &#169; 2017 Prolific Interactive",
+		"library": "MIT"
+	},
+	{
+		"name": "MPAndroidChart",
+		"link": "http://square.github.io/okhttp/",
+		"copyright": "Copyright &#169; 2016 Philipp Jahoda",
+		"library": "Apache"
+	},
+	{
+		"name": "OkHttp",
+		"link": "http://jakewharton.github.io/butterknife/",
+		"copyright": "Copyright &#169; 2016 Square, Inc.",
+		"library": "Apache"
+	},
+	{
+		"name": "Picasso",
+		"link": "http://square.github.io/picasso/",
+		"copyright": "Copyright &#169; 2013 Square, Inc.",
+		"library": "Apache"
+	},
+	{
+		"name": "Realm",
+		"link": "https://github.com/realm/realm-java",
+		"copyright": "Copyright &#169; 2014&#8211;2017 Realm",
+		"library": "Apache"
+	}
+]

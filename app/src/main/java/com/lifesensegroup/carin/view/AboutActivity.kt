@@ -11,15 +11,25 @@ import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.enumeration.License
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.model.Library
 import kotlinx.android.synthetic.main.activity_about.*
+import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.uiThread
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+import java.lang.IllegalArgumentException
 
 class AboutActivity : AppCompatActivity() {
 
     private val REQUEST_ENABLE_BT = 0
     private val REQUEST_CONNECT_DEVICE_BT = 1
+
+    private var librariesList = emptyList<Library>().toMutableList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,12 +39,45 @@ class AboutActivity : AppCompatActivity() {
         tvMITLicense.paintFlags += Paint.UNDERLINE_TEXT_FLAG
         tvAppVersion.text = BuildConfig.VERSION_NAME
 
+        loadLibraries {
+            
+        }
+
         setButtonsListeners()
     }
 
     override fun onResume() {
         super.onResume()
         setSensorMacAddress()
+    }
+
+    private fun loadLibraries(onDidComplete: ()-> Unit) {
+        doAsync {
+            val librariesTextFile = assets.open("libraries").bufferedReader().use {
+                it.readText()
+            }
+
+            val jsonArray = try {
+                JSONArray(librariesTextFile)
+            } catch (e: JSONException){
+                e.printStackTrace()
+                return@doAsync
+            }
+
+            for (i in 0..(jsonArray.length()-1)){
+                val libraryJson = jsonArray[i] as JSONObject
+                val library = Library(
+                        libraryJson.getString("name"),
+                        libraryJson.getString("link"),
+                        libraryJson.getString("copyright"),
+                        try { License.valueOf(libraryJson.getString("license")).getText() } catch (e: IllegalArgumentException){""}
+                        )
+                librariesList.add(library)
+            }
+            uiThread {
+                onDidComplete()
+            }
+        }
     }
 
     private fun setButtonsListeners(){
