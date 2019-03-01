@@ -46,6 +46,8 @@ class Home : AppCompatActivity() {
         NotificationsManager.getInstance().init(App.context())
 
         setButtonsListeners()
+
+        fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).toUpperCase())
     }
 
     override fun onStart() {
@@ -65,7 +67,7 @@ class Home : AppCompatActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
-            setFABVisibility()
+            //setFABVisibility()
             // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
             if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
                 setProgressChartDefault()
@@ -106,11 +108,13 @@ class Home : AppCompatActivity() {
                 toast(R.string.internet_connection_required)
             }
         }
+        /*
         fabStartMeasure.setOnClickListener {
             Utils.showStartMeasuringDialogOld(this)
-        }
+        }*/
     }
 
+    /*
     private fun setFABVisibility() {
         if (FAB_UNLOCKED) {
             fabStartMeasure.show()
@@ -129,7 +133,7 @@ class Home : AppCompatActivity() {
         } else {
             fabStartMeasure.show()
         }
-    }
+    }*/
 
     private fun setProgressChartDefault() {
         progressDonut.progress = 0

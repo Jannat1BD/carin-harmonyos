@@ -177,7 +177,7 @@
             android:layout_marginEnd="8dp"
             android:layout_marginStart="8dp"
             android:orientation="vertical"
-            app:layout_constraintBottom_toTopOf="@+id/viewFab"
+            app:layout_constraintBottom_toTopOf="@+id/fabLayout"
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintLeft_toRightOf="@+id/glVer1"
             app:layout_constraintRight_toLeftOf="@+id/glVer2"
@@ -250,13 +250,7 @@
                     app:srcCompat="@drawable/ic_play" />
             </LinearLayout>
         </LinearLayout>
-
-        <View
-            android:id="@+id/viewFab"
-            android:layout_width="match_parent"
-            android:layout_height="88dp"
-            app:layout_constraintBottom_toBottomOf="parent" />
-
+<!--
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fabStartMeasure"
             android:layout_width="wrap_content"
@@ -268,6 +262,33 @@
             app:srcCompat="@drawable/ic_carin_sensor_only_border_thick3"
             android:tint="@android:color/white"
             style="@style/Widget.MaterialComponents.FloatingActionButton" />
+            -->
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/fabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <com.tuann.floatingactionbuttonexpandable.FloatingActionButtonExpandable
+                android:id="@+id/fabStartMeasuring"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_margin="16dp"
+                app:fab_padding_text_icon="16dp"
+                app:fab_text_color="@android:color/white"
+                app:fab_icon="@drawable/ic_carin_sensor_border_thick_white"
+                app:fab_bg_color="@color/persianGreen"
+                app:fab_expanded="true"
+                app:fab_content="@string/start_measuring"
+                app:fab_padding="12dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
