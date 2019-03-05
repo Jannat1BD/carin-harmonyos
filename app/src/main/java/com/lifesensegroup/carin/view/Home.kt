@@ -7,14 +7,17 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.view.View
+import androidx.core.content.res.ResourcesCompat
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
+import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
+import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 
@@ -24,11 +27,6 @@ class Home : AppCompatActivity() {
      * PROGRESS DEMO MODE that animates the progress at the start of the Home screen
      */
     private val PROGRESS_DEMO = false
-
-    /**
-     * FAB UNLOCKED to freely create cycles without waiting for their end
-     */
-    private val FAB_UNLOCKED = false
 
     private var broadcastReceiver: BroadcastReceiver? = null
     private var intentFilter: IntentFilter? = null
@@ -48,6 +46,9 @@ class Home : AppCompatActivity() {
         setButtonsListeners()
 
         fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).toUpperCase())
+        ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
+            fabStartMeasuring.setTypeface(font)
+        }
     }
 
     override fun onStart() {
@@ -67,7 +68,7 @@ class Home : AppCompatActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
-            //setFABVisibility()
+            setFABState()
             // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
             if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
                 setProgressChartDefault()
@@ -108,32 +109,10 @@ class Home : AppCompatActivity() {
                 toast(R.string.internet_connection_required)
             }
         }
-        /*
-        fabStartMeasure.setOnClickListener {
-            Utils.showStartMeasuringDialogOld(this)
-        }*/
+        fabStartMeasuring.onClick {
+            Utils.showStartMeasuringDialogOld(this@Home)
+        }
     }
-
-    /*
-    private fun setFABVisibility() {
-        if (FAB_UNLOCKED) {
-            fabStartMeasure.show()
-            return
-        }
-
-        DBManager.instance.getLastCycle()?.let { lastCycle ->
-            if (lastCycle.number!! == CycleManager.MAX_MEASURING_DAYS) {
-                fabStartMeasure.hide()
-                return
-            }
-        }
-
-        if (CycleManager.instance.isMeasuring()) {
-            fabStartMeasure.hide()
-        } else {
-            fabStartMeasure.show()
-        }
-    }*/
 
     private fun setProgressChartDefault() {
         progressDonut.progress = 0
@@ -171,6 +150,26 @@ class Home : AppCompatActivity() {
             tvProgressInfoPercentage.visibility = View.INVISIBLE
             tvProgressString.text = resources.getString(R.string.progress_not_available)
             progressDonut.progress = 1
+        }
+    }
+
+    private fun setFABState() {
+        when (CycleManager.instance.getMeasuringState()) {
+            MeasuringState.ShouldMeasure -> {
+                with(fabStartMeasuring) {
+                    visibility = View.VISIBLE
+                    elevation = 2f
+                    setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
+                }
+            }
+            MeasuringState.ShouldNotMeasure -> {
+                with(fabStartMeasuring) {
+                    visibility = View.VISIBLE
+                    elevation = 0f
+                    setBackgroundButtonColor(resources.getColor(R.color.grey226))
+                }
+            }
+            MeasuringState.Measuring -> fabStartMeasuring.visibility = View.GONE
         }
     }
 

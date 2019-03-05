@@ -9,11 +9,18 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.MeasuringState
+import com.lifesensegroup.carin.util.Utils
 import com.vicpin.krealmextensions.save
 import io.realm.Sort
 import java.util.*
 
 class CycleManager {
+
+    /**
+     * FAB UNLOCKED to freely create cycles without waiting for their end
+     */
+    private val FAB_UNLOCKED = false
 
     init {
         instance = this
@@ -51,7 +58,7 @@ class CycleManager {
         } ?: false
     }
 
-    fun finishCyclesIfNeeded(){
+    fun finishCyclesIfNeeded() {
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
         val now = Date()
         for (cycle in cycles){
@@ -62,8 +69,7 @@ class CycleManager {
         }
     }
 
-    fun getCycleDayFrom(date: Date, cycle: Cycle) : Int
-    {
+    fun getCycleDayFrom(date: Date, cycle: Cycle) : Int {
         val cycleDays = cycle.getDays()
         for ((index, day) in cycleDays.withIndex()){
             if (date >= day.start && date <= day.end){
@@ -71,5 +77,22 @@ class CycleManager {
             }
         }
         return 0
+    }
+
+    fun getMeasuringState() : MeasuringState {
+        return MeasuringState.ShouldNotMeasure
+        if (FAB_UNLOCKED) {
+            return MeasuringState.ShouldMeasure
+        }
+
+        if (isMeasuring()) {
+            return MeasuringState.Measuring
+        }
+        DBManager.instance.getCycles(Sort.ASCENDING).findLast { it.isFinished }?.let { cycle ->
+            if (Date().time - cycle.startDate!!.time < 7 * Utils.MILLIS_IN_A_DAY) {
+                return MeasuringState.ShouldNotMeasure
+            }
+        }
+        return MeasuringState.ShouldMeasure
     }
 }
