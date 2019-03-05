@@ -7,12 +7,16 @@
 
 package com.lifesensegroup.carin.manager
 
+import android.util.Log
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.util.Utils
 import com.vicpin.krealmextensions.save
 import io.realm.Sort
+import org.joda.time.Days
+import org.joda.time.LocalDate
+import java.time.temporal.ChronoUnit
 import java.util.*
 
 class CycleManager {
@@ -80,7 +84,6 @@ class CycleManager {
     }
 
     fun getMeasuringState() : MeasuringState {
-        return MeasuringState.ShouldNotMeasure
         if (FAB_UNLOCKED) {
             return MeasuringState.ShouldMeasure
         }
@@ -89,7 +92,7 @@ class CycleManager {
             return MeasuringState.Measuring
         }
         DBManager.instance.getCycles(Sort.ASCENDING).findLast { it.isFinished }?.let { cycle ->
-            if (Date().time - cycle.startDate!!.time < 7 * Utils.MILLIS_IN_A_DAY) {
+            if (Days.daysBetween(LocalDate(Date()), LocalDate(cycle.startDate!!)).days < 7) { // todo check if it really works
                 return MeasuringState.ShouldNotMeasure
             }
         }

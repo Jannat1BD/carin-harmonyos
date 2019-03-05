@@ -17,6 +17,7 @@ import androidx.constraintlayout.widget.Constraints
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.MeasuringState
 
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
@@ -293,8 +294,8 @@ object Utils {
             AlertDialog.Builder(activity)
                     .setTitle(R.string.start_measuring)
                     .setMessage(R.string.start_measuring_details)
-                    .setPositiveButton(R.string.start) { _, _ -> SensorManager.getInstance().startMeasure() }
-                    .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                    .setPositiveButton(R.string.start) { _,_ -> SensorManager.getInstance().startMeasure() }
+                    .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
                     .show()
                     .customized()
         } else {
@@ -311,6 +312,19 @@ object Utils {
                     .show()
                     .customized()
         }
+    }
+
+    fun showShouldNotMeasureDialog(activity: Activity) {
+        AlertDialog.Builder(activity)
+                .setTitle(R.string.start_measuring)
+                .setMessage(R.string.should_not_measure)
+                .setPositiveButton(R.string.start_anyway) { dialog,_ ->
+                    dialog.dismiss()
+                    showStartMeasuringDialogOld(activity)
+                }
+                .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+                .show()
+                .customized()
     }
 
     @Throws(ArrayIndexOutOfBoundsException::class)

@@ -120,7 +120,8 @@
     <string name="write_external_storage_permission_reason">カリンアプリはこのスマホの<b>内部メモリ</b> に測定データを保存します</string>
     <string name="history">以前のビデオを見る</string>
     <string name="exercises">エクササイズ</string>
-
+    <string name="apache_license">Apache 2.0 License</string>
+    <string name="mit_license">MIT License</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">骨盤底筋を意識\nしましょう</item>

@@ -160,6 +160,7 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
+                    onClick { Utils.showStartMeasuringDialogOld(this@Home) }
                 }
             }
             MeasuringState.ShouldNotMeasure -> {
@@ -167,6 +168,7 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 0f
                     setBackgroundButtonColor(resources.getColor(R.color.grey226))
+                    onClick { Utils.showShouldNotMeasureDialog(this@Home) }
                 }
             }
             MeasuringState.Measuring -> fabStartMeasuring.visibility = View.GONE
