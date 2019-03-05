@@ -23,36 +23,6 @@
         FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
         WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     </string>
-    <!-- Credits -->
-    <string name="fit_chart" translatable="false">Fit Chart</string>
-    <string name="fit_chart_copyright" translatable="false">Copyright &#169; 2015 Txus Ballesteros</string>
-    <string name="fit_chart_link" translatable="false">https://github.com/txusballesteros/fit-chart</string>
-    <string name="realm" translatable="false">Realm Java</string>
-    <string name="realm_link" translatable="false">https://github.com/realm/realm-java</string>
-    <string name="realm_copyright" translatable="false">Copyright &#169; 2014&#8211;2017 Realm</string>
-    <string name="material_calendar_view" translatable="false">Material Calendar View</string>
-    <string name="material_calendar_view_link" translatable="false">https://github.com/prolificinteractive/material-calendarview</string>
-    <string name="material_calendar_view_copyright" translatable="false">Copyright &#169; 2017 Prolific Interactive</string>
-    <string name="mp_android_chart" translatable="false">MPAndroidChart</string>
-    <string name="mp_android_chart_copyright" translatable="false">Copyright &#169; 2016 Philipp Jahoda</string>
-    <string name="mp_android_chart_link" translatable="false">https://github.com/PhilJay/MPAndroidChart</string>
-    <string name="butter_knife" translatable="false">Butter Knife</string>
-    <string name="butter_knife_copyright" translatable="false">Copyright &#169; 2013 Jake Wharton</string>
-    <string name="butter_knife_link" translatable="false">http://jakewharton.github.io/butterknife/</string>
-    <string name="kotlin_realm_extensions" translatable="false">Kotlin-Realm-Extensions</string>
-    <string name="kotlin_realm_extensions_copyright" translatable="false">Copyright &#169; vicpinm</string>
-    <string name="kotlin_realm_extensions_link" translatable="false">https://github.com/vicpinm/Kotlin-Realm-Extensions</string>
-    <string name="ok_http" translatable="false">OkHttp</string>
-    <string name="ok_http_copyright" translatable="false">Copyright &#169; 2016 Square, Inc.</string>
-    <string name="ok_http_link" translatable="false">http://square.github.io/okhttp/</string>
-    <string name="anko" translatable="false">Anko</string>
-    <string name="anko_copyright" translatable="false">Copyright &#169; 2014 Jetbrains</string>
-    <string name="anko_link" translatable="false">https://github.com/Kotlin/anko</string>
-    <string name="picasso" translatable="false">Picasso</string>
-    <string name="picasso_copyright" translatable="false">Copyright &#169; 2013 Square, Inc.</string>
-    <string name="picasso_link" translatable="false">http://square.github.io/picasso/</string>
-    <!---->
-
 
     <string name="alcohol">Alcohol</string>
     <string name="coffee">Coffee</string>

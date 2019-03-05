@@ -2,7 +2,6 @@ package com.lifesensegroup.carin.view
 
 import android.content.*
 import android.os.Bundle
-import android.os.Handler
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -22,11 +21,6 @@ import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 
 class Home : AppCompatActivity() {
-
-    /**
-     * PROGRESS DEMO MODE that animates the progress at the start of the Home screen
-     */
-    private val PROGRESS_DEMO = false
 
     private var broadcastReceiver: BroadcastReceiver? = null
     private var intentFilter: IntentFilter? = null
@@ -119,14 +113,7 @@ class Home : AppCompatActivity() {
     }
 
     // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
-    // PS: Animation mode doesn't change anything in this case, I think it changes the filling mode when you have an array of values, not just one
     private fun setProgressChart(){
-        /////
-        if (PROGRESS_DEMO) {
-            setAnimatedProgress(0, 100)
-            return
-        }
-        /////
 
         DBManager.instance.getLastFinishedCycle()?.let { lastCycle ->
             lastCycle.number!!.takeIf {
@@ -173,39 +160,6 @@ class Home : AppCompatActivity() {
             }
             MeasuringState.Measuring -> fabStartMeasuring.visibility = View.GONE
         }
-    }
-
-    // FRA: For demo mode
-    private fun setAnimatedProgress(startProgress: Int, endProgress: Int) {
-        progressDonut.progress = startProgress
-        tvProgressInfoPercentage.text = "$startProgress%"
-
-        val handler = Handler()
-
-        val thread = Thread(Runnable {
-            var step = startProgress
-            try {
-                Thread.sleep(2500)
-            } catch (e: InterruptedException) {
-                e.printStackTrace()
-            }
-
-            while (step < endProgress) {
-                step += 1
-                val newStep = step
-                handler.post {
-                    progressDonut.progress = newStep
-                    tvProgressInfoPercentage.text = "$newStep%"
-                }
-                try {
-                    Thread.sleep(80)
-                } catch (e: InterruptedException) {
-                    e.printStackTrace()
-                }
-
-            }
-        })
-        thread.start()
     }
 
     private fun setConnectionStatusBroadcastReceiver() {
