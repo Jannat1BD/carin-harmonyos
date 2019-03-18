@@ -69,7 +69,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
         }
 
         sensorsRecyclerViewAdapter = SensorsRecyclerViewAdapter(this)
-        sensorManager = SensorManager.getInstance().init(this)
+        sensorManager = SensorManager.getInstance().init()
         bluetoothAdapter = sensorManager.bluetoothAdapter
 
         checkBluetoothConnection()

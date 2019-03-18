@@ -74,7 +74,7 @@
     <string name="app_uses_libraries">L\'app utilizza le seguenti librerie open-source:</string>
     <string name="close">Chiudi</string>
     <string name="email_subject">Carin - Dati esportati</string>
-    <string name="progress_not_available">I progressi saranno disponibil\ndopo il 2° giorno di misurazione</string>
+    <string name="progress_not_available">I progressi saranno disponibili\ndopo il 2° giorno di misurazione</string>
     <string name="no_sensor_found">Nessun sensore rilevato</string>
     <string name="pair_new_sensor">Associa un nuovo sensore</string>
     <string name="connect">connetti</string>
@@ -101,7 +101,7 @@
     <string name="staying_still">stai ferma</string>
     <string name="tutorial">Tutorial</string>
     <string name="not_yet">Non ancora!</string>
-    <string name="log_drinks_while_measuring">Inserisci le bevande durante un giorno di misurazione</string>
+    <string name="log_drinks_while_measuring">Inserisci le bevande durante il giorno di misurazione.</string>
     <string name="loading_video">Sto caricando il video&#8230;</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_and_conditions">Termini e Condizioni d\'uso</string>
@@ -131,6 +131,7 @@
     <string name="no_data_to_show">Nessun dato da mostrare.\nPremi qui per comincare la misurazione</string>
     <string name="apache_license">Licenza Apache 2.0</string>
     <string name="mit_license">Licenza MIT</string>
+    <string name="start_anyway">Inizia comunque</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>

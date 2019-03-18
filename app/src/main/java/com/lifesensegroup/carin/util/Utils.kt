@@ -102,9 +102,9 @@ object Utils {
     private const val kgLbsConversion: Double = 0.45359237
 
     fun convert(value: Int, targetUnit: WeightUnit) : Int {
-        when(targetUnit){
-            WeightUnit.Kg -> return (value * kgLbsConversion).toInt()
-            WeightUnit.Lbs -> return (value / kgLbsConversion).toInt()
+        return when(targetUnit){
+            WeightUnit.Kg -> (value * kgLbsConversion).toInt()
+            WeightUnit.Lbs -> (value / kgLbsConversion).toInt()
         }
     }
 
@@ -320,7 +320,7 @@ object Utils {
                 .setMessage(R.string.should_not_measure)
                 .setPositiveButton(R.string.start_anyway) { dialog,_ ->
                     dialog.dismiss()
-                    showStartMeasuringDialogOld(activity)
+                    showStartMeasuringDialogNew(activity)
                 }
                 .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
                 .show()

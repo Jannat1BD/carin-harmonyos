@@ -66,7 +66,7 @@ public class SensorsRecyclerViewAdapter extends RecyclerView.Adapter<SensorItemV
             @Override
             public void onClick(View v) {
                 SensorManager.getInstance().setSensorAction(SensorAction.BLINK);
-                SensorManager.getInstance().init(context);
+                SensorManager.getInstance().init();
                 SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.getMacAddress()));
             }
         });

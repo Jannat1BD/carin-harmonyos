@@ -50,8 +50,8 @@ public class SensorManager {
         return ourInstance;
     }
 
-    public SensorManager init(Context context){
-        this.context = context;
+    public SensorManager init(){
+        this.context = App.context();
         bluetoothManager = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
         bluetoothAdapter = bluetoothManager.getAdapter();
         return ourInstance;
@@ -113,8 +113,7 @@ public class SensorManager {
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
-    public void setTestMode()
-    {
+    public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
         isInTestMode = true;
     }
@@ -436,7 +435,7 @@ public class SensorManager {
         return str;
     }
 
-    public JSONObject parseJson(String input) {
+    private JSONObject parseJson(String input) {
         String str1 = input.replace("\'", "\"");
         String str2 = chopOffBadCharacters(str1);
 
@@ -451,7 +450,7 @@ public class SensorManager {
          return obj;
     }
 
-    public void processSensorInput(String input) {
+    private void processSensorInput(String input) {
         int delay = 1;
 
  		if (!input.contains("{")) // no json format so no event
@@ -602,7 +601,9 @@ public class SensorManager {
             if(CycleManager.instance.isMeasuring()){
                 if(!isConnected()){
                     sensorAction = SensorAction.READ;
-                    connectToMySensor();
+                    if (bluetoothAdapter != null) {
+                        connectToMySensor();
+                    }
                 }
             } else {
                 // FRA: If I'm not in a measuring day, I interrupt the communication with the sensor
@@ -647,7 +648,7 @@ public class SensorManager {
         }
     }
 
-    public void sendStartCycle(int cycleNr) {
+    private void sendStartCycle(int cycleNr) {
         sendStart = 1; // cycle nr 0 is not valid (!?)
     }
 
@@ -663,7 +664,7 @@ public class SensorManager {
         sendStop = 1;
     }
 
-    public void clearAllOutstandingCommands() {
+    private void clearAllOutstandingCommands() {
         sendStart = 0;
         sendStop  = 0;
         sendTimer = 0;

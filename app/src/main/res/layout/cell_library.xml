@@ -18,7 +18,7 @@
             android:id="@+id/tvName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/anko"
+            android:text="Library name"
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
@@ -53,14 +53,14 @@
         android:id="@+id/tvCopyright"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/anko_copyright"
+        android:text="Copyright"
         android:textSize="14sp" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvLicense"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/apache_license"
+        android:text="License"
         android:textSize="14sp" />
 
 </androidx.appcompat.widget.LinearLayoutCompat>

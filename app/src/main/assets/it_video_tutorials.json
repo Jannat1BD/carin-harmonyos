@@ -1,6 +1,6 @@
 [
     {
-        "title": "Ricevere la confezione",
+        "title": "Contenuto della confezione",
         "link_V2_0": "https://player.vimeo.com/external/267996702.hd.mp4?s=c0c77e563303f7c326c4fbcae54a48091c12136c&profile_id=175",
         "link_V2_1": "https://player.vimeo.com/external/286151463.hd.mp4?s=461d0de7734e62a421534efe7572a669c3d4afae&profile_id=175"
     },
@@ -27,7 +27,7 @@
         "link_V2_1": "https://player.vimeo.com/external/286151905.hd.mp4?s=7e58241f0cbb59c1e655f1d26511d6ecd008ee30&profile_id=175"
     },
     {
-        "title": "Avviare un giorno di misurazione",
+        "title": "Avviare il giorno di misurazione",
         "link": "https://player.vimeo.com/external/263771310.hd.mp4?s=1bdacb0f40febbe631bda077b937ee89172b0ece&profile_id=175"
     },
     {
@@ -51,7 +51,7 @@
         "link": "https://player.vimeo.com/external/263771400.hd.mp4?s=d99080e5fb189cc2aed91bb28a2a5fca50256320&profile_id=175"
     },
     {
-        "title": "Interrompere un giorno di misurazione",
+        "title": "Interrompere il giorno di misurazione",
         "link": "https://player.vimeo.com/external/263771427.hd.mp4?s=dd20e20a7528e681542349fe2c723156ae1fad78&profile_id=175"
     }
 ]

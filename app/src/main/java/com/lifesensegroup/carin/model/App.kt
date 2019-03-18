@@ -19,6 +19,11 @@ import io.realm.RealmConfiguration
 
 class App : Application() {
 
+    /**
+     *  FAKE_TEST_SENSOR
+     */
+    private val FAKE_TEST_SENSOR = true
+
     init {
         instance = this
     }
@@ -60,6 +65,11 @@ class App : Application() {
         FilesLocalization.setAllLocalizedFiles()
 
         Utils.createUUIDIfNecessary()
+
+        if (FAKE_TEST_SENSOR && SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()){
+            SettingsManager.instance.set(Setting.StringType.SensorName, "TEST SENSOR")
+            SettingsManager.instance.set(Setting.StringType.SensorAddress, "TE:ST:SE:NS:OR:XD")
+        }
     }
 
     override fun onTerminate() {
