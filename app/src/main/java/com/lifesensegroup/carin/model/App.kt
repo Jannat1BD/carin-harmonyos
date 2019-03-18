@@ -22,7 +22,7 @@ class App : Application() {
     /**
      *  FAKE_TEST_SENSOR
      */
-    private val FAKE_TEST_SENSOR = true
+    private val FAKE_TEST_SENSOR = false
 
     init {
         instance = this
