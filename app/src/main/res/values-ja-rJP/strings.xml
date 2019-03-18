@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ASSETS PREFIX -->
+    <string name="assets_prefix" translatable="false">ja</string>
+    <!---->
     <string name="alcohol">アルコール</string>
     <string name="coffee">コーヒー</string>
     <string name="carbonated">炭酸飲料</string>

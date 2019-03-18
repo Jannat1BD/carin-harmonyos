@@ -1,16 +1,19 @@
 package com.lifesensegroup.carin.util
 
+import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.model.App
 import java.util.*
 
 object FilesLocalization {
-    private val supportedNotificationsLanguages = listOf("en", "fr", "it", "ja", "nl", "sv", "zh")
-    private val supportedStandardExercisesLanguages = listOf("en", "it", "ja", "nl", "sv", "zh")
-    private val supportedPersonalizedExercisesLanguages = listOf("en", "it", "ja", "sv", "zh")
-    private val supportedTutorialsLanguages = listOf("en", "it", "ja", "nl", "zh")
+    private val supportedNotificationsLanguages = listOf("en", "fr", "it", "ja", "nl", "sv", "zh-TW")
+    private val supportedStandardExercisesLanguages = listOf("en", "it", "ja", "nl", "sv", "zh-TW")
+    private val supportedPersonalizedExercisesLanguages = listOf("en", "it", "ja", "sv", "zh-TW")
+    private val supportedTutorialsLanguages = listOf("en", "it", "ja", "nl", "zh-TW")
 
-    private val language = Locale.getDefault().language
+    //private val language = Locale.getDefault().country
+    private val language = App.context().resources.getString(R.string.assets_prefix)
 
     private fun setLocalizedDailyNotifications() {
         SettingsManager.instance.set(Setting.StringType.DailyNotificationsJsonUri,

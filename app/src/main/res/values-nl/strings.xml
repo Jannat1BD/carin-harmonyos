@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ASSETS PREFIX -->
+    <string name="assets_prefix" translatable="false">nl</string>
+    <!---->
     <string name="alcohol">Alcohol</string>
     <string name="coffee">Koffie</string>
     <string name="carbonated">Koolzuurhoudend</string>
