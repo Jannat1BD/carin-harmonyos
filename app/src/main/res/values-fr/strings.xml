@@ -56,7 +56,7 @@
     <string name="not_connected">non connecté</string>
     <string name="leak">Fuite</string>
     <string name="leaks">De fuites</string>
-    <string name="start_measuring">Commencer à prendre vos mesures</string>
+    <string name="start_measuring">Commencer à mesurer</string>
     <string name="start">Commencer</string>
     <string name="cancel">Annuler</string>
     <string name="load_videos_error">Désolé, les vidéos n\'ont pu être téléchargées.\nRéessayez plus tard</string>

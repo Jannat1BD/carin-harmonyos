@@ -58,7 +58,7 @@
     <string name="leaks">Lekken</string>
     <string name="start_measuring">Start meten</string>
     <string name="start">Start</string>
-    <string name="cancel">Cancel</string>
+    <string name="cancel">Annuleer</string>
     <string name="load_videos_error">Sorry, de video\'s kunnen niet worden weergegeven.\nProbeer later opnieuw.</string>
     <string name="milliliter">ml</string>
     <string name="internet_connection_required">Internet connectie is nodig om de video\'s te bekijken</string>
@@ -70,7 +70,7 @@
     <string name="about">Over</string>
     <string name="bluetooth_not_supported">Bluetooth niet ondersteund.</string>
     <string name="app_uses_libraries">Deze app gebruikt de volgende open-source libraries:</string>
-    <string name="close">Close</string>
+    <string name="close">Sluiten</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="progress_not_available">De vooruitgang is beschikbaar\nna de tweede meetdag</string>
     <string name="no_sensor_found">Geen sensor gevonden</string>
@@ -124,6 +124,15 @@
     <string name="pair">Koppelen</string>
     <string name="apache_license">Apache-licentie 2.0</string>
     <string name="mit_license">MIT-licentie</string>
+    <string name="not_now">Niet nu</string>
+    <string name="stop_measure_confirmation_title">Stop meetdag?</string>
+    <string name="no_data_to_show">Geen data.\nDruk om de meting te starten</string>
+    <string name="should_not_measure">We adviseren om maar 1 keer per week te meten.\nWil je toch starten?</string>
+    <string name="start_anyway">Starten</string>
+    <string name="start_measuring_details">Vergeet niet om de sensor in de onderbroek te klikken.</string>
+    <string name="start_measuring_no_sensor_details">Je hebt nog geen connectie met een sensor.\nMet een sensor kun je je voortgang meten en de videos unlocken.</string>
+    <string name="pair_and_start">Koppel sensor en start</string>
+    <string name="start_without_sensor">Start zonder sensor</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Voel\njouw bekkenbodem</item>

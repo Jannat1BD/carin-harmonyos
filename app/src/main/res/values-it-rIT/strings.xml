@@ -57,7 +57,7 @@
     <string name="not_connected">non connesso</string>
     <string name="leak">Perdita</string>
     <string name="leaks">Perdite</string>
-    <string name="start_measuring">Inizia misuazione</string>
+    <string name="start_measuring">Inizia misurazione</string>
     <string name="start_measuring_details">Ricorda di agganciare il sensore allo slip.</string>
     <string name="start_measuring_no_sensor_details">Non hai ancora assocato il sensore.\nCon esso puoi registrare le tue perdite e accedere ai video degli esercizi settimana per settimana.</string>
     <string name="start">Inizia</string>
