@@ -125,6 +125,15 @@
     <string name="exercises">エクササイズ</string>
     <string name="apache_license">Apache 2.0 License</string>
     <string name="mit_license">MIT License</string>
+    <string name="not_now">今はしません。</string>
+    <string name="stop_measure_confirmation_title">測定を中断しますか？</string>
+    <string name="no_data_to_show">データがありません。\n開始ボタンを押して測定開始してください。</string>
+    <string name="should_not_measure">漏れ測定の頻度は7日に1回がお勧めです。\n測定開始しますか？</string>
+    <string name="start_anyway">開始する</string>
+    <string name="start_measuring_details">ショーツにセンサーをつけましたか</string>
+    <string name="start_measuring_no_sensor_details">センサーとペアリングしていません。\nセンサーとペアリングしないと漏れを記録したりエクササイズビデオを見たりできません。</string>
+    <string name="pair_and_start">センサーとペアリングして開始</string>
+    <string name="start_without_sensor">センサーなしで開始</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">骨盤底筋を意識\nしましょう</item>
