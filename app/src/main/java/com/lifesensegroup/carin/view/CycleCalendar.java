@@ -82,7 +82,7 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
-        if((int)SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) > 0) {
+        if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) > 0) {
             Cycle cycle = DBManager.instance.getCycle(1);
             Calendar date = Calendar.getInstance();
             date.setTime(cycle.getStartDate());
@@ -142,7 +142,7 @@ public class CycleCalendar extends AppCompatActivity {
                 } else {
                     future.add(new CalendarDay(cycleDate));
                 }
-                cycleDate.add(Calendar.DAY_OF_MONTH, 1);
+                //cycleDate.add(Calendar.DAY_OF_MONTH, 1);
             }
         }
 
