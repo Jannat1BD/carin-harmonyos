@@ -136,18 +136,10 @@
     <string name="mit_license">Licenza MIT</string>
     <string name="start_anyway">Inizia comunque</string>
     <!-- Arrays -->
-    <string-array name="liquid_volume_units">
-        <item name="ml">ml</item>
-        <item name="fl_oz_US">fl&#160;oz</item>
-    </string-array>
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Senti il tuo\npavimento pelvico</item>
         <item name="train_body">Allena\nil tuo corpo</item>
         <item name="measure_progress">Misura\ni tuoi progressi</item>
-    </string-array>
-    <string-array name="weight_units">
-        <item name="kg">kg</item>
-        <item name="lb">lb</item>
     </string-array>
 
 </resources>

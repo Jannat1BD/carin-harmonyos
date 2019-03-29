@@ -127,10 +127,18 @@
     <string name="history">歷史資料</string>
     <string name="apache_license">Apache许可证2.0</string>
     <string name="mit_license">MIT许可协议</string>
+    <string name="not_now">現在還不要</string>
+    <string name="no_data_to_show">沒有偵測到數據\n請按下開始測量</string>
+    <string name="should_not_measure">建議您大約間隔7天測量記錄一次尿失禁狀況\n您是否現在想開始測量?</string>
+    <string name="start_anyway">開始</string>
+    <string name="start_measuring_details">記得把感測器扣上內褲</string>
+    <string name="start_measuring_no_sensor_details">您尚未連結任何感測器\n使用感測器,可以記錄您的漏尿狀況, 並且每周附上專屬適合您的訓練影片</string>
+    <string name="pair_and_start">連結感測器然後啟動</string>
+    <string name="start_without_sensor">無感測器啟動</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">毫升</item>
-        <item name="fl_oz_US">液體盎司</item>
+        <item name="fl_oz">液體盎司</item>
     </string-array>
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">感受您的骨盆底</item>
