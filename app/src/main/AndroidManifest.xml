@@ -124,6 +124,7 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.ExercisesActivity"
             android:screenOrientation="portrait" />
+        <activity android:name=".view.SensorConnectionGuidePopup" />
     </application>
 
 </manifest>
