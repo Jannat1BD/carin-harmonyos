@@ -19,11 +19,6 @@ import io.realm.RealmConfiguration
 
 class App : Application() {
 
-    /**
-     *  FAKE_TEST_SENSOR
-     */
-    private val FAKE_TEST_SENSOR = false
-
     init {
         instance = this
     }
@@ -35,6 +30,18 @@ class App : Application() {
         fun context() : Context {
             return instance
         }
+
+        /**
+         *  FAKE_TEST_SENSOR
+         */
+        @JvmStatic
+        val FAKE_TEST_SENSOR = false
+
+        /**
+         * FAB UNLOCKED to freely create cycles without waiting for their end
+         */
+        @JvmStatic
+        val FAB_UNLOCKED = false
     }
 
     override fun onCreate() {

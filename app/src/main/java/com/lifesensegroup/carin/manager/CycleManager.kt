@@ -10,6 +10,7 @@ package com.lifesensegroup.carin.manager
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.MeasuringState
+import com.lifesensegroup.carin.model.App
 import com.vicpin.krealmextensions.save
 import io.realm.Sort
 import org.joda.time.Days
@@ -17,11 +18,6 @@ import org.joda.time.LocalDate
 import java.util.*
 
 class CycleManager {
-
-    /**
-     * FAB UNLOCKED to freely create cycles without waiting for their end
-     */
-    private val FAB_UNLOCKED = false
 
     init {
         instance = this
@@ -80,7 +76,7 @@ class CycleManager {
     }
 
     fun getMeasuringState() : MeasuringState {
-        if (FAB_UNLOCKED) {
+        if (App.FAB_UNLOCKED) {
             return MeasuringState.ShouldMeasure
         }
 
