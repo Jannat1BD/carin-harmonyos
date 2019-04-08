@@ -327,10 +327,6 @@ public class SensorManager {
         return DBManager.instance.getLastCycle().isFinished();
     }
 
-  //  private void addDryToLastLeak(Date dryDate) {
-  //      DBManager.instance.addDryToLastLeak(dryDate);
-  //  }
-
     private Date getEndDate() {
         return DBManager.instance.getLastCycle().getEndDate();
     }
@@ -338,10 +334,6 @@ public class SensorManager {
     private Date getStartDate() {
         return DBManager.instance.getLastCycle().getStartDate();
     }
-
- //   private Long getEventDate(String sensorDateString){
- //       return DBManager.instance.getLastCycle().getStartDate().getTime() + Utils.INSTANCE.getMillisFromDateStringHMS(sensorDateString);
- //   }
 
     private void createEventEntryInLocalDB(){
 
@@ -502,7 +494,7 @@ public class SensorManager {
                     return;
                 }
 
-                if ( SensorManagerExternals.INSTANCE.getExpectedEvent() <= currentEventFromSensor) {
+                if (SensorManagerExternals.INSTANCE.getExpectedEvent() <= currentEventFromSensor) {
                     sensorEvent = new SensorEvent();                                                    // create object
                     requestExpectedEvent();
                     delay = 5;
@@ -512,8 +504,9 @@ public class SensorManager {
                 }
 
             } else {
-                if (sensorEvent != null)
+                if (sensorEvent != null) {
                     sensorEvent.add(obj.toString());
+                }
             }
         }
         readValue(delay);

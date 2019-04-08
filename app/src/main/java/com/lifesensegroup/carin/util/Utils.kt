@@ -17,7 +17,6 @@ import androidx.constraintlayout.widget.Constraints
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
-import com.lifesensegroup.carin.enumeration.MeasuringState
 
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
@@ -279,17 +278,7 @@ object Utils {
         return (netInfo != null && netInfo.isConnected)
     }
 
-    fun showStartMeasuringDialogOld(activity: Activity) {
-        AlertDialog.Builder(activity)
-                .setMessage(R.string.start_measuring)
-                .setPositiveButton(R.string.start){ _,_-> SensorManager.getInstance().startMeasure() }
-                .setNegativeButton(R.string.cancel){ dialog,_ -> dialog.dismiss() }
-                .setCancelable(false)
-                .show()
-                .customized()
-    }
-
-    fun showStartMeasuringDialogNew(activity: Activity) {
+    fun showStartMeasuringDialog(activity: Activity) {
         if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             AlertDialog.Builder(activity)
                     .setTitle(R.string.start_measuring)
@@ -320,7 +309,7 @@ object Utils {
                 .setMessage(R.string.should_not_measure)
                 .setPositiveButton(R.string.start_anyway) { dialog,_ ->
                     dialog.dismiss()
-                    showStartMeasuringDialogNew(activity)
+                    showStartMeasuringDialog(activity)
                 }
                 .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
                 .show()

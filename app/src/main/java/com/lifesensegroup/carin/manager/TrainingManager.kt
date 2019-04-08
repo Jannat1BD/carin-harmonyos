@@ -11,6 +11,8 @@ import org.json.JSONObject
 
 object TrainingManager {
 
+    private const val MAX_WEEKS_NUMBER = 8
+
     fun getTrainingWeek() : Int {
         var week = 1
         DBManager.instance.getLastFinishedCycle()?.let { cycle ->
@@ -18,14 +20,16 @@ object TrainingManager {
                 week = cycle.number!! + 1
             }
         }
-        return week
+        return week.takeIf {
+            it <= MAX_WEEKS_NUMBER
+        } ?: MAX_WEEKS_NUMBER
     }
 
     private fun didDetectLeaksFor(cycle: Int) : Boolean {
         return DBManager.instance.getCycle(cycle)?.getLeaks()?.isNotEmpty() ?: false
     }
 
-    fun calculateTargetFibersFor(cycle: Int) : ProfileManager.TargetFibersValues {
+    private fun calculateTargetFibersFor(cycle: Int) : ProfileManager.TargetFibersValues {
         var lowActivityDuration: Long = 0
         var mediumHighActivityDuration: Long = 0
         DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && it.getLeaks().isNotEmpty() }?.run {

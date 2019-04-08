@@ -87,7 +87,7 @@ class Home : AppCompatActivity() {
                 startActivity<AddDrink>()
             } else {
                 AlertDialog.Builder(this)
-                        .setTitle(R.string.not_now) // TODO enable when string is translated
+                        .setTitle(R.string.not_now)
                         .setMessage(R.string.log_drinks_while_measuring)
                         .setPositiveButton(R.string.got_it){ dialog,_ -> dialog.dismiss() }
                         .show()
@@ -104,7 +104,7 @@ class Home : AppCompatActivity() {
             }
         }
         fabStartMeasuring.onClick {
-            Utils.showStartMeasuringDialogNew(this@Home)
+            Utils.showStartMeasuringDialog(this@Home)
         }
     }
 
@@ -147,7 +147,7 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
-                    onClick { Utils.showStartMeasuringDialogNew(this@Home) }
+                    onClick { Utils.showStartMeasuringDialog(this@Home) }
                 }
             }
             MeasuringState.ShouldNotMeasure -> {

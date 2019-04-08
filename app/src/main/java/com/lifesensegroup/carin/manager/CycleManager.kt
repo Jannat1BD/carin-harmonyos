@@ -31,7 +31,6 @@ class CycleManager {
         lateinit var instance: CycleManager
 
         const val DAYS_PER_CYCLE = 1
-        const val MAX_MEASURING_DAYS = 7
         const val MILLIS_IN_CYCLE = 1000 * 60 * 60 * 24 * DAYS_PER_CYCLE
     }
 
