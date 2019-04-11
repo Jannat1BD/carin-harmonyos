@@ -8,6 +8,7 @@ import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
@@ -31,7 +32,7 @@ class VideoTutorials : AppCompatActivity() {
 
         readVideoTutorialsJson()
 
-        rvVideoTutorials.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        rvVideoTutorials.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         rvVideoTutorials.addItemDecoration(DividerItemDecoration(rvVideoTutorials.context, LinearLayoutManager.VERTICAL))
         rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
@@ -43,7 +44,7 @@ class VideoTutorials : AppCompatActivity() {
     }
 
     private fun readVideoTutorialsJson(){
-        val videoTutorialsTextFile = assets.open(SettingsManager.instance.get(Setting.StringType.TutorialsJsonUri)).bufferedReader().use {
+        val videoTutorialsTextFile = assets.open(resources.getString(R.string.video_tutorials_json_uri)).bufferedReader().use {
             it.readText()
         }
 

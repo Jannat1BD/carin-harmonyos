@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ASSETS PREFIX -->
-    <string name="assets_prefix" translatable="false">fr</string>
+    <!-- ASSETS -->
+    <string name="daily_notifications_json_uri">fr_daily_notifications.json</string>
+    <string name="measure_day_notifications_json_uri">fr_measure_day_notifications.json</string>
     <!---->
     <string name="alcohol">Alcool</string>
     <string name="coffee">Café</string>

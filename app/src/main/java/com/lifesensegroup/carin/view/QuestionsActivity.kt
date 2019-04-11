@@ -15,7 +15,6 @@ import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.util.FilesLocalization
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_questions.*
@@ -103,8 +102,6 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
-
-            FilesLocalization.setLocalizedTutorials()
 
             setAnsweredQuestions()
 

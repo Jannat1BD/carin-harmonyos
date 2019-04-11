@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.manager
 
+import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.addAllIfNotExist
@@ -175,7 +176,7 @@ object TrainingManager {
             }
         }
 
-        val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesStandardJsonUri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = App.context().assets.open(App.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray: JSONArray = try {
@@ -208,7 +209,7 @@ object TrainingManager {
 
         val videos = mutableListOf<VideoExercise>()
 
-        val videosString = App.context().assets.open(SettingsManager.instance.get(Setting.StringType.ExercisesPersonalizedJsonUri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalized_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray = try {

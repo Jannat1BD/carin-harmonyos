@@ -26,7 +26,7 @@ class SettingsManager {
     companion object {
         @JvmStatic
         val instance = SettingsManager()
-        val VERSION = 4
+        const val VERSION = 5
     }
 
     init {
@@ -60,6 +60,14 @@ class SettingsManager {
             if (get(Setting.IntType.FavouriteLiquidVolumeUnit) == 2) {
                 set(Setting.IntType.FavouriteLiquidVolumeUnit, 1)
             }
+        }
+
+        if (get(Setting.IntType.SETTINGS_VERSION) < 5) {
+            editor.remove("dailyNotificationsJsonUri").apply()
+            editor.remove("measureDayNotificationsJsonUri").apply()
+            editor.remove("exercisesStandardJsonUri").apply()
+            editor.remove("exercisesPersonalizedJsonUri").apply()
+            editor.remove("tutorialsJsonUri").apply()
         }
 
         set(Setting.IntType.SETTINGS_VERSION, VERSION)

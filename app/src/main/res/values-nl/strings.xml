@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ASSETS PREFIX -->
-    <string name="assets_prefix" translatable="false">nl</string>
+    <!-- ASSETS -->
+    <string name="daily_notifications_json_uri">nl_daily_notifications.json</string>
+    <string name="measure_day_notifications_json_uri">nl_measure_day_notifications.json</string>
+    <string name="standard_exercises_json_uri">nl_standard_exercises.json</string>
+    <string name="video_tutorials_json_uri">nl_video_tutorials.json</string>
     <!---->
     <string name="alcohol">Alcohol</string>
     <string name="coffee">Koffie</string>
