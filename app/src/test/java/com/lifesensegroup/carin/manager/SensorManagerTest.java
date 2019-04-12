@@ -27,7 +27,6 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class SensorManagerTest {
 
-
     @Before
     public void setUp() throws Exception {
         SensorManager.getInstance().setTestMode();
@@ -101,6 +100,13 @@ public class SensorManagerTest {
         assertThat(SensorManagerExternals.currentDate).isEqualTo(date);                             // check what was going to the database
         assertThat(SensorManagerExternals.currentEventType).isEqualTo(DBEntryType.Dry);
 
+    }
+
+    @Test
+    public void SensorManager_processSensorInput_check_FW() {
+        assertThat(SensorManagerExternals.fwVersion).isEqualTo(0);
+        SensorManager.getInstance().processSensorInput("0x106");
+        assertThat(SensorManagerExternals.fwVersion).isEqualTo(262);
     }
 
 

@@ -46,6 +46,7 @@ dependencies {
     implementation 'com.prolificinteractive:material-calendarview:1.2.0'
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    implementation 'no.nordicsemi.android:dfu:1.6.1'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'com.jakewharton:butterknife:8.8.1'
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'

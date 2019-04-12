@@ -123,6 +123,14 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.ExercisesActivity"
             android:screenOrientation="portrait" />
+		<service android:name=".DeviceService"/>
+
+        <service
+            android:name="com.lifesensegroup.carin.dfu.service.DfuService"
+            >
+
+        </service>
+		
     </application>
 
 </manifest>

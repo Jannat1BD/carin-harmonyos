@@ -13,6 +13,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.AssetManager;
 import android.support.v4.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
@@ -24,6 +25,7 @@ import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.util.SensorEvent;
 import com.lifesensegroup.carin.util.SensorManagerExternals;
@@ -32,6 +34,11 @@ import com.lifesensegroup.carin.enumeration.DBEntryType;
 
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -40,6 +47,14 @@ import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+
+import no.nordicsemi.android.dfu.DfuProgressListener;
+import no.nordicsemi.android.dfu.DfuProgressListenerAdapter;
+import no.nordicsemi.android.dfu.DfuServiceInitiator;
+import no.nordicsemi.android.dfu.DfuServiceListenerHelper;
+import com.lifesensegroup.carin.dfu.service.DfuService;
+
+import static com.lifesensegroup.carin.util.SensorManagerExternals.getFWretries;
 
 /**
  * Created by Francesco on 05/03/2018.
@@ -97,7 +112,11 @@ public class SensorManager {
     private int sendStart = 0;
     private int sendStop  = 0;
     private long sendTimer = 0;
-    private int sendClrF  = 0;
+    private int sendClrF   = 0;
+    private int sendCheckFW        = 0;
+    private int sendGotoFWUpdate   = 0;
+    private int expectingFWversion = 0;
+    private int doFWUpdate         = 0;
 
     private boolean readingOutEvent = false;
 
@@ -113,13 +132,202 @@ public class SensorManager {
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
+    private String fwFileName;
+
+
+    private void copyFile(InputStream in, OutputStream out) throws IOException {
+        byte[] buffer = new byte[1024];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
+        }
+    }
+
+    private void copyFWfileFromAssetToTmp()
+    {
+        //file = File.createTempFile(fileName, null, context.getCacheDir());
+
+        AssetManager assetManager;
+        assetManager = context.getAssets();
+
+        InputStream in = null;
+        OutputStream out = null;
+        String filename = "ble_app_V266_tasmanie.hex";
+
+        try {
+            in = assetManager.open("raw/" + filename);
+
+            //String outDir = Environment.getExternalStorageDirectory().getAbsolutePath() + "/X/Y/Z/" ;
+
+            //File outFile = File.createTempFile("SensorFW_V7.hex", null, context.getCacheDir());
+            File outFile = new File(context.getCacheDir(), "ble_app_V266_tasmanie.hex");
+            fwFileName = outFile.getAbsolutePath();
+
+            out = new FileOutputStream(outFile);
+            copyFile(in, out);
+            in.close();
+            in = null;
+            out.flush();
+            out.close();
+            out = null;
+        } catch(IOException e) {
+            Log.e("tag", "Failed to copy asset file: " + filename, e);
+        }
+    }
+
+
+    private final DfuProgressListener mDfuProgressListener = new DfuProgressListenerAdapter() {
+        @Override
+        public void onDeviceConnecting(final String deviceAddress) {
+            Log.d("DFU","connecting");
+
+            // mProgressBar.setIndeterminate(true);
+            // mUploadPercentageView.setText(R.string.dfu_status_connecting);
+        }
+
+        @Override
+        public void onDfuProcessStarting(final String deviceAddress) {
+            Log.d("DFU","starting");
+
+            //mProgressBar.setIndeterminate(true);
+            //mUploadPercentageView.setText(R.string.dfu_status_starting);
+        }
+
+        @Override
+        public void onEnablingDfuMode(final String deviceAddress) {
+            Log.d("DFU","enabling DFU");
+
+            //mProgressBar.setIndeterminate(true);
+            //mUploadPercentageView.setText(R.string.dfu_status_switching_to_dfu);
+        }
+
+        @Override
+        public void onFirmwareValidating(final String deviceAddress) {
+            Log.d("DFU","validating");
+
+            //mProgressBar.setIndeterminate(true);
+            //mUploadPercentageView.setText(R.string.dfu_status_validating);
+        }
+
+        @Override
+        public void onDeviceDisconnecting(final String deviceAddress) {
+            Log.d("DFU","disconnecting");
+
+            //mProgressBar.setIndeterminate(true);
+            //mUploadPercentageView.setText(R.string.dfu_status_disconnecting);
+        }
+
+        @Override
+        public void onDfuCompleted(final String deviceAddress) {
+            Log.d("DFU","completed");
+            SensorManagerExternals.resetFWretries();
+            connectToMySensor(); // start connecting to the sensor again.
+
+
+            //mUploadPercentageView.setText(R.string.dfu_status_completed);
+            // let's wait a bit until we cancel the notification. When canceled immediately it will be recreated by service again.
+            //  new Handler().postDelayed(new Runnable() {
+            //      @Override
+            //      public void run() {
+            //          showFileTransferSuccessMessage();
+
+            // if this activity is still open and upload process was completed, cancel the notification
+            //          final NotificationManager manager = (NotificationManager) getActivity().getSystemService(Context.NOTIFICATION_SERVICE);
+            //          manager.cancel(DfuService.NOTIFICATION_ID);
+            //      }
+            // }, 200);
+        }
+
+        @Override
+        public void onDfuAborted(final String deviceAddress) {
+            Log.d("DFU","aborted");
+            connectToMySensor();
+
+
+            //mUploadPercentageView.setText(R.string.dfu_status_aborted);
+            // let's wait a bit until we cancel the notification. When canceled immediately it will be recreated by service again.
+            //new Handler().postDelayed(new Runnable() {
+            //     @Override
+            //     public void run() {
+            //         onUploadCanceled();
+
+            // if this activity is still open and upload process was completed, cancel the notification
+            //        final NotificationManager manager = (NotificationManager) getActivity().getSystemService(Context.NOTIFICATION_SERVICE);
+            //        manager.cancel(DfuService.NOTIFICATION_ID);
+            //    }
+            // }, 200);
+        }
+
+        @Override
+        public void onProgressChanged(final String deviceAddress, final int percent, final float speed, final float avgSpeed, final int currentPart, final int partsTotal) {
+            Log.d("DFU","progress changed");
+
+            // mProgressBar.setIndeterminate(false);
+            // mProgressBar.setProgress(percent);
+            // mUploadPercentageView.setText(getString(R.string.progress, percent));
+            //if (partsTotal > 1)
+            //    mUploadPercentageView.setText(getString(R.string.dfu_status_uploading_part, currentPart, partsTotal));
+            //else
+            //    mUploadPercentageView.setText(R.string.dfu_status_uploading);
+        }
+
+        @Override
+        public void onError(final String deviceAddress, final int error, final int errorType, final String message) {
+            Log.d("DFU","Error");
+            connectToMySensor();
+
+            //showErrorMessage(message);
+
+            // We have to wait a bit before canceling notification. This is called before DfuService creates the last notification.
+            //  new Handler().postDelayed(new Runnable() {
+            //      @Override
+            //      public void run() {
+            // if this activity is still open and upload process was completed, cancel the notification
+            //          final NotificationManager manager = (NotificationManager) getActivity().getSystemService(Context.NOTIFICATION_SERVICE);
+            //          manager.cancel(DfuService.NOTIFICATION_ID);
+            //      }
+            //  }, 200);
+        }
+    };
+
+    private void updateFW()
+    {
+
+        copyFWfileFromAssetToTmp();
+        final DfuServiceInitiator starter = new DfuServiceInitiator(SettingsManager.getInstance().get(Setting.StringType.SensorAddress))
+                .setDeviceName(SettingsManager.getInstance().get(Setting.StringType.SensorName))
+                .setKeepBond(true)
+                .setForceDfu(true)
+                .setPacketsReceiptNotificationsEnabled(true)
+                .setPacketsReceiptNotificationsValue(12)
+                .setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true);
+// If you want to have experimental buttonless DFU feature supported call additionally:
+        //   starter.setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true);
+// but be aware of this: https://devzone.nordicsemi.com/question/100609/sdk-12-bootloader-erased-after-programming/
+// and other issues related to this experimental service.
+
+// Init packet is required by Bootloader/DFU from SDK 7.0+ if HEX or BIN file is given above.
+
+
+
+        starter.setBinOrHex(4, null, fwFileName).setInitFile(null, null);
+
+        starter.start(App.context(), /* getActivity(),*/ com.lifesensegroup.carin.dfu.service.DfuService.class);
+
+        DfuServiceListenerHelper.registerProgressListener(App.context(), mDfuProgressListener);
+
+    }
+
+
     public void setTestMode()
     {
         SensorManagerExternals.setTestMode();
         isInTestMode = true;
+        expectingFWversion = 1;
     }
 
     public void scanForSensors(){
+
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -275,6 +483,7 @@ public class SensorManager {
 
     private void startCommunication(BluetoothDevice sensor) {
         bluetoothAdapter.cancelDiscovery();
+
         BluetoothGattCallback callback = new BluetoothGattCallback() {
 
             @Override
@@ -385,7 +594,31 @@ public class SensorManager {
 
         int delay = 0;
 
-        if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
+        if (sendCheckFW > 0) {
+            sendReadFWNow();
+            delay += 10;
+            sendCheckFW = 0;
+        }else if (sendGotoFWUpdate > 0)
+        {
+            sendGotoFWUpdateNow();
+            delay += 60;
+            sendGotoFWUpdate = 0;
+            doFWUpdate = 1;
+            Runnable task = new Runnable(){
+                public void run() {
+                    doFWUpdateNow();
+                }
+            };
+            worker.schedule(task, 10, TimeUnit.SECONDS);
+
+        }
+        else if (doFWUpdate > 0)
+        {
+         //   doFWUpdateNow();
+         //   delay += 60;
+            doFWUpdate = 0;
+        }
+        else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
         {
             sendClearFlashNow();
             delay += 10;
@@ -472,42 +705,68 @@ public class SensorManager {
 
         int delay = 1;
 
-        JSONObject obj = parseJson(input);
-
-
-        if (obj.has("CUR_EVT")) {
-            // was busy with event
-            if ((readingOutEvent) && (validateEvent())) {
-                if ((sensorEvent.EventType.contains("LEAK")) || (sensorEvent.EventType.contains("DRY")))
-                    createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
-                SensorManagerExternals.increaseExpectedEvent();
-            }
-            // clear event
-            sensorEvent = null;                                                                     // delete object
-            readingOutEvent = false;
-
-            int currentEventFromSensor = 0;
-            // Eventnr < curent eventnr -> start readout event
-            try {
-                currentEventFromSensor = obj.getInt("CUR_EVT");
-            }
-            catch (Exception i )
+        if (!input.contains("{")) // no json format so no event
+        {
+            if (expectingFWversion == 1)
             {
-                return;
-            }
+                expectingFWversion = 0;
+                String str2 = chopOffBadCharacters(input);
+                /* convert input hexidecimal text into a integer */
+                int number  = 0;
+                for (int i = 0; i < str2.length() && ((str2.charAt(i) != '}')); i++) {
+                    if ((str2.charAt(i) >= '0') && (str2.charAt(i) <= '9'))
+                    {
+                        number = (number*16)+ (str2.charAt(i)-'0');
+                    }
+                    if ((str2.charAt(i) >= 'A') && (str2.charAt(i) <= 'F'))
+                    {
+                        number = (number*16)+ (str2.charAt(i) - 'A' + 10); // A = 10 F = 16
+                    }
+                }
 
-            if ( SensorManagerExternals.getExpectedEvent() <= currentEventFromSensor) {
-                sensorEvent = new SensorEvent();                                                    // create object
-                requestExpectedEvent();
-                delay = 5;
-                readingOutEvent = true;
+                if ((number > 0) && (number < 20000)) {
+                    SensorManagerExternals.setFWVersion(number);
+
+                    if ((number < 268) && (getFWretries() < 2))
+                        sendGotoFWUpdate = 1;
+                }
+            }
+        }
+        else {
+            JSONObject obj = parseJson(input);
+
+            if (obj.has("CUR_EVT")) {
+                // was busy with event
+                if ((readingOutEvent) && (validateEvent())) {
+                    if ((sensorEvent.EventType.contains("LEAK")) || (sensorEvent.EventType.contains("DRY")))
+                        createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
+                    SensorManagerExternals.increaseExpectedEvent();
+                }
+                // clear event
+                sensorEvent = null;                                                                     // delete object
+                readingOutEvent = false;
+
+                int currentEventFromSensor = 0;
+                // Eventnr < curent eventnr -> start readout event
+                try {
+                    currentEventFromSensor = obj.getInt("CUR_EVT");
+                } catch (Exception i) {
+                    return;
+                }
+
+                if (SensorManagerExternals.getExpectedEvent() <= currentEventFromSensor) {
+                    sensorEvent = new SensorEvent();                                                    // create object
+                    requestExpectedEvent();
+                    delay = 5;
+                    readingOutEvent = true;
+                } else {
+                    delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
+                }
+
             } else {
-                delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
+                if (sensorEvent != null)
+                    sensorEvent.Add(obj.toString());
             }
-
-        } else {
-            if (sensorEvent != null)
-                sensorEvent.Add(obj.toString());
         }
         readValue(delay);
 
@@ -605,6 +864,11 @@ public class SensorManager {
         }
     }
 
+    private void sendReadFWNow(){
+        writeValue("{'R_SW_V':1}","send read firmware command");
+        expectingFWversion = 1;
+    }
+
     private void sendClearFlashNow(){
         writeValue("{'CLR_FLH':1}","send clear flash command");
     }
@@ -637,6 +901,19 @@ public class SensorManager {
         writeValue(eventStopString,"send stop command");
     }
 
+    private void sendGotoFWUpdateNow() {
+        String eventStopString = "{'FW_UPD':1}";
+        writeValue(eventStopString,"send FW_UPDATE");
+    }
+
+    private void doFWUpdateNow() {
+
+        SensorManagerExternals.increaseFWretries();
+        bluetoothGattForCommunication.disconnect();
+       // interruptCommunication();
+        updateFW();
+    }
+
     public void sendStopCycle(int cycleNr) {
         sendStop = 1;
     }
@@ -646,11 +923,29 @@ public class SensorManager {
         sendStop  = 0;
         sendTimer = 0;
         sendClrF  = 0;
+
+        sendCheckFW        = 0;
+        sendGotoFWUpdate   = 0;
+        expectingFWversion = 0;
+        doFWUpdate         = 0;
+
+        if (SensorManagerExternals.getFWVersion() == 0)
+            {
+            sendCheckFW = 1;
+        }
+        else
+        {
+            sendCheckFW = 0;
+        }
     }
 
     public boolean isConnected() { return connected; }
 
     public void setSensorAction(SensorAction sensorAction){
+        if (sensorAction == SensorAction.SAVE)
+        {
+            SensorManagerExternals.setFWVersion(0); // check for FW version again
+        }
         this.sensorAction = sensorAction;
     }
 

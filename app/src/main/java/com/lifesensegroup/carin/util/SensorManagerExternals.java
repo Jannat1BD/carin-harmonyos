@@ -18,6 +18,8 @@ public final  class SensorManagerExternals {
     static public DBEntryType  currentEventType = null;
     static public int          currentLeakAmount = -1;
     static public int          currentActivity = -1;
+    static public int          fwRetriesNr = 0;
+    static public int          fwVersion = 0;
 
     public static void resetTestVars()
     {
@@ -25,6 +27,8 @@ public final  class SensorManagerExternals {
         currentEventType = null;
         currentLeakAmount = -1;
         currentActivity = -1;
+        fwRetriesNr = 0;
+        fwVersion = 0;
     }
 
     /* ------ end only for testing -----*/
@@ -132,6 +136,68 @@ public final  class SensorManagerExternals {
         }
     }
 
+
+
+    static public void setFWVersion(int number){
+
+        if (isInTestMode)
+        {
+            fwVersion = number;
+        }
+        else {
+            SettingsManager.getInstance().set((Setting.IntType.SensorFirmwareVersion), number);
+        }
+    }
+
+    static public int getFWVersion(){
+
+        int retVal = 0;
+        if (isInTestMode)
+        {
+            retVal = fwVersion;
+        }
+        else {
+            retVal = SettingsManager.getInstance().get(Setting.IntType.SensorFirmwareVersion);
+        }
+        return retVal;
+    }
+
+    static public void increaseFWretries(){
+
+        if (isInTestMode)
+        {
+            fwRetriesNr++;
+        }
+        else {
+            int a =  SettingsManager.getInstance().get(Setting.IntType.SensorFWUpdateRetries);
+            a++;
+            SettingsManager.getInstance().set((Setting.IntType.SensorFWUpdateRetries), a);
+        }
+    }
+
+    static public int getFWretries(){
+        int retVal = 0;
+        if (isInTestMode)
+        {
+            retVal = fwRetriesNr;
+        }
+        else {
+
+            retVal = SettingsManager.getInstance().get(Setting.IntType.SensorFWUpdateRetries);
+        }
+        return retVal;
+    }
+
+    static public void resetFWretries(){
+
+        if (isInTestMode)
+        {
+            fwRetriesNr = 0;
+        }
+        else {
+            SettingsManager.getInstance().set((Setting.IntType.SensorFWUpdateRetries), 0); // reset the max retries counter
+        }
+    }
 
 
 }

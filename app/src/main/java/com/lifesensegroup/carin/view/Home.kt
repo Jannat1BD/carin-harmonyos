@@ -19,6 +19,10 @@ import kotlinx.android.synthetic.main.activity_home.*
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import java.util.*
+import no.nordicsemi.android.dfu.DfuServiceInitiator
+import android.os.Build
+
+
 
 class Home : AppCompatActivity() {
 
@@ -48,6 +52,12 @@ class Home : AppCompatActivity() {
         NotificationsManager.getInstance().init(App.context())
 
         setButtonsListeners()
+
+        // Enable Notification Channel for Android OREO
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val ctx = applicationContext
+            DfuServiceInitiator.createDfuNotificationChannel(ctx)
+        }
     }
 
     override fun onStart() {
@@ -189,6 +199,8 @@ class Home : AppCompatActivity() {
         fabStartMeasure.hide()
         setProgressChart()
         SensorManager.getInstance().clearAllOutstandingCommands()
+
+
         SensorManager.getInstance().setSensorCommunication()
         val epoch = Date().time / 1000
         SensorManager.getInstance().sendTimerValue(epoch)
