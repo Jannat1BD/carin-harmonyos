@@ -483,7 +483,9 @@ public class SensorManager {
                 }
                 // clear event
                 sensorEvent = null;                                                                     // delete object
+                sendSyncingStatusBroadcast(false);
                 readingOutEvent = false;
+
 
                 int currentEventFromSensor = 0;
                 // Event nr < current event nr -> start readout event
@@ -498,6 +500,7 @@ public class SensorManager {
                     sensorEvent = new SensorEvent();                                                    // create object
                     requestExpectedEvent();
                     delay = 5;
+                    sendSyncingStatusBroadcast(true);
                     readingOutEvent = true;
                 } else {
                     delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
@@ -664,6 +667,7 @@ public class SensorManager {
         sendClrF  = 0;
  		sendCheckFW        = 0;
         expectingFWversion = 0;
+        sendSyncingStatusBroadcast(false);
         readingOutEvent = false;
 		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0)
             {
@@ -714,6 +718,15 @@ public class SensorManager {
         }
     }
 
+    private void sendSyncingStatusBroadcast(boolean newStatus) {
+        if (readingOutEvent != newStatus) {
+            readingOutEvent = newStatus;
+            Intent i = new Intent();
+            i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+            LocalBroadcastManager.getInstance(context).sendBroadcast(i);
+        }
+    }
+
     public void interruptCommunication(){
         if(bluetoothGattForCommunication != null) {
             if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
@@ -753,5 +766,9 @@ public class SensorManager {
         long epoch = new Date().getTime() / 1000;
         sendTimerValue(epoch);
         sendStartCycle(measuringDayNumber);
+    }
+
+    public boolean isReadingOutEvent() {
+        return readingOutEvent;
     }
 }

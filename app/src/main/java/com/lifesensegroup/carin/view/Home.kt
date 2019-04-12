@@ -22,8 +22,8 @@ import org.jetbrains.anko.toast
 
 class Home : AppCompatActivity() {
 
-    private var broadcastReceiver: BroadcastReceiver? = null
-    private var intentFilter: IntentFilter? = null
+    private var connectionStatusBroadcastReceiver: BroadcastReceiver? = null
+    private var syncStatusBroadcastReceiver: BroadcastReceiver? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,15 +48,17 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
         super.onResume()
         setConnectionStatusBroadcastReceiver()
+        setSyncStatusBroadcastReceiver()
         checkSensorConnectivity()
         CycleManager.instance.finishCyclesIfNeeded()
         SensorManager.getInstance().setSensorCommunication()
+        setSyncStatus()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -74,7 +76,7 @@ class Home : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        broadcastReceiver?.let {
+        connectionStatusBroadcastReceiver?.let {
             LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
         }
     }
@@ -163,14 +165,14 @@ class Home : AppCompatActivity() {
     }
 
     private fun setConnectionStatusBroadcastReceiver() {
-        broadcastReceiver = object : BroadcastReceiver() {
+        connectionStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 checkSensorConnectivity()
             }
         }
-        intentFilter = IntentFilter()
-        intentFilter!!.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver as BroadcastReceiver, intentFilter!!)
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name)
+        LocalBroadcastManager.getInstance(this).registerReceiver(connectionStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
     }
 
     private fun checkSensorConnectivity() {
@@ -178,6 +180,25 @@ class Home : AppCompatActivity() {
             imgConnected.visibility = View.VISIBLE
         } else {
             imgConnected.visibility = View.INVISIBLE
+        }
+    }
+
+    private fun setSyncStatusBroadcastReceiver() {
+        syncStatusBroadcastReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                setSyncStatus()
+            }
+        }
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(Broadcast.SYNCING_STATUS_CHANGED.name)
+        LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
+    }
+
+    private fun setSyncStatus() {
+        tvSyncStatus.visibility = if (SensorManager.getInstance().isReadingOutEvent) {
+            View.VISIBLE
+        } else {
+            View.INVISIBLE
         }
     }
 }
