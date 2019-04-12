@@ -1,0 +1,85 @@
+package com.lifesensegroup.carin.adapter
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.enumeration.SensorAction
+import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.model.SensorItem
+import com.lifesensegroup.carin.view.PairNewSensor
+import kotlinx.android.synthetic.main.sensor_item.view.*
+import kotlinx.android.synthetic.main.sensor_item.view.tvSensorMacAddress
+import org.jetbrains.anko.sdk25.coroutines.onClick
+
+class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<SensorsRecyclerViewAdapter.SensorItemViewHolder>() {
+
+    private val sensorsList = arrayListOf<SensorItem>()
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SensorItemViewHolder {
+        val itemView = LayoutInflater.from(parent.context).inflate(R.layout.sensor_item, parent, false)
+        return SensorItemViewHolder(itemView)
+    }
+
+    override fun onBindViewHolder(holder: SensorItemViewHolder, position: Int) {
+        val sensorItem = sensorsList[position]
+        holder.tvName.text = sensorItem.name
+        holder.tvAddress.text = sensorItem.macAddress
+
+        if (sensorsList[position].isSelected) {
+            holder.itemView.setBackgroundColor(context.resources.getColor(R.color.grey226))
+            holder.btnBlink.visibility = View.VISIBLE
+        } else {
+            holder.itemView.background = null
+            holder.btnBlink.visibility = View.GONE
+        }
+
+        holder.btnBlink.onClick {
+            SensorManager()
+            SensorManager.getInstance().sensorAction = SensorAction.BLINK
+            SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
+        }
+
+        holder.itemView.onClick {
+            resetSelection()
+            sensorItem.isSelected = true
+            notifyDataSetChanged()
+
+            if (context is PairNewSensor) {
+                context.enableConnectButton()
+            }
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return sensorsList.size
+    }
+
+    private fun resetSelection() {
+        for (item in sensorsList) {
+            item.isSelected = false
+        }
+    }
+
+    fun addSensor(deviceCell: SensorItem) {
+        sensorsList.add(deviceCell)
+        notifyDataSetChanged()
+    }
+
+    fun clearList() {
+        sensorsList.clear()
+        notifyDataSetChanged()
+    }
+
+    fun getSensorsList() : List<SensorItem> {
+        return sensorsList
+    }
+
+    class SensorItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tvName = view.tvSensorName
+        val tvAddress = view.tvSensorMacAddress
+        val btnBlink = view.btnBlink
+    }
+}

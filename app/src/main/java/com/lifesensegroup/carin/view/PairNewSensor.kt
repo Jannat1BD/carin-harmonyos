@@ -152,7 +152,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
         showActionPopup()
 
         doAsync {
-            for (sensor in sensorsRecyclerViewAdapter.sensorsList) {
+            for (sensor in sensorsRecyclerViewAdapter.getSensorsList()) {
                 if (sensor.isSelected) {
                     SettingsManager.instance.set(Setting.StringType.SensorName, sensor.name)
                     SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.macAddress)
