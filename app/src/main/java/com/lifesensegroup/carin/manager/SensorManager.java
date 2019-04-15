@@ -18,6 +18,7 @@ import android.util.Log;
 import android.os.Handler;
 
 import com.lifesensegroup.carin.enumeration.DBEntryType;
+import com.lifesensegroup.carin.enumeration.SensorCommand;
 import com.lifesensegroup.carin.enumeration.SensorData;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
@@ -76,8 +77,6 @@ public class SensorManager {
     private static final UUID characteristicUUID = UUID.fromString("00001525-3EDB-ECAC-9B4B-631F8A7F885E");
 
     //// BLINK STUFF
-    private final String ledOnCommand = "{'W_SENS':1}";
-    private final String ledOffCommand = "{'W_SENS':0}";
     private Boolean isLedOn = false;
     private int blinkCounter;
     private Handler blinkHandler;
@@ -264,10 +263,10 @@ public class SensorManager {
 
     private void writeLedStatus(){
         if(isLedOn){
-            characteristic.setValue(ledOffCommand);
+            characteristic.setValue(SensorCommand.LED_OFF.getValue());
             bluetoothGattForBlink.writeCharacteristic(characteristic);
         } else {
-            characteristic.setValue(ledOnCommand);
+            characteristic.setValue(SensorCommand.LED_ON.getValue());
             bluetoothGattForBlink.writeCharacteristic(characteristic);
         }
     }
@@ -473,7 +472,7 @@ public class SensorManager {
         else {
             JSONObject obj = parseJson(input);
 
-            if (obj.has("CUR_EVT")) {
+            if (obj.has(SensorData.CUR_EVT.name())) {
                 // was busy with event
                 if ((readingOutEvent) && (validateEvent())) {
                     if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name()))) {
@@ -490,7 +489,7 @@ public class SensorManager {
                 int currentEventFromSensor = 0;
                 // Event nr < current event nr -> start readout event
                 try {
-                    currentEventFromSensor = obj.getInt("CUR_EVT");
+                    currentEventFromSensor = obj.getInt(SensorData.CUR_EVT.name());
                 }
                 catch (Exception i ) {
                     return;
@@ -552,7 +551,7 @@ public class SensorManager {
         }
     }
 
-    private void connectToMySensor(){
+    public void connectToMySensor(){
         retrievePairedSensor();
     }
 
@@ -609,13 +608,13 @@ public class SensorManager {
     }
 
  	private void sendReadFWNow(){
-        writeValue("{'R_SW_V':1}","send read firmware command");
+        writeValue(SensorCommand.READ_FIRMWARE.getValue(),"send read firmware command");
         expectingFWversion = 1;
     }
     private void sendClearFlashNow() {
         if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
         {
-            writeValue("{'CLR_FLH':1}", "send clear flash command");
+            writeValue(SensorCommand.CLEAR_FLASH.getValue(), "send clear flash command");
         }
     }
     public void sendClearFlash(){
@@ -639,8 +638,7 @@ public class SensorManager {
     private void sendStartCycleNow() {
         if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
         {
-            String eventStartString = "{'W_EVT':'START'}";
-            writeValue(eventStartString,"send start command");
+            writeValue(SensorCommand.START_MEASURING.getValue(),"send start command");
         }
     }
 
@@ -651,13 +649,22 @@ public class SensorManager {
     private void sendStopCycleNow() {
         if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
         {
-            String eventStopString = "{'W_EVT':'STOP'}";
-            writeValue(eventStopString,"send stop command");
+            writeValue(SensorCommand.STOP_MEASURING.getValue(),"send stop command");
         }
     }
 
     public void sendStopCycle(int cycleNr) {
         sendStop = 1;
+    }
+
+    private void sendGoToFirmwareUpdateNow() {
+        writeValue(SensorCommand.FIRMWARE_UPDATE.getValue(), "send firmware update");
+    }
+
+    private void doFirmwareUpdateNow() {
+        SensorManagerExternals.INSTANCE.increaseFirmwareRetries();
+        bluetoothGattForCommunication.disconnect();
+        SensorFirmwareUpdateManager.INSTANCE.updateFW();
     }
 
     private void clearAllOutstandingCommands() {
@@ -669,12 +676,9 @@ public class SensorManager {
         expectingFWversion = 0;
         sendSyncingStatusBroadcast(false);
         readingOutEvent = false;
-		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0)
-            {
+		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0) {
             sendCheckFW = 1;
-        }
-        else
-        {
+        } else {
             sendCheckFW = 0;
         }
     }

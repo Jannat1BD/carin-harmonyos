@@ -43,6 +43,8 @@
             </intent-filter>
         </receiver>
 
+        <service android:name=".dfu.DfuService" />
+
         <activity
             android:name=".view.SplashActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"

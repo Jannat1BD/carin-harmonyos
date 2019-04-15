@@ -1,0 +1,58 @@
+package com.lifesensegroup.carin.dfu
+
+import android.util.Log
+import com.lifesensegroup.carin.manager.SensorManager
+import no.nordicsemi.android.dfu.DfuProgressListenerAdapter
+
+class MyDfuProgressListenerAdapter : DfuProgressListenerAdapter() {
+
+    private val TAG = "DFU"
+
+    override fun onDeviceConnecting(deviceAddress: String) {
+        super.onDeviceConnecting(deviceAddress)
+        Log.d(TAG, "connecting")
+    }
+
+    override fun onDfuProcessStarting(deviceAddress: String) {
+        super.onDfuProcessStarting(deviceAddress)
+        Log.d(TAG, "starting")
+    }
+
+    override fun onEnablingDfuMode(deviceAddress: String) {
+        super.onEnablingDfuMode(deviceAddress)
+        Log.d(TAG, "enabling DFU")
+    }
+
+    override fun onFirmwareValidating(deviceAddress: String) {
+        super.onFirmwareValidating(deviceAddress)
+        Log.d(TAG, "validating")
+    }
+
+    override fun onDeviceDisconnecting(deviceAddress: String?) {
+        super.onDeviceDisconnecting(deviceAddress)
+        Log.d(TAG, "disconnecting")
+    }
+
+    override fun onDfuCompleted(deviceAddress: String) {
+        super.onDfuCompleted(deviceAddress)
+        Log.d(TAG, "completed")
+        SensorManager.getInstance().connectToMySensor()
+    }
+
+    override fun onDfuAborted(deviceAddress: String) {
+        super.onDfuAborted(deviceAddress)
+        Log.d(TAG, "aborted")
+        SensorManager.getInstance().connectToMySensor()
+    }
+
+    override fun onProgressChanged(deviceAddress: String, percent: Int, speed: Float, avgSpeed: Float, currentPart: Int, partsTotal: Int) {
+        super.onProgressChanged(deviceAddress, percent, speed, avgSpeed, currentPart, partsTotal)
+        Log.d(TAG, "progress changed")
+    }
+
+    override fun onError(deviceAddress: String, error: Int, errorType: Int, message: String?) {
+        super.onError(deviceAddress, error, errorType, message)
+        Log.d(TAG, "error")
+        SensorManager.getInstance().connectToMySensor()
+    }
+}
