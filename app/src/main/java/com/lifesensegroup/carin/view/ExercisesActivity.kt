@@ -13,6 +13,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.enumeration.Broadcast
@@ -104,7 +105,7 @@ class ExercisesActivity : AppCompatActivity() {
             val entitiesList = createEntitiesList(TrainingManager.getVideoExercises(true))
             uiThread {
                 showLoading(false)
-                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, LinearLayoutManager.VERTICAL, false)
+                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, RecyclerView.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, entitiesList)
             }
         }

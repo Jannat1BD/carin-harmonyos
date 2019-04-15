@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.manager.TrainingManager
@@ -32,7 +33,7 @@ class ExercisesHistoryActivity : AppCompatActivity() {
             val entitiesList = createEntitiesList(TrainingManager.getVideoExercises(false))
             uiThread {
                 showLoading(false)
-                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, LinearLayoutManager.VERTICAL, false)
+                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, RecyclerView.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(this@ExercisesHistoryActivity, entitiesList)
             }
         }
