@@ -11,7 +11,7 @@ import java.io.*
 object SensorFirmwareUpdateManager {
 
     private const val fwFilePath = "raw/"
-    private const val fwFileName = "ble_app_V266_tasmanie.hex"
+    private const val fwFileName = "ble_app_V270_adv.hex"
 
     @Throws(IOException::class)
     private fun copyFirmwareFileFromAssetToCache() {

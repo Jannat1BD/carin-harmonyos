@@ -94,9 +94,11 @@ public class SensorManager {
     private int sendStart = 0;
     private int sendStop  = 0;
     private long sendTimer = 0;
-    private int sendClrF  = 0;
- 	private int sendCheckFW        = 0;
-	private int expectingFWversion = 0;
+    private int sendClearFlash  = 0;
+ 	private int sendCheckFirmware = 0;
+ 	private int sendGoToFirmwareUpdate = 0;
+	private int expectingFirmwareVersion = 0;
+	private int doFirmwareUpdate = 0;
 
     private boolean readingOutEvent = false;
 
@@ -114,6 +116,7 @@ public class SensorManager {
 
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
+        expectingFirmwareVersion = 1;
         isInTestMode = true;
     }
 
@@ -361,15 +364,23 @@ public class SensorManager {
 
         int delay = 0;
 
- 		if (sendCheckFW > 0) {
+ 		if (sendCheckFirmware > 0) {
             sendReadFWNow();
             delay += 10;
-            sendCheckFW = 0;
-        }else if (sendClrF > 0)  // do not send more then 1 command at once so use else if or a better way
-        {
+            sendCheckFirmware = 0;
+        } else if (sendGoToFirmwareUpdate > 0) {
+            sendGoToFirmwareUpdateNow();
+            delay += 60;
+            sendGoToFirmwareUpdate = 0;
+            doFirmwareUpdate = 1;
+            Runnable task = () -> doFirmwareUpdateNow();
+            worker.schedule(task, 10, TimeUnit.SECONDS);
+        } else if (doFirmwareUpdate > 0) {
+ 		    doFirmwareUpdate = 0;
+        } else if (sendClearFlash > 0) { // do not send more then 1 command at once so use else if or a better way
             sendClearFlashNow();
             delay += 10;
-            sendClrF = 0;
+            sendClearFlash = 0;
         } else if (sendTimer > 0) {
             sendTimerValueNow();
             delay += 10;
@@ -446,8 +457,8 @@ public class SensorManager {
 
  		if (!input.contains("{")) // no json format so no event
         {
-            if (expectingFWversion == 1) {
-                expectingFWversion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
+            if (expectingFirmwareVersion == 1) {
+                expectingFirmwareVersion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
                 String str2 = chopOffBadCharacters(input);
                 /* convert input hexidecimal text into a integer */
                 int number = 0;
@@ -466,6 +477,9 @@ public class SensorManager {
                 if ((number > 0) && (number < 20000)) {
                     SensorManagerExternals.INSTANCE.setFWVersion(number);
                     Log.d(TAG, "Sensor Version: " + number);
+                    if ((number < 270) && (SensorManagerExternals.INSTANCE.getFirmwareRetries() < 2)) {
+                        sendGoToFirmwareUpdate = 1;
+                    }
                 }
             }
     	}
@@ -484,7 +498,6 @@ public class SensorManager {
                 sensorEvent = null;                                                                     // delete object
                 sendSyncingStatusBroadcast(false);
                 readingOutEvent = false;
-
 
                 int currentEventFromSensor = 0;
                 // Event nr < current event nr -> start readout event
@@ -524,18 +537,14 @@ public class SensorManager {
         int expectedEvent =  SensorManagerExternals.INSTANCE.getExpectedEvent();
 
         if (!isInTestMode) {
-            characteristic.setValue("{'R_EVT':" + expectedEvent + "}");
+            characteristic.setValue(String.format(SensorCommand.REQUEST_EVENT.getValue(), expectedEvent));
             Log.d(TAG, "Requesting event " + expectedEvent);
             bluetoothGattForCommunication.writeCharacteristic(characteristic);
         }
     }
 
     private void readValue(int seconds){
-        Runnable task = new Runnable(){
-            public void run() {
-                bluetoothGattForCommunication.readCharacteristic(characteristic);
-            }
-        };
+        Runnable task = () -> bluetoothGattForCommunication.readCharacteristic(characteristic);
         worker.schedule(task, seconds, TimeUnit.SECONDS);
     }
 
@@ -609,7 +618,7 @@ public class SensorManager {
 
  	private void sendReadFWNow(){
         writeValue(SensorCommand.READ_FIRMWARE.getValue(),"send read firmware command");
-        expectingFWversion = 1;
+        expectingFirmwareVersion = 1;
     }
     private void sendClearFlashNow() {
         if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
@@ -618,14 +627,13 @@ public class SensorManager {
         }
     }
     public void sendClearFlash(){
-        sendClrF = 1;
+        sendClearFlash = 1;
     }
 
     private void sendTimerValueNow() {
        if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
        {
-              String timerString = "{'TMR':" + sendTimer + "}";
-              writeValue(timerString,"send timer command");
+              writeValue(String.format(SensorCommand.SEND_TIMER.getValue(), sendTimer),"send timer command");
        }
     }
 
@@ -671,15 +679,15 @@ public class SensorManager {
         sendStart = 0;
         sendStop  = 0;
         sendTimer = 0;
-        sendClrF  = 0;
- 		sendCheckFW        = 0;
-        expectingFWversion = 0;
+        sendClearFlash = 0;
+ 		sendCheckFirmware = 0;
+        expectingFirmwareVersion = 0;
         sendSyncingStatusBroadcast(false);
         readingOutEvent = false;
 		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0) {
-            sendCheckFW = 1;
+            sendCheckFirmware = 1;
         } else {
-            sendCheckFW = 0;
+            sendCheckFirmware = 0;
         }
     }
 
@@ -689,7 +697,7 @@ public class SensorManager {
         if (sensorAction == SensorAction.PAIR)
         {
             SensorManagerExternals.INSTANCE.setFWVersion(0); // check for FW version again
-            sendCheckFW = 1;
+            sendCheckFirmware = 1;
         }
         this.sensorAction = sensorAction;
     }
