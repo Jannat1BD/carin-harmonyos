@@ -6,7 +6,10 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.view.View
+import android.view.animation.AlphaAnimation
+import android.view.animation.Animation
 import androidx.core.content.res.ResourcesCompat
+import com.google.android.material.animation.AnimationUtils
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
@@ -16,6 +19,7 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
+import kotlinx.android.synthetic.main.cell_library.view.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
@@ -48,7 +52,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        //DataManager.instance.shouldSendLogsToDB()
+        DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -195,10 +199,13 @@ class Home : AppCompatActivity() {
     }
 
     private fun setSyncStatus() {
-        tvSyncStatus.visibility = if (SensorManager.getInstance().isReadingOutEvent) {
-            View.VISIBLE
+        if (SensorManager.getInstance().isReadingOutEvent) {
+             tvSyncStatus.visibility = View.VISIBLE
+             val blinkAnimation = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)
+             tvSyncStatus.startAnimation(blinkAnimation)
         } else {
-            View.INVISIBLE
+             tvSyncStatus.clearAnimation()
+             tvSyncStatus.visibility = View.INVISIBLE
         }
     }
 }

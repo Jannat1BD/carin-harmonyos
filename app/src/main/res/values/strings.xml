@@ -163,6 +163,7 @@
     <string name="start_anyway">Start anyway</string>
     <string name="apache_license">Apache 2.0 License</string>
     <string name="mit_license">MIT License</string>
+    <string name="syncing">Syncing&#8230;</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>
