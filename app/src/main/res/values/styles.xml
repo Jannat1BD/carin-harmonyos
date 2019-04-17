@@ -81,4 +81,13 @@
         <item name="android:fontFamily">@font/futura_std_bold</item>
         <item name="android:textAllCaps">true</item>
     </style>
+
+    <style name="FilledElevatedMaterialButton" parent="Widget.MaterialComponents.Button">
+
+    </style>
+
+    <style name="OutlinedMaterialButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textColor">@android:color/darker_gray</item>
+    </style>
+
 </resources>

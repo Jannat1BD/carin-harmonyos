@@ -216,25 +216,30 @@
                     android:textSize="14sp"
                     android:text="1"/>
 
-                <androidx.legacy.widget.Space
-                    android:id="@+id/spacer"
-                    android:layout_width="12dp"
-                    android:layout_height="36dp"
-                    app:layout_constraintRight_toLeftOf="@+id/tvCarinSensor"
-                    app:layout_constraintTop_toBottomOf="@+id/tvSensorMacAddress"/>
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnPairNewSensor"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPairNewSensorElevatedFilled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/pair_new_sensor"
                     android:textAllCaps="true"
-                    android:fontFamily="@font/futura_std_book"
-                    android:textSize="12sp"
-                    app:backgroundTint="@color/grey226"
+                    app:layout_constraintStart_toStartOf="@id/tvCarinSensor"
                     app:layout_constraintTop_toBottomOf="@+id/tvSensorSoftwareVersion"
-                    app:layout_constraintLeft_toLeftOf="@+id/spacer"
-                    android:layout_marginTop="16dp"/>
+                    android:layout_marginTop="16dp"
+                    android:text="@string/pair_new_sensor"
+                    android:fontFamily="@font/futura_std_book"
+                    style="@style/FilledElevatedMaterialButton"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPairNewSensorOutlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAllCaps="true"
+                    app:layout_constraintStart_toStartOf="@id/tvCarinSensor"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSensorSoftwareVersion"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/pair_new_sensor"
+                    android:fontFamily="@font/futura_std_book"
+                    android:visibility="invisible"
+                    style="@style/OutlinedMaterialButton"/>
 
                 <FrameLayout
                     android:id="@+id/frame2"
@@ -244,7 +249,7 @@
                     android:background="@color/violet"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/btnPairNewSensor" />
+                    app:layout_constraintTop_toBottomOf="@+id/btnPairNewSensorElevatedFilled" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:id="@+id/layoutTermsAndConditions"

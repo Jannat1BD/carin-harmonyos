@@ -6,10 +6,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.view.View
-import android.view.animation.AlphaAnimation
-import android.view.animation.Animation
 import androidx.core.content.res.ResourcesCompat
-import com.google.android.material.animation.AnimationUtils
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
@@ -19,7 +16,6 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
-import kotlinx.android.synthetic.main.cell_library.view.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast

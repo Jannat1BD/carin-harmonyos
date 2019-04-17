@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.util.Log
+import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
@@ -53,6 +54,7 @@ class AboutActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         setSensorInfo()
+        setPairSensorButton()
     }
 
     private fun loadLibraries(onDidComplete: ()-> Unit) {
@@ -74,8 +76,7 @@ class AboutActivity : AppCompatActivity() {
                         libraryJson.getString("name"),
                         libraryJson.getString("link"),
                         libraryJson.getString("copyright"),
-                        try { License.valueOf(libraryJson.getString("license")).getText() } catch (e: IllegalArgumentException){""}
-                        )
+                        try { License.valueOf(libraryJson.getString("license")).getText() } catch (e: IllegalArgumentException){""})
                 librariesList.add(library)
             }
 
@@ -87,7 +88,8 @@ class AboutActivity : AppCompatActivity() {
 
     private fun setButtonsListeners(){
         btnClose.onClick { finish() }
-        btnPairNewSensor.onClick { connectNewSensor() }
+        btnPairNewSensorElevatedFilled.onClick { connectNewSensor() }
+        btnPairNewSensorOutlined.onClick { connectNewSensor() }
 
         tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
         tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
@@ -116,6 +118,16 @@ class AboutActivity : AppCompatActivity() {
         }
         val sensorSoftwareVersion = SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion)
         tvSensorSoftwareVersionValue.text = if (sensorSoftwareVersion != 0) sensorSoftwareVersion.toString() else "- -"
+    }
+
+    private fun setPairSensorButton() {
+        if (SettingsManager().get(Setting.StringType.SensorAddress) != "") {
+            btnPairNewSensorElevatedFilled.visibility = View.INVISIBLE
+            btnPairNewSensorOutlined.visibility = View.VISIBLE
+        } else {
+            btnPairNewSensorOutlined.visibility = View.INVISIBLE
+            btnPairNewSensorElevatedFilled.visibility = View.VISIBLE
+        }
     }
 
     private fun connectNewSensor(){
