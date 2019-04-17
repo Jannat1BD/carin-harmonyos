@@ -140,7 +140,7 @@
     <string name="mit_license">Licenza MIT</string>
     <string name="start_anyway">Inizia comunque</string>
     <string name="should_not_measure">Ti consigliamo di misurare le perdite ogni 7 giorni circa.\nVuoi comunque iniziare la misurazione?</string>
-    <string name="syncing">Sincronizzando&#8230;</string>
+    <string name="synchronizing_with_the_sensor">Sincronizzazione con il sensore&#8230;</string>
     <string name="serial_number">Numero Seriale</string>
     <string name="software_version">Versione Softwware</string>
     <!-- Arrays -->

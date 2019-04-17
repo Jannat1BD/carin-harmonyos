@@ -638,8 +638,9 @@ public class SensorManager {
     }
 
     private void sendTimerValue(long value){
-       if (value == 0)
+       if (value == 0) {
            value = 1;
+       }
        sendTimer = value;
     }
 

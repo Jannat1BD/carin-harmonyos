@@ -163,7 +163,7 @@
     <string name="start_anyway">Start anyway</string>
     <string name="apache_license">Apache 2.0 License</string>
     <string name="mit_license">MIT License</string>
-    <string name="syncing">Syncing&#8230;</string>
+    <string name="synchronizing_with_the_sensor">Synchronizing with the sensor&#8230;</string>
     <string name="serial_number">Serial Number</string>
     <string name="software_version">Software Version</string>
     <!-- Arrays -->
