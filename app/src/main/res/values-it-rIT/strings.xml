@@ -141,6 +141,8 @@
     <string name="start_anyway">Inizia comunque</string>
     <string name="should_not_measure">Ti consigliamo di misurare le perdite ogni 7 giorni circa.\nVuoi comunque iniziare la misurazione?</string>
     <string name="syncing">Sincronizzando&#8230;</string>
+    <string name="serial_number">Numero Seriale</string>
+    <string name="software_version">Versione Softwware</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Senti il tuo\npavimento pelvico</item>

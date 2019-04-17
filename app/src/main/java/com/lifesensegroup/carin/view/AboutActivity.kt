@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.util.Log
+import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.LibrariesAdapter
@@ -42,7 +43,7 @@ class AboutActivity : AppCompatActivity() {
         tvAppVersion.text = BuildConfig.VERSION_NAME
 
         loadLibraries {
-            rvLibraries.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            rvLibraries.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
             rvLibraries.adapter = LibrariesAdapter(this, librariesList)
         }
 
@@ -51,7 +52,7 @@ class AboutActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        setSensorMacAddress()
+        setSensorInfo()
     }
 
     private fun loadLibraries(onDidComplete: ()-> Unit) {
@@ -67,7 +68,7 @@ class AboutActivity : AppCompatActivity() {
                 return@doAsync
             }
 
-            for (i in 0..(jsonArray.length()-1)){
+            for (i in 0 until jsonArray.length()){
                 val libraryJson = jsonArray[i] as JSONObject
                 val library = Library(
                         libraryJson.getString("name"),
@@ -104,9 +105,17 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
-    private fun setSensorMacAddress(){
+    private fun setSensorInfo(){
         val sensorAddress = SettingsManager().get(Setting.StringType.SensorAddress)
-        tvSensorMacAddress.text = if (sensorAddress != "") sensorAddress else resources.getString(R.string.none)
+        if (sensorAddress != "") {
+            imgCarinSensorBig.setImageResource(R.drawable.ic_carin_sensor_only_border_thick2)
+            tvSensorMacAddressValue.text = sensorAddress
+        } else {
+            imgCarinSensorBig.setImageResource(R.drawable.ic_carin_sensor_only_border_thick2_barred)
+            tvSensorMacAddressValue.text = "- -"
+        }
+        val sensorSoftwareVersion = SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion)
+        tvSensorSoftwareVersionValue.text = if (sensorSoftwareVersion != 0) sensorSoftwareVersion.toString() else "- -"
     }
 
     private fun connectNewSensor(){

@@ -460,7 +460,7 @@ public class SensorManager {
             if (expectingFirmwareVersion == 1) {
                 expectingFirmwareVersion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
                 String str2 = chopOffBadCharacters(input);
-                /* convert input hexidecimal text into a integer */
+                /* convert input hexadecimal text into a integer */
                 int number = 0;
                 for (int i = 0; i < str2.length() && ((str2.charAt(i) != '}')); i++) {
                     if ((str2.charAt(i) >= '0') && (str2.charAt(i) <= '9')) {
@@ -478,7 +478,7 @@ public class SensorManager {
                     SensorManagerExternals.INSTANCE.setFWVersion(number);
                     Log.d(TAG, "Sensor Version: " + number);
                     if ((number < 270) && (SensorManagerExternals.INSTANCE.getFirmwareRetries() < 2)) {
-                        sendGoToFirmwareUpdate = 1;
+                        //sendGoToFirmwareUpdate = 1;
                     }
                 }
             }
