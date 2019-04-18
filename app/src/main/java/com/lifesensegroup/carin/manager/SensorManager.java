@@ -58,6 +58,8 @@ public class SensorManager {
         return ourInstance;
     }
 
+    private static int SENSOR_FIRMWARE_VERSION_IN_PACKAGE = 270;
+
     private static final int REQUEST_ENABLE_BT = 1;
     private Context context;
     private BluetoothGatt bluetoothGattForCommunication;
@@ -477,7 +479,7 @@ public class SensorManager {
                 if ((number > 0) && (number < 20000)) {
                     SensorManagerExternals.INSTANCE.setFWVersion(number);
                     Log.d(TAG, "Sensor Version: " + number);
-                    if ((number < 270) && (SensorManagerExternals.INSTANCE.getFirmwareRetries() < 2)) {
+                    if ((number < SENSOR_FIRMWARE_VERSION_IN_PACKAGE) && (SensorManagerExternals.INSTANCE.getFirmwareRetries() < 2)) {
                         //sendGoToFirmwareUpdate = 1;
                     }
                 }
@@ -783,5 +785,9 @@ public class SensorManager {
 
     public boolean isReadingOutEvent() {
         return readingOutEvent;
+    }
+
+    public int getSensorFirmwareVersionInPackage() {
+        return SENSOR_FIRMWARE_VERSION_IN_PACKAGE;
     }
 }

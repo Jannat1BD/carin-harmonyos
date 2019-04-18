@@ -82,12 +82,9 @@
         <item name="android:textAllCaps">true</item>
     </style>
 
-    <style name="FilledElevatedMaterialButton" parent="Widget.MaterialComponents.Button">
-
-    </style>
-
     <style name="OutlinedMaterialButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:textColor">@android:color/darker_gray</item>
+        <item name="rippleColor">@color/lifesense_light_purple</item>
     </style>
 
 </resources>

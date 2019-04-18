@@ -164,7 +164,7 @@
                     android:textSize="16sp"
                     app:layout_constraintStart_toEndOf="@+id/imgCarinSensorBig"
                     app:layout_constraintTop_toTopOf="@+id/imgCarinSensorBig"
-                    app:layout_constraintBottom_toTopOf="@+id/tvSensorMacAddress"
+                    app:layout_constraintBottom_toBottomOf="@+id/imgCarinSensorBig"
                     android:textColor="@android:color/black"/>
 
                 <androidx.appcompat.widget.AppCompatTextView
@@ -175,8 +175,8 @@
                     android:text="@string/serial_number"
                     android:fontFamily="@font/futura_std_book"
                     android:textSize="14sp"
-                    app:layout_constraintLeft_toLeftOf="@+id/tvCarinSensor"
-                    app:layout_constraintTop_toBottomOf="@+id/tvCarinSensor" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgCarinSensorBig" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvSensorMacAddressValue"
@@ -192,49 +192,73 @@
                     android:textSize="14sp"
                     />
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tvSensorSoftwareVersion"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toBottomOf="@id/tvSensorMacAddress"
-                    app:layout_constraintStart_toStartOf="@id/tvCarinSensor"
-                    android:layout_marginTop="10dp"
-                    android:text="@string/software_version"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/futura_std_book"
-                    />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tvSensorSoftwareVersionValue"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayoutSensorSoftware"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    app:layout_constraintStart_toEndOf="@id/tvSensorSoftwareVersion"
-                    app:layout_constraintTop_toTopOf="@+id/tvSensorSoftwareVersion"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvSensorSoftwareVersion"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSensorMacAddress"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginStart="16dp"
-                    android:textSize="14sp"
-                    android:text="1"/>
+                    android:layout_marginTop="10dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvSensorSoftwareVersion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:text="@string/software_version"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/futura_std_book"
+                        android:gravity="center_vertical"
+                        />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvSensorSoftwareVersionValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="1"
+                        android:textSize="14sp"
+                        app:layout_constraintBottom_toBottomOf="@+id/tvSensorSoftwareVersion"
+                        app:layout_constraintStart_toEndOf="@id/tvSensorSoftwareVersion"
+                        app:layout_constraintTop_toTopOf="@+id/tvSensorSoftwareVersion" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnUpdateSensorFirmware"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toTopOf="@+id/tvSensorSoftwareVersionValue"
+                        app:layout_constraintBottom_toBottomOf="@+id/tvSensorSoftwareVersionValue"
+                        app:layout_constraintStart_toEndOf="@+id/tvSensorSoftwareVersionValue"
+                        app:icon="@drawable/ic_sync_black_24dp"
+                        android:text="Update"
+                        android:backgroundTint="@color/lifesense_light_purple"
+                        android:layout_marginStart="24dp"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPairNewSensorElevatedFilled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAllCaps="true"
-                    app:layout_constraintStart_toStartOf="@id/tvCarinSensor"
-                    app:layout_constraintTop_toBottomOf="@+id/tvSensorSoftwareVersion"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayoutSensorSoftware"
                     android:layout_marginTop="16dp"
                     android:text="@string/pair_new_sensor"
                     android:fontFamily="@font/futura_std_book"
-                    style="@style/FilledElevatedMaterialButton"/>
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPairNewSensorOutlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAllCaps="true"
-                    app:layout_constraintStart_toStartOf="@id/tvCarinSensor"
-                    app:layout_constraintTop_toBottomOf="@+id/tvSensorSoftwareVersion"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayoutSensorSoftware"
                     android:layout_marginTop="16dp"
                     android:text="@string/pair_new_sensor"
                     android:fontFamily="@font/futura_std_book"

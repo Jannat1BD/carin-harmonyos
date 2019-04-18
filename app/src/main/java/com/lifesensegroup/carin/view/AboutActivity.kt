@@ -17,10 +17,11 @@ import com.lifesensegroup.carin.adapter.LibrariesAdapter
 import com.lifesensegroup.carin.enumeration.License
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Library
+import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_about.*
 import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
 import org.json.JSONArray
@@ -47,6 +48,8 @@ class AboutActivity : AppCompatActivity() {
             rvLibraries.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
             rvLibraries.adapter = LibrariesAdapter(this, librariesList)
         }
+
+        setUpdateFirmwareButton()
 
         setButtonsListeners()
     }
@@ -87,9 +90,9 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun setButtonsListeners(){
-        btnClose.onClick { finish() }
-        btnPairNewSensorElevatedFilled.onClick { connectNewSensor() }
-        btnPairNewSensorOutlined.onClick { connectNewSensor() }
+        btnClose.setOnClickListener { finish() }
+        btnPairNewSensorElevatedFilled.setOnClickListener { connectNewSensor() }
+        btnPairNewSensorOutlined.setOnClickListener { connectNewSensor() }
 
         tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
         tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
@@ -104,6 +107,19 @@ class AboutActivity : AppCompatActivity() {
                     "title" to resources.getString(R.string.mit_license),
                     "text" to resources.getString(R.string.mit_license_text)
             )
+        }
+
+        btnUpdateSensorFirmware.setOnClickListener {
+            if (SensorManager.getInstance().isConnected) {
+
+            } else {
+                AlertDialog.Builder(this)
+                        .setTitle("Connect the sensor")
+                        .setMessage("Please connect the sensor and try again.")
+                        .setPositiveButton(R.string.got_it, null)
+                        .show()
+                        .customized()
+            }
         }
     }
 
@@ -148,6 +164,12 @@ class AboutActivity : AppCompatActivity() {
 
     private fun launchDeviceSearch(){
         startActivityForResult(Intent(this@AboutActivity, PairNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
+    }
+
+    private fun setUpdateFirmwareButton() {
+        SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).takeIf { it != 0 && it < SensorManager.getInstance().sensorFirmwareVersionInPackage }?.run {
+            btnUpdateSensorFirmware.visibility = View.VISIBLE
+        } ?: run { btnUpdateSensorFirmware.visibility = View.GONE }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
