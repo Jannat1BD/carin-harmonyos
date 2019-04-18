@@ -479,9 +479,6 @@ public class SensorManager {
                 if ((number > 0) && (number < 20000)) {
                     SensorManagerExternals.INSTANCE.setFWVersion(number);
                     Log.d(TAG, "Sensor Version: " + number);
-                    if ((number < SENSOR_FIRMWARE_VERSION_IN_PACKAGE) && (SensorManagerExternals.INSTANCE.getFirmwareRetries() < 2)) {
-                        //sendGoToFirmwareUpdate = 1;
-                    }
                 }
             }
     	}
@@ -789,5 +786,14 @@ public class SensorManager {
 
     public int getSensorFirmwareVersionInPackage() {
         return SENSOR_FIRMWARE_VERSION_IN_PACKAGE;
+    }
+
+    public void tryToUpdateSensorFirmware() {
+        if (bluetoothAdapter != null) {
+            sendGoToFirmwareUpdate = 1;
+            if (!isConnected()) {
+                connectToMySensor();
+            }
+        }
     }
 }

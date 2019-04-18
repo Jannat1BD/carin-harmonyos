@@ -16,7 +16,6 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_home.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 
@@ -105,7 +104,7 @@ class Home : AppCompatActivity() {
                 toast(R.string.internet_connection_required)
             }
         }
-        fabStartMeasuring.onClick {
+        fabStartMeasuring.setOnClickListener {
             Utils.showStartMeasuringDialog(this@Home)
         }
     }
@@ -149,7 +148,7 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
-                    onClick { Utils.showStartMeasuringDialog(this@Home) }
+                    setOnClickListener { Utils.showStartMeasuringDialog(this@Home) }
                 }
             }
             MeasuringState.ShouldNotMeasure -> {
@@ -157,7 +156,7 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 0f
                     setBackgroundButtonColor(resources.getColor(R.color.grey226))
-                    onClick { Utils.showShouldNotMeasureDialog(this@Home) }
+                    setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
                 }
             }
             MeasuringState.Measuring -> fabStartMeasuring.visibility = View.GONE

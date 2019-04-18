@@ -166,6 +166,7 @@
     <string name="synchronizing_with_the_sensor">Synchronizing with the sensor&#8230;</string>
     <string name="serial_number">Serial Number</string>
     <string name="software_version">Software Version</string>
+    <string name="update">Update</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>

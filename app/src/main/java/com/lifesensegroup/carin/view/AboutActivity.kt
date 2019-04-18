@@ -4,6 +4,7 @@ import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.graphics.Paint
+import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -21,6 +22,7 @@ import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Library
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_about.*
+import no.nordicsemi.android.dfu.DfuServiceInitiator
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
@@ -52,6 +54,11 @@ class AboutActivity : AppCompatActivity() {
         setUpdateFirmwareButton()
 
         setButtonsListeners()
+
+        // Enable Notification Channel for Android OREO
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            DfuServiceInitiator.createDfuNotificationChannel(applicationContext)
+        }
     }
 
     override fun onResume() {
@@ -110,15 +117,18 @@ class AboutActivity : AppCompatActivity() {
         }
 
         btnUpdateSensorFirmware.setOnClickListener {
-            if (SensorManager.getInstance().isConnected) {
-
-            } else {
+            if (!SensorManager.getInstance().isConnected) {
                 AlertDialog.Builder(this)
-                        .setTitle("Connect the sensor")
-                        .setMessage("Please connect the sensor and try again.")
-                        .setPositiveButton(R.string.got_it, null)
+                        .setTitle("Turn on the sensor")
+                        .setMessage("Please make sure the sensor is turned on before updating.")
+                        .setPositiveButton(R.string.update) { _,_ ->
+                            SensorManager.getInstance().tryToUpdateSensorFirmware()
+                        }
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                         .customized()
+            } else {
+                SensorManager.getInstance().tryToUpdateSensorFirmware()
             }
         }
     }
