@@ -1,13 +1,13 @@
 package com.lifesensegroup.carin.dfu
 
-import android.content.Context
 import android.util.Log
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.interfaces.ShowProgress
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import no.nordicsemi.android.dfu.DfuProgressListenerAdapter
 
-class MyDfuProgressListenerAdapter(activity: Context) : DfuProgressListenerAdapter() {
+class MyDfuProgressListenerAdapter(private val alertActivity: ShowProgress?) : DfuProgressListenerAdapter() {
 
     private val TAG = "DFU"
 
@@ -51,7 +51,8 @@ class MyDfuProgressListenerAdapter(activity: Context) : DfuProgressListenerAdapt
 
     override fun onProgressChanged(deviceAddress: String, percent: Int, speed: Float, avgSpeed: Float, currentPart: Int, partsTotal: Int) {
         super.onProgressChanged(deviceAddress, percent, speed, avgSpeed, currentPart, partsTotal)
-        Log.d(TAG, "progress changed")
+        Log.d(TAG, "progress changed: $percent")
+        alertActivity?.progressValue = percent
     }
 
     override fun onError(deviceAddress: String, error: Int, errorType: Int, message: String?) {

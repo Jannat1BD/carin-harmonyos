@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:installLocation="auto"
-    package="com.lifesensegroup.carin">
+    package="com.lifesensegroup.carin"
+    android:installLocation="auto">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -27,6 +27,10 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
+        <activity android:name=".view.SensorFirmwareUpdateAlert"
+            android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -52,6 +56,7 @@
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -110,20 +115,25 @@
             android:name=".view.QuestionsActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.VideoTutorials"
+        <activity
+            android:name=".view.VideoTutorials"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.TermsAndConditions"
+        <activity
+            android:name=".view.TermsAndConditions"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.PrivacyPolicy"
+        <activity
+            android:name=".view.PrivacyPolicy"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.ExercisesActivity"
+        <activity
+            android:name=".view.ExercisesActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.ExercisesHistoryActivity"
+        <activity
+            android:name=".view.ExercisesHistoryActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.ExercisesActivity"
             android:screenOrientation="portrait" />

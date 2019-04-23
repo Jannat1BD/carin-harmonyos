@@ -69,7 +69,7 @@ dependencies {
     testImplementation 'junit:junit:4.12'
     testImplementation "com.google.truth:truth:0.42"
     testImplementation 'org.json:json:20180130'
-  
+
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
     kapt "io.realm:realm-gradle-plugin:$realm_version"
     kapt 'com.github.vicpinm:krealmextensions:2.4.0'

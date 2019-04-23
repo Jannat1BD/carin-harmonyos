@@ -21,6 +21,7 @@ import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.SensorCommand;
 import com.lifesensegroup.carin.enumeration.SensorData;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
+import com.lifesensegroup.carin.interfaces.ShowProgress;
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
@@ -28,6 +29,7 @@ import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.util.SensorEvent;
+import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert;
 
 import org.json.JSONObject;
 
@@ -116,7 +118,7 @@ public class SensorManager {
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
-    private Context activityForSensorFirmwareUpdateProgress = null;
+    private ShowProgress activityForSensorFirmwareUpdateProgress = null;
 
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
@@ -790,10 +792,11 @@ public class SensorManager {
         return SENSOR_FIRMWARE_VERSION_IN_PACKAGE;
     }
 
-    public void tryToUpdateSensorFirmwareFrom(Context activity) {
+    public void tryToUpdateSensorFirmware(Activity alertOrigin, ShowProgress activityForProgressFeedback) {
         if (bluetoothAdapter != null) {
-            activityForSensorFirmwareUpdateProgress = activity;
+            activityForSensorFirmwareUpdateProgress = activityForProgressFeedback;
             sendGoToFirmwareUpdate = 1;
+            alertOrigin.startActivity(new Intent(alertOrigin, activityForProgressFeedback.getClass()));
             if (!isConnected()) {
                 connectToMySensor();
             }

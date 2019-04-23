@@ -122,13 +122,13 @@ class AboutActivity : AppCompatActivity() {
                         .setTitle("Turn on the sensor")
                         .setMessage("Please make sure the sensor is turned on before updating.")
                         .setPositiveButton(R.string.update) { _,_ ->
-                            SensorManager.getInstance().tryToUpdateSensorFirmwareFrom(this)
+                            SensorManager.getInstance().tryToUpdateSensorFirmware(this, SensorFirmwareUpdateAlert())
                         }
                         .setNegativeButton(R.string.cancel, null)
                         .show()
                         .customized()
             } else {
-                SensorManager.getInstance().tryToUpdateSensorFirmwareFrom(this)
+                SensorManager.getInstance().tryToUpdateSensorFirmware(this, SensorFirmwareUpdateAlert())
             }
         }
     }

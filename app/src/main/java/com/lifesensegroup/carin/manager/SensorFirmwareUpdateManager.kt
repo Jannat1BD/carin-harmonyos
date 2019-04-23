@@ -1,11 +1,13 @@
 package com.lifesensegroup.carin.manager
 
+import android.app.Activity
 import android.content.Context
 import android.content.res.Resources
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.dfu.DfuService
 import com.lifesensegroup.carin.dfu.MyDfuProgressListenerAdapter
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.interfaces.ShowProgress
 import com.lifesensegroup.carin.model.App
 import no.nordicsemi.android.dfu.DfuBaseService
 import no.nordicsemi.android.dfu.DfuServiceInitiator
@@ -28,7 +30,7 @@ object SensorFirmwareUpdateManager {
         inputStream.copyTo(outputStream)
     }
 
-    fun updateFW(activity: Context) {
+    fun updateFW(alertActivity: ShowProgress?) {
         doAsync {
             copyFirmwareFileFromAssetToCache()
             uiThread {
@@ -42,7 +44,7 @@ object SensorFirmwareUpdateManager {
                         .setBinOrHex(DfuBaseService.TYPE_APPLICATION, null, tempFilePath)
                         .setInitFile(null, null)
                         .start(App.context(), DfuService::class.java)
-                DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter(activity))
+                DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter(alertActivity))
             }
         }
     }
