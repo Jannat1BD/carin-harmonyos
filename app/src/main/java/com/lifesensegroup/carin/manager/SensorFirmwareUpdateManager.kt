@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.manager
 
+import android.content.Context
 import android.content.res.Resources
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.dfu.DfuService
@@ -15,16 +16,19 @@ import java.io.*
 
 object SensorFirmwareUpdateManager {
 
-    private const val fwFilePath = "raw/"
     private const val fwFileName = "ble_app_V270_adv.hex"
+    private var tempFilePath = ""
 
     @Throws(Resources.NotFoundException::class)
     private fun copyFirmwareFileFromAssetToCache() {
-        App.context().resources.openRawResource(R.raw.ble_app_v270_adv).copyTo(FileOutputStream(File(App.context().cacheDir, fwFileName), false), DEFAULT_BUFFER_SIZE)
-        //App.context().assets.open(fwFilePath + fwFileName).copyTo(FileOutputStream(File(App.context().cacheDir, fwFileName), false), DEFAULT_BUFFER_SIZE)
+        val inputStream = App.context().resources.openRawResource(R.raw.ble_app_v270_adv)
+        val tempFile = File(App.context().cacheDir, fwFileName)
+        tempFilePath = tempFile.absolutePath
+        val outputStream = FileOutputStream(tempFile)
+        inputStream.copyTo(outputStream)
     }
 
-    fun updateFW() {
+    fun updateFW(activity: Context) {
         doAsync {
             copyFirmwareFileFromAssetToCache()
             uiThread {
@@ -35,11 +39,10 @@ object SensorFirmwareUpdateManager {
                         .setPacketsReceiptNotificationsEnabled(true)
                         .setPacketsReceiptNotificationsValue(12)
                         .setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true)
-                        .setBinOrHex(DfuBaseService.TYPE_APPLICATION, null, fwFileName)
+                        .setBinOrHex(DfuBaseService.TYPE_APPLICATION, null, tempFilePath)
                         .setInitFile(null, null)
-                        //.setZip(App.context().cacheDir.path + "/" + fwFileName)
                         .start(App.context(), DfuService::class.java)
-                DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter())
+                DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter(activity))
             }
         }
     }

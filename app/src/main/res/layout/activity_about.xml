@@ -171,7 +171,7 @@
                     android:id="@+id/tvSensorMacAddress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="18dp"
                     android:text="@string/serial_number"
                     android:fontFamily="@font/futura_std_book"
                     android:textSize="14sp"

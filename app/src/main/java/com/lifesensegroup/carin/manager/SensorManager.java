@@ -116,6 +116,8 @@ public class SensorManager {
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
+    private Context activityForSensorFirmwareUpdateProgress = null;
+
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
         expectingFirmwareVersion = 1;
@@ -150,7 +152,7 @@ public class SensorManager {
                     BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                     String deviceName = device.getName();
                     if(deviceName != null) {
-                        if (deviceName.contains("LSG1") && deviceName.length() == 17) {
+                        if (deviceName.contains("LSG1")/* && deviceName.length() == 17*/) {
                             if(autoReconnect){
                                 if(deviceName.equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                                     autoReconnect = false;
@@ -672,7 +674,7 @@ public class SensorManager {
     private void doFirmwareUpdateNow() {
         SensorManagerExternals.INSTANCE.increaseFirmwareRetries();
         bluetoothGattForCommunication.disconnect();
-        SensorFirmwareUpdateManager.INSTANCE.updateFW();
+        SensorFirmwareUpdateManager.INSTANCE.updateFW(activityForSensorFirmwareUpdateProgress);
     }
 
     private void clearAllOutstandingCommands() {
@@ -788,8 +790,9 @@ public class SensorManager {
         return SENSOR_FIRMWARE_VERSION_IN_PACKAGE;
     }
 
-    public void tryToUpdateSensorFirmware() {
+    public void tryToUpdateSensorFirmwareFrom(Context activity) {
         if (bluetoothAdapter != null) {
+            activityForSensorFirmwareUpdateProgress = activity;
             sendGoToFirmwareUpdate = 1;
             if (!isConnected()) {
                 connectToMySensor();

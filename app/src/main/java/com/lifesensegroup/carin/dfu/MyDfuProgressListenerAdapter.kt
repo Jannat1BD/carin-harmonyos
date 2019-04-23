@@ -1,10 +1,13 @@
 package com.lifesensegroup.carin.dfu
 
+import android.content.Context
 import android.util.Log
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import no.nordicsemi.android.dfu.DfuProgressListenerAdapter
 
-class MyDfuProgressListenerAdapter : DfuProgressListenerAdapter() {
+class MyDfuProgressListenerAdapter(activity: Context) : DfuProgressListenerAdapter() {
 
     private val TAG = "DFU"
 
@@ -36,6 +39,7 @@ class MyDfuProgressListenerAdapter : DfuProgressListenerAdapter() {
     override fun onDfuCompleted(deviceAddress: String) {
         super.onDfuCompleted(deviceAddress)
         Log.d(TAG, "completed")
+        SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, SensorManager.getInstance().sensorFirmwareVersionInPackage)
         SensorManager.getInstance().connectToMySensor()
     }
 

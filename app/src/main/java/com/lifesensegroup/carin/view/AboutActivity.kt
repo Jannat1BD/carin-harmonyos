@@ -122,13 +122,13 @@ class AboutActivity : AppCompatActivity() {
                         .setTitle("Turn on the sensor")
                         .setMessage("Please make sure the sensor is turned on before updating.")
                         .setPositiveButton(R.string.update) { _,_ ->
-                            SensorManager.getInstance().tryToUpdateSensorFirmware()
+                            SensorManager.getInstance().tryToUpdateSensorFirmwareFrom(this)
                         }
                         .setNegativeButton(R.string.cancel, null)
                         .show()
                         .customized()
             } else {
-                SensorManager.getInstance().tryToUpdateSensorFirmware()
+                SensorManager.getInstance().tryToUpdateSensorFirmwareFrom(this)
             }
         }
     }
@@ -177,7 +177,7 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun setUpdateFirmwareButton() {
-        SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).takeIf { it != 0 && it < SensorManager.getInstance().sensorFirmwareVersionInPackage }?.run {
+        SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).takeIf { it != 0/* && it < SensorManager.getInstance().sensorFirmwareVersionInPackage*/ }?.run {
             btnUpdateSensorFirmware.visibility = View.VISIBLE
         } ?: run { btnUpdateSensorFirmware.visibility = View.GONE }
     }
