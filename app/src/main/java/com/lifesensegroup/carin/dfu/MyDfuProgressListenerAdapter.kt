@@ -1,13 +1,14 @@
 package com.lifesensegroup.carin.dfu
 
 import android.util.Log
+import androidx.appcompat.app.AlertDialog
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.interfaces.ShowProgress
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import no.nordicsemi.android.dfu.DfuProgressListenerAdapter
 
-class MyDfuProgressListenerAdapter(private val alertActivity: ShowProgress?) : DfuProgressListenerAdapter() {
+class MyDfuProgressListenerAdapter(private val alert: ShowProgress?) : DfuProgressListenerAdapter() {
 
     private val TAG = "DFU"
 
@@ -40,6 +41,7 @@ class MyDfuProgressListenerAdapter(private val alertActivity: ShowProgress?) : D
         super.onDfuCompleted(deviceAddress)
         Log.d(TAG, "completed")
         SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, SensorManager.getInstance().sensorFirmwareVersionInPackage)
+        (alert as? AlertDialog)?.dismiss()
         SensorManager.getInstance().connectToMySensor()
     }
 
@@ -52,7 +54,7 @@ class MyDfuProgressListenerAdapter(private val alertActivity: ShowProgress?) : D
     override fun onProgressChanged(deviceAddress: String, percent: Int, speed: Float, avgSpeed: Float, currentPart: Int, partsTotal: Int) {
         super.onProgressChanged(deviceAddress, percent, speed, avgSpeed, currentPart, partsTotal)
         Log.d(TAG, "progress changed: $percent")
-        alertActivity?.progressValue = percent
+        alert?.onProgressChanged(percent)
     }
 
     override fun onError(deviceAddress: String, error: Int, errorType: Int, message: String?) {

@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.interfaces
 
 interface ShowProgress {
+    //var progressValue: Int
 
-    var progressValue: Int
+    fun onProgressChanged(newValue: Int)
 }

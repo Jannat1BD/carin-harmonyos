@@ -167,6 +167,9 @@
     <string name="serial_number">Serial Number</string>
     <string name="software_version">Software Version</string>
     <string name="update">Update</string>
+    <string name="updating_software">Updating software</string>
+    <string name="do_not_switch_off_sensor">Do not switch off the sensor</string>
+    <string name="abort">Abort</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>

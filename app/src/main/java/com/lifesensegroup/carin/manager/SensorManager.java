@@ -13,6 +13,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+
+import androidx.appcompat.app.AlertDialog;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
 import android.os.Handler;
@@ -29,7 +31,6 @@ import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.util.SensorEvent;
-import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert;
 
 import org.json.JSONObject;
 
@@ -118,7 +119,7 @@ public class SensorManager {
     public SensorActionDelegate sensorActionDelegate;
     public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
-    private ShowProgress activityForSensorFirmwareUpdateProgress = null;
+    private ShowProgress alertForSensorFirmwareUpdateProgress = null;
 
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
@@ -676,7 +677,7 @@ public class SensorManager {
     private void doFirmwareUpdateNow() {
         SensorManagerExternals.INSTANCE.increaseFirmwareRetries();
         bluetoothGattForCommunication.disconnect();
-        SensorFirmwareUpdateManager.INSTANCE.updateFW(activityForSensorFirmwareUpdateProgress);
+        SensorFirmwareUpdateManager.INSTANCE.updateFW(alertForSensorFirmwareUpdateProgress);
     }
 
     private void clearAllOutstandingCommands() {
@@ -792,11 +793,15 @@ public class SensorManager {
         return SENSOR_FIRMWARE_VERSION_IN_PACKAGE;
     }
 
-    public void tryToUpdateSensorFirmware(Activity alertOrigin, ShowProgress activityForProgressFeedback) {
+    public void tryToUpdateSensorFirmware(ShowProgress alertForProgressFeedback) {
         if (bluetoothAdapter != null) {
-            activityForSensorFirmwareUpdateProgress = activityForProgressFeedback;
             sendGoToFirmwareUpdate = 1;
-            alertOrigin.startActivity(new Intent(alertOrigin, activityForProgressFeedback.getClass()));
+            alertForSensorFirmwareUpdateProgress = alertForProgressFeedback;
+
+            if (alertForProgressFeedback instanceof AlertDialog) {
+                ((AlertDialog) alertForProgressFeedback).show();
+            }
+
             if (!isConnected()) {
                 connectToMySensor();
             }

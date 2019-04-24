@@ -21,6 +21,7 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Library
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateDialogFragment
 import kotlinx.android.synthetic.main.activity_about.*
 import no.nordicsemi.android.dfu.DfuServiceInitiator
 import org.jetbrains.anko.doAsync
@@ -61,8 +62,8 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
         setSensorInfo()
         setPairSensorButton()
     }
@@ -122,13 +123,13 @@ class AboutActivity : AppCompatActivity() {
                         .setTitle("Turn on the sensor")
                         .setMessage("Please make sure the sensor is turned on before updating.")
                         .setPositiveButton(R.string.update) { _,_ ->
-                            SensorManager.getInstance().tryToUpdateSensorFirmware(this, SensorFirmwareUpdateAlert())
+                            SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateDialogFragment(this))
                         }
                         .setNegativeButton(R.string.cancel, null)
                         .show()
                         .customized()
             } else {
-                SensorManager.getInstance().tryToUpdateSensorFirmware(this, SensorFirmwareUpdateAlert())
+                SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateDialogFragment(this))
             }
         }
     }

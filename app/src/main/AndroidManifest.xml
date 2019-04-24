@@ -28,9 +28,6 @@
         android:theme="@style/AppTheme"
         tools:replace="android:label">
 
-        <activity android:name=".view.SensorFirmwareUpdateAlert"
-            android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"

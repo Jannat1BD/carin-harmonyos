@@ -142,7 +142,11 @@
     <string name="should_not_measure">Ti consigliamo di misurare le perdite ogni 7 giorni circa.\nVuoi comunque iniziare la misurazione?</string>
     <string name="synchronizing_with_the_sensor">Sincronizzazione con il sensore&#8230;</string>
     <string name="serial_number">Numero Seriale</string>
-    <string name="software_version">Versione Softwware</string>
+    <string name="software_version">Versione Software</string>
+    <string name="update">Aggiorna</string>
+    <string name="updating_software">Aggiornamento del software</string>
+    <string name="do_not_switch_off_sensor">Non spegnere il sensore</string>
+    <string name="abort">Interrompi</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Senti il tuo\npavimento pelvico</item>
