@@ -8,7 +8,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.interfaces.ShowProgress
 import kotlinx.android.synthetic.main.alert_sensor_firmware_update.*
 
-class SensorFirmwareUpdateAlert(context: Context) : AlertDialog(context), ShowProgress {
+class SensorFirmwareUpdateAlert(context: Context, private val versions: Pair<Int, Int>) : AlertDialog(context), ShowProgress {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,6 +18,7 @@ class SensorFirmwareUpdateAlert(context: Context) : AlertDialog(context), ShowPr
         tvPercentage.visibility = View.GONE
         progressBar.isIndeterminate = true
         progressBar.animate()
+        tvVersionUpdateDetail.text = String.format(context.resources.getString(R.string.sensor_update_version_detail), versions.first, versions.second)
     }
 
     override fun onProgressChanged(newValue: Int) {

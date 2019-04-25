@@ -23,6 +23,7 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.view.PairNewSensor
+import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateAlert
 import io.realm.DynamicRealm
 import org.json.JSONException
 import org.json.JSONObject
@@ -337,5 +338,24 @@ object Utils {
         return SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).let {
             it != 0 && it < SensorManager.getInstance().sensorFirmwareVersionInPackage
         }
+    }
+
+    fun sensorUpdateVersions() : Pair<Int, Int> {
+        val oldVersion = SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion)
+        val newVersion = SensorManager.getInstance().sensorFirmwareVersionInPackage
+        return Pair(oldVersion, newVersion)
+    }
+
+    fun showShouldUpdateSensorDialog(activity: Activity) {
+        SettingsManager.instance.set(Setting.DateType.LastTimeDidAskToUpdateSensor, Date())
+        AlertDialog.Builder(activity)
+                .setTitle(R.string.sensor_update_available_title)
+                .setMessage(R.string.sensor_update_available_message)
+                .setPositiveButton(R.string.update) { _,_ ->
+                    SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(activity, sensorUpdateVersions()))
+                }
+                .setNegativeButton(R.string.later, null)
+                .show()
+                .customized()
     }
 }

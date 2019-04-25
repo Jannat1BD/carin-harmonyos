@@ -18,7 +18,6 @@ object Setting {
         LastSavedAppBuild("lastSavedAppBuild", 0),
         FavouriteLiquidVolumeUnit("favouriteLiquidVolumeUnit", 0),
         SensorFirmwareVersion("sensorFirmwareVersion", 0),
-        SensorFirmwareUpdateRetries("sensorFirmwareUpdateRetries", 0),
 
         /////
         SETTINGS_VERSION("settingsVersion", 0)
@@ -44,6 +43,7 @@ object Setting {
     }
 
     enum class DateType(val value: String, val default: Date?){
-        LastTimeDidSendLogs("lastTimeDidSendLogs", null)
+        LastTimeDidSendLogs("lastTimeDidSendLogs", null),
+        LastTimeDidAskToUpdateSensor("lastTimeDidAskToUpdateSensor", null)
     }
 }

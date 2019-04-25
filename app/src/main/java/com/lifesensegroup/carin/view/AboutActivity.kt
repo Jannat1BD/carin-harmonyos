@@ -54,8 +54,9 @@ class AboutActivity : AppCompatActivity() {
         }
 
         setUpdateFirmwareButton()
-
         setButtonsListeners()
+        setSensorInfo()
+        setPairSensorButton()
 
         // Enable Notification Channel for Android OREO
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -63,10 +64,14 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        setSensorInfo()
-        setPairSensorButton()
+        if (hasFocus) {
+            setUpdateFirmwareButton()
+            setSensorInfo()
+            setPairSensorButton()
+        }
     }
 
     private fun loadLibraries(onDidComplete: ()-> Unit) {
@@ -167,7 +172,7 @@ class AboutActivity : AppCompatActivity() {
             btnUpdateSensorFirmware.visibility = View.VISIBLE
             btnUpdateSensorFirmware.setOnClickListener {
                 if (SensorManager.getInstance().isConnected) {
-                    SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(this@AboutActivity))
+                    SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(this@AboutActivity, Utils.sensorUpdateVersions()))
                 } else {
                     toast(R.string.sensor_needs_to_be_connected)
                 }

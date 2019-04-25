@@ -90,8 +90,6 @@ public class SensorManager {
     private SensorAction sensorAction;
     public boolean autoReconnect = false;
 
-    //private ArrayList<String> leakParams = new ArrayList<String>();
-
     private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
 
     private static final String TAG = "Bluetooth";
@@ -675,7 +673,6 @@ public class SensorManager {
     }
 
     private void doFirmwareUpdateNow() {
-        SensorManagerExternals.INSTANCE.increaseFirmwareRetries();
         bluetoothGattForCommunication.disconnect();
         SensorFirmwareUpdateManager.INSTANCE.updateFW(alertForSensorFirmwareUpdateProgress);
     }

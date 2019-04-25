@@ -15,9 +15,10 @@ import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateAlert
 import kotlinx.android.synthetic.main.activity_home.*
-import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.toast
+import org.jetbrains.anko.*
+import java.util.*
 
 class Home : AppCompatActivity() {
 
@@ -47,7 +48,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        //DataManager.instance.shouldSendLogsToDB()
+        DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -167,6 +168,7 @@ class Home : AppCompatActivity() {
         connectionStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 checkSensorConnectivity()
+                askToUpdateSensorIfNeeded()
             }
         }
         val intentFilter = IntentFilter()
@@ -201,6 +203,16 @@ class Home : AppCompatActivity() {
         } else {
              tvSyncStatus.clearAnimation()
              tvSyncStatus.visibility = View.INVISIBLE
+        }
+    }
+
+    private fun askToUpdateSensorIfNeeded() {
+        if (Utils.sensorUpdateAvailable() && SensorManager.getInstance().isConnected) {
+            SettingsManager.instance.get(Setting.DateType.LastTimeDidAskToUpdateSensor)?.let {
+                if (Utils.elapsedDaysBetweenDate(1, it, Date())){
+                    Utils.showShouldUpdateSensorDialog(this)
+                }
+            } ?: Utils.showShouldUpdateSensorDialog(this)
         }
     }
 }

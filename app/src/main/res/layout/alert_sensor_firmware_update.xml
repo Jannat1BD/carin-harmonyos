@@ -13,7 +13,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/tvMessage"
+        app:layout_constraintBottom_toTopOf="@+id/tvVersionUpdateDetail"
         android:layout_margin="16dp"
         android:text="@string/updating_software"
         android:fontFamily="@font/futura_std_bold"
@@ -21,14 +21,27 @@
         app:layout_constraintVertical_chainStyle="packed"/>
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvVersionUpdateDetail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle"
+        app:layout_constraintBottom_toTopOf="@+id/tvMessage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="18sp"
+        android:fontFamily="@font/futura_std_medium"
+        android:text="v250 --> v270"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTitle"
+        app:layout_constraintTop_toBottomOf="@+id/tvVersionUpdateDetail"
         app:layout_constraintBottom_toTopOf="@+id/progressLayout"
-        android:layout_margin="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
         android:text="@string/do_not_switch_off_sensor"
         android:fontFamily="@font/futura_std_medium"
         android:textSize="16sp"/>
@@ -46,7 +59,7 @@
             android:id="@+id/tvPercentage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0"
+            android:text="50%"
             android:layout_marginEnd="24dp"
             android:fontFamily="@font/futura_std_book"
             android:textSize="14sp" />

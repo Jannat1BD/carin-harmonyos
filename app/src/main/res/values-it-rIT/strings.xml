@@ -148,6 +148,8 @@
     <string name="do_not_switch_off_sensor">Non spegnere il sensore</string>
     <string name="abort">Interrompi</string>
     <string name="sensor_needs_to_be_connected">Il sensore deve essere connesso</string>
+    <string name="sensor_update_available_title">Disponibile aggiornamento del sensore</string>
+    <string name="sensor_update_available_message">E\' disponibile una nuova versione del software per il tuo sensore. Ti raccomandiamo ti aggiornarlo ora per ottenere le ultime funzionalità.</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Senti il tuo\npavimento pelvico</item>

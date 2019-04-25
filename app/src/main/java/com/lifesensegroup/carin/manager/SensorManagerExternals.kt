@@ -16,7 +16,6 @@ object SensorManagerExternals {
     var currentLeakAmount = -1
     var currentActivity = -1
     var fwVersion = 0
-    var fwRetriesNr = 0
 
     fun resetTestVars() {
         currentDate = null
@@ -24,7 +23,6 @@ object SensorManagerExternals {
         currentLeakAmount = -1
         currentActivity = -1
         fwVersion = 0
-        fwRetriesNr = 0
     }
     // END only for testing
 
@@ -163,26 +161,6 @@ object SensorManagerExternals {
             leaks.add(leak1)
             leaks.add(leak2)
             leaks
-        }
-    }
-
-    fun increaseFirmwareRetries() {
-        if (isInTestMode) {
-            fwRetriesNr++
-        } else {
-            SettingsManager.instance.set(Setting.IntType.SensorFirmwareUpdateRetries, SettingsManager.instance.get(Setting.IntType.SensorFirmwareUpdateRetries) + 1)
-        }
-    }
-
-    fun getFirmwareRetries() : Int {
-        return if (isInTestMode) fwRetriesNr else SettingsManager.instance.get(Setting.IntType.SensorFirmwareUpdateRetries)
-    }
-
-    fun resetFirmwareRetries() {
-        if (isInTestMode) {
-            fwRetriesNr = 0
-        } else {
-            SettingsManager.instance.set(Setting.IntType.SensorFirmwareUpdateRetries, 0)
         }
     }
 
