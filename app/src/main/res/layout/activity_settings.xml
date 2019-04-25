@@ -145,19 +145,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="60">
 
-                <FrameLayout
-                    android:id="@+id/frameLayout17"
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:background="#907d8f" />
-
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvSendAllNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:layout_toEndOf="@+id/frameLayout17"
                     android:text="@string/send_all_notifications"
                     style="@style/Settings_Normal_Row" />
 
@@ -178,8 +171,6 @@
                         android:layout_margin="2dp"
                         android:src="@mipmap/check"
                         android:visibility="invisible" />
-
-
                 </FrameLayout>
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -195,19 +186,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="60">
 
-                <FrameLayout
-                    android:id="@+id/frameLayout18"
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:background="#d4d4d4" />
-
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvSendMeasureDayNotifs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:layout_toEndOf="@+id/frameLayout18"
                     android:text="@string/send_measuring_day_notifications"
                     style="@style/Settings_Normal_Row" />
 
@@ -243,19 +227,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="60">
 
-                <FrameLayout
-                    android:id="@+id/frameLayout19"
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:background="#d47dbe" />
-
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvKeepItQuiet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:layout_toEndOf="@+id/frameLayout19"
                     android:text="@string/keep_it_quiet"
                     style="@style/Settings_Normal_Row" />
 
@@ -315,19 +292,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="60">
 
-                <FrameLayout
-                    android:id="@+id/downloadSummaryBand"
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:background="#61ced4" />
-
                 <TextView
                     android:id="@+id/tvSendSummary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:layout_toEndOf="@id/downloadSummaryBand"
                     android:text="@string/send_summary"
                     style="@style/Settings_Normal_Row" />
 
@@ -368,19 +338,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="60">
 
-                <FrameLayout
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:id="@+id/frameLayout16"
-                    android:background="#61ce74" />
-
                 <TextView
                     android:id="@+id/tvStopMeasure"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:layout_toEndOf="@+id/frameLayout16"
                     android:text="@string/stop_measure"
                     style="@style/Settings_Normal_Row" />
 
@@ -431,18 +394,11 @@
                 android:layout_height="0dp"
                 android:layout_weight="60">
 
-                <FrameLayout
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:id="@+id/frameLayoutInformations"
-                    android:background="#8FC8C5" />
-
                 <TextView
                     android:id="@+id/tvAbout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/about"
-                    android:layout_toEndOf="@+id/frameLayoutInformations"
                     android:layout_marginStart="20dp"
                     android:layout_centerVertical="true"
                     style="@style/Settings_Normal_Row" />

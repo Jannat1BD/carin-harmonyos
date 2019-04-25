@@ -76,7 +76,7 @@
     <string name="stop">interrompi</string>
     <string name="stop_measure">Interrompi la misurazione in corso</string>
     <string name="information">informazioni</string>
-    <string name="about">Informazioni sull\'app</string>
+    <string name="about">Informazioni sulla app</string>
     <string name="bluetooth_not_supported">Il dispositivo non supporta il Bluetooth.</string>
     <string name="app_uses_libraries">L\'app utilizza le seguenti librerie open-source:</string>
     <string name="close">Chiudi</string>

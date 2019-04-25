@@ -17,7 +17,7 @@ import java.io.*
 
 object SensorFirmwareUpdateManager {
 
-    private const val fwFileName = "ble_app_V270_adv.hex"
+    private const val fwFileName = "ble_app_v270_adv.hex"
     private var tempFilePath = ""
     var dfuServiceController: DfuServiceController? = null
 
@@ -47,9 +47,5 @@ object SensorFirmwareUpdateManager {
                 DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter(alert))
             }
         }
-    }
-
-    fun abortUpdate() {
-        dfuServiceController?.abort()
     }
 }

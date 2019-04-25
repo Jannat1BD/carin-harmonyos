@@ -15,7 +15,6 @@ import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
-import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateAlert
 import kotlinx.android.synthetic.main.activity_home.*
 import org.jetbrains.anko.*
 import java.util.*
