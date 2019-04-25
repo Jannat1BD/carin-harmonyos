@@ -83,8 +83,9 @@
     </style>
 
     <style name="OutlinedMaterialButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
-        <item name="android:textColor">@android:color/darker_gray</item>
-        <item name="rippleColor">@color/lifesense_light_purple</item>
+        <item name="android:textColor">@color/lifesense_light_purple</item>
+        <item name="rippleColor">@color/grey</item>
+        <item name="strokeColor">@color/grey</item>
     </style>
 
 </resources>

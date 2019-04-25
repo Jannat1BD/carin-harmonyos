@@ -42,12 +42,15 @@ class MyDfuProgressListenerAdapter(private val alert: ShowProgress?) : DfuProgre
         Log.d(TAG, "completed")
         SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, SensorManager.getInstance().sensorFirmwareVersionInPackage)
         (alert as? AlertDialog)?.dismiss()
+        SensorManager.getInstance().sendGoToFirmwareUpdate = 0
         SensorManager.getInstance().connectToMySensor()
     }
 
     override fun onDfuAborted(deviceAddress: String) {
         super.onDfuAborted(deviceAddress)
         Log.d(TAG, "aborted")
+        (alert as? AlertDialog)?.dismiss()
+        SensorManager.getInstance().sendGoToFirmwareUpdate = 0
         SensorManager.getInstance().connectToMySensor()
     }
 
@@ -60,6 +63,8 @@ class MyDfuProgressListenerAdapter(private val alert: ShowProgress?) : DfuProgre
     override fun onError(deviceAddress: String, error: Int, errorType: Int, message: String?) {
         super.onError(deviceAddress, error, errorType, message)
         Log.d(TAG, "error")
+        (alert as? AlertDialog)?.dismiss()
+        SensorManager.getInstance().sendGoToFirmwareUpdate = 0
         SensorManager.getInstance().connectToMySensor()
     }
 }

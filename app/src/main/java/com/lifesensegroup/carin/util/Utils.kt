@@ -332,4 +332,10 @@ object Utils {
         val ss = TimeUnit.SECONDS.toSeconds(seconds - TimeUnit.HOURS.toSeconds(hh) - TimeUnit.MINUTES.toSeconds(mm))
         return String.format("%02d:%02d:%02d", hh, mm, ss)
     }
+
+    fun sensorUpdateAvailable() : Boolean {
+        return SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).let {
+            it != 0 && it < SensorManager.getInstance().sensorFirmwareVersionInPackage
+        }
+    }
 }

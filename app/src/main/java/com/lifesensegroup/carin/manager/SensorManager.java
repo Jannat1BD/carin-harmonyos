@@ -101,7 +101,7 @@ public class SensorManager {
     private long sendTimer = 0;
     private int sendClearFlash  = 0;
  	private int sendCheckFirmware = 0;
- 	private int sendGoToFirmwareUpdate = 0;
+ 	public int sendGoToFirmwareUpdate = 0;
 	private int expectingFirmwareVersion = 0;
 	private int doFirmwareUpdate = 0;
 

@@ -20,12 +20,13 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Library
-import com.lifesensegroup.carin.util.customized
-import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateDialogFragment
+import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateAlert
 import kotlinx.android.synthetic.main.activity_about.*
 import no.nordicsemi.android.dfu.DfuServiceInitiator
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.toast
 import org.jetbrains.anko.uiThread
 import org.json.JSONArray
 import org.json.JSONException
@@ -116,22 +117,6 @@ class AboutActivity : AppCompatActivity() {
                     "text" to resources.getString(R.string.mit_license_text)
             )
         }
-
-        btnUpdateSensorFirmware.setOnClickListener {
-            if (!SensorManager.getInstance().isConnected) {
-                AlertDialog.Builder(this)
-                        .setTitle("Turn on the sensor")
-                        .setMessage("Please make sure the sensor is turned on before updating.")
-                        .setPositiveButton(R.string.update) { _,_ ->
-                            SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateDialogFragment(this))
-                        }
-                        .setNegativeButton(R.string.cancel, null)
-                        .show()
-                        .customized()
-            } else {
-                SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateDialogFragment(this))
-            }
-        }
     }
 
     private fun setSensorInfo(){
@@ -178,9 +163,18 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun setUpdateFirmwareButton() {
-        SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).takeIf { it != 0/* && it < SensorManager.getInstance().sensorFirmwareVersionInPackage*/ }?.run {
+        if (Utils.sensorUpdateAvailable()){
             btnUpdateSensorFirmware.visibility = View.VISIBLE
-        } ?: run { btnUpdateSensorFirmware.visibility = View.GONE }
+            btnUpdateSensorFirmware.setOnClickListener {
+                if (SensorManager.getInstance().isConnected) {
+                    SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(this@AboutActivity))
+                } else {
+                    toast(R.string.sensor_needs_to_be_connected)
+                }
+            }
+        } else {
+            btnUpdateSensorFirmware.visibility = View.GONE
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

@@ -7,11 +7,11 @@
 
 package com.lifesensegroup.carin.util
 
+import android.content.res.ColorStateList
 import androidx.core.content.res.ResourcesCompat
 import androidx.appcompat.app.AlertDialog
-import android.util.AttributeSet
-import android.widget.Button
 import android.widget.TextView
+import com.google.android.material.button.MaterialButton
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
 import java.text.SimpleDateFormat
@@ -46,24 +46,18 @@ fun AlertDialog.customized() {
     this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
 }
 
-fun <E> MutableCollection<E>.addIfNotExists(element: E){
-    if (!this.contains(element)){
-        this.add(element)
-    }
-}
-
-fun <E> MutableCollection<E>.addAllIfNotExist(elements: Collection<E>) {
-    for (element in elements){
-        if (!this.contains(element)){
-            this.add(element)
-        }
-    }
-}
-
 fun <E> MutableList<E>.addAllIfNotExist(elements: Collection<E>) {
     for (element in elements){
         if (!this.contains(element)){
             this.add(element)
         }
     }
+}
+
+fun MaterialButton.containedFalseDisabled() {
+    backgroundTintList = ColorStateList.valueOf(resources.getColor(R.color.containedButtonDisabledBackground))
+    setTextColor(resources.getColor(R.color.containedButtonDisabledText))
+    iconTint = ColorStateList.valueOf(resources.getColor(R.color.containedButtonDisabledText))
+    elevation = 0f
+    rippleColor = ColorStateList.valueOf(resources.getColor(R.color.containedButtonDisabledBackground))
 }
