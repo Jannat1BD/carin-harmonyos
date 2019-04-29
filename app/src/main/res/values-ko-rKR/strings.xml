@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ASSETS -->
-    <string name="daily_notifications_json_uri">en_daily_notifications.json</string>
-    <string name="measure_day_notifications_json_uri">en_measure_day_notifications.json</string>
-    <string name="standard_exercises_json_uri">en_standard_exercises.json</string>
-    <string name="personalized_exercises_json_uri">en_personalized_exercises.json</string>
-    <string name="video_tutorials_json_uri">en_video_tutorials.json</string>
+    <string name="daily_notifications_json_uri">ko-KR_daily_notifications.json</string>
+    <string name="measure_day_notifications_json_uri">ko-KR_measure_day_notifications.json</string>
+    <string name="standard_exercises_json_uri">ko-KR_standard_exercises.json</string>
+    <string name="personalized_exercises_json_uri">ko-KR_personalized_exercises.json</string>
+    <string name="video_tutorials_json_uri">ko-KR_video_tutorials.json</string>
 
     <string name="alcohol">알코올</string>
     <string name="coffee">커피</string>
