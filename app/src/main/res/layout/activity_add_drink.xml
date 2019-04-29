@@ -425,7 +425,7 @@
                             android:id="@+id/textView15"
                             android:layout_weight="1"
                             android:gravity="left"
-                            android:layout_marginLeft="20dp"
+                            android:layout_marginLeft="12dp"
                             android:textColor="@color/grey" />
 
                         <androidx.appcompat.widget.AppCompatEditText
@@ -466,7 +466,7 @@
                             android:text="@string/time"
                             android:id="@+id/textView14"
                             android:layout_gravity="center_vertical"
-                            android:layout_marginLeft="20dp"
+                            android:layout_marginStart="12dp"
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
                             android:textColor="@color/grey" />

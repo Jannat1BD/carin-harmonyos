@@ -139,11 +139,11 @@
     <string name="sale">sale</string>
     <string name="i_agree">I agree to the:</string>
     <string name="retrieving_exercises">Retrieving exercises&#8230;</string>
-    <string name="fluid_ounce">fl oz</string>
     <string name="no_data_to_save">You have no data to save</string>
     <string name="personalised_training">Personalised training</string>
     <string name="years">years</string>
     <string name="months">months</string>
+    <string name="weeks">weeks</string>
     <string name="days">days</string>
     <string name="hours">hours</string>
     <string name="minutes">minutes</string>

@@ -116,11 +116,11 @@
     <string name="sale">vendita</string>
     <string name="i_agree">Acconsento a:</string>
     <string name="retrieving_exercises">Sto recuperando gli esercizi&#8230;</string>
-    <string name="fluid_ounce">fl oz</string>
     <string name="no_data_to_save">Non ci sono dati da salvare</string>
     <string name="personalised_training">Allenamento personalizzato</string>
     <string name="years">anni</string>
     <string name="months">mesi</string>
+    <string name="weeks">settimane</string>
     <string name="days">giorni</string>
     <string name="hours">ore</string>
     <string name="minutes">minuti</string>
