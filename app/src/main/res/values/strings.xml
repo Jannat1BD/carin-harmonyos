@@ -166,12 +166,16 @@
     <string name="software_version">Software Version</string>
     <string name="update">Update</string>
     <string name="updating_software">Updating software</string>
-    <string name="do_not_switch_off_sensor">Do not switch off the sensor</string>
+    <string name="sensor_update_instructions">Keep your sensor switched on and close to your device. Do not quit the app.</string>
     <string name="abort">Abort</string>
     <string name="sensor_needs_to_be_connected">The sensor needs to be connected</string>
     <string name="sensor_update_available_title">Sensor update available</string>
     <string name="sensor_update_available_message">A new software version for your sensor is available. We recommend you to update it now to get the latest features.</string>
     <string name="sensor_update_version_detail">v%1$d&#160;&#160;&#160;&#x2192;&#160;&#160;&#160;v%2$d</string>
+    <string name="initialising_the_update">Initialising the update&#8230;</string>
+    <string name="update_completed">Update completed</string>
+    <string name="update_interrupted">Update interrupted</string>
+    <string name="error_update_interrupted">Error: Update interrupted</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>

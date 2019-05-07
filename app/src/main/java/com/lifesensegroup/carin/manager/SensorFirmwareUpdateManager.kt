@@ -5,7 +5,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.dfu.DfuService
 import com.lifesensegroup.carin.dfu.MyDfuProgressListenerAdapter
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.interfaces.ShowProgress
+import com.lifesensegroup.carin.interfaces.UpdateAlert
 import com.lifesensegroup.carin.model.App
 import no.nordicsemi.android.dfu.DfuBaseService
 import no.nordicsemi.android.dfu.DfuServiceController
@@ -17,6 +17,7 @@ import java.io.*
 
 object SensorFirmwareUpdateManager {
 
+    const val sensorFirmwareVersionInPackage = 270
     private const val fwFileName = "ble_app_v270_adv.hex"
     private var tempFilePath = ""
     var dfuServiceController: DfuServiceController? = null
@@ -30,7 +31,7 @@ object SensorFirmwareUpdateManager {
         inputStream.copyTo(outputStream)
     }
 
-    fun updateFW(alert: ShowProgress?) {
+    fun updateFW(alert: UpdateAlert?) {
         doAsync {
             copyFirmwareFileFromAssetToCache()
             uiThread {
@@ -47,5 +48,17 @@ object SensorFirmwareUpdateManager {
                 DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter(alert))
             }
         }
+    }
+
+    fun sensorUpdateAvailable() : Boolean {
+        return SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion).let {
+            it != 0 && it < sensorFirmwareVersionInPackage
+        }
+    }
+
+    fun sensorUpdateVersions() : Pair<Int, Int> {
+        val oldVersion = SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion)
+        val newVersion = sensorFirmwareVersionInPackage
+        return Pair(oldVersion, newVersion)
     }
 }

@@ -18,10 +18,9 @@ import com.lifesensegroup.carin.adapter.LibrariesAdapter
 import com.lifesensegroup.carin.enumeration.License
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.SensorFirmwareUpdateManager
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Library
-import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.view.fragment.SensorFirmwareUpdateAlert
 import kotlinx.android.synthetic.main.activity_about.*
 import no.nordicsemi.android.dfu.DfuServiceInitiator
 import org.jetbrains.anko.doAsync
@@ -168,11 +167,11 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private fun setUpdateFirmwareButton() {
-        if (Utils.sensorUpdateAvailable()){
+        if (SensorFirmwareUpdateManager.sensorUpdateAvailable()){
             btnUpdateSensorFirmware.visibility = View.VISIBLE
             btnUpdateSensorFirmware.setOnClickListener {
                 if (SensorManager.getInstance().isConnected) {
-                    SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(this@AboutActivity, Utils.sensorUpdateVersions()))
+                    SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(this@AboutActivity, SensorFirmwareUpdateManager.sensorUpdateVersions()))
                 } else {
                     toast(R.string.sensor_needs_to_be_connected)
                 }

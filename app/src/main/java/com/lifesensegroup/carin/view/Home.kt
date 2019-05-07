@@ -58,6 +58,7 @@ class Home : AppCompatActivity() {
         CycleManager.instance.finishCyclesIfNeeded()
         SensorManager.getInstance().setSensorCommunication()
         setSyncStatus()
+        askToUpdateSensorIfNeeded()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -206,7 +207,7 @@ class Home : AppCompatActivity() {
     }
 
     private fun askToUpdateSensorIfNeeded() {
-        if (Utils.sensorUpdateAvailable() && SensorManager.getInstance().isConnected) {
+        if (SensorFirmwareUpdateManager.sensorUpdateAvailable() && SensorManager.getInstance().isConnected) {
             SettingsManager.instance.get(Setting.DateType.LastTimeDidAskToUpdateSensor)?.let {
                 if (Utils.elapsedDaysBetweenDate(1, it, Date())){
                     Utils.showShouldUpdateSensorDialog(this)
