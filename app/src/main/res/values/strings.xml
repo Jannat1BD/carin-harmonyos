@@ -165,7 +165,7 @@
     <string name="serial_number">Serial Number</string>
     <string name="software_version">Software Version</string>
     <string name="update">Update</string>
-    <string name="updating_software">Updating software</string>
+    <string name="updating_sensor">Updating your sensor</string>
     <string name="sensor_update_instructions">Keep your sensor switched on and close to your device. Do not quit the app.</string>
     <string name="abort">Abort</string>
     <string name="sensor_needs_to_be_connected">The sensor needs to be connected</string>

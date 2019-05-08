@@ -144,7 +144,7 @@
     <string name="serial_number">일련 번호</string>
     <string name="software_version">소프트웨어 버전</string>
     <string name="update">업데이트</string>
-    <string name="updating_software">소프트웨어 업데이트</string>
+    <string name="updating_sensor">소프트웨어 업데이트</string>
     <string name="sensor_update_instructions">센서를 끄지 마십시오.</string>
     <string name="abort">중지</string>
     <string name="sensor_needs_to_be_connected">센서를 연결해야합니다.</string>

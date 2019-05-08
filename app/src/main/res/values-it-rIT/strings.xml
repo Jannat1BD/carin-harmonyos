@@ -144,7 +144,7 @@
     <string name="serial_number">Numero Seriale</string>
     <string name="software_version">Versione Software</string>
     <string name="update">Aggiorna</string>
-    <string name="updating_software">Aggiornamento del software</string>
+    <string name="updating_sensor">Aggiornamento del sensore</string>
     <string name="sensor_update_instructions">Non spegnere il sensore</string>
     <string name="abort">Interrompi</string>
     <string name="sensor_needs_to_be_connected">Il sensore deve essere connesso</string>
