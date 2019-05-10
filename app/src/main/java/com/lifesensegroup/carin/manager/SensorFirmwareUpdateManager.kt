@@ -17,14 +17,14 @@ import java.io.*
 
 object SensorFirmwareUpdateManager {
 
-    const val sensorFirmwareVersionInPackage = 270
-    private const val fwFileName = "ble_app_v270_adv.hex"
+    const val sensorFirmwareVersionInPackage = 271
+    private const val fwFileName = "ble_app_v271.hex"
     private var tempFilePath = ""
-    var dfuServiceController: DfuServiceController? = null
+    private var dfuServiceController: DfuServiceController? = null
 
     @Throws(Resources.NotFoundException::class)
     private fun copyFirmwareFileFromAssetToCache() {
-        val inputStream = App.context().resources.openRawResource(R.raw.ble_app_v270_adv)
+        val inputStream = App.context().resources.openRawResource(R.raw.ble_app_v271)
         val tempFile = File(App.context().cacheDir, fwFileName)
         tempFilePath = tempFile.absolutePath
         val outputStream = FileOutputStream(tempFile)

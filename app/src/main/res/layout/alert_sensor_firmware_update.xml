@@ -16,7 +16,7 @@
         app:layout_constraintBottom_toTopOf="@+id/tvVersionUpdateDetail"
         android:layout_margin="16dp"
         android:text="@string/updating_sensor"
-        android:fontFamily="@font/futura_std_bold"
+        android:fontFamily="@font/futura_std_heavy"
         android:textSize="18sp"
         app:layout_constraintVertical_chainStyle="packed"/>
 
@@ -28,7 +28,7 @@
         app:layout_constraintBottom_toTopOf="@+id/tvMessage"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:textSize="18sp"
+        android:textSize="17sp"
         android:fontFamily="@font/futura_std_medium"
         android:text="v250 --> v270"/>
 

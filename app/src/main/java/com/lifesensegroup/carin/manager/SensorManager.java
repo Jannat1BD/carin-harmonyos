@@ -288,6 +288,9 @@ public class SensorManager {
                 switch (newState){
                     case STATE_CONNECTED:
                         Log.d("Gatt", "Connected");
+                        if (sensor.getName() != null && sensor.getAddress() != null) {
+                            updateSensorInfoIfNeeded(sensor.getName(), sensor.getAddress());
+                        }
                         gatt.discoverServices();
                         long epoch = System.currentTimeMillis()/1000;
                         sendTimerValue(epoch);
@@ -795,6 +798,16 @@ public class SensorManager {
 
             if (!isConnected()) {
                 connectToMySensor();
+            }
+        }
+    }
+
+    private void updateSensorInfoIfNeeded(String sensorName, String sensorAddress) {
+        String savedSensorName = SettingsManager.getInstance().get(Setting.StringType.SensorName);
+        if (!sensorName.isEmpty()) {
+            if ((!savedSensorName.startsWith("LSG1") || savedSensorName.length() != 17) && (sensorName.startsWith("LSG1") && sensorName.length() == 17)) {
+                SettingsManager.getInstance().set(Setting.StringType.SensorName, sensorName);
+                SettingsManager.getInstance().set(Setting.StringType.SensorAddress, sensorAddress);
             }
         }
     }
