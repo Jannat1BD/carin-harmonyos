@@ -55,7 +55,7 @@ class VideoTutorials : AppCompatActivity() {
             return
         }
 
-        for (i in 0..(jsonArray.length()-1)){
+        for (i in 0 until jsonArray.length()){
             val videoJson = jsonArray[i] as JSONObject
 
             var linkKey = "link"
@@ -66,7 +66,7 @@ class VideoTutorials : AppCompatActivity() {
                 }
             }
 
-            val video = VideoTutorial(videoJson.getString("title"), videoJson.getString(linkKey))
+            val video = VideoTutorial(i+1, videoJson.getString("title"), videoJson.getString(linkKey))
 
             videoTutorialsList.add(video)
         }

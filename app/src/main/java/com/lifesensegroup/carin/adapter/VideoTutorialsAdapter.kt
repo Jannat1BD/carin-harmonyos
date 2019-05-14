@@ -6,6 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.widget.AppCompatButton
+import androidx.appcompat.widget.AppCompatTextView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.VideoTutorial
 import com.lifesensegroup.carin.util.Utils
@@ -27,6 +29,7 @@ class VideoTutorialsAdapter(val context: Context, private val videoTutorialsList
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val video = videoTutorialsList[position]
 
+        holder.tvNumber.text = "${video.number}."
         holder.tvTitle.text = video.title
         holder.btnPlay.setOnClickListener {
             if(Utils.isConnectedToInternet()) {
@@ -38,7 +41,8 @@ class VideoTutorialsAdapter(val context: Context, private val videoTutorialsList
     }
 
     class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvTitle = view.tvTitle
-        val btnPlay = view.btnPlay
+        val tvNumber: AppCompatTextView = view.tvNumber
+        val tvTitle: AppCompatTextView = view.tvTitle
+        val btnPlay: AppCompatButton = view.btnPlay
     }
 }
