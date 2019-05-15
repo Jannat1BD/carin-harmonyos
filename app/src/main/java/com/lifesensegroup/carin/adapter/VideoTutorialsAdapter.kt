@@ -1,13 +1,14 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
+import android.content.res.ColorStateList
 import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatTextView
+import com.google.android.material.button.MaterialButton
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.VideoTutorial
 import com.lifesensegroup.carin.util.Utils
@@ -38,11 +39,12 @@ class VideoTutorialsAdapter(val context: Context, private val videoTutorialsList
                 Toast.makeText(context, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
             }
         }
+        holder.btnPlay.rippleColor = ColorStateList.valueOf(context.resources.getColor(R.color.lightViolet))
     }
 
     class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvNumber: AppCompatTextView = view.tvNumber
         val tvTitle: AppCompatTextView = view.tvTitle
-        val btnPlay: AppCompatButton = view.btnPlay
+        val btnPlay: MaterialButton = view.btnPlay
     }
 }
