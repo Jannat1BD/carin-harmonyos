@@ -29,33 +29,6 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintVertical_bias="0.0" />
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:id="@+id/btnSettings"
-            app:srcCompat="@drawable/ic_carin_sensor"
-            android:background="?android:selectableItemBackground"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="h,1:1"
-            android:scaleType="fitXY"
-            android:padding="14dp"
-            android:tint="@color/lifesense_light_purple"/>
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:id="@+id/imgConnected"
-            android:src="@mipmap/connected"
-            android:visibility="invisible"
-            app:layout_constraintLeft_toLeftOf="@+id/btnSettings"
-            app:layout_constraintRight_toRightOf="@+id/btnSettings"
-            app:layout_constraintTop_toTopOf="@+id/btnSettings"
-            app:layout_constraintBottom_toBottomOf="@+id/btnSettings"
-            app:layout_constraintVertical_bias="0.3"
-            app:layout_constraintHorizontal_bias="0.65" />
-
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvExercisesTitle"
             android:layout_width="wrap_content"

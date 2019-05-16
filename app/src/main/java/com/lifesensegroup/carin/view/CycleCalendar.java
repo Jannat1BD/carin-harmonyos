@@ -2,14 +2,12 @@ package com.lifesensegroup.carin.view;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.AppCompatImageView;
@@ -17,9 +15,7 @@ import android.text.style.LineBackgroundSpan;
 import android.util.Log;
 import android.view.View;
 
-import com.lifesensegroup.carin.manager.SensorManager;
 import com.lifesensegroup.carin.model.App;
-import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
@@ -45,37 +41,16 @@ import io.realm.Sort;
 
 public class CycleCalendar extends AppCompatActivity {
 
-    private BroadcastReceiver broadcastReceiver;
-    private IntentFilter intentFilter;
-
-    private AppCompatImageView imgConnected;
-
-    private AppCompatImageButton btnClose, btnSettings;
+    private AppCompatImageButton btnClose;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calendar);
 
-        imgConnected = findViewById(R.id.imgConnected);
-
         btnClose = findViewById(R.id.btnClose);
-        btnSettings = findViewById(R.id.btnSettings);
-
-        btnClose.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
-
-        btnSettings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(CycleCalendar.this, Settings.class);
-                startActivity(i);
-            }
-        });
+        
+        btnClose.setOnClickListener((view) -> finish());
 
         MaterialCalendarView cal = findViewById(R.id.calendarView);
         cal.setShowOtherDates(MaterialCalendarView.SHOW_ALL);
@@ -91,19 +66,6 @@ public class CycleCalendar extends AppCompatActivity {
             cal.setMaximumDate(date);
             createDecorators(cal, App.context());
         }
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        setConnectionStatusBroadcastReceiver();
-        checkSensorConnectivity();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     // ToDo FRA: To test well, it crashes if I change date
@@ -160,26 +122,6 @@ public class CycleCalendar extends AppCompatActivity {
 
         // FRA: Prepare the decorator for the cycles
         cal.addDecorators(decorators);
-    }
-
-    private void setConnectionStatusBroadcastReceiver(){
-        broadcastReceiver = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                checkSensorConnectivity();
-            }
-        };
-        intentFilter = new IntentFilter();
-        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
-        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
-    }
-
-    private void checkSensorConnectivity(){
-        if(SensorManager.getInstance().isConnected()){
-            imgConnected.setVisibility(View.VISIBLE);
-        } else {
-            imgConnected.setVisibility(View.INVISIBLE);
-        }
     }
 }
 

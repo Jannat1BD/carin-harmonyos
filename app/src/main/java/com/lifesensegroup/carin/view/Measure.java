@@ -47,12 +47,7 @@ import io.realm.Sort;
 
 public class Measure extends AppCompatActivity {
 
-    private AppCompatImageView imgConnected;
-
-    private BroadcastReceiver broadcastReceiver;
-    private IntentFilter intentFilter;
-
-    private AppCompatImageButton btnClose, btnSettings;
+    private AppCompatImageButton btnClose;
     //private LinearLayoutCompat linearLayoutNoDataToShow;
     //private FloatingActionButton fabStartMeasure;
 
@@ -63,28 +58,13 @@ public class Measure extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_measure);
 
-        imgConnected = findViewById(R.id.imgConnected);
         btnClose = findViewById(R.id.btnClose);
-        btnSettings = findViewById(R.id.btnSettings);
         //linearLayoutNoDataToShow = findViewById(R.id.linearLayoutNoDataToShow);
         //fabStartMeasure = findViewById(R.id.fabStartMeasure);
         listViewMeasuringDays = findViewById(R.id.listViewcycleMeasuringDays);
         com.github.mikephil.charting.utils.Utils.init(this);
 
-        btnClose.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
-
-        btnSettings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(Measure.this, Settings.class);
-                startActivity(i);
-            }
-        });
+        btnClose.setOnClickListener((view) -> finish());
 
         //fabStartMeasure.setOnClickListener( (view) -> Utils.INSTANCE.showStartMeasuringDialogOld(this));
     }
@@ -93,14 +73,6 @@ public class Measure extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         setContent();
-        setConnectionStatusBroadcastReceiver();
-        checkSensorConnectivity();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
     }
 
     @Override
@@ -440,25 +412,5 @@ public class Measure extends AppCompatActivity {
             cell.setActivityData(activityData);
         }
 
-    }
-
-    private void setConnectionStatusBroadcastReceiver(){
-        broadcastReceiver = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                checkSensorConnectivity();
-            }
-        };
-        intentFilter = new IntentFilter();
-        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name());
-        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
-    }
-
-    private void checkSensorConnectivity(){
-        if(SensorManager.getInstance().isConnected()){
-            imgConnected.setVisibility(View.VISIBLE);
-        } else {
-            imgConnected.setVisibility(View.INVISIBLE);
-        }
     }
 }

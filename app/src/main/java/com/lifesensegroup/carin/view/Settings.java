@@ -56,7 +56,6 @@ public class Settings extends AppCompatActivity {
     @BindView(R.id.tvConnectionStatus) AppCompatTextView tvConnectionStatus;
     //@BindView(R.id.tvSyncTime) AppCompatTextView tvSyncTime;
     @BindView(R.id.stopMeasureMask) FrameLayout stopMeasureMask;
-    @BindView(R.id.imgConnected) AppCompatImageView imgConnected;
     @BindView(R.id.btnClose) AppCompatImageButton btnClose;
     @BindView(R.id.btnAbout) AppCompatButton btnAbout;
     @BindView(R.id.btnStopMeasure) AppCompatButton btnStopMeasure;
@@ -344,10 +343,8 @@ public class Settings extends AppCompatActivity {
 
     private void checkSensorConnectivity(){
         if(SensorManager.getInstance().isConnected()){
-            imgConnected.setVisibility(View.VISIBLE);
             tvConnectionStatus.setText(R.string.connected);
         } else {
-            imgConnected.setVisibility(View.INVISIBLE);
             tvConnectionStatus.setText(R.string.not_connected);
         }
     }

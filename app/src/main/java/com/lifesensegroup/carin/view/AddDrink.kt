@@ -1,8 +1,6 @@
 package com.lifesensegroup.carin.view
 
 import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Color
 import android.os.Bundle
@@ -15,17 +13,14 @@ import android.widget.Button
 import android.widget.TimePicker
 import android.widget.Toast
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_add_drink.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
-import org.jetbrains.anko.startActivity
 import java.lang.Exception
 import java.lang.NumberFormatException
 import java.util.*
@@ -35,8 +30,6 @@ class AddDrink : AppCompatActivity() {
     private var drinkTapped: DrinkType? = null
     private var viewTapped: View? = null
     private lateinit var drinkComponents: List<DrinkComponent>
-    private lateinit var broadcastReceiver: BroadcastReceiver
-    private lateinit var intentFilter: IntentFilter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,19 +48,7 @@ class AddDrink : AppCompatActivity() {
         }
 
         btnClose.onClick { finish() }
-        btnSettings.onClick { startActivity<Settings>() }
         btnEnter.onClick { enterTapped() }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        setConnectionStatusBroadcastReceiver()
-        checkSensorConnectivity()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver)
     }
 
     private fun setDrinkComponents() {
@@ -156,25 +137,6 @@ class AddDrink : AppCompatActivity() {
         } catch (e: Exception) {
             e.printStackTrace()
             Log.e("Button tag", "It should be a digit")
-        }
-    }
-
-    private fun setConnectionStatusBroadcastReceiver() {
-        broadcastReceiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context?, intent: Intent?) {
-                checkSensorConnectivity()
-            }
-        }
-        intentFilter = IntentFilter(Broadcast.CONNECTION_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter)
-
-    }
-
-    private fun checkSensorConnectivity() {
-        imgConnected.visibility = if (SensorManager.getInstance().isConnected) {
-            View.VISIBLE
-        } else {
-            View.INVISIBLE
         }
     }
 }

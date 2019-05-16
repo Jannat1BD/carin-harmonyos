@@ -1,25 +1,18 @@
 package com.lifesensegroup.carin.view
 
 import android.Manifest
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.core.content.ContextCompat
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
-import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.TrainingManager
-import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.model.ButtonEntity
@@ -30,9 +23,6 @@ import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
 
 class ExercisesActivity : AppCompatActivity() {
-
-    private lateinit var broadcastReceiver: BroadcastReceiver
-    private lateinit var intentFilter: IntentFilter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,17 +37,6 @@ class ExercisesActivity : AppCompatActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED && Build.VERSION.SDK_INT >= 23) {
             Utils.askForWriteExternalStoragePermission(this)
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        setConnectionStatusBroadcastReceiver()
-        checkSensorConnectivity()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver)
     }
 
     private fun setWeekTitle() {
@@ -82,21 +61,6 @@ class ExercisesActivity : AppCompatActivity() {
 
     private fun showLoading(show: Boolean) {
         progressCircle.visibility = if (show) View.VISIBLE else View.GONE
-    }
-
-    private fun setConnectionStatusBroadcastReceiver() {
-        broadcastReceiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) {
-                checkSensorConnectivity()
-            }
-        }
-        intentFilter = IntentFilter()
-        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter)
-    }
-
-    private fun checkSensorConnectivity() {
-        imgConnected.visibility = if (SensorManager.getInstance().isConnected) View.VISIBLE else View.INVISIBLE
     }
 
     private fun populateVideosLists(){
