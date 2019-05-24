@@ -82,7 +82,7 @@ class Home : AppCompatActivity() {
     }
 
     private fun setButtonsListeners(){
-        btnSettings.setOnClickListener { startActivity<Settings>() }
+        btnSettings.setOnClickListener { startActivity<SettingsActivity>() }
         btnTutorial.setOnClickListener { startActivity<VideoTutorials>() }
         btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()){

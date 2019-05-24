@@ -80,7 +80,7 @@
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".view.Settings"
+            android:name=".view.SettingsActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />

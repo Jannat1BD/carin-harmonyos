@@ -8,7 +8,7 @@
     android:layout_alignParentTop="true"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@android:color/white"
-    tools:context=".view.Settings">
+    tools:context=".view.SettingsActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/appBar"
@@ -137,7 +137,7 @@
                     android:background="#EFEFF4">
 
                     <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/chkAllNotifs"
+                        android:id="@+id/imgAllNotificationsCheck"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -178,7 +178,7 @@
                     android:background="#EFEFF4">
 
                     <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/chkReminders"
+                        android:id="@+id/imgMeasuringDayNotificationsCheck"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -219,7 +219,7 @@
                     android:background="#EFEFF4">
 
                     <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/chkNoNotifs"
+                        android:id="@+id/imgKeepItQuietCheck"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
