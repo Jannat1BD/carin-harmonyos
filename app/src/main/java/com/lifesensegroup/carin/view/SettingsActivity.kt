@@ -77,8 +77,8 @@ class SettingsActivity : AppCompatActivity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-        if (requestCode == Utils.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS) {
-            if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+        if (requestCode == RequestCode.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS.value) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 try {
                     saveAndSendSummary()
                 } catch (e: IOException) {

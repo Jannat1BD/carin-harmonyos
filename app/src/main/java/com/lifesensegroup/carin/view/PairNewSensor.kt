@@ -16,10 +16,7 @@ import android.view.View
 import android.widget.Toast
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.SensorAction
-import com.lifesensegroup.carin.enumeration.SensorVersion
-import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate
 import com.lifesensegroup.carin.manager.ProfileManager
@@ -89,7 +86,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == Utils.REQUEST_COARSE_LOCATION_PERMISSIONS) {
+        if (requestCode == RequestCode.REQUEST_COARSE_LOCATION_PERMISSIONS.value) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startScanning()
             } else {

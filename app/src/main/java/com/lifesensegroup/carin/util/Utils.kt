@@ -19,6 +19,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 
 import com.lifesensegroup.carin.enumeration.Question
+import com.lifesensegroup.carin.enumeration.RequestCode
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
@@ -37,9 +38,6 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
 object Utils {
-
-    const val REQUEST_COARSE_LOCATION_PERMISSIONS = 1
-    const val REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS = 2
 
     val dateFormatYMD = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     val dateFormatYMDhms = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault())
@@ -74,7 +72,7 @@ object Utils {
             val dialog = AlertDialog.Builder(activity)
                     .setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
                     .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _ , _ ->
-                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST_COARSE_LOCATION_PERMISSIONS)
+                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), RequestCode.REQUEST_COARSE_LOCATION_PERMISSIONS.value)
                     }.show()
             dialog.customized()
         }
@@ -86,7 +84,7 @@ object Utils {
             val dialog = AlertDialog.Builder(activity)
                     .setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
                     .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _,_ ->
-                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS)
+                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), RequestCode.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS.value)
                     }
                     .show()
             dialog.customized()
