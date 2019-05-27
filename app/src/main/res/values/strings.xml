@@ -177,6 +177,7 @@
     <string name="update_completed">Update completed</string>
     <string name="update_interrupted">Update interrupted</string>
     <string name="error_update_interrupted">Error: Update interrupted</string>
+    <string name="last_time_synced">Synced %1$d %2$s ago</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>

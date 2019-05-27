@@ -124,6 +124,7 @@
     <string name="exercises">Exercices</string>
     <string name="apache_license">Licence Apache 2.0</string>
     <string name="mit_license">Licence MIT</string>
+    <string name="last_time_synced">Synchronisé il y a %1$d %2$s</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Ressentez votre\nplanchez pelvien</item>

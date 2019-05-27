@@ -323,6 +323,7 @@ public class SensorManager {
                 super.onCharacteristicRead(gatt, characteristic, status);
                 String characteristicValue = characteristic.getStringValue(0);
                 Log.d(TAG, "Characteristic value: " + characteristicValue);
+                SettingsManager.getInstance().set(Setting.DateType.LastTimeDidSensorSync, new Date());
                 processSensorInput(characteristicValue);
             }
         };

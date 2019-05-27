@@ -44,6 +44,7 @@ object Setting {
 
     enum class DateType(val value: String, val default: Date?){
         LastTimeDidSendLogs("lastTimeDidSendLogs", null),
-        LastTimeDidAskToUpdateSensor("lastTimeDidAskToUpdateSensor", null)
+        LastTimeDidAskToUpdateSensor("lastTimeDidAskToUpdateSensor", null),
+        LastTimeDidSensorSync("lastTimeDidSensorSync", null)
     }
 }

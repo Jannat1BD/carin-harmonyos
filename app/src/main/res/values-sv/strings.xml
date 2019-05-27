@@ -126,6 +126,7 @@
     <string name="exercises">Övningar</string>
     <string name="apache_license">Apache License 2.0</string>
     <string name="mit_license">MIT-licens</string>
+    <string name="last_time_synced">Synkroniserades för %1$d %2$s sedan</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Känn din\nbäckenbotten</item>

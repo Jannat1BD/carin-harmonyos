@@ -120,6 +120,7 @@
     <string name="pair">Verbinden</string>
     <string name="apache_license">Apache-Lizenz 2.0</string>
     <string name="mit_license">MIT-Lizenz</string>
+    <string name="last_time_synced">vor %1$d %2$s synchronisiert</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Fühle deinen\nBeckenboden</item>

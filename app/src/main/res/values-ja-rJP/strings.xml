@@ -137,6 +137,7 @@
     <string name="start_measuring_no_sensor_details">センサーとペアリングしていません。\nセンサーとペアリングしないと漏れを記録したりエクササイズビデオを見たりできません。</string>
     <string name="pair_and_start">センサーとペアリングして開始</string>
     <string name="start_without_sensor">センサーなしで開始</string>
+    <string name="last_time_synced">%1$d%2$s前に同期しました</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">骨盤底筋を意識\nしましょう</item>

@@ -23,6 +23,7 @@ import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.util.offsetFrom
 import io.realm.Sort
 import kotlinx.android.synthetic.main.activity_settings.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
@@ -65,6 +66,7 @@ class SettingsActivity : AppCompatActivity() {
         setConnectionStatusBroadcastReceiver()
         checkSensorConnectivity()
         setStopMeasuringMask()
+        setSensorDidSyncTime()
     }
 
     override fun onPause() {
@@ -223,6 +225,18 @@ class SettingsActivity : AppCompatActivity() {
         } else {
             resources.getText(R.string.not_connected)
         }
+    }
+
+    private fun setSensorDidSyncTime() {
+        if (SensorManager.getInstance().isConnected) {
+            tvLastTimeSynced.visibility = View.GONE
+        }
+
+        tvLastTimeSynced.text = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
+            Date().offsetFrom(date)?.let { dateComponent ->
+                String.format(resources.getString(R.string.last_time_synced), dateComponent.value, dateComponent.timeUnit)
+            } ?: resources.getString(R.string.never_linked)
+        } ?: resources.getString(R.string.never_linked)
     }
 
 }

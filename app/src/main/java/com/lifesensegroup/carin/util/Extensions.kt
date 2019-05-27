@@ -14,6 +14,8 @@ import android.widget.TextView
 import com.google.android.material.button.MaterialButton
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.DateComponent
+import org.joda.time.*
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.regex.Pattern
@@ -60,4 +62,29 @@ fun MaterialButton.containedFalseDisabled() {
     iconTint = ColorStateList.valueOf(resources.getColor(R.color.containedButtonDisabledText))
     elevation = 0f
     rippleColor = ColorStateList.valueOf(resources.getColor(R.color.containedButtonDisabledBackground))
+}
+
+fun Date.offsetFrom(date: Date) : DateComponent? {
+    Years.yearsBetween(LocalDate(date), LocalDate(this)).years.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.years))
+    }
+    Months.monthsBetween(LocalDate(date), LocalDate(this)).months.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.months))
+    }
+    Weeks.weeksBetween(LocalDate(date), LocalDate(this)).weeks.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.weeks))
+    }
+    Days.daysBetween(LocalDate(date), LocalDate(this)).days.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.days))
+    }
+    Hours.hoursBetween(LocalDate(date), LocalDate(this)).hours.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.hours))
+    }
+    Minutes.minutesBetween(LocalDate(date), LocalDate(this)).minutes.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.minutes))
+    }
+    Seconds.secondsBetween(LocalDate(date), LocalDate(this)).seconds.takeIf { it > 0 }?.let {
+        return DateComponent(it, App.context().resources.getString(R.string.seconds))
+    }
+    return null
 }

@@ -150,6 +150,7 @@
     <string name="sensor_needs_to_be_connected">센서를 연결해야합니다.</string>
     <string name="sensor_update_available_title">센서 업데이트 가능</string>
     <string name="sensor_update_available_message">센서 용 새 소프트웨어 버전을 사용할 수 있습니다. 최신 기능을 사용하려면 지금 업데이트하는 것이 좋습니다.</string>
+    <string name="last_time_synced">Synced %1$d %2$s ago</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">밀리리터</item>

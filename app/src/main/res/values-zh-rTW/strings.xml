@@ -138,6 +138,7 @@
     <string name="start_measuring_no_sensor_details">您尚未連結任何感測器\n使用感測器,可以記錄您的漏尿狀況, 並且每周附上專屬適合您的訓練影片</string>
     <string name="pair_and_start">連結感測器然後啟動</string>
     <string name="start_without_sensor">無感測器啟動</string>
+    <string name="last_time_synced">上次連結：%1$d %2$s</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">毫升</item>

@@ -155,6 +155,7 @@
     <string name="update_completed">Aggiornamento completato</string>
     <string name="update_interrupted">Aggiornamento interrotto</string>
     <string name="error_update_interrupted">Errore: Aggiornamento interrotto</string>
+    <string name="last_time_synced">Sincronizzato %1$d %2$s fa</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Senti il tuo\npavimento pelvico</item>
