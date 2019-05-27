@@ -4,7 +4,7 @@
     <string name="daily_notifications_json_uri">ko-KR_daily_notifications.json</string>
     <string name="measure_day_notifications_json_uri">ko-KR_measure_day_notifications.json</string>
     <string name="standard_exercises_json_uri">ko-KR_standard_exercises.json</string>
-    <string name="personalized_exercises_json_uri">ko-KR_personalized_exercises.json</string>
+    <string name="personalised_exercises_json_uri">ko-KR_personalised_exercises.json</string>
     <string name="video_tutorials_json_uri">ko-KR_video_tutorials.json</string>
 
     <string name="alcohol">알코올</string>

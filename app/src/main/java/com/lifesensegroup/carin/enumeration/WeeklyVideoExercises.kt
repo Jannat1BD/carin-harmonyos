@@ -18,7 +18,7 @@ object WeeklyVideoExercises {
         Week8(8, arrayOf("23", "24"))
     }
 
-    object PersonalizedVideo {
+    object PersonalisedVideo {
         enum class Slow(override val week: Int, override val videos: Array<String>) : WeekVideo {
             Week2(2, arrayOf("1.1", "1.2", "1.3")),
             Week3(3, arrayOf("3.1.1s", "3.1.2s")),

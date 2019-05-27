@@ -94,7 +94,7 @@ object TrainingManager {
             if (VideoExerciseReference().query { equalTo("week", week) }.isEmpty()){
                 val cycle = week - 1
                 when (didDetectLeaksFor(cycle)){
-                    true -> calculatePersonalizedVideosFor(week)
+                    true -> calculatePersonalisedVideosFor(week)
                     false -> calculateStandardVideosFor(week)
                 }
             }
@@ -115,19 +115,19 @@ object TrainingManager {
         }
     }
 
-    private fun calculatePersonalizedVideosFor(week: Int){
+    private fun calculatePersonalisedVideosFor(week: Int){
 
         fun getIntervalsFor(week: Int, fibers: ProfileManager.TargetFibersValues) : Array<String> {
             return when (fibers){
                 ProfileManager.TargetFibersValues.Slow -> {
-                    WeeklyVideoExercises.PersonalizedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
+                    WeeklyVideoExercises.PersonalisedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
                 }
                 ProfileManager.TargetFibersValues.Fast -> {
-                    WeeklyVideoExercises.PersonalizedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
+                    WeeklyVideoExercises.PersonalisedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
                 }
                 ProfileManager.TargetFibersValues.Both -> {
-                    val slowVideos = WeeklyVideoExercises.PersonalizedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
-                    val fastVideos = WeeklyVideoExercises.PersonalizedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
+                    val slowVideos = WeeklyVideoExercises.PersonalisedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
+                    val fastVideos = WeeklyVideoExercises.PersonalisedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
                     val list = slowVideos.toMutableList()
                     list.addAllIfNotExist(fastVideos.toMutableList())
                     list.toTypedArray()
@@ -209,7 +209,7 @@ object TrainingManager {
 
         val videos = mutableListOf<VideoExercise>()
 
-        val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalized_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray = try {

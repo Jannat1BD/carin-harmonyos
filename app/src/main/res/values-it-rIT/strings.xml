@@ -4,7 +4,7 @@
     <string name="daily_notifications_json_uri">it_daily_notifications.json</string>
     <string name="measure_day_notifications_json_uri">it_measure_day_notifications.json</string>
     <string name="standard_exercises_json_uri">it_standard_exercises.json</string>
-    <string name="personalized_exercises_json_uri">it_personalized_exercises.json</string>
+    <string name="personalised_exercises_json_uri">it_personalised_exercises.json</string>
     <string name="video_tutorials_json_uri">it_video_tutorials.json</string>
     <string name="privacy_policy_uri">it_privacy_policy.html</string>
     <!---->

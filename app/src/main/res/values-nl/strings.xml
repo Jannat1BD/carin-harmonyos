@@ -4,7 +4,7 @@
     <string name="daily_notifications_json_uri">nl_daily_notifications.json</string>
     <string name="measure_day_notifications_json_uri">nl_measure_day_notifications.json</string>
     <string name="standard_exercises_json_uri">nl_standard_exercises.json</string>
-    <string name="personalized_exercises_json_uri">nl_personalized_exercises.json</string>
+    <string name="personalised_exercises_json_uri">nl_personalised_exercises.json</string>
     <string name="video_tutorials_json_uri">nl_video_tutorials.json</string>
     <!---->
     <string name="alcohol">Alcohol</string>
