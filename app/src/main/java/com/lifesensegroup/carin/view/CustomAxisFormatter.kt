@@ -9,16 +9,12 @@ class CustomAxisFormatter(private val offset: Int) : XAxisValueFormatter {
 
         var ret: Int
 
-        val amPm = if ((index + offset) % 96 > 48) "am" else "pm"
+        val amPm = if ((index + offset) % 96 < 48) "am" else "pm"
 
-        ret = if (index == 0) {
-            offset / 4 % 12
-        } else if (index % 48 == 0) {
-            offset / 4 % 12
-        } else if (index % 24 == 0) {
-            (offset / 4 + 6) % 12
-        } else {
-            return ""
+        ret = when {
+            (index == 0) || (index % 48 == 0) -> offset / 4 % 12
+            (index % 24 == 0) -> (offset / 4 + 6) % 12
+            else -> return ""
         }
 
         if (ret == 0) {
