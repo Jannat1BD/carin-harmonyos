@@ -65,25 +65,25 @@ fun MaterialButton.containedFalseDisabled() {
 }
 
 fun Date.offsetFrom(date: Date) : DateComponent? {
-    Years.yearsBetween(LocalDate(date), LocalDate(this)).years.takeIf { it > 0 }?.let {
+    Years.yearsBetween(LocalDateTime(date), LocalDateTime(this)).years.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.years))
     }
-    Months.monthsBetween(LocalDate(date), LocalDate(this)).months.takeIf { it > 0 }?.let {
+    Months.monthsBetween(LocalDateTime(date), LocalDateTime(this)).months.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.months))
     }
-    Weeks.weeksBetween(LocalDate(date), LocalDate(this)).weeks.takeIf { it > 0 }?.let {
+    Weeks.weeksBetween(LocalDateTime(date), LocalDateTime(this)).weeks.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.weeks))
     }
-    Days.daysBetween(LocalDate(date), LocalDate(this)).days.takeIf { it > 0 }?.let {
+    Days.daysBetween(LocalDateTime(date), LocalDateTime(this)).days.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.days))
     }
-    Hours.hoursBetween(LocalDate(date), LocalDate(this)).hours.takeIf { it > 0 }?.let {
+    Hours.hoursBetween(LocalDateTime(date), LocalDateTime(this)).hours.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.hours))
     }
-    Minutes.minutesBetween(LocalDate(date), LocalDate(this)).minutes.takeIf { it > 0 }?.let {
+    Minutes.minutesBetween(LocalDateTime(date), LocalDateTime(this)).minutes.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.minutes))
     }
-    Seconds.secondsBetween(LocalDate(date), LocalDate(this)).seconds.takeIf { it > 0 }?.let {
+    Seconds.secondsBetween(LocalDateTime(date), LocalDateTime(this)).seconds.takeIf { it > 0 }?.let {
         return DateComponent(it, App.context().resources.getString(R.string.seconds))
     }
     return null

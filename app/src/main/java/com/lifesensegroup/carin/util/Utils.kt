@@ -26,6 +26,8 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.view.PairNewSensor
 import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert
 import io.realm.DynamicRealm
+import org.joda.time.Days
+import org.joda.time.LocalDate
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
@@ -134,7 +136,7 @@ object Utils {
 
     fun elapsedDaysBetweenDate(minimumDays: Int, dateBefore: Date, dateAfter: Date) : Boolean {
         val dateDifference = dateAfter.time - dateBefore.time
-        val minimumTimeDifference = minimumDays * Utils.MILLIS_IN_A_DAY
+        val minimumTimeDifference = minimumDays * MILLIS_IN_A_DAY
         return (dateDifference >= minimumTimeDifference)
     }
 

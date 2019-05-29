@@ -53,7 +53,6 @@ class DataManager {
                 put("system", getSystemData())
                 put("logs", getLogsData())
             }
-            trustAllCertificates()
             callDatabase(apiUrl, jsonObject.toString())
         } catch (e: JSONException){
             e.printStackTrace()
@@ -154,24 +153,6 @@ class DataManager {
                 SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
                 DBManager.instance.deleteAllLogs()
             }
-        }
-    }
-
-    private fun trustAllCertificates() {
-        try {
-            val trustAllCerts = arrayOf<TrustManager>(object : X509TrustManager {
-                override fun getAcceptedIssuers(): Array<X509Certificate> {
-                    return arrayOf()
-                }
-                override fun checkClientTrusted(certs: Array<X509Certificate>, authType: String) {}
-                override fun checkServerTrusted(certs: Array<X509Certificate>, authType: String) {}
-            })
-            val sc = SSLContext.getInstance("SSL")
-            sc.init(null, trustAllCerts, SecureRandom())
-            HttpsURLConnection.setDefaultSSLSocketFactory(sc.socketFactory)
-            HttpsURLConnection.setDefaultHostnameVerifier { _ , _ -> true }
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 }

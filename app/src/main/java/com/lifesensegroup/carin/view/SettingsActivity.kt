@@ -225,6 +225,7 @@ class SettingsActivity : AppCompatActivity() {
         } else {
             resources.getText(R.string.not_connected)
         }
+        setSensorDidSyncTime()
     }
 
     private fun setSensorDidSyncTime() {
@@ -235,7 +236,7 @@ class SettingsActivity : AppCompatActivity() {
         tvLastTimeSynced.text = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
             Date().offsetFrom(date)?.let { dateComponent ->
                 String.format(resources.getString(R.string.last_time_synced), dateComponent.value, dateComponent.timeUnit)
-            } ?: resources.getString(R.string.never_linked)
+            }
         } ?: resources.getString(R.string.never_linked)
     }
 
