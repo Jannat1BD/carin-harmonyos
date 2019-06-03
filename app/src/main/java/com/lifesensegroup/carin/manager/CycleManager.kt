@@ -64,7 +64,7 @@ class CycleManager {
             }
         }
     }
-
+/*
     fun getCycleDayFrom(date: Date, cycle: Cycle) : Int {
         val cycleDays = cycle.getDays()
         for ((index, day) in cycleDays.withIndex()){
@@ -73,7 +73,7 @@ class CycleManager {
             }
         }
         return 0
-    }
+    }*/
 
     fun getMeasuringState() : MeasuringState {
         if (App.FAB_UNLOCKED) {

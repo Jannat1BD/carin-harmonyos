@@ -44,6 +44,7 @@ class MyDfuProgressListenerAdapter(private val alert: UpdateAlert?) : DfuProgres
         SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, SensorFirmwareUpdateManager.sensorFirmwareVersionInPackage)
         alert?.dismissWith(SensorUpdateResult.Completed)
         SensorManager.getInstance().sendGoToFirmwareUpdate = 0
+        SettingsManager.instance.set(Setting.IntType.ExpectedEvent, 1)
         SensorManager.getInstance().connectToMySensor()
     }
 

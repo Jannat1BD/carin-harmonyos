@@ -7,7 +7,14 @@
 
 package com.lifesensegroup.carin.util
 
+import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.model.Drink
+import com.lifesensegroup.carin.model.Leak
+import com.vicpin.krealmextensions.query
+import com.vicpin.krealmextensions.queryAll
+import com.vicpin.krealmextensions.queryFirst
 import io.realm.DynamicRealm
+import io.realm.RealmList
 import io.realm.RealmMigration
 import java.util.*
 
@@ -16,6 +23,7 @@ import java.util.*
  */
 
 class MyRealmMigration : RealmMigration {
+
     override fun migrate(realm: DynamicRealm?, oldVersion: Long, newVersion: Long) {
 
         if (realm == null){ return }
@@ -266,9 +274,7 @@ class MyRealmMigration : RealmMigration {
                 it.removeField("dropletWetTime")
                 it.removeField("trickleWetTime")
             }
-            schema.get("Leak")?.let {
-                it.removeField("isDroplet")
-            }
+            schema.get("Leak")?.removeField("isDroplet")
         }
 
         if (oldVersion < 6) {
@@ -278,6 +284,34 @@ class MyRealmMigration : RealmMigration {
                     .addField("fibers", String::class.javaObjectType)
                     .addPrimaryKey("code")
             schema.remove("VideoExercise")
+        }
+
+        if (oldVersion < 7) {
+            schema.get("Drink")?.removeField("cycleDay")
+            schema.get("Leak")?.removeField("cycleDay")
+            schema.get("Cycle")?.let { cycleSchema ->
+                schema.get("Leak")?.let { leakSchema ->
+                    cycleSchema.addRealmListField("leaks", leakSchema)
+                }
+                schema.get("Drink")?.let { drinkSchema ->
+                    cycleSchema.addRealmListField("drinks", drinkSchema)
+                }
+            }
+            schema.get("Cycle")?.transform { cycleObj ->
+                val cycleNumber = cycleObj.getInt("number")
+                schema.get("Drink")?.transform { drinkObj ->
+                    val drinkCycleNumber = drinkObj.getInt("cycleNumber")
+                    if (cycleNumber == drinkCycleNumber) {
+                        cycleObj.getList("drinks").add(drinkObj)
+                    }
+                }
+                schema.get("Leak")?.transform { leakObj ->
+                    val leakCycleNumber = leakObj.getInt("cycleNumber")
+                    if (cycleNumber == leakCycleNumber) {
+                        cycleObj.getList("leaks").add(leakObj)
+                    }
+                }
+            }
         }
     }
 }

@@ -24,23 +24,30 @@ class DBManager {
 
     companion object {
         lateinit var instance: DBManager
+        const val schemaVersion : Long = 7
     }
 
     fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
-        val drink = Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
-        drink.save()
+        lastCycle.add(Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber)))
+        lastCycle.save()
+        //val drink = Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
+        //drink.save()
     }
 
     fun addLeakToLastCycle(startDate: Date, activity: Int){
         val lastCycle = getLastCycle() ?: return
-        val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
-        leak.save()
+        lastCycle.add(Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), startDate))
+        lastCycle.save()
+        //val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
+        //leak.save()
     }
 
     fun addLeakToCycle(startDate: Date, activity: Int, cycle: Cycle){
-        val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, cycle), startDate)
-        leak.save()
+        cycle.add(Leak(activity, cycle.number, startDate))
+        cycle.save()
+        //val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, cycle), startDate)
+        //leak.save()
     }
 
     fun getLastCycle() : Cycle? {
@@ -118,9 +125,9 @@ class DBManager {
                     .append(";")
                     .append(cycle.isFinished)
                     .append(";")
-                    .append(cycle.getLeaks().count())
+                    .append(cycle.leaks.count())
                     .append(";")
-                    .append(cycle.getDrinks().count())
+                    .append(cycle.drinks.count())
                     .append("\n")
             csv.append(cycleValues)
         }

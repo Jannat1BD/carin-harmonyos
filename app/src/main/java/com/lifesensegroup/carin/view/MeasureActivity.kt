@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.view
 
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
@@ -22,6 +23,8 @@ class MeasureActivity : AppCompatActivity() {
 
         if (DBManager.instance.getCycles(Sort.ASCENDING).isNotEmpty()) {
             setTabs()
+        } else {
+            setNoDataScreen()
         }
     }
 
@@ -35,6 +38,10 @@ class MeasureActivity : AppCompatActivity() {
             daysTabLayout.getTabAt(fragments.size-1)?.select()
             daysViewPager.currentItem = daysTabLayout.selectedTabPosition
         }
+    }
+
+    private fun setNoDataScreen() {
+        daysViewPager.visibility = View.GONE
     }
 
     private fun buildFragments() : List<MeasuringDayFragment> {

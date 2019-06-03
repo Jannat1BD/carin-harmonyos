@@ -22,4 +22,8 @@ enum class DrinkType {
             NonCarbonated -> App.context().resources.getColor(R.color.non_carbonated)
         }
     }
+
+    companion object {
+        fun from(value: String) = values().first { it.name == value }
+    }
 }

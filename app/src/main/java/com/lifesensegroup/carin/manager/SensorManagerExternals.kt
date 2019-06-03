@@ -155,9 +155,9 @@ object SensorManagerExternals {
             DBManager.instance.getLeaks()
         } else {
             val leaks = mutableListOf<Leak>()
-            val leak1 = Leak(32,1,1, Date(1000))
+            val leak1 = Leak(32,1, Date(1000))
             leak1.endDate = Date(10000)
-            val leak2 = Leak(63, 1, 1, Date(50000))
+            val leak2 = Leak(63, 1, Date(50000))
             leaks.add(leak1)
             leaks.add(leak2)
             leaks

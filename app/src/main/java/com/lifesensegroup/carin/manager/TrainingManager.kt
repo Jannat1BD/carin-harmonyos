@@ -27,14 +27,14 @@ object TrainingManager {
     }
 
     private fun didDetectLeaksFor(cycle: Int) : Boolean {
-        return DBManager.instance.getCycle(cycle)?.getLeaks()?.isNotEmpty() ?: false
+        return DBManager.instance.getCycle(cycle)?.leaks?.isNotEmpty() ?: false
     }
 
     private fun calculateTargetFibersFor(cycle: Int) : ProfileManager.TargetFibersValues {
         var lowActivityDuration: Long = 0
         var mediumHighActivityDuration: Long = 0
-        DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && it.getLeaks().isNotEmpty() }?.run {
-            for (leak in this.getLeaks()) {
+        DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && it.leaks.isNotEmpty() }?.run {
+            for (leak in this.leaks) {
                 DBManager.instance.getWetTimeFor(leak)?.let { wetTime ->
                     if (ActivityLevel.isLow(leak.activity!!)) {
                         lowActivityDuration += wetTime

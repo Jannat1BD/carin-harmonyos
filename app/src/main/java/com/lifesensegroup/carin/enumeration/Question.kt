@@ -11,12 +11,12 @@ enum class Question(val settingsValue: String) {
     LeakPeriod("leakPeriodQuestion");
 
     fun getFragment() : Fragment {
-        when (this){
-            SensorType -> return SensorTypeQuestionFragment()
-            Birthday -> return BirthdayQuestionFragment()
-            Country -> return CountryQuestionFragment()
-            Weight -> return WeightQuestionFragment()
-            LeakPeriod -> return LeakPeriodQuestionFragment()
+        return when (this){
+            SensorType -> SensorTypeQuestionFragment()
+            Birthday -> BirthdayQuestionFragment()
+            Country -> CountryQuestionFragment()
+            Weight -> WeightQuestionFragment()
+            LeakPeriod -> LeakPeriodQuestionFragment()
         }
     }
 }
