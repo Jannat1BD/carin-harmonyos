@@ -15,6 +15,7 @@ import android.widget.Toast
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.DrinkType
+import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
@@ -113,7 +114,7 @@ class AddDrink : AppCompatActivity() {
             if (quantity == null) return
             // I convert the quantity to ML unit
             // IMPORTANT: Keep the same order in the array string for the spinner and in the LiquidVolumeUnit map
-            quantity = Utils.convertLiquidVolumeToMlFrom(Utils.LiquidVolumeUnit.values()[spinnerVolumeUnit.selectedItemPosition], quantity)
+            quantity = Utils.convertLiquidVolumeToMlFrom(LiquidVolumeUnit.values()[spinnerVolumeUnit.selectedItemPosition], quantity)
             val now = Calendar.getInstance()
             now.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
             now.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)

@@ -16,11 +16,8 @@ import android.view.inputmethod.InputMethodManager
 import androidx.constraintlayout.widget.Constraints
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.*
 
-import com.lifesensegroup.carin.enumeration.Question
-import com.lifesensegroup.carin.enumeration.RequestCode
-import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.view.PairNewSensor
@@ -33,8 +30,10 @@ import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.nio.charset.Charset
+import java.text.DateFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
+import java.time.format.DateTimeFormatter
 import java.util.*
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
@@ -49,8 +48,11 @@ object Utils {
     val csvDateFormatYMD = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
     val csvHourFormatHM = SimpleDateFormat("HH:mm", Locale.getDefault())
 
-    private const val mlFlOzUSConversion: Double = 29.5735295625
-    private const val mlFlOzIUConversion: Double = 28.4130625
+    val dateFormatStandardDMY = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+
+    //private const val mlFlOzUSConversion: Double = 29.5735295625
+    //private const val mlFlOzIUConversion: Double = 28.4130625
+    private const val mlFlOzConversion : Double = 29.0
 
     const val MILLIS_IN_A_SECOND: Long = 1000
     const val MILLIS_IN_A_MINUTE: Long = 1000 * 60
@@ -58,14 +60,10 @@ object Utils {
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
     const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
 
-    data class DateInterval(val start: Date, val end: Date)
+    //data class DateInterval(val start: Date, val end: Date)
 
     enum class WeightUnit {
         Kg, Lbs
-    }
-
-    enum class LiquidVolumeUnit {
-        Ml, FlOzUS, FlOzIU
     }
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
@@ -95,8 +93,7 @@ object Utils {
 
     private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
             Pair(LiquidVolumeUnit.Ml, 1.0),
-            Pair(LiquidVolumeUnit.FlOzUS, mlFlOzUSConversion),
-            Pair(LiquidVolumeUnit.FlOzIU, mlFlOzIUConversion)
+            Pair(LiquidVolumeUnit.FlOz, mlFlOzConversion)
     )
 
     private const val kgLbsConversion: Double = 0.45359237
@@ -171,17 +168,15 @@ object Utils {
     }
 
     fun convertLiquidVolumeFromMlTo(unit: LiquidVolumeUnit, quantity: Int) : Int {
-        mlUnitConversion[unit]?.let {
-            return(quantity / it).roundToInt()
-        }
-        return quantity
+        return mlUnitConversion[unit]?.let {
+            (quantity / it).roundToInt()
+        } ?: quantity
     }
 
     fun convertLiquidVolumeToMlFrom(unit: LiquidVolumeUnit, quantity: Int) : Int {
-        mlUnitConversion[unit]?.let {
-            return (quantity * it).roundToInt()
-        }
-        return quantity
+        return mlUnitConversion[unit]?.let {
+            (quantity * it).roundToInt()
+        } ?: quantity
     }
 
     @Throws(JSONException::class)
