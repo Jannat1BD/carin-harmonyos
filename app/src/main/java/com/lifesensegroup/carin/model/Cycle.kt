@@ -9,13 +9,13 @@ package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.util.Utils
-import com.vicpin.krealmextensions.query
+import com.vicpin.krealmextensions.save
+import io.realm.Realm
 import io.realm.RealmList
 import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
 import io.realm.annotations.RealmClass
 import java.util.*
-import kotlin.collections.ArrayList
 
 @RealmClass
 open class Cycle (
@@ -29,8 +29,6 @@ open class Cycle (
     var endDate: Date? = null
     var drinks = RealmList<Drink>()
     var leaks = RealmList<Leak>()
-    //var drinks = mutableListOf<Drink>()
-    //var leaks = mutableListOf<Leak>()
 
     init {
         endDate = startDate?.let {
@@ -60,10 +58,12 @@ open class Cycle (
 
     fun add(drink: Drink) {
         drinks.add(drink)
+        this.save()
     }
 
     fun add(leak: Leak) {
         leaks.add(leak)
+        save()
     }
 
     /*

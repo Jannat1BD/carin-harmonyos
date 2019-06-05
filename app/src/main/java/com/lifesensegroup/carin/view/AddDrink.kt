@@ -1,10 +1,7 @@
 package com.lifesensegroup.carin.view
 
-import android.content.BroadcastReceiver
-import android.content.IntentFilter
 import android.graphics.Color
 import android.os.Bundle
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
 import android.view.View
@@ -74,7 +71,7 @@ class AddDrink : AppCompatActivity() {
         drinkComponents.find {
             it.button == view
         }?.let {
-            drinkTapped = it.tag
+            drinkTapped = it.type
             viewTapped = it.layout
             it.layout.setBackgroundColor(resources.getColor(R.color.grey_button_pressed))
         }
@@ -115,14 +112,15 @@ class AddDrink : AppCompatActivity() {
             // I convert the quantity to ML unit
             // IMPORTANT: Keep the same order in the array string for the spinner and in the LiquidVolumeUnit map
             quantity = Utils.convertLiquidVolumeToMlFrom(LiquidVolumeUnit.values()[spinnerVolumeUnit.selectedItemPosition], quantity)
-            val now = Calendar.getInstance()
-            now.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
-            now.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
-            val dateNow = now.time
-            // FRA: I check if I'm adding a drink in a hour after the start of the current cycle
-            if (dateNow.after(cycle.startDate)) {
-                DBManager.instance.addDrinkToLastCycle(drinkTapped!!.name, quantity, dateNow)
-                DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateNow, "Type: " + drinkTapped!!.name + " - Day: " + (SettingsManager.instance.get(Setting.IntType.LastCycleNumber)).toString())
+            val date = Calendar.getInstance()
+            date.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
+            date.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
+            val dateTime = date.time
+
+            if (dateTime.after(cycle.startDate) && dateTime.before(cycle.endDate)) {
+                DBManager.instance.addDrinkTo(cycle, drinkTapped!!, quantity, dateTime)
+                //DBManager.instance.addDrinkToLastCycle(drinkTapped!!, quantity, dateTime)
+                DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkTapped!!.name} - Day: ${cycle.number}")
             }
             SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.selectedItemPosition)
 
@@ -142,4 +140,4 @@ class AddDrink : AppCompatActivity() {
     }
 }
 
-private data class DrinkComponent(val tag: DrinkType, val button: Button, val layout: View)
+private data class DrinkComponent(val type: DrinkType, val button: Button, val layout: View)

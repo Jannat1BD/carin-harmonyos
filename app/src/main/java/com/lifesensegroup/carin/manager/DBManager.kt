@@ -11,6 +11,7 @@ import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.DrinkType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.lang.Math.abs
@@ -27,9 +28,14 @@ class DBManager {
         const val schemaVersion : Long = 7
     }
 
-    fun addDrinkToLastCycle(type: String, quantity: Int, date: Date){
+    fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Int, date: Date) {
+        val drink = Drink(type.name, quantity, date, cycle.number)
+        cycle.add(drink)
+    }
+
+    fun addDrinkToLastCycle(type: DrinkType, quantity: Int, date: Date){
         val lastCycle = getLastCycle() ?: return
-        lastCycle.add(Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber)))
+        lastCycle.add(Drink(type.name, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber)))
         lastCycle.save()
         //val drink = Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
         //drink.save()

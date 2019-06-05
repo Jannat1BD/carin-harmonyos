@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.view
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentTransaction
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
 import com.lifesensegroup.carin.manager.DBManager
@@ -14,6 +15,8 @@ import kotlinx.android.synthetic.main.activity_measure.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
 
 class MeasureActivity : AppCompatActivity() {
+
+    private lateinit var viewPagerAdapter: DaysTabsAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,8 +34,9 @@ class MeasureActivity : AppCompatActivity() {
     private fun setTabs() {
         val fragments = buildFragments()
 
+        viewPagerAdapter = DaysTabsAdapter(supportFragmentManager, fragments)
         daysTabLayout.setupWithViewPager(daysViewPager)
-        daysViewPager.adapter = DaysTabsAdapter(supportFragmentManager, fragments)
+        daysViewPager.adapter = viewPagerAdapter
 
         daysTabLayout.postOnAnimation {
             daysTabLayout.getTabAt(fragments.size-1)?.select()

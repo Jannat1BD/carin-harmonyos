@@ -19,11 +19,13 @@ import com.lifesensegroup.carin.util.MyValueFormatter
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.fragment_measuring_day.view.*
 import java.util.*
+import kotlin.NoSuchElementException
 
 
 class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
     private var measuringDay = DBManager.instance.getCycle(dayNumber)!!
+    private var drinks = measuringDay.drinks
     //private var measuringDayChart = MeasuringDayChart()
     private lateinit var fragmentView: View
     private lateinit var drinkChartData : MutableList<DrinkChartData>
@@ -31,7 +33,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
     private var chartXAxisOffset : Int = {
         measuringDay.startDate?.let {
-            ((it.time - Calendar.getInstance().timeInMillis) / 1000 / 60 / 15).toInt()
+            ((it.time - Calendar.getInstance().timeInMillis) / 1000 / 60).toInt()
         } ?: 0
     }()
 
@@ -53,8 +55,6 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         fragmentView = inflater.inflate(R.layout.fragment_measuring_day, container, false)
-        //measuringDayDate = Calendar.getInstance()
-        //measuringDayDate.time = measuringDay.startDate
 
         fragmentView.tvDate.text = measuringDay.startDate?.let { Utils.getStringFromDate(it, Utils.dateFormatStandardDMY) } ?: ""
 
@@ -71,11 +71,11 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
     private fun setDrinkChartData() {
         drinkChartData = mutableListOf(
                 DrinkChartData(DrinkType.Alcohol, null, fragmentView.tvAlcoholNumber, fragmentView.tvAlcoholQuantity),
-                DrinkChartData(DrinkType.Carbonated, null, fragmentView.tvCarbonatedNumber, fragmentView.tvCarbonatedQuantity),
-                DrinkChartData(DrinkType.Coffee, null, fragmentView.tvCoffeeNumber, fragmentView.tvCoffeeQuantity),
-                DrinkChartData(DrinkType.NonCarbonated, null, fragmentView.tvNonCarbonatedNumber, fragmentView.tvNonCarbonatedQuantity),
-                DrinkChartData(DrinkType.Tea, null, fragmentView.tvTeaNumber, fragmentView.tvTeaQuantity),
-                DrinkChartData(DrinkType.Water, null, fragmentView.tvWaterNumber, fragmentView.tvWaterQuantity)
+                DrinkChartData(DrinkType.Carbonated,null, fragmentView.tvCarbonatedNumber, fragmentView.tvCarbonatedQuantity),
+                DrinkChartData(DrinkType.Coffee,null, fragmentView.tvCoffeeNumber, fragmentView.tvCoffeeQuantity),
+                DrinkChartData(DrinkType.NonCarbonated,null, fragmentView.tvNonCarbonatedNumber, fragmentView.tvNonCarbonatedQuantity),
+                DrinkChartData(DrinkType.Tea,null, fragmentView.tvTeaNumber, fragmentView.tvTeaQuantity),
+                DrinkChartData(DrinkType.Water,null, fragmentView.tvWaterNumber, fragmentView.tvWaterQuantity)
         )
     }
 
@@ -84,14 +84,12 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
         val dataSets = mutableListOf<BarDataSet>()
 
-        val drinks = measuringDay.drinks
-
         if (drinks.isNotEmpty()) {
             val drinkDate = Calendar.getInstance()
 
             for (drink in drinks) {
                 drinkDate.time = drink.date
-                val hour = ((drinkDate.timeInMillis - measuringDayDate.timeInMillis) / 1000 / 60 / 15)
+                val hour = ((drinkDate.timeInMillis - measuringDayDate.timeInMillis) / 1000 / 60)
 
                 val drinkType = try { DrinkType.from(drink.type!!)
                     } catch (e: NoSuchElementException) {
@@ -99,14 +97,23 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
                     break
                 }
 
+                val quantity = drink.quantity ?: break
+
                 drinkChartData.first {
                     it.drinkType == drinkType
                 }.run {
-                    val entry = BarEntry(hour.toFloat(), drink.quantity!!.toFloat())
-                    this.barDataSet?.addEntry(entry) ?: run {
+                    val entry = BarEntry(hour.toFloat(), quantity.toFloat())
+                    this.barDataSet?.let { barDataSet ->
+                        val oldEntries = barDataSet.values.toMutableList()
+                        val newEntries = oldEntries.also { it.add(entry) }
+                        this.barDataSet = BarDataSet(newEntries, "")
+                    } ?: run {
+                        this.barDataSet = BarDataSet(listOf(entry), "")
+                    }
+                    /*this.barDataSet?.addEntry(entry) ?: run {
                         this.barDataSet = BarDataSet(listOf(entry), "")
                         this.barDataSet?.setDrawValues(false)
-                    }
+                    }*/
                 }
             }
 
@@ -241,7 +248,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
     private fun loadDrinksDetailedInfo() {
         for (drinkChartData in drinkChartData) {
-            measuringDay.drinks.filter {
+            drinks.filter {
                 it.type == drinkChartData.drinkType.name
             }.run {
                 drinkChartData.tvDrinksNumber.text = this.count().toString()
