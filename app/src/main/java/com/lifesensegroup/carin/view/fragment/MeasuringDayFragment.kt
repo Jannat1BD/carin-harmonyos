@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import com.github.mikephil.charting.charts.ScatterChart
 import com.github.mikephil.charting.components.Description
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.*
@@ -18,40 +19,27 @@ import com.lifesensegroup.carin.model.DrinkChartData
 import com.lifesensegroup.carin.util.MyValueFormatter
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.fragment_measuring_day.view.*
+import org.joda.time.DateTime
 import java.util.*
 import kotlin.NoSuchElementException
 
 
 class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
-    private var measuringDay = DBManager.instance.getCycle(dayNumber)!!
-    private var drinks = measuringDay.getDrinks()
-    //private var measuringDayChart = MeasuringDayChart()
+    private val measuringDay = DBManager.instance.getCycle(dayNumber)!!
+    private val drinks = measuringDay.getDrinks()
+    private val leaks = measuringDay.getLeaks()
     private lateinit var fragmentView: View
     private lateinit var drinkChartData : MutableList<DrinkChartData>
-    private var measuringDayDate = Calendar.getInstance().also { it.time = measuringDay.startDate }
 
-    private var chartXAxisOffset : Int = {
-        measuringDay.startDate?.let {
-            ((it.time - Calendar.getInstance().timeInMillis) / 1000 / 60).toInt()
-        } ?: 0
-    }()
+    private val chartStartingHourDate = Utils.getDateApproximatedToHourFrom(measuringDay.startDate!!)
 
-    private val chartPrecision = 24 * 60 // precision to 1 minute
+    private val chartStartingHourOffset = DateTime(measuringDay.startDate!!).hourOfDay().get() * 60
 
-    //Define the values of the x axis, ranging from 0 to the number of quarters of hour in a day
-    private var stringVals = {
-        val numSteps = 24 * 4
-        val xVals = IntArray(numSteps + 1)
-        for (i in 0..numSteps) {
-            xVals[i] = i
-        }
-        val stringVals = arrayOfNulls<String>(numSteps + 1)
-        for (i in xVals) {
-            stringVals[i] = i.toString()
-        }
-        stringVals
-    }
+    // precision to 1 minute
+    // I set 25 hours to leave a bit of space around the start and end date and to set rounded hours
+    // (ex. Cycle startDate: 8.10 - Cycle endDate: 8.10  -> Interval in the graph 8.00 - 9.00
+    private val chartPrecision = 25 * 60
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         fragmentView = inflater.inflate(R.layout.fragment_measuring_day, container, false)
@@ -84,12 +72,12 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
         val dataSets = mutableListOf<BarDataSet>()
 
-        if (drinks.isNotEmpty()) {
-            val drinkDate = Calendar.getInstance()
+        //if (drinks.isNotEmpty()) {
+            val drinkDate = Date()
 
             for (drink in drinks) {
-                drinkDate.time = drink.date
-                val hour = ((drinkDate.timeInMillis - measuringDayDate.timeInMillis) / 1000 / 60)
+                drinkDate.time = drink.date!!.time
+                val hour = (drinkDate.time - chartStartingHourDate.time) / 1000 / 60
 
                 val drinkType = try { DrinkType.from(drink.type!!)
                     } catch (e: NoSuchElementException) {
@@ -110,26 +98,23 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
                     } ?: run {
                         this.barDataSet = BarDataSet(listOf(entry), "")
                     }
-                    /*this.barDataSet?.addEntry(entry) ?: run {
-                        this.barDataSet = BarDataSet(listOf(entry), "")
-                        this.barDataSet?.setDrawValues(false)
-                    }*/
                 }
             }
 
             for (set in drinkChartData) {
                 set.barDataSet?.let { barDataSet ->
+                    barDataSet.setDrawValues(false)
                     barDataSet.color = set.drinkType.getColor()
                     dataSets.add(barDataSet)
                 }
             }
 
             val barData = BarData(dataSets.toList())
-            barData.barWidth = 0.1f
+            barData.barWidth = 26f
 
             fragmentView.chartDrinks.data = barData
             fragmentView.chartDrinks.invalidate()
-        }
+        //}
     }
 
     private fun loadLeaksChart() {
@@ -140,30 +125,31 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
         var leaksSet : ScatterDataSet? = null
         var activitySet : ScatterDataSet? = null
 
-        val leaks = measuringDay.getLeaks()
-
-        if (leaks.isNotEmpty()) {
-            val leakDate = Calendar.getInstance()
+        //if (leaks.isNotEmpty()) {
+            val leakDate = Date()
 
             for (leak in leaks) {
-                leakDate.time = leak.startDate
-                val hour = ((leakDate.timeInMillis - measuringDayDate.timeInMillis) / 1000 / 60 / 15)
+                leakDate.time = leak.startDate!!.time
+                val hour = (leakDate.time - chartStartingHourDate.time) / 1000 / 60
                 val entry = Entry(hour.toFloat(), 1f)
 
                 leaksSet?.addEntry(entry) ?: run {
                     leaksSet = ScatterDataSet(listOf(entry), "")
-                    leaksSet?.setDrawValues(false)
                 }
             }
 
             leaksSet?.let { scatterDataSet ->
-                scatterDataSet.color = R.color.lifesense_dark_green
+                scatterDataSet.color = R.color.lifesense_dark_purple
+                //scatterDataSet.color = android.R.color.holo_red_light
+                scatterDataSet.scatterShapeSize = 24f
+                scatterDataSet.setScatterShape(ScatterChart.ScatterShape.CIRCLE)
+                scatterDataSet.setDrawValues(false)
                 dataSets.add(scatterDataSet)
             }
 
             fragmentView.chartLeaks.data = ScatterData(dataSets.toList())
             fragmentView.chartLeaks.invalidate()
-        }
+        //}
     }
 
     private fun loadActivityChart() {
@@ -173,7 +159,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
     private fun configureDrinksChart() {
         with(fragmentView.chartDrinks) {
             setNoDataText("")
-            axisLeft.isEnabled = true
+            axisLeft.isEnabled = false
             axisLeft.setDrawGridLines(false)
             axisLeft.setDrawLabels(false)
             axisRight.isEnabled = false
@@ -188,12 +174,14 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             isScaleXEnabled = false
             isScaleYEnabled = false
             isDragEnabled = false
-            xAxis.valueFormatter = MyValueFormatter(chartXAxisOffset)
-            xAxis.labelCount = chartPrecision
+            xAxis.valueFormatter = MyValueFormatter(chartStartingHourOffset)
+            //xAxis.labelCount = 6
             description = Description().also { it.text = "" }
             xAxis.setDrawAxisLine(true)
             xAxis.axisMinimum = 0f
-            xAxis.axisMaximum = (chartPrecision + 1).toFloat()
+            xAxis.axisMaximum = chartPrecision.toFloat()
+            axisLeft.axisMinimum = 0f
+            axisLeft.axisMaximum = 50f
         }
     }
 
@@ -202,6 +190,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             setNoDataText("")
             axisLeft.isEnabled = false
             axisLeft.setDrawLabels(false)
+            xAxis.position = XAxis.XAxisPosition.BOTTOM
             axisRight.isEnabled = false
             xAxis.isEnabled = true
             xAxis.setDrawGridLines(false)
@@ -213,9 +202,12 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             isScaleXEnabled = false
             isScaleYEnabled = false
             isDragEnabled = false
-            //xAxis.valueFormatter = MyValueFormatter(chartXAxisOffset)
-            xAxis.labelCount = chartPrecision
+            xAxis.valueFormatter = MyValueFormatter(chartStartingHourOffset)
             description = Description().also { it.text = "" }
+            xAxis.axisMinimum = 0f
+            xAxis.axisMaximum = chartPrecision.toFloat()
+            axisLeft.axisMinimum = 0f
+            axisLeft.axisMaximum = 2f
         }
     }
 
@@ -240,7 +232,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             isScaleXEnabled = false
             isScaleYEnabled = false
             isDragEnabled = false
-            xAxis.valueFormatter = MyValueFormatter(chartXAxisOffset)
+            //xAxis.valueFormatter = MyValueFormatter(chartXAxisOffset)
             xAxis.labelCount = chartPrecision
             description = Description().also { it.text = "" }
         }

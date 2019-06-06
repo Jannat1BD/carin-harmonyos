@@ -14,8 +14,6 @@ import android.util.DisplayMetrics
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import androidx.constraintlayout.widget.Constraints
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentTransaction
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.*
@@ -25,17 +23,14 @@ import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.view.PairNewSensor
 import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert
 import io.realm.DynamicRealm
-import org.joda.time.Days
-import org.joda.time.LocalDate
+import org.joda.time.DateTime
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.nio.charset.Charset
-import java.text.DateFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.time.format.DateTimeFormatter
 import java.util.*
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
@@ -342,5 +337,26 @@ object Utils {
                 .setNegativeButton(R.string.later, null)
                 .show()
                 .customized()
+    }
+
+    fun getHoursMinutesFrom(numberOfMinutes: Int) : Pair<Int, Int> {
+        val hour = {
+            var hour = numberOfMinutes / 60
+            if (hour >= 24) {
+                hour -=  24
+            }
+            hour
+        }()
+        val minutes = numberOfMinutes % 60
+        return Pair(hour, minutes)
+    }
+
+    fun getDateApproximatedToHourFrom(date: Date) : Date {
+        val dateTime = DateTime(date)
+        val year = dateTime.year().get()
+        val month = dateTime.monthOfYear().get()
+        val day = dateTime.dayOfMonth().get()
+        val hour = dateTime.hourOfDay().get()
+        return DateTime(year, month, day, hour, 0).toDate()
     }
 }
