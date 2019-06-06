@@ -25,7 +25,7 @@ import kotlin.NoSuchElementException
 class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
     private var measuringDay = DBManager.instance.getCycle(dayNumber)!!
-    private var drinks = measuringDay.drinks
+    private var drinks = measuringDay.getDrinks()
     //private var measuringDayChart = MeasuringDayChart()
     private lateinit var fragmentView: View
     private lateinit var drinkChartData : MutableList<DrinkChartData>
@@ -140,7 +140,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
         var leaksSet : ScatterDataSet? = null
         var activitySet : ScatterDataSet? = null
 
-        val leaks = measuringDay.leaks
+        val leaks = measuringDay.getLeaks()
 
         if (leaks.isNotEmpty()) {
             val leakDate = Calendar.getInstance()

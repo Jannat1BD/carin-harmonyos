@@ -119,7 +119,6 @@ class AddDrink : AppCompatActivity() {
 
             if (dateTime.after(cycle.startDate) && dateTime.before(cycle.endDate)) {
                 DBManager.instance.addDrinkTo(cycle, drinkTapped!!, quantity, dateTime)
-                //DBManager.instance.addDrinkToLastCycle(drinkTapped!!, quantity, dateTime)
                 DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkTapped!!.name} - Day: ${cycle.number}")
             }
             SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.selectedItemPosition)

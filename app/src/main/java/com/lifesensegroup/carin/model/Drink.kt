@@ -19,8 +19,7 @@ open class Drink (
     var type: String? = null,
     var quantity: Int? = null,
     var date: Date? = null,
-    var cycleNumber: Int? = null//,
-    //var cycleDay: Int? = null
+    var cycleNumber: Int? = null
 ) : RealmObject(){
     @PrimaryKey var id: Long? = null
 }

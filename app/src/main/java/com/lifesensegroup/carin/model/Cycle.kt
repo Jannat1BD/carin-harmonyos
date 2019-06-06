@@ -9,9 +9,7 @@ package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.util.Utils
-import com.vicpin.krealmextensions.save
-import io.realm.Realm
-import io.realm.RealmList
+import com.vicpin.krealmextensions.query
 import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
 import io.realm.annotations.RealmClass
@@ -27,8 +25,6 @@ open class Cycle (
     var progress = 0
     var isFinished = false
     var endDate: Date? = null
-    var drinks = RealmList<Drink>()
-    var leaks = RealmList<Leak>()
 
     init {
         endDate = startDate?.let {
@@ -40,38 +36,11 @@ open class Cycle (
         return Date(startDate.time + Utils.MILLIS_IN_A_DAY*CycleManager.DAYS_PER_CYCLE)
     }
 
-    /*
-    fun getDays() : List<Utils.DateInterval> {
-        val days = ArrayList<Utils.DateInterval>()
-
-        startDate?.let {
-            for (day in 0..CycleManager.DAYS_PER_CYCLE) {
-                var startDate = it.time
-                startDate += Utils.MILLIS_IN_A_DAY * day
-                var endDate = it.time
-                endDate += Utils.MILLIS_IN_A_DAY
-                days.add(Utils.DateInterval(Date(startDate), Date(endDate)))
-            }
-        }
-        return days
-    }*/
-
-    fun add(drink: Drink) {
-        drinks.add(drink)
-        this.save()
-    }
-
-    fun add(leak: Leak) {
-        leaks.add(leak)
-        save()
-    }
-
-    /*
     fun getDrinks() : List<Drink> {
         return Drink().query { equalTo("cycleNumber", number) }.sortedBy { it.date }
     }
 
     fun getLeaks() : List<Leak> {
         return Leak().query { equalTo("cycleNumber", number) }.sortedBy { it.startDate }
-    }*/
+    }
 }

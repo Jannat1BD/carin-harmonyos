@@ -89,7 +89,7 @@ object SensorManagerExternals {
                 }
             }
             if (!foundDuplicate){
-                DBManager.instance.addLeakToCycle(date, activity, cycle)
+                DBManager.instance.addLeakTo(cycle, date, activity)
                 retVal = true
 
                 createDBEntry(DBEntryType.Leak, date, "Activity: " + activity + " - Day: " + getLastCycleNumber())

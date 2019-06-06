@@ -30,30 +30,12 @@ class DBManager {
 
     fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Int, date: Date) {
         val drink = Drink(type.name, quantity, date, cycle.number)
-        cycle.add(drink)
+        drink.save()
     }
 
-    fun addDrinkToLastCycle(type: DrinkType, quantity: Int, date: Date){
-        val lastCycle = getLastCycle() ?: return
-        lastCycle.add(Drink(type.name, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber)))
-        lastCycle.save()
-        //val drink = Drink(type, quantity, date, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(date, lastCycle))
-        //drink.save()
-    }
-
-    fun addLeakToLastCycle(startDate: Date, activity: Int){
-        val lastCycle = getLastCycle() ?: return
-        lastCycle.add(Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), startDate))
-        lastCycle.save()
-        //val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, lastCycle), startDate)
-        //leak.save()
-    }
-
-    fun addLeakToCycle(startDate: Date, activity: Int, cycle: Cycle){
-        cycle.add(Leak(activity, cycle.number, startDate))
-        cycle.save()
-        //val leak = Leak(activity, SettingsManager.instance.get(Setting.IntType.LastCycleNumber), CycleManager.instance.getCycleDayFrom(startDate, cycle), startDate)
-        //leak.save()
+    fun addLeakTo(cycle: Cycle, startDate: Date, activity: Int){
+        val leak = Leak(activity, cycle.number, startDate)
+        leak.save()
     }
 
     fun getLastCycle() : Cycle? {
@@ -131,9 +113,9 @@ class DBManager {
                     .append(";")
                     .append(cycle.isFinished)
                     .append(";")
-                    .append(cycle.leaks.count())
+                    .append(cycle.getLeaks().count())
                     .append(";")
-                    .append(cycle.drinks.count())
+                    .append(cycle.getDrinks().count())
                     .append("\n")
             csv.append(cycleValues)
         }
