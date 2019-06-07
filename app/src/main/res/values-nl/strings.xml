@@ -159,5 +159,6 @@
     <string name="cancel_measuring_day">Meetdag afbreken</string>
     <string name="cancel_measuring_day_confirmation_message">Weet je zeker dat je de huidige meetdag wilt afbreken, alle gegevens van deze dag gaan dan verloren?</string>
     <string name="keep_measuring">Doorgaan met meten</string>
+    <string name="synchronizing_with_the_sensor">Synchroniseren met de sensor&#8230;</string>
 
 </resources>
