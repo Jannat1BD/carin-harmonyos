@@ -172,12 +172,16 @@
     <string name="sensor_needs_to_be_connected">The sensor needs to be connected</string>
     <string name="sensor_update_available_title">Sensor update available</string>
     <string name="sensor_update_available_message">A new software version for your sensor is available. We recommend you to update it now to get the latest features.</string>
-    <string name="sensor_update_version_detail">v%1$d&#160;&#160;&#160;&#x2192;&#160;&#160;&#160;v%2$d</string>
+    <string name="sensor_update_version_detail" translatable="false">v%1$d&#160;&#160;&#160;&#x2192;&#160;&#160;&#160;v%2$d</string>
     <string name="initialising_the_update">Initialising the update&#8230;</string>
     <string name="update_completed">Update completed</string>
     <string name="update_interrupted">Update interrupted</string>
     <string name="error_update_interrupted">Error: Update interrupted</string>
     <string name="last_time_synced">Synced %1$d %2$s ago</string>
+    <string name="cancel_measuring_day">Cancel current measuring day</string>
+    <string name="cancel_measuring_day_confirmation_message">Are you sure you want to cancel the current measuring day and delete all related data?</string>
+    <string name="cancel_measurement">Cancel measurement</string>
+    <string name="keep_measuring">Keep measuring</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>

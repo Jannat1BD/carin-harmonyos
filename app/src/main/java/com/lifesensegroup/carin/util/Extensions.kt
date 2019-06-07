@@ -37,7 +37,7 @@ fun String.isEmail() : Boolean {
 }
 
 fun AlertDialog.customized() {
-    this.setCancelable(false)
+    //this.setCancelable(false)
     this.findViewById<TextView>(R.id.alertTitle)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
     this.findViewById<TextView>(android.R.id.message)?.let {
         it.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_medium)

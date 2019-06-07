@@ -137,11 +137,27 @@
     <string name="pair_and_start">Koppel sensor en start</string>
     <string name="start_without_sensor">Start zonder sensor</string>
     <string name="last_time_synced">%1$d %2$s geleden gesynchroniseerd</string>
+    <string name="serial_number">Serie nummer</string>
+    <string name="software_version">Software versie</string>
+    <string name="updating_sensor">De sensor updaten</string>
+    <string name="abort">Afbreken</string>
     <!-- Arrays -->
     <string-array name="intro_titles">
         <item name="feel_pelvic_floor">Voel\njouw bekkenbodem</item>
         <item name="train_body">Train\njouw lichaam</item>
         <item name="measure_progress">Meet\njouw voortgang</item>
     </string-array>
+    <!---->
+    <string name="sensor_update_available_message">Er is een nieuwe software versie voor je sensor. Het is aan te bevelen om deze update te doen</string>
+    <string name="sensor_update_available_title">Er is een update voor de sensor</string>
+    <string name="sensor_update_instructions">Zorg dat de sensor aanblijft. En sluit de app niet af.</string>
+    <string name="update_completed">De update is compleet</string>
+    <string name="update_interrupted">De update is afgebroken</string>
+    <string name="weeks">weken</string>
+    <string name="sensor_needs_to_be_connected">De sensor heeft verbinding nodig</string>
+    <string name="cancel_measurement">Meeting afbreken</string>
+    <string name="cancel_measuring_day">Meetdag afbreken</string>
+    <string name="cancel_measuring_day_confirmation_message">Weet je zeker dat je de huidige meetdag wilt afbreken, alle gegevens van deze dag gaan dan verloren?</string>
+    <string name="keep_measuring">Doorgaan met meten</string>
 
 </resources>

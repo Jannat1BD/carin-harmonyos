@@ -100,7 +100,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun setButtonsListeners() {
         btnClose.onClick { finish() }
         btnAbout.onClick { startActivity<AboutActivity>() }
-        btnStopMeasure.onClick { stopMeasuring() }
+        btnStopMeasure.onClick { cancelMeasure() }
         btnSendSummary.onClick { sendSummary() }
         btnSendAllNotifs.onClick { setNotificationsFilter(NotificationFilter.ALL) }
         btnSendMeasureDayNotifs.onClick { setNotificationsFilter(NotificationFilter.MEASURING_DAY) }
@@ -176,15 +176,15 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun stopMeasuring() {
+    private fun cancelMeasure() {
         DBManager.instance.getLastCycle()?.let { measuringDay ->
             if (measuringDay.isFinished) {
                 toast(R.string.no_measuring)
             } else {
                 val alertDialog = AlertDialog.Builder(this)
-                        .setTitle(R.string.stop_measure)
-                        .setMessage(R.string.stop_measure_confirmation_message)
-                        .setPositiveButton(R.string.stop) { dialog, which ->
+                        .setTitle(R.string.cancel_measuring_day)
+                        .setMessage(R.string.cancel_measuring_day_confirmation_message)
+                        .setPositiveButton(R.string.cancel_measurement) { _, _ ->
                             measuringDay.number?.let { measuringDayNumber ->
                                 DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStopped, measuringDayNumber, Date(), "")
                                 DBManager.instance.removeCycle(measuringDayNumber)
@@ -194,7 +194,8 @@ class SettingsActivity : AppCompatActivity() {
                                 SensorManager.getInstance().interruptCommunication()
                             }
                         }
-                        .setNegativeButton(R.string.cancel, null)
+                        .setNegativeButton(R.string.keep_measuring, null)
+                        .setCancelable(true)
                         .show()
                 alertDialog.customized()
                 alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(resources.getColor(android.R.color.holo_red_light))
