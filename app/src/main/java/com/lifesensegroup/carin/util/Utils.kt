@@ -339,7 +339,7 @@ object Utils {
                 .customized()
     }
 
-    fun getHoursMinutesFrom(numberOfMinutes: Int) : Pair<Int, Int> {
+    fun getHoursAndMinutesFrom(numberOfMinutes: Int) : Pair<Int, Int> {
         val hour = {
             var hour = numberOfMinutes / 60
             if (hour >= 24) {

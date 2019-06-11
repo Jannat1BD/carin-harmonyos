@@ -5,9 +5,12 @@ import com.github.mikephil.charting.formatter.ValueFormatter
 
 class MyValueFormatter(private val minutesOffset: Int) : ValueFormatter() {
 
+    private val numberOfLabels = 6
+    private val minutesInInterval = 25 / numberOfLabels * 60
+
     override fun getAxisLabel(value: Float, axis: AxisBase?): String {
 
-        val time = Utils.getHoursMinutesFrom((value + minutesOffset).toInt())
+        val time = Utils.getHoursAndMinutesFrom((value + minutesOffset).toInt())
         val hour = time.first.toString()
         val minutes = {
             if (time.second != 0) {

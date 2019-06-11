@@ -1,6 +1,5 @@
 package com.lifesensegroup.carin.view.fragment
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -50,8 +49,7 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
         loadDrinksDetailedInfo()
 
         loadDrinksChart()
-        loadLeaksChart()
-        loadActivityChart()
+        loadLeaksAndActivityChart()
 
         return fragmentView
     }
@@ -72,88 +70,103 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
 
         val dataSets = mutableListOf<BarDataSet>()
 
-        //if (drinks.isNotEmpty()) {
-            val drinkDate = Date()
+        val drinkDate = Date()
 
-            for (drink in drinks) {
-                drinkDate.time = drink.date!!.time
-                val hour = (drinkDate.time - chartStartingHourDate.time) / 1000 / 60
+        for (drink in drinks) {
+            drinkDate.time = drink.date!!.time
+            val hour = (drinkDate.time - chartStartingHourDate.time) / 1000 / 60
 
-                val drinkType = try { DrinkType.from(drink.type!!)
-                    } catch (e: NoSuchElementException) {
-                    e.printStackTrace()
-                    break
-                }
-
-                val quantity = drink.quantity ?: break
-
-                drinkChartData.first {
-                    it.drinkType == drinkType
-                }.run {
-                    val entry = BarEntry(hour.toFloat(), quantity.toFloat())
-                    this.barDataSet?.let { barDataSet ->
-                        val oldEntries = barDataSet.values.toMutableList()
-                        val newEntries = oldEntries.also { it.add(entry) }
-                        this.barDataSet = BarDataSet(newEntries, "")
-                    } ?: run {
-                        this.barDataSet = BarDataSet(listOf(entry), "")
-                    }
-                }
+            val drinkType = try { DrinkType.from(drink.type!!)
+                } catch (e: NoSuchElementException) {
+                e.printStackTrace()
+                break
             }
 
-            for (set in drinkChartData) {
-                set.barDataSet?.let { barDataSet ->
-                    barDataSet.setDrawValues(false)
-                    barDataSet.color = set.drinkType.getColor()
-                    dataSets.add(barDataSet)
+            val quantity = drink.quantity ?: break
+
+            drinkChartData.first {
+                it.drinkType == drinkType
+            }.run {
+                val entry = BarEntry(hour.toFloat(), quantity.toFloat())
+                this.barDataSet?.let { barDataSet ->
+                    val oldEntries = barDataSet.values.toMutableList()
+                    val newEntries = oldEntries.also { it.add(entry) }
+                    this.barDataSet = BarDataSet(newEntries, "")
+                } ?: run {
+                    this.barDataSet = BarDataSet(listOf(entry), "")
                 }
             }
+        }
 
-            val barData = BarData(dataSets.toList())
-            barData.barWidth = 26f
+        for (set in drinkChartData) {
+            set.barDataSet?.let {
+                with(it) {
+                    setDrawValues(false)
+                    color = set.drinkType.getColor()
+                }
+                dataSets.add(it)
+            }
+        }
 
-            fragmentView.chartDrinks.data = barData
-            fragmentView.chartDrinks.invalidate()
-        //}
+        val barData = BarData(dataSets.toList())
+        barData.barWidth = 26f
+
+        fragmentView.chartDrinks.data = barData
+        fragmentView.chartDrinks.invalidate()
     }
 
-    private fun loadLeaksChart() {
+    private fun loadLeaksAndActivityChart() {
         configureLeaksChart()
+        configureActivityChart()
 
-        val dataSets = mutableListOf<ScatterDataSet>()
+        val leaksDataSets = mutableListOf<ScatterDataSet>()
+        val activityDataSets = mutableListOf<BarDataSet>()
 
         var leaksSet : ScatterDataSet? = null
-        var activitySet : ScatterDataSet? = null
+        var activitySet : BarDataSet? = null
 
-        //if (leaks.isNotEmpty()) {
-            val leakDate = Date()
+        val leakDate = Date()
 
-            for (leak in leaks) {
-                leakDate.time = leak.startDate!!.time
-                val hour = (leakDate.time - chartStartingHourDate.time) / 1000 / 60
-                val entry = Entry(hour.toFloat(), 1f)
+        for (leak in leaks) {
+            leakDate.time = leak.startDate!!.time
+            val hour = (leakDate.time - chartStartingHourDate.time) / 1000 / 60
+            val leakEntry = Entry(hour.toFloat(), 1f)
+            val activityEntry = BarEntry(hour.toFloat(), leak.activity?.toFloat() ?: 0f)
 
-                leaksSet?.addEntry(entry) ?: run {
-                    leaksSet = ScatterDataSet(listOf(entry), "")
-                }
+            leaksSet?.addEntry(leakEntry) ?: run {
+                leaksSet = ScatterDataSet(listOf(leakEntry), "")
             }
 
-            leaksSet?.let { scatterDataSet ->
-                scatterDataSet.color = R.color.lifesense_dark_purple
-                //scatterDataSet.color = android.R.color.holo_red_light
-                scatterDataSet.scatterShapeSize = 24f
-                scatterDataSet.setScatterShape(ScatterChart.ScatterShape.CIRCLE)
-                scatterDataSet.setDrawValues(false)
-                dataSets.add(scatterDataSet)
+            activitySet?.addEntry(activityEntry) ?: run {
+                activitySet = BarDataSet(listOf(activityEntry), "")
             }
+        }
 
-            fragmentView.chartLeaks.data = ScatterData(dataSets.toList())
-            fragmentView.chartLeaks.invalidate()
-        //}
-    }
+        leaksSet?.let {
+            with(it) {
+                color = resources.getColor(R.color.lifesense_dark_green)
+                scatterShapeSize = 24f
+                setScatterShape(ScatterChart.ScatterShape.CIRCLE)
+                setDrawValues(false)
+            }
+            leaksDataSets.add(it)
+        }
 
-    private fun loadActivityChart() {
-        configureActivityChart()
+        activitySet?.let {
+            with(it) {
+                color = android.R.color.black
+                setDrawValues(false)
+            }
+            activityDataSets.add(it)
+        }
+
+        fragmentView.chartLeaks.data = ScatterData(leaksDataSets.toList())
+        fragmentView.chartLeaks.invalidate()
+
+        val activityBarData = BarData(activityDataSets.toList())
+        activityBarData.barWidth = 26f
+        fragmentView.chartActivity.data = activityBarData
+        fragmentView.chartActivity.invalidate()
     }
 
     private fun configureDrinksChart() {
@@ -162,10 +175,10 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             axisLeft.isEnabled = false
             axisLeft.setDrawGridLines(false)
             axisLeft.setDrawLabels(false)
+            xAxis.setDrawGridLines(false)
             axisRight.isEnabled = false
             xAxis.isEnabled = true
             xAxis.position = XAxis.XAxisPosition.BOTTOM
-            xAxis.setDrawGridLines(false)
             isDoubleTapToZoomEnabled = false
             isHighlightPerDragEnabled = false
             isHighlightPerTapEnabled = false
@@ -175,7 +188,6 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             isScaleYEnabled = false
             isDragEnabled = false
             xAxis.valueFormatter = MyValueFormatter(chartStartingHourOffset)
-            //xAxis.labelCount = 6
             description = Description().also { it.text = "" }
             xAxis.setDrawAxisLine(true)
             xAxis.axisMinimum = 0f
@@ -219,11 +231,8 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             axisRight.isEnabled = false
             xAxis.isEnabled = true
             xAxis.setDrawLabels(false)
-            xAxis.position = XAxis.XAxisPosition.BOTTOM
             xAxis.setDrawGridLines(false)
-            xAxis.setDrawAxisLine(true)
-            xAxis.axisLineWidth = 2f
-            xAxis.axisLineColor = Color.BLUE
+            xAxis.position = XAxis.XAxisPosition.BOTTOM
             isDoubleTapToZoomEnabled = false
             isHighlightPerDragEnabled = false
             isHighlightPerTapEnabled = false
@@ -232,9 +241,12 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             isScaleXEnabled = false
             isScaleYEnabled = false
             isDragEnabled = false
-            //xAxis.valueFormatter = MyValueFormatter(chartXAxisOffset)
-            xAxis.labelCount = chartPrecision
+            xAxis.valueFormatter = MyValueFormatter(chartStartingHourOffset)
             description = Description().also { it.text = "" }
+            xAxis.axisMinimum = 0f
+            xAxis.axisMaximum = chartPrecision.toFloat()
+            axisLeft.axisMinimum = 0f
+            axisLeft.axisMaximum = 30f
         }
     }
 
