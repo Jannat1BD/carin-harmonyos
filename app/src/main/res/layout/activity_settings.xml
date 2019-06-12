@@ -316,7 +316,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/stop_measure_header"
+                    android:text="@string/cancel_measurement"
                     style="@style/Settings_Title_Row" />
             </FrameLayout>
 
@@ -331,7 +331,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:text="@string/stop_measure"
+                    android:text="@string/cancel_measuring_day"
                     style="@style/Settings_Normal_Row" />
 
                 <androidx.appcompat.widget.AppCompatButton
