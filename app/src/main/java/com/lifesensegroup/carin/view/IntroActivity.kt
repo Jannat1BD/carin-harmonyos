@@ -40,6 +40,8 @@ class IntroActivity : AppCompatActivity() {
     internal var introSwipeAdapter: IntroSwipeAdapter? = null
     private var counter = 0
 
+    private var broadcastReceiver: BroadcastReceiver? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_intro)
@@ -103,7 +105,7 @@ class IntroActivity : AppCompatActivity() {
         timer.scheduleAtFixedRate(ScrollTimerTask(), 2200, 2200)
 
         // Receiving the command to kill herself when needed
-        val broadCastReceiver = object : BroadcastReceiver() {
+        broadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 intent?.let { i ->
                     i.action?.takeIf { action ->
@@ -112,7 +114,7 @@ class IntroActivity : AppCompatActivity() {
                 }
             }
         }
-        registerReceiver(broadCastReceiver, IntentFilter(INTENT_FINISH_INTRO))
+        registerReceiver(broadcastReceiver, IntentFilter(INTENT_FINISH_INTRO))
     }
 
     private inner class ScrollTimerTask : TimerTask() {
@@ -138,6 +140,9 @@ class IntroActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        broadcastReceiver?.let {
+            unregisterReceiver(it)
+        }
         SettingsManager.instance.set(Setting.IntType.NotificationFilter, 2)
     }
 }

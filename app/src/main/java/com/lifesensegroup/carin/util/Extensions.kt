@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.model.DateComponent
 import org.joda.time.*
+import java.lang.Math.round
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.regex.Pattern
@@ -87,4 +88,8 @@ fun Date.offsetFrom(date: Date) : DateComponent? {
         return DateComponent(it, App.context().resources.getString(R.string.seconds))
     }
     return null
+}
+
+fun Int?.roundUpToNearestTen() : Int {
+    return (round(((this ?: 0) + 5) / 10.0) * 10).toInt()
 }

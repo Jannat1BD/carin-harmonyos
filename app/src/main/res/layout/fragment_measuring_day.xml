@@ -57,7 +57,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceSmall"
-                android:id="@+id/txtLeaksCount"
+                android:id="@+id/tvLeaksCount"
                 android:textStyle="normal"
                 android:text="0"
                 android:textColor="#000000" />
@@ -70,7 +70,8 @@
             android:layout_height="0dp"
             android:layout_weight="50"
             android:weightSum="100"
-            android:background="#f2f2f2ff">
+            android:background="#f2f2f2ff"
+            android:paddingBottom="12dp">
 
             <LinearLayout
                 android:orientation="vertical"
