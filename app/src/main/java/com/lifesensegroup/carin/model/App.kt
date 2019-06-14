@@ -12,6 +12,7 @@ import android.content.Context
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
+import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
@@ -29,18 +30,6 @@ class App : Application() {
         fun context() : Context {
             return instance
         }
-
-        /**
-         *  FAKE_TEST_SENSOR
-         */
-        @JvmStatic
-        val FAKE_TEST_SENSOR = false
-
-        /**
-         * FAB UNLOCKED to freely create cycles without waiting for their end
-         */
-        @JvmStatic
-        val FAB_UNLOCKED = false
     }
 
     override fun onCreate() {
@@ -70,7 +59,7 @@ class App : Application() {
 
         Utils.createUUIDIfNecessary()
 
-        if (FAKE_TEST_SENSOR && SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()){
+        if (Testing.FAKE_TEST_SENSOR && SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()){
             SettingsManager.instance.set(Setting.StringType.SensorName, "TEST SENSOR")
             SettingsManager.instance.set(Setting.StringType.SensorAddress, "TE:ST:SE:NS:OR:XD")
         }

@@ -7,10 +7,9 @@
 
 package com.lifesensegroup.carin.manager
 
-import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.MeasuringState
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.Testing
 import com.vicpin.krealmextensions.save
 import io.realm.Sort
 import org.joda.time.Days
@@ -76,7 +75,7 @@ class CycleManager {
     }*/
 
     fun getMeasuringState() : MeasuringState {
-        if (App.FAB_UNLOCKED) {
+        if (Testing.FAB_UNLOCKED) {
             return MeasuringState.ShouldMeasure
         }
 
