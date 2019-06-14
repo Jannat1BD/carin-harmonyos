@@ -4,6 +4,7 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import android.view.View
+import android.view.WindowManager
 import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.ExoPlayerFactory
 import com.google.android.exoplayer2.Player
@@ -61,6 +62,8 @@ class VideoPlayer : AppCompatActivity() {
             trackSelectorParameters = DefaultTrackSelector.ParametersBuilder().build()
             clearStartPosition()
         }
+
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
     override fun onSaveInstanceState(outState: Bundle?) {
@@ -125,6 +128,8 @@ class VideoPlayer : AppCompatActivity() {
         }
 
         VideoDownloadManager.instance.clearVideoCache()
+
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
     private fun initializePlayer() {
