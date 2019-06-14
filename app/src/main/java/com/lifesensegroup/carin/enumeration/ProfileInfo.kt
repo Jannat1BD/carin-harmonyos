@@ -3,8 +3,8 @@ package com.lifesensegroup.carin.enumeration
 object ProfileInfo {
 
     enum class IntType(val value: String, val default: Int){
-        Age("age", 0),
-        Weight("weight", 0),
+        Age("age", 0), //YEARS
+        Weight("weight", 0), // KG
         /////
         PROFILE_VERSION("profileVersion", 0)
     }

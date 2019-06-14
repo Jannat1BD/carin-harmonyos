@@ -47,21 +47,11 @@ object Utils {
 
     val dateFormatStandardDMY = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
 
-    //private const val mlFlOzUSConversion: Double = 29.5735295625
-    //private const val mlFlOzIUConversion: Double = 28.4130625
-    private const val mlFlOzConversion : Double = 29.0
-
     const val MILLIS_IN_A_SECOND: Long = 1000
     const val MILLIS_IN_A_MINUTE: Long = 1000 * 60
     const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
     const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
-
-    //data class DateInterval(val start: Date, val end: Date)
-
-    enum class WeightUnit {
-        Kg, Lbs
-    }
 
     fun askForAccessCoarseLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
@@ -85,20 +75,6 @@ object Utils {
                     }
                     .show()
             dialog.customized()
-        }
-    }
-
-    private val mlUnitConversion : Map<LiquidVolumeUnit, Double> = mapOf(
-            Pair(LiquidVolumeUnit.Ml, 1.0),
-            Pair(LiquidVolumeUnit.FlOz, mlFlOzConversion)
-    )
-
-    private const val kgLbsConversion: Double = 0.45359237
-
-    fun convert(value: Int, targetUnit: WeightUnit) : Int {
-        return when(targetUnit){
-            WeightUnit.Kg -> (value * kgLbsConversion).toInt()
-            WeightUnit.Lbs -> (value / kgLbsConversion).toInt()
         }
     }
 
@@ -162,18 +138,6 @@ object Utils {
     fun hideKeyboard(view: View){
         val inputMethodManager = App.context().getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
         inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
-    }
-
-    fun convertLiquidVolumeFromMlTo(unit: LiquidVolumeUnit, quantity: Int) : Int {
-        return mlUnitConversion[unit]?.let {
-            (quantity / it).roundToInt()
-        } ?: quantity
-    }
-
-    fun convertLiquidVolumeToMlFrom(unit: LiquidVolumeUnit, quantity: Int) : Int {
-        return mlUnitConversion[unit]?.let {
-            (quantity * it).roundToInt()
-        } ?: quantity
     }
 
     @Throws(JSONException::class)
@@ -358,5 +322,13 @@ object Utils {
         val day = dateTime.dayOfMonth().get()
         val hour = dateTime.hourOfDay().get()
         return DateTime(year, month, day, hour, 0).toDate()
+    }
+
+    fun convert(value: Int, from: WeightUnit, to: WeightUnit) : Int {
+        return (value * from.conversionRate / to.conversionRate).roundToInt()
+    }
+
+    fun convert(value: Int, from: LiquidVolumeUnit, to: LiquidVolumeUnit) : Int {
+        return (value * from.conversionRate / to.conversionRate).roundToInt()
     }
 }

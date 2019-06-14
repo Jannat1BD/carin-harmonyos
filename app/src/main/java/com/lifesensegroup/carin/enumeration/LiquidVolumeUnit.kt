@@ -1,6 +1,6 @@
 package com.lifesensegroup.carin.enumeration
 
-enum class LiquidVolumeUnit(val rawValue: Int) {
-    Ml(0),
-    FlOz(1)
+enum class LiquidVolumeUnit(val conversionRate: Double) {
+    Ml(1.0),
+    FlOz(29.0)
 }

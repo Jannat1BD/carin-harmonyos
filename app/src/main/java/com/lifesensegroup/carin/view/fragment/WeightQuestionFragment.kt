@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
 import com.lifesensegroup.carin.enumeration.ProfileInfo
+import com.lifesensegroup.carin.enumeration.WeightUnit
 import com.lifesensegroup.carin.model.App
 import kotlinx.android.synthetic.main.fragment_weight_question.view.*
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
@@ -83,8 +84,10 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
             weight = txtWeight.text.toString().toInt()
         }
 
-        if(spinnerWeightUnit.selectedItemPosition == 1){
-            weight = Utils.convert(weight, Utils.WeightUnit.Kg)
+        if(spinnerWeightUnit.selectedItemPosition != WeightUnit.Kg.ordinal){
+            WeightUnit.values().find { it.ordinal == spinnerWeightUnit.selectedItemPosition }?.let { weightUnit ->
+                weight = Utils.convert(weight, weightUnit, WeightUnit.Kg)
+            }
         }
 
         ProfileManager.instance.set(ProfileInfo.IntType.Weight, weight)

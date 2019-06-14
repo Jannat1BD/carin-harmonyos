@@ -5,10 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
 import android.view.View
-import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.TimePicker
-import android.widget.Toast
+import android.widget.*
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.DrinkType
@@ -87,7 +84,7 @@ class AddDrink : AppCompatActivity() {
         val input = txtDrinkQuantity.text.toString()
         val cycle = DBManager.instance.getLastCycle()?.let {it} ?: return
 
-        var quantity = try {
+        val quantity = try {
             input.toInt().takeIf { it > 0 }?.run {
                 this
             } ?: run {
@@ -108,21 +105,27 @@ class AddDrink : AppCompatActivity() {
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
             return
         } else { // No warning message
-            if (quantity == null) return
-            // I convert the quantity to ML unit
-            // IMPORTANT: Keep the same order in the array string for the spinner and in the LiquidVolumeUnit map
-            quantity = Utils.convertLiquidVolumeToMlFrom(LiquidVolumeUnit.values()[spinnerVolumeUnit.selectedItemPosition], quantity)
-            val date = Calendar.getInstance()
-            date.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
-            date.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
-            val dateTime = date.time
+            quantity?.let { quantityEntered ->
+                drinkTapped?.let { drinkTypeEntered ->
+                    var quantity = quantityEntered
+                    val drinkType = drinkTypeEntered
+                    if (spinnerVolumeUnit.selectedItemPosition != LiquidVolumeUnit.Ml.ordinal) {
+                        LiquidVolumeUnit.values().find { it.ordinal == spinnerVolumeUnit.selectedItemPosition }?.let { liquidVolumeUnit ->
+                            quantity = Utils.convert(quantity, liquidVolumeUnit, LiquidVolumeUnit.Ml)
+                        }
+                    }
+                    val date = Calendar.getInstance()
+                    date.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
+                    date.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
+                    val dateTime = date.time
 
-            if (dateTime.after(cycle.startDate) && dateTime.before(cycle.endDate)) {
-                DBManager.instance.addDrinkTo(cycle, drinkTapped!!, quantity, dateTime)
-                DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkTapped!!.name} - Day: ${cycle.number}")
+                    if (dateTime.after(cycle.startDate) && dateTime.before(cycle.endDate)) {
+                        DBManager.instance.addDrinkTo(cycle, drinkType, quantity, dateTime)
+                        DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkType.name} - Day: ${cycle.number}")
+                    }
+                    SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.selectedItemPosition)
+                }
             }
-            SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.selectedItemPosition)
-
             finish()
         }
     }
