@@ -136,7 +136,7 @@
     <string name="start_measuring_no_sensor_details">Je hebt nog geen connectie met een sensor.\nMet een sensor kun je je voortgang meten en de videos unlocken.</string>
     <string name="pair_and_start">Koppel sensor en start</string>
     <string name="start_without_sensor">Start zonder sensor</string>
-    <string name="last_time_synced">%1$d %2$s geleden gesynchroniseerd</string>
+    <string name="last_time_synced">Synced %1$d %2$s geleden</string>
     <string name="serial_number">Serie nummer</string>
     <string name="software_version">Software versie</string>
     <string name="updating_sensor">De sensor updaten</string>
@@ -160,5 +160,7 @@
     <string name="cancel_measuring_day_confirmation_message">Weet je zeker dat je de huidige meetdag wilt afbreken, alle gegevens van deze dag gaan dan verloren?</string>
     <string name="keep_measuring">Doorgaan met meten</string>
     <string name="synchronizing_with_the_sensor">Synchroniseren met de sensor&#8230;</string>
+    <string name="measuring_day_notifications_channel">Meetdag meldingen</string>
+    <string name="daily_notifications_channel">Dagelijkse meldingen</string>
 
 </resources>
