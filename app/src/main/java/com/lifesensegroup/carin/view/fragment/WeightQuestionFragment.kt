@@ -85,7 +85,7 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
         }
 
         if(spinnerWeightUnit.selectedItemPosition != WeightUnit.Kg.ordinal){
-            WeightUnit.values().find { it.ordinal == spinnerWeightUnit.selectedItemPosition }?.let { weightUnit ->
+            WeightUnit.from(spinnerWeightUnit.selectedItemPosition)?.let { weightUnit ->
                 weight = Utils.convert(weight, weightUnit, WeightUnit.Kg)
             }
         }

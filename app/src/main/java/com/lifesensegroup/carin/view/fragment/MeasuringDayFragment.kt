@@ -12,6 +12,7 @@ import com.github.mikephil.charting.data.*
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.enumeration.DrinkType
+import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.DrinkChartData
@@ -20,9 +21,6 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.roundUpToNearestTen
 import kotlinx.android.synthetic.main.fragment_measuring_day.view.*
 import org.joda.time.DateTime
-import java.lang.Math.round
-import java.math.BigDecimal
-import java.math.RoundingMode
 import java.util.*
 import kotlin.NoSuchElementException
 
@@ -270,16 +268,16 @@ class MeasuringDayFragment(val dayNumber: Int) : Fragment() {
             }.run {
                 drinkChartData.tvDrinksNumber.text = this.count().toString()
 
-                val volumeUnit = {
-                    val favouriteVolumeUnitRawValue = SettingsManager.instance.get(Setting.IntType.FavouriteLiquidVolumeUnit)
-                    resources.getStringArray(R.array.liquid_volume_units)[favouriteVolumeUnitRawValue]
-                }()
+                val volumeUnitIntValue = SettingsManager.instance.get(Setting.IntType.FavouriteLiquidVolumeUnit)
+                val volumeUnit = LiquidVolumeUnit.from(volumeUnitIntValue)
 
                 drinkChartData.tvDrinksQuantity.text = {
                     this.sumBy { it.quantity ?: 0 }.takeIf {
                         it != 0
                     }?.let {
-                        "$it $volumeUnit"
+                        val convertedQuantity = Utils.convert(it, LiquidVolumeUnit.Ml, volumeUnit ?: LiquidVolumeUnit.Ml)
+                        val stringVolumeUnit = resources.getStringArray(R.array.liquid_volume_units)[volumeUnitIntValue]
+                        "$convertedQuantity $stringVolumeUnit"
                     } ?: ""
                 }()
             }
