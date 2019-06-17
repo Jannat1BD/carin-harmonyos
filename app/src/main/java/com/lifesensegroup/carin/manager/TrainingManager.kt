@@ -43,15 +43,13 @@ object TrainingManager {
                     }
                 }
             }
-            return if (mediumHighActivityDuration > lowActivityDuration) {
-                ProfileManager.TargetFibersValues.Fast
-            } else if (lowActivityDuration > mediumHighActivityDuration) {
-                ProfileManager.TargetFibersValues.Slow
-            } else {
-                ProfileManager.TargetFibersValues.Both
+            return when {
+                mediumHighActivityDuration > lowActivityDuration -> ProfileManager.TargetFibersValues.Fast
+                lowActivityDuration > mediumHighActivityDuration -> ProfileManager.TargetFibersValues.Slow
+                else -> ProfileManager.TargetFibersValues.Both
             }
         } ?: run {
-            return TrainingManager.calculateTargetFibersFromAnswers()
+            return calculateTargetFibersFromAnswers()
         }
     }
 
