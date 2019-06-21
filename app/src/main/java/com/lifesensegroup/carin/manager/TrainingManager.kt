@@ -3,6 +3,7 @@ package com.lifesensegroup.carin.manager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.model.*
+import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.addAllIfNotExist
 import com.vicpin.krealmextensions.query
 import com.vicpin.krealmextensions.save
@@ -33,7 +34,7 @@ object TrainingManager {
     private fun calculateTargetFibersFor(cycle: Int) : ProfileManager.TargetFibersValues {
         var lowActivityDuration: Long = 0
         var mediumHighActivityDuration: Long = 0
-        DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && it.getLeaks().isNotEmpty() }?.run {
+        DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && didDetectLeaksFor(it.number!!) }?.run {
             for (leak in this.getLeaks()) {
                 DBManager.instance.getWetTimeFor(leak)?.let { wetTime ->
                     if (ActivityLevel.isLow(leak.activity!!)) {
@@ -87,70 +88,23 @@ object TrainingManager {
         return targetFibers
     }
 
-    fun calculateVideosIfNecessary(){
-        for (week in 1..getTrainingWeek()){
-            if (VideoExerciseReference().query { equalTo("week", week) }.isEmpty()){
-                val cycle = week - 1
-                when (didDetectLeaksFor(cycle)){
-                    true -> calculatePersonalisedVideosFor(week)
-                    false -> calculateStandardVideosFor(week)
-                }
-            }
+    private fun getWeeksFrom(getOption: VideosGettingOption) : List<Int> {
+        val trainingWeek = getTrainingWeek()
+        return when (getOption) {
+            VideosGettingOption.All -> Utils.intListFrom(1, trainingWeek)
+            VideosGettingOption.Current -> listOf(trainingWeek)
+            VideosGettingOption.Past -> Utils.intListFrom(1, trainingWeek-1)
         }
     }
 
-    private fun calculateStandardVideosFor(week: Int){
-
-        WeeklyVideoExercises.StandardVideo.values().find { it.week == week }?.run {
-            for (code in this.videos) {
-                val video = VideoExerciseReference(
-                        code,
-                        week,
-                        calculateTargetFibersFor(week - 1).name
-                )
-                video.save()
-            }
-        }
-    }
-
-    private fun calculatePersonalisedVideosFor(week: Int){
-
-        fun getIntervalsFor(week: Int, fibers: ProfileManager.TargetFibersValues) : Array<String> {
-            return when (fibers){
-                ProfileManager.TargetFibersValues.Slow -> {
-                    WeeklyVideoExercises.PersonalisedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
-                }
-                ProfileManager.TargetFibersValues.Fast -> {
-                    WeeklyVideoExercises.PersonalisedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
-                }
-                ProfileManager.TargetFibersValues.Both -> {
-                    val slowVideos = WeeklyVideoExercises.PersonalisedVideo.Slow.values().find { it.week == week }?.videos ?: arrayOf()
-                    val fastVideos = WeeklyVideoExercises.PersonalisedVideo.Fast.values().find { it.week == week }?.videos ?: arrayOf()
-                    val list = slowVideos.toMutableList()
-                    list.addAllIfNotExist(fastVideos.toMutableList())
-                    list.toTypedArray()
-                }
-            }
-        }
-
-        for (code in getIntervalsFor(week, calculateTargetFibersFor(week-1))){
-            val video = VideoExerciseReference(
-                    code,
-                    week,
-                    null
-            )
-            video.save()
-        }
-    }
-
-    fun getVideoExercises(new: Boolean) : List<VideoExercise> {
-        val list = getStandardVideos(new).toMutableList()
-        list.addAll(getPersonalisedVideos(new))
+    fun getVideoExercises(getOption: VideosGettingOption) : List<VideoExercise> {
+        val weeks = getWeeksFrom(getOption)
+        val list = getStandardVideoExercisesFor(weeks).toMutableList()
+        list.addAll(getPersonalisedVideoExercisesFor(weeks))
         return list
     }
 
-    private fun getStandardVideos(new: Boolean) : List<VideoExercise> {
-
+    private fun getStandardVideoExercisesFor(weeks: List<Int>) : List<VideoExercise> {
         fun getDescriptionKey(video: JSONObject, targetFibersValues: ProfileManager.TargetFibersValues) : String {
             return when(targetFibersValues){
                 ProfileManager.TargetFibersValues.Slow -> {
@@ -166,13 +120,7 @@ object TrainingManager {
         }
 
         val videos = mutableListOf<VideoExercise>()
-
-        val videoReferences = VideoExerciseReference().query {
-            when (new){
-                true -> equalTo("week", getTrainingWeek()).isNotNull("fibers")
-                false -> lessThan("week", getTrainingWeek()).isNotNull("fibers")
-            }
-        }
+        val weeklyVideoCodes = getStandardWeeklyVideoCodesFor(weeks)
 
         val videosString = App.context().assets.open(App.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
@@ -184,28 +132,62 @@ object TrainingManager {
             return listOf()
         }
 
-        for (video in videoReferences){
+        for (weeklyVideoCodesSingle in weeklyVideoCodes){
             for (i in 0 until videosArray.length()){
                 val videoObject = videosArray[i] as JSONObject
-                if (videoObject.getString("code") == video.code){
+                if (weeklyVideoCodesSingle.codes.contains(videoObject.getString("code"))) {
                     val videoModel = VideoExercise(
                             videoObject.getString("code"),
                             videoObject.getString("title"),
-                            videoObject.getString(getDescriptionKey(videoObject, ProfileManager.TargetFibersValues.valueOf(video.fibers!!))), // I have already checked that "fibers" is not null
+                            videoObject.getString(getDescriptionKey(videoObject, weeklyVideoCodesSingle.fibers!!)),
                             videoObject.getString("link"),
                             videoObject.getString("thumb"),
-                            video.week!!
+                            weeklyVideoCodesSingle.week
                     )
                     videos.add(videoModel)
                 }
             }
         }
+
         return videos
     }
 
-    private fun getPersonalisedVideos(new: Boolean) : List<VideoExercise> {
+    private fun getStandardWeeklyVideoCodesFor(weeks: List<Int>) : List<WeeklyVideoCodes> {
+        val videos = mutableListOf<WeeklyVideoCodes>()
 
+        for (week in weeks) {
+            WeeklyVideoExercises.StandardVideo.values().firstOrNull { it.week == week }?.let {
+                val weeklyVideoCodes = WeeklyVideoCodes(week, it.videos.toList(), calculateTargetFibersFor(week-1))
+                videos.add(weeklyVideoCodes)
+            }
+        }
+        return videos
+    }
+
+    private fun getPersonalisedWeeklyVideoCodesFor(weeks: List<Int>) : List<WeeklyVideoCodes> {
+        val videos = mutableListOf<WeeklyVideoCodes>()
+
+        for (week in weeks) {
+            val videoCodes = mutableListOf<String>()
+
+            when (calculateTargetFibersFor(week-1)) {
+                ProfileManager.TargetFibersValues.Slow -> WeeklyVideoExercises.PersonalisedVideo.Slow.values().firstOrNull { it.week == week }?.let { videoCodes.addAll(it.videos) }
+                ProfileManager.TargetFibersValues.Fast -> WeeklyVideoExercises.PersonalisedVideo.Fast.values().firstOrNull { it.week == week }?.let { videoCodes.addAll(it.videos) }
+                ProfileManager.TargetFibersValues.Both -> {
+                    val slowVideos = WeeklyVideoExercises.PersonalisedVideo.Slow.values().firstOrNull { it.week == week }?.let { it.videos }?.toList() ?: listOf()
+                    val fastVideos = WeeklyVideoExercises.PersonalisedVideo.Fast.values().firstOrNull { it.week == week }?.let { it.videos }?.toList() ?: listOf()
+                    val both = slowVideos.toMutableList().also { it.addAllIfNotExist(fastVideos) }
+                    videoCodes.addAllIfNotExist(both)
+                }
+            }
+            videos.add(WeeklyVideoCodes(week, videoCodes, null))
+        }
+        return videos
+    }
+
+    private fun getPersonalisedVideoExercisesFor(weeks: List<Int>) : List<VideoExercise> {
         val videos = mutableListOf<VideoExercise>()
+        val weeklyVideoCodes = getPersonalisedWeeklyVideoCodesFor(weeks)
 
         val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
@@ -217,29 +199,23 @@ object TrainingManager {
             return listOf()
         }
 
-        val videoReferences = VideoExerciseReference().query {
-            when (new){
-                true -> equalTo("week", getTrainingWeek()).isNull("fibers")
-                false -> lessThan("week", getTrainingWeek()).isNull("fibers")
-            }
-        }
-
-        for (video in videoReferences){
+        for (weeklyVideoCodesSingle in weeklyVideoCodes){
             for (i in 0 until videosArray.length()){
                 val videoObject = videosArray[i] as JSONObject
-                if (videoObject.getString("code") == video.code){
+                if (weeklyVideoCodesSingle.codes.contains(videoObject.getString("code"))) {
                     val videoModel = VideoExercise(
                             videoObject.getString("code"),
                             videoObject.getString("title"),
                             videoObject.getString("description"),
                             videoObject.getString("link"),
                             videoObject.getString("thumb"),
-                            video.week!!
+                            weeklyVideoCodesSingle.week
                     )
                     videos.add(videoModel)
                 }
             }
         }
+
         return videos
     }
 }

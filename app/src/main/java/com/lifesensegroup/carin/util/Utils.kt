@@ -331,4 +331,12 @@ object Utils {
     fun convert(value: Int, from: LiquidVolumeUnit, to: LiquidVolumeUnit) : Int {
         return (value * from.conversionRate / to.conversionRate).roundToInt()
     }
+
+    fun intListFrom(first: Int, last: Int) : List<Int> {
+        val values = mutableListOf<Int>()
+        for (i in first..last) {
+            values.add(i)
+        }
+        return values
+    }
 }

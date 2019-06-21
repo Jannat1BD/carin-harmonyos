@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.enumeration.VideosGettingOption
 import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoExercise
@@ -23,6 +24,8 @@ import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
 
 class ExercisesActivity : AppCompatActivity() {
+
+    private var videos = listOf<VideoExercise>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,7 +54,7 @@ class ExercisesActivity : AppCompatActivity() {
     private fun calculateExercises(didFinish: () -> Unit){
         showLoading(true)
         doAsync {
-            TrainingManager.calculateVideosIfNecessary()
+            videos = TrainingManager.getVideoExercises(VideosGettingOption.Current)
             uiThread {
                 showLoading(false)
                 didFinish()
@@ -66,7 +69,7 @@ class ExercisesActivity : AppCompatActivity() {
     private fun populateVideosLists(){
         showLoading(true)
         doAsync {
-            val entitiesList = createEntitiesList(TrainingManager.getVideoExercises(true))
+            val entitiesList = createEntitiesListFrom(videos)
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, RecyclerView.VERTICAL, false)
@@ -75,7 +78,7 @@ class ExercisesActivity : AppCompatActivity() {
         }
     }
 
-    private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
+    private fun createEntitiesListFrom(videosList: List<VideoExercise>) : List<ListEntity> {
         val list = mutableListOf<ListEntity>()
         list.addAll(videosList)
         if (TrainingManager.getTrainingWeek() > 1) list.add(ButtonEntity())

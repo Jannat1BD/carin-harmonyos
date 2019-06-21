@@ -7,6 +7,7 @@ import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
+import com.lifesensegroup.carin.enumeration.VideosGettingOption
 import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.model.ListEntity
@@ -17,6 +18,8 @@ import org.jetbrains.anko.uiThread
 
 class ExercisesHistoryActivity : AppCompatActivity() {
 
+    private var videos = listOf<VideoExercise>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises_history)
@@ -24,13 +27,27 @@ class ExercisesHistoryActivity : AppCompatActivity() {
         btnBack.setOnClickListener {
             finish()
         }
-        populateVideosLists()
+
+        calculateExercises {
+            populateVideosLists()
+        }
+    }
+
+    private fun calculateExercises(didFinish: () -> Unit) {
+        showLoading(true)
+        doAsync {
+            videos = TrainingManager.getVideoExercises(VideosGettingOption.Past)
+            uiThread {
+                showLoading(false)
+                didFinish()
+            }
+        }
     }
 
     private fun populateVideosLists(){
         showLoading(true)
         doAsync {
-            val entitiesList = createEntitiesList(TrainingManager.getVideoExercises(false))
+            val entitiesList = createEntitiesListFrom(videos)
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, RecyclerView.VERTICAL, false)
@@ -43,7 +60,7 @@ class ExercisesHistoryActivity : AppCompatActivity() {
         progressCircle.visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    private fun createEntitiesList(videosList: List<VideoExercise>) : List<ListEntity> {
+    private fun createEntitiesListFrom(videosList: List<VideoExercise>) : List<ListEntity> {
         val list = mutableListOf<ListEntity>()
         for (lev in TrainingManager.getTrainingWeek()-1 downTo 1){
             videosList.filter { it.week == lev }.takeIf { it.isNotEmpty() }?.run {
