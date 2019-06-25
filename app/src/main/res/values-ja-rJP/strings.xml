@@ -144,5 +144,25 @@
         <item name="train_body">身体を鍛\nえましょう</item>
         <item name="measure_progress">改善の度合いを測定\nしましょう</item>
     </string-array>
+    <string name="abort">停止</string>
+    <string name="cancel_measurement">測定を取りやめます</string>
+    <string name="cancel_measuring_day">測定を取りやめます</string>
+    <string name="cancel_measuring_day_confirmation_message">現在測定中ですが、測定キャンセルしてもいいですか？今回の測定データが消えてしまいますが構いませんか？</string>
+    <string name="error_update_interrupted">エラー：アップデートが中断されました</string>
+    <string name="initialising_the_update">アップデートをインストールしています</string>
+    <string name="keep_measuring">測定を続けます</string>
+    <string name="pairing">ペアリングする</string>
+    <string name="sensor_needs_to_be_connected">センサーをスマホとペアリングしてください</string>
+    <string name="sensor_update_available_message">センサーのソフトウェア更新があります。アップデートして最新バージョンにしましょう</string>
+    <string name="sensor_update_available_title">センサーのアップデートができます</string>
+    <string name="sensor_update_instructions">センサーのスイッチが入った状態にしてスマホの近くにおいてください。アプリを終了しないでください</string>
+    <string name="serial_number">シリアルナンバー</string>
+    <string name="software_version">ソフトウェアのバージョン</string>
+    <string name="synchronizing_with_the_sensor">センサーと同期する</string>
+    <string name="update">アップデート</string>
+    <string name="update_completed">アップデートが完了しました</string>
+    <string name="update_interrupted">アップデートが中断されました</string>
+    <string name="updating_sensor">センサーをアップデートします</string>
+    <string name="weeks">週</string>
 
 </resources>

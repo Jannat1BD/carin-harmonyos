@@ -153,4 +153,24 @@
         <item name="kg">公斤</item>
         <item name="lb">磅</item>
     </string-array>
+    <string name="abort">登出</string>
+    <string name="cancel_measurement">取消測量</string>
+    <string name="cancel_measuring_day">取消測量日</string>
+    <string name="cancel_measuring_day_confirmation_message">您確定要取消當前的測量日並刪除所有相關數據嗎?</string>
+    <string name="error_update_interrupted">錯誤 : 更新中斷</string>
+    <string name="initialising_the_update">初始化更新</string>
+    <string name="keep_measuring">繼續測量</string>
+    <string name="sensor_needs_to_be_connected">需要連接感測器</string>
+    <string name="sensor_update_available_message">已經有新版本可以更新, 建議您立即更新以獲得最新功能</string>
+    <string name="sensor_update_available_title">感測器可用更新</string>
+    <string name="sensor_update_instructions">靠近手機並保持感測器開啟 , 先不要退出程式</string>
+    <string name="serial_number">序號</string>
+    <string name="software_version">程式版本</string>
+    <string name="stop_measure_confirmation_title">您要停止量測嗎?</string>
+    <string name="synchronizing_with_the_sensor">與感測器同步中...</string>
+    <string name="update">更新</string>
+    <string name="update_completed">更新完成</string>
+    <string name="update_interrupted">更新中斷</string>
+    <string name="updating_sensor">更新感測器</string>
+    <string name="weeks">週</string>
 </resources>

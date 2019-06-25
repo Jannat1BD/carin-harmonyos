@@ -162,5 +162,7 @@
     <string name="synchronizing_with_the_sensor">Synchroniseren met de sensor&#8230;</string>
     <string name="measuring_day_notifications_channel">Meetdag meldingen</string>
     <string name="daily_notifications_channel">Dagelijkse meldingen</string>
+    <string name="error_update_interrupted">Fout: Update afgebroken</string>
+    <string name="initialising_the_update">Bezig met updating...</string>
 
 </resources>

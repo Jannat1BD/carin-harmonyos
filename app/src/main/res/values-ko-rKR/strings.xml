@@ -165,4 +165,12 @@
         <item name="kg">kg</item>
         <item name="lb">lb</item>
     </string-array>
+    <string name="cancel_measurement">측정을 취소하세요</string>
+    <string name="cancel_measuring_day">측정일을 취소하세요</string>
+    <string name="cancel_measuring_day_confirmation_message">현재 측정일을 취소하고 모든 관련 데이터를 삭제하시겠습니까?</string>
+    <string name="error_update_interrupted">오류: 업데이트 중단</string>
+    <string name="initialising_the_update">업데이트 초기화</string>
+    <string name="keep_measuring">측정을 유지하세요</string>
+    <string name="update_completed">업데이트 완료</string>
+    <string name="update_interrupted">업데이트 중단</string>
 </resources>
