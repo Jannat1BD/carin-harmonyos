@@ -183,6 +183,16 @@
     <string name="cancel_measurement">Cancel measurement</string>
     <string name="keep_measuring">Keep measuring</string>
     <string name="rate_condition">Rate your quality of life</string>
+    <string name="sentiment_1">Terrible</string>
+    <string name="sentiment_2">Bad</string>
+    <string name="sentiment_3">Indifferent</string>
+    <string name="sentiment_4">Good</string>
+    <string name="sentiment_5">Excellent</string>
+    <string name="sentiment_1_description">Terrible</string>
+    <string name="sentiment_2_description">Bad</string>
+    <string name="sentiment_3_description">Indifferent</string>
+    <string name="sentiment_4_description">Good</string>
+    <string name="sentiment_5_description">Excellent</string>
 
     <!-- Arrays -->
     <string-array name="liquid_volume_units">

@@ -15,6 +15,7 @@ import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import kotlinx.android.synthetic.main.activity_home.*
 import org.jetbrains.anko.*
 import java.util.*
@@ -48,6 +49,12 @@ class Home : AppCompatActivity() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
         DataManager.instance.shouldSendLogsToDB()
+
+        showQualityOfLifeDialog()
+    }
+
+    private fun showQualityOfLifeDialog() {
+        QualityOfLifeFragment().show(supportFragmentManager, "qualityOfLife")
     }
 
     override fun onResume() {
