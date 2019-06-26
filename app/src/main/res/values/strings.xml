@@ -182,6 +182,8 @@
     <string name="cancel_measuring_day_confirmation_message">Are you sure you want to cancel the current measuring day and delete all related data?</string>
     <string name="cancel_measurement">Cancel measurement</string>
     <string name="keep_measuring">Keep measuring</string>
+    <string name="rate_condition">Rate your quality of life</string>
+
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
         <item name="ml">ml</item>
