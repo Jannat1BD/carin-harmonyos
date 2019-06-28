@@ -47,7 +47,7 @@ class Home : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -86,7 +86,7 @@ class Home : AppCompatActivity() {
         btnTutorial.setOnClickListener { startActivity<VideoTutorials>() }
         btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()){
-                startActivity<AddDrink>()
+                startActivity<AddDrinkActivityNew>()
             } else {
                 AlertDialog.Builder(this)
                         .setTitle(R.string.not_now)

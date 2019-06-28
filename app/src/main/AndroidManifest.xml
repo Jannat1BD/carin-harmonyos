@@ -135,6 +135,9 @@
             android:parentActivityName=".view.ExercisesActivity"
             android:screenOrientation="portrait" />
         <activity android:name=".view.SensorConnectionGuidePopup" />
+        <activity android:name=".view.AddDrinkActivityNew"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>
