@@ -1,16 +1,20 @@
 package com.lifesensegroup.carin.enumeration
 
+import androidx.annotation.StringRes
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
 
-enum class DrinkType {
-    Water,
-    Alcohol,
-    Coffee,
-    Tea,
-    Carbonated,
-    NonCarbonated;
+enum class DrinkType(@StringRes private val stringRes: Int) {
+    Water(R.string.water),
+    Alcohol(R.string.alcohol),
+    Coffee(R.string.coffee),
+    Tea(R.string.tea),
+    Carbonated(R.string.carbonated),
+    NonCarbonated(R.string.non_carbonated);
 
+    fun getName() : String {
+        return App.context().resources.getString(this.stringRes)
+    }
 
     fun getColor() : Int {
         return when (this) {

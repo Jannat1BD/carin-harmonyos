@@ -55,6 +55,17 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDrinks"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/glHorHalf"
+            android:layout_margin="24dp"
+            app:layout_constraintDimensionRatio="3:2"/>
+
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glHorHalf"
             android:layout_width="0dp"
