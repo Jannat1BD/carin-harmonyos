@@ -151,7 +151,7 @@
     <string name="update_completed">Aktualizacja zakończona</string>
     <string name="update_interrupted">Aktualizacja przerwana</string>
     <string name="error_update_interrupted">Błąd: Aktualizacja przerwana</string>
-    <string name="last_time_synced">Ostatnio synchronizowane 2 dni temu.</string>
+    <string name="last_time_synced">Ostatnio synchronizowane %1$d %2$s temu.</string>
     <string name="cancel_measuring_day">Usuń pomiary dzienne</string>
     <string name="cancel_measuring_day_confirmation_message">Czy na pewno chcesz usunąć bieżący pomiar dzienny i wszystkie związane z nim dane?</string>
     <string name="cancel_measurement">Usuń pomiar</string>
