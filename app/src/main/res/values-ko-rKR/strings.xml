@@ -14,7 +14,7 @@
     <string name="non_carbonated">비탄산음료</string>
     <string name="water">물</string>
     <string name="done">완료</string>
-    <string name="no_drink_quantity">마신 음료량을 입력하여 주십시요</string>
+    <string name="no_drink_quantity">마신 음료수량을 입력하여 주십시요</string>
     <string name="no_drink_type">음료수 종류를 선택하지 않았습니다.</string>
     <string name="week">주간 %1$d</string>
     <string name="day">일 %1$d</string>
@@ -31,7 +31,7 @@
     <string name="link_sensor">센서를 연결하십시오.</string>
     <string name="amount">량</string>
     <string name="time">시간</string>
-    <string name="add_drink">마신 음료량 입력</string>
+    <string name="add_drink">마신 음료수량 입력</string>
     <string name="measure">측정기록</string>
     <string name="exercise">운동</string>
     <string name="exercises">운동</string>
@@ -56,14 +56,14 @@
     <string name="last_time_linked">마지막으로 연결 한 시간 :</string>
     <string name="linked_since">연결 이후 :</string>
     <string name="never_linked">연결 한 적이 없습니다.</string>
-    <string name="carin_sensor">캐린 센서</string>
+    <string name="carin_sensor">CARIN 센서</string>
     <string name="connected">연결 됨</string>
     <string name="not_connected">연결되지 않음</string>
     <string name="leak">누출</string>
     <string name="leaks">누출양</string>
     <string name="start_measuring">측정을 시작하세요</string>
-    <string name="start_measuring_details">센서를 속옷에 연결하였습니까?</string>
-    <string name="start_measuring_no_sensor_details">센서와 동기화하고 있지 않습니다.\n센서와 동기화하지 않으면 누출을 기록하거나 운동비디오를 볼 수 없습니다.</string>
+    <string name="start_measuring_details">센서를 속옷에 부착하였습니까?</string>
+    <string name="start_measuring_no_sensor_details">센서와 스마트폰이 동기화 되어 있지 않습니다./n센서가 동기화되지 않으면 누출을 기록하거나 운동비디오를 볼 수 없습니다.</string>
     <string name="start">시작</string>
     <string name="pair_and_start">센서와 연결하고 시작합니다.</string>
     <string name="start_without_sensor">센서없이 시작합니다.</string>
@@ -81,8 +81,8 @@
     <string name="app_uses_libraries">이 응용 프로그램은 다음의 오픈 소스 소프트웨어를 사용합니다 :</string>
     <string name="close">닫기</string>
     <string name="email_subject">Carin 측정 정보를 외부로 내보내기</string>
-    <string name="progress_not_available">개선된 상황은 2번째 측정일을 마친 후 표시됩니다</string>
-    <string name="no_sensor_found">센서가 보이지 않습니다.</string>
+    <string name="progress_not_available">당신의 개선된 결과는 2번째 측정일을 마친 후 표시됩니다</string>
+    <string name="no_sensor_found">센서를 찾을 수 없습니다.</string>
     <string name="pair_new_sensor">새 센서 페어링</string>
     <string name="connect">연결하기</string>
     <string name="blinking">깜박거리다&#8230;</string>
@@ -90,8 +90,8 @@
     <string name="pairing">동기화&#8230;</string>
     <string name="later">나중에</string>
     <string name="blink">깜박 거림</string>
-    <string name="sensor_pairing_guide_sensor_v2_0">- Bluetooth는 on으로 되어 있습니까?\n- 카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다)\n-"페어링"을 탭 합니다.</string>
-    <string name="sensor_pairing_guide_sensor_v2_1">- Bluetooth는 on으로 되어 있습니까?\n- 카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다)\n-"페어링"을 탭 합니다.</string>
+    <string name="sensor_pairing_guide_sensor_v2_0">Bluetooth는 on(사용중)으로 되어 있습니까?\n-카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다\n-"페어링"을 탭 합니다.</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">Bluetooth는 on(사용중)으로 되어 있습니까?\n-카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다\n-"페어링"을 탭 합니다.</string>
     <string name="none">연결된 센서가 없습니다.</string>
     <string name="got_it">확인</string>
     <string name="get_started">시작하기.</string>
@@ -108,7 +108,7 @@
     <string name="staying_still">가만히 있을 때</string>
     <string name="tutorial">개별 지도 학습서</string>
     <string name="not_yet">입력이 안됬습니다.</string>
-    <string name="log_drinks_while_measuring">음료량 입력은 측정일 뿐입니다.</string>
+    <string name="log_drinks_while_measuring">음료수량 입력은 "측정일"만 입력합니다.</string>
     <string name="loading_video">동영상을 재생 중입니다&#8230;</string>
     <string name="privacy_policy">개인 정보의 취급</string>
     <string name="terms_and_conditions">이용 약관</string>
@@ -129,14 +129,14 @@
     <string name="sensor_type_question">사용하는 센서를 선택하여 주십시요.</string>
     <string name="access_coarse_location_permission_reason">Carin App에 <b>위치 정보의 사용 권한을 허락</b>하여 주십시요.\nCarin app에 센서를 연결하여 주십시오.</string>
     <string name="write_external_storage_permission_reason">Carin App은 당신의 스마트폰 기기의 <b>내부 메모리</b> 에 측정 정보를 저장합니다.</string>
-    <string name="measuring_day_notifications_channel">측정 일 알림</string>
+    <string name="measuring_day_notifications_channel">"측정일" 알림</string>
     <string name="daily_notifications_channel">매일 알림</string>
     <string name="history">이전 비디오 보기</string>
     <string name="pair">동기화 합니다.</string>
-    <string name="not_now">지금은 안합니다</string>
+    <string name="not_now">지금은 하지 않습니다</string>
     <string name="stop_measure_confirmation_title">측정을 중지 하시겠습니까?</string>
-    <string name="no_data_to_show">데이터가 없습니다.\n시작 버튼을 눌러서 측정을 시작하여 주세요</string>
-    <string name="should_not_measure">누출 측정의 빈도는 일주일에  1회를 추천입니다.\n측정을 시작합니까?</string>
+    <string name="no_data_to_show">데이터가 없습니다.\n시작 버튼을 눌러서 측정을 시작하세요</string>
+    <string name="should_not_measure">누출 측정은 일주일에 1회를 합니다.\n측정을 시작합니까?</string>
     <string name="start_anyway">시작하기.</string>
     <string name="apache_license">아파치 라이선스 2.0</string>
     <string name="mit_license">MIT 허가서</string>
@@ -147,9 +147,9 @@
     <string name="updating_sensor">소프트웨어 업데이트</string>
     <string name="sensor_update_instructions">센서를 끄지 마십시오.</string>
     <string name="abort">중지</string>
-    <string name="sensor_needs_to_be_connected">센서를 연결해야합니다.</string>
+    <string name="sensor_needs_to_be_connected">센서를 연결해야 합니다.</string>
     <string name="sensor_update_available_title">센서 업데이트 가능</string>
-    <string name="sensor_update_available_message">센서 용 새 소프트웨어 버전을 사용할 수 있습니다. 최신 기능을 사용하려면 지금 업데이트하는 것이 좋습니다.</string>
+    <string name="sensor_update_available_message">센서의 업데이트 된 소프트웨어 버전을 사용할 수 있습니다. 최신 기능을 사용하려면 지금 업데이트하는 것이 좋습니다.</string>
     <string name="last_time_synced">Synced %1$d %2$s ago</string>
     <!-- Arrays -->
     <string-array name="liquid_volume_units">
@@ -157,8 +157,8 @@
         <item name="fl_oz">온스</item>
     </string-array>
     <string-array name="intro_titles">
-        <item name="feel_pelvic_floor">골반저근육을 의식하십시오.</item>
-        <item name="train_body">신체를 단련시킵시오.</item>
+        <item name="feel_pelvic_floor">골반저근육을 느껴보십시오.</item>
+        <item name="train_body">신체를 튼튼하게 하세요.</item>
         <item name="measure_progress">개선된 정도를  측정하십시오.</item>
     </string-array>
     <string-array name="weight_units">
