@@ -90,8 +90,8 @@
     <string name="pairing">동기화&#8230;</string>
     <string name="later">나중에</string>
     <string name="blink">깜박 거림</string>
-    <string name="sensor_pairing_guide_sensor_v2_0">Bluetooth는 on(사용중)으로 되어 있습니까?\n-카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다\n-"페어링"을 탭 합니다.</string>
-    <string name="sensor_pairing_guide_sensor_v2_1">Bluetooth는 on(사용중)으로 되어 있습니까?\n-카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다\n-"페어링"을 탭 합니다.</string>
+    <string name="sensor_pairing_guide_sensor_v2_0">- Bluetooth는 on(사용중)으로 되어 있습니까?\n- 카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다\n- "페어링"을 탭 합니다.</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">- Bluetooth는 on(사용중)으로 되어 있습니까?\n- 카린 센서를 충전기에서 떼어냅니다.\n- 사용하는 센서를 선택합니다. (몇개의 센서가 있는 경우는 점멸하고 있는 것을 선택합니다\n- "페어링"을 탭 합니다.</string>
     <string name="none">연결된 센서가 없습니다.</string>
     <string name="got_it">확인</string>
     <string name="get_started">시작하기.</string>

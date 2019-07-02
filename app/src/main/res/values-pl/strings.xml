@@ -88,8 +88,8 @@
     <string name="connecting">Łączenie…</string>
     <string name="later">Później</string>
     <string name="blink">Mignięcie</string>
-    <string name="sensor_pairing_guide_sensor_v2_0">Upewnij się, że Bluetooth jest włączony\\n- Odepnij czujnik od podstawy\\n- Wybierz swój czujnik (jeśli widzisz wiecej czujników, upewnij się, że wybrałaś właściwy - ten który miga)\\n- Naciśnij \"Sparuj\"</string>
-    <string name="sensor_pairing_guide_sensor_v2_1">Upewnij się, że Bluetooth jest włączony\\n- Przypnij czujnik do bielizny\\n- Wybierz swój czujnik (jeśli widzisz wiecej czujników, upewnij się, że wybrałaś właściwy - ten który miga)\\n- Naciśnij \"Sparuj\"</string>
+    <string name="sensor_pairing_guide_sensor_v2_0">- Upewnij się, że Bluetooth jest włączony\n- Odepnij czujnik od podstawy\n- Wybierz swój czujnik (jeśli widzisz wiecej czujników, upewnij się, że wybrałaś właściwy - ten który miga)\n- Naciśnij \"Sparuj\"</string>
+    <string name="sensor_pairing_guide_sensor_v2_1">- Upewnij się, że Bluetooth jest włączony\n- Przypnij czujnik do bielizny\n- Wybierz swój czujnik (jeśli widzisz wiecej czujników, upewnij się, że wybrałaś właściwy - ten który miga)\n- Naciśnij \"Sparuj\"</string>
     <string name="none">Żaden</string>
     <string name="got_it">Rozumiem</string>
     <string name="get_started">Rozpocznij</string>
