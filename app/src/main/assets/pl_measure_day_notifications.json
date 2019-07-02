@@ -1,0 +1,79 @@
+{
+	"day1": [{
+			"name": "ntf_msr_d1_n1",
+			"request_code": 111,
+			"text": "Zaplanowałaś na dzisiaj pierwszy dzień pomiaru, prawda? Wepnij czujnik w bieliznę. Możesz zmieniać ją tyle razy w ciągu dnia, ile potrzebujesz. Powodzenia!"
+		},
+		{
+			"name": "ntf_day_d1_n2",
+			"request_code": 112,
+			"text": "Koniec pomiarów na dzisiaj? Znajdź jakieś bezpiecznie miejsce, gdzie możesz odłożyć czujnik do następnego razu."
+		}
+	],
+	"day2": [{
+			"name": "ntf_msr_d2_n1",
+			"request_code": 121,
+			"text": "Czas wskoczyć w sportowe ciuchy i rozpocząć ćwiczenia. Dzisiaj dzień pomiarów. Wepnij czujnik w bieliznę i do dzieła!"
+		},
+		{
+			"name": "ntf_day_d2_n2",
+			"request_code": 122,
+			"text": "Szybko poszło, prawda? Właśnie zakończyłaś swój dzień pomiaru. Zmierzyliśmy Twoje postępy i możesz je zobaczyć na ekranie głównym. Mamy nadzieję, że wynik zmotywuje Cię do dalszych ćwiczeń!"
+		}
+	],
+	"day3": [{
+			"name": "ntf_msr_d3_n1",
+			"request_code": 131,
+			"text": "Znowu nadszedł ten dzień - dzień pomiaru. Idź po czujnik i przygotuj się do kolejnego dnia pomiarów. Czas się poruszać!"
+		},
+		{
+			"name": "ntf_day_d3_n2",
+			"request_code": 132,
+			"text": "Mamy to! Sprawdź efekty ćwiczeń na ekranie startowym. Jeżeli masz ochotę poznać bardziej szczegółowo swój wynik, kliknij ikonę z symbolem bielizny w aplikacji."
+		}
+	],
+	"day4": [{
+			"name": "ntf_msr_d4_n1",
+			"request_code": 141,
+			"text": "Dzień dobry! Czas na kolejny dzień pomiarów. Przygotuj bieliznę i czujnik. Gotowa na czwarty tydzień ćwiczeń? Dasz radę, zobaczysz!"
+		},
+		{
+			"name": "ntf_day_d4_n2",
+			"request_code": 142,
+			"text": "Wspaniale! Wszystko już wiemy, a Ty możesz sprawdzić w aplikacji, jak świetnie Ci idzie."
+		}
+	],
+	"day5": [{
+			"name": "ntf_msr_d5_n1",
+			"request_code": 151,
+			"text": "Ciekawa jesteś, czy robisz postępy? To fantastycznie, bo tak się składa, że dzisiaj wypada dzień pomiaru w piątym tygodniu programu."
+		},
+		{
+			"name": "ntf_day_d5_n2",
+			"request_code": 152,
+			"text": "I jak wynik? Możesz już wyjąć czujnik i go schować."
+		}
+	],
+	"day6": [{
+			"name": "ntf_msr_d6_n1",
+			"request_code": 161,
+			"text": "Czas na pomiary!"
+		},
+		{
+			"name": "ntf_day_d6_n2",
+			"request_code": 162,
+			"text": "Dzień pomiaru za Tobą - pamiętaj o odłożeniu czujnika w bezpieczne miejsce."
+		}
+	],
+	"day7": [{
+			"name": "ntf_msr_d7_n1",
+			"request_code": 171,
+			"text": "Tak, to naprawdę ostatni dzień pomiaru! Daj z siebie wszystko!"
+		},
+		{
+			"name": "ntf_day_d7_n2",
+			"request_code": 172,
+			"text": "Zrobione! Gdy już osiągniesz 100% poprawę, przestań nosić czujnik i odłóż go w bezpiecznym miejscu. Gratulacje! Brawo Ty! A jeżeli jeszcze nie osiągnęłaś 100% postępów, zerknij do naszego FAQ pod adresem: https://carinwear.com/contact/"
+		}
+	]
+}
