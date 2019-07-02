@@ -10,5 +10,6 @@ enum class DBEntryType(val value: String) {
     Video("video"),
     AppInstalled("app_installed"),
     AppUpdated("app_updated"),
-    Progress("progress")
+    Progress("progress"),
+    Sentiment("sentiment")
 }

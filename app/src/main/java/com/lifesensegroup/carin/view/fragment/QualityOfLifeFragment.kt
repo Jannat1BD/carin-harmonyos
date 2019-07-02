@@ -9,15 +9,23 @@ import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.DialogFragment
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Sentiment
+import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.view.Home
 import kotlinx.android.synthetic.main.fragment_quality_of_life.*
 import kotlinx.android.synthetic.main.fragment_quality_of_life.view.*
+import org.jetbrains.anko.support.v4.alert
+import org.jetbrains.anko.support.v4.toast
+import org.jetbrains.anko.toast
+import java.util.*
 
 class QualityOfLifeFragment : DialogFragment() {
 
     private data class SentimentComponent(val imgBtn: AppCompatImageButton, val sentiment: Sentiment)
 
     private lateinit var layoutView: View
+    private lateinit var sentimentDate: Date
 
     private var sentimentComponentsList = listOf<SentimentComponent>()
     private var sentimentScore = 0
@@ -29,12 +37,12 @@ class QualityOfLifeFragment : DialogFragment() {
         resetSentimentColours()
         setButtonsListeners()
 
+        layoutView.btnEnter.isEnabled = false
+
         return layoutView
     }
 
     private fun setButtonsListeners() {
-        layoutView.btnEnter.setOnClickListener {dismiss()}
-
         for (button in sentimentComponentsList.map { it.imgBtn }) {
             button.setOnClickListener {
                 resetSentimentColours()
@@ -45,11 +53,17 @@ class QualityOfLifeFragment : DialogFragment() {
                     sentimentScore = foundComponent.sentiment.score
                     layoutView.tvSentimentLabel.text = foundComponent.sentiment.string
                     layoutView.tvSentimentLabelDescription.text = foundComponent.sentiment.description
+                    foundComponent.imgBtn.imageTintList = ColorStateList.valueOf(foundComponent.sentiment.getColour())
                 }
 
+                layoutView.btnEnter.isEnabled = sentimentScore != 0
 
                 Log.d("Score", sentimentScore.toString())
             }
+        }
+        layoutView.btnEnter.setOnClickListener {
+            DBManager.instance.createDBEntry(DBEntryType.Sentiment, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
+            dismiss()
         }
     }
 

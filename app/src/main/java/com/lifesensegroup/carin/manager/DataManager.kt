@@ -12,6 +12,7 @@ import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import okhttp3.*
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread

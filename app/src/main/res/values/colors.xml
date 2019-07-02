@@ -34,6 +34,17 @@
     <!--<cotvNamename="lifesense_light_purple">#947D8F</color>-->
     <color name="lifesense_light_purple">#FFA791A4</color>
 
+    <!-- RATING SCALE COLOURS-->
+
+    <color name="rating_sentiment_1">#FFFD4949</color>
+    <color name="rating_sentiment_2">#FFFD9D4A</color>
+    <color name="rating_sentiment_3">#FFFDDF4A</color>
+    <color name="rating_sentiment_4">#C6E637</color>
+    <color name="rating_sentiment_5">#5EE639</color>
+<!--
+    <color name="rating_sentiment_4">#61de02</color>
+    <color name="rating_sentiment_5">#00E6B4</color> -->
+
     <!-- DRINKS -->
     <color name="alcohol">#B03580</color>
     <color name="carbonated">#068C28</color>

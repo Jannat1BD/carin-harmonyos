@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.view
 
 import android.content.*
 import android.os.Bundle
+import android.util.Log
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -34,6 +35,7 @@ class Home : AppCompatActivity() {
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
             SensorManager.getInstance().init()
         }
+        QualityOfLifeFragment().show(supportFragmentManager, "qualityOfLife")
 
         NotificationsManager.getInstance().init(App.context())
 
@@ -50,11 +52,12 @@ class Home : AppCompatActivity() {
         // TODO disable when not testing Database! (to avoid fake logs)
         DataManager.instance.shouldSendLogsToDB()
 
-        showQualityOfLifeDialog()
+        //showQualityOfLifeDialog()
     }
 
     private fun showQualityOfLifeDialog() {
         QualityOfLifeFragment().show(supportFragmentManager, "qualityOfLife")
+        Log.d("Here I am", 0.toString())
     }
 
     override fun onResume() {

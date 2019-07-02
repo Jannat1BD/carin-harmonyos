@@ -183,16 +183,19 @@
     <string name="cancel_measurement">Cancel measurement</string>
     <string name="keep_measuring">Keep measuring</string>
     <string name="rate_condition">Rate your quality of life</string>
-    <string name="sentiment_1">Terrible</string>
-    <string name="sentiment_2">Bad</string>
-    <string name="sentiment_3">Indifferent</string>
-    <string name="sentiment_4">Good</string>
-    <string name="sentiment_5">Excellent</string>
-    <string name="sentiment_1_description">Terrible</string>
-    <string name="sentiment_2_description">Bad</string>
-    <string name="sentiment_3_description">Indifferent</string>
-    <string name="sentiment_4_description">Good</string>
-    <string name="sentiment_5_description">Excellent</string>
+    <string name="rate_condition_question">Because of incontinence, my quality of life is...</string>
+    <string name="sentiment_1">...terrible!</string>
+    <string name="sentiment_2">...bad!</string>
+    <string name="sentiment_3">...satisfactory!</string>
+    <string name="sentiment_4">...good!</string>
+    <string name="sentiment_5">...excellent!</string>
+    <string name="make_a_choice">Make a choice</string>
+    <string name="sentiment_1_description">Incontinence affects me several times a day.</string>
+    <string name="sentiment_2_description">Incontinence affects me a few times a week.</string>
+    <string name="sentiment_3_description">Incontinence affects me about once a week.</string>
+    <string name="sentiment_4_description">Incontinence affects me every few weeks.</string>
+    <string name="sentiment_5_description">Incontinence never affects me.</string>
+
 
     <!-- Arrays -->
     <string-array name="liquid_volume_units">

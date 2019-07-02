@@ -7,47 +7,30 @@
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvQuestion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="211dp"
+        android:layout_height="61dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="48dp"
         android:fontFamily="@font/futura_std_heavy"
-        android:text="@string/rate_condition"
+        android:text="@string/rate_condition_question"
+        android:textAlignment="center"
         android:textColor="@color/lifesense_dark_purple"
         android:textSize="18sp"
-        android:layout_marginTop="48dp"
-        android:layout_marginStart="48dp"
-        android:layout_marginEnd="48dp"
-        app:layout_constraintBottom_toTopOf="@+id/tvQuestionDetail"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvQuestionDetail"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:fontFamily="@font/futura_std_medium"
-        android:text="How does incontinence affect your quality of life?"
-        android:textColor="@color/lifesense_dark_purple"
-        android:textSize="14sp"
-        android:textAlignment="center"
-        android:layout_marginStart="48dp"
-        android:layout_marginEnd="48dp"
-        app:layout_constraintBottom_toTopOf="@+id/imgBtnVDis"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvQuestion" />
-
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/imgBtnVDis"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="48dp"
         android:layout_marginEnd="2dp"
         android:layout_marginBottom="48dp"
         android:background="?android:selectableItemBackground"
+        android:backgroundTint="#000000"
         android:padding="6dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toTopOf="@+id/tvSentimentLabel"
@@ -55,13 +38,14 @@
         app:layout_constraintEnd_toStartOf="@+id/imgBtnDis"
         app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvQuestionDetail"
+        app:layout_constraintTop_toBottomOf="@+id/tvQuestion"
         app:srcCompat="@drawable/ic_round_sentiment_very_dissatisfied" />
+
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/imgBtnDis"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="60dp"
         android:layout_marginEnd="2dp"
         android:background="?android:selectableItemBackground"
         android:padding="6dp"
@@ -76,7 +60,7 @@
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/imgBtnNeu"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="60dp"
         android:layout_marginEnd="2dp"
         android:background="?android:selectableItemBackground"
         android:padding="6dp"
@@ -91,7 +75,7 @@
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/imgBtnSat"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="60dp"
         android:layout_marginEnd="2dp"
         android:background="?android:selectableItemBackground"
         android:padding="6dp"
@@ -107,7 +91,7 @@
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/imgBtnVSat"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="60dp"
         android:layout_marginEnd="24dp"
         android:background="?android:selectableItemBackground"
         android:padding="6dp"
@@ -127,11 +111,12 @@
         android:layout_marginEnd="48dp"
         android:layout_marginBottom="8dp"
         android:fontFamily="@font/futura_std_heavy"
-        android:text="Very dissatisfied"
+        android:text="@string/make_a_choice"
         android:textColor="@color/lifesense_dark_purple"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/tvSentimentLabelDescription"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.504"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imgBtnVDis"
         app:layout_constraintVertical_chainStyle="packed" />
@@ -145,7 +130,7 @@
         android:layout_marginEnd="48dp"
         android:layout_marginBottom="48dp"
         android:fontFamily="@font/futura_std_medium"
-        android:text="Incontinence affects me a lot."
+        android:text=""
         android:textColor="@color/lifesense_dark_purple"
         android:textSize="14sp"
         app:layout_constraintBottom_toTopOf="@+id/btnEnter"
@@ -157,10 +142,11 @@
         android:id="@+id/btnEnter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="48dp"
         android:text="Enter"
-        android:layout_marginBottom="48dp"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSentimentLabelDescription" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
