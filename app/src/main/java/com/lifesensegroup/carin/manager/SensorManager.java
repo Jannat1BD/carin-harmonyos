@@ -666,7 +666,7 @@ public class SensorManager {
         }
     }
 
-    public void sendStopCycle(int cycleNr) {
+    public void sendStopCycle() {
         sendStop = 1;
     }
 
@@ -747,7 +747,7 @@ public class SensorManager {
         if(bluetoothGattForCommunication != null) {
             if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
             {
-                sendStopCycle(1);
+                sendStopCycle();
                 sendClearFlash();
             }
 

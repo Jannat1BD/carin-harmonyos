@@ -58,9 +58,6 @@ public class NotificationsManager extends BroadcastReceiver {
             if (SettingsManager.getInstance().get(Setting.IntType.NotificationFilter) >= priority) {
                 launchNotification(requestCode, priority, context);
             }
-            // FRA: I set the cycle finished if an "End of cycle notification" arrived
-            if (isEndOfCycleNotification(requestCode))
-                CycleManager.instance.finishCurrentCycle();
         }
     }
 

@@ -29,50 +29,30 @@ class CycleManager {
         const val MILLIS_IN_CYCLE = 1000 * 60 * 60 * 24 * DAYS_PER_CYCLE
     }
 
-    fun finishCurrentCycle(){
-        DBManager.instance.finishLastLeak(Date(), true)
-        val lastCycle = DBManager.instance.getLastCycle() ?: return
-        lastCycle.isFinished = true
-        lastCycle.save()
-        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, lastCycle.number!!, lastCycle.endDate!!, "")
-        DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), Date(), "After Day ${lastCycle.number!!}")
-
-        SensorManager.getInstance().sendStopCycle(lastCycle.number!!)
-        SensorManager.getInstance().sendClearFlash()
-    }
-
-    fun getCurrentTimeInCycle() : Int {
-        DBManager.instance.getLastCycle()?.let { cycle ->
-            return ((Date().time - cycle.startDate!!.time)/1000).toInt()
-        } ?: return 0
-
-    }
     fun isMeasuring() : Boolean {
         return DBManager.instance.getLastCycle()?.let { cycle ->
             !cycle.isFinished
         } ?: false
     }
 
+    fun stopCycleForSensor() {
+        SensorManager.getInstance().sendStopCycle()
+        SensorManager.getInstance().sendClearFlash()
+    }
+
     fun finishCyclesIfNeeded() {
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
         val now = Date()
         for (cycle in cycles){
-            if (now.time > cycle.endDate!!.time){
+            if (now.time > cycle.endDate!!.time && !cycle.isFinished){
                 cycle.isFinished = true
                 cycle.save()
+
+                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.endDate!!, "")
+                DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), cycle.endDate!!, "After Day ${cycle.number!!}")
             }
         }
     }
-/*
-    fun getCycleDayFrom(date: Date, cycle: Cycle) : Int {
-        val cycleDays = cycle.getDays()
-        for ((index, day) in cycleDays.withIndex()){
-            if (date >= day.start && date <= day.end){
-                return index
-            }
-        }
-        return 0
-    }*/
 
     fun getMeasuringState() : MeasuringState {
         if (Testing.FAB_UNLOCKED) {
