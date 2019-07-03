@@ -39,7 +39,9 @@ object Setting {
         HasDoneLogin("hasDoneLogin", false),
         HasEverMeasured("hasEverMeasured", false),
         HasDoneFirstConfiguration("hasDoneFirstConfiguration",false),
-        DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry",false)
+        DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry",false),
+        DidShowQualityOfLifeDialogStart("didShowQualityOfLifeDialog", false),
+        DidShowQualityOfLifeDialogEnd("didShowQualityOfLifeDialog", false),
     }
 
     enum class DateType(val value: String, val default: Date?){

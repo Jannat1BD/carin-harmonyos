@@ -35,7 +35,8 @@ class Home : AppCompatActivity() {
         if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
             SensorManager.getInstance().init()
         }
-        QualityOfLifeFragment().show(supportFragmentManager, "qualityOfLife")
+
+        //showQualityOfLifeDialog()
 
         NotificationsManager.getInstance().init(App.context())
 
@@ -52,12 +53,26 @@ class Home : AppCompatActivity() {
         // TODO disable when not testing Database! (to avoid fake logs)
         DataManager.instance.shouldSendLogsToDB()
 
-        //showQualityOfLifeDialog()
+        showQualityOfLifeDialog()
     }
 
     private fun showQualityOfLifeDialog() {
-        QualityOfLifeFragment().show(supportFragmentManager, "qualityOfLife")
-        Log.d("Here I am", 0.toString())
+        var startOfProgram = true
+        DBManager.instance.getLastCycle()?.let { cycle ->
+            if (cycle.number!! == 0) {
+                startOfProgram = true
+            } else if (cycle.number!! >= 8) {
+                startOfProgram = false
+            }
+        } ?: run {
+            startOfProgram = true
+        }
+
+        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
+                (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
+            QualityOfLifeFragment(startOfProgram).show(supportFragmentManager, "qualityOfLife")
+            Log.d("Here I am", 0.toString())
+        }
     }
 
     override fun onResume() {

@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.view.fragment
 
+import android.content.DialogInterface
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
@@ -11,16 +12,13 @@ import androidx.fragment.app.DialogFragment
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Sentiment
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.view.Home
-import kotlinx.android.synthetic.main.fragment_quality_of_life.*
+import com.lifesensegroup.carin.manager.SettingsManager
 import kotlinx.android.synthetic.main.fragment_quality_of_life.view.*
-import org.jetbrains.anko.support.v4.alert
-import org.jetbrains.anko.support.v4.toast
-import org.jetbrains.anko.toast
 import java.util.*
 
-class QualityOfLifeFragment : DialogFragment() {
+class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : DialogFragment() {
 
     private data class SentimentComponent(val imgBtn: AppCompatImageButton, val sentiment: Sentiment)
 
@@ -36,6 +34,12 @@ class QualityOfLifeFragment : DialogFragment() {
         createSentimentComponentsList()
         resetSentimentColours()
         setButtonsListeners()
+
+        layoutView.tvQuestion.text = if(atTheStartOfTheProgram){
+            resources.getString(R.string.rate_condition_question_start)
+        } else {
+            resources.getString(R.string.rate_condition_question_end)
+        }
 
         layoutView.btnEnter.isEnabled = false
 
@@ -62,8 +66,20 @@ class QualityOfLifeFragment : DialogFragment() {
             }
         }
         layoutView.btnEnter.setOnClickListener {
-            DBManager.instance.createDBEntry(DBEntryType.Sentiment, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
+            //DBManager.instance.createDBEntry(DBEntryType.Sentiment, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
             dismiss()
+        }
+    }
+
+    override fun onDismiss(dialog: DialogInterface?) {
+        super.onDismiss(dialog)
+
+        if (atTheStartOfTheProgram) {
+            SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogStart, true)
+            DBManager.instance.createDBEntry(DBEntryType.SentimentStart, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
+        } else {
+            SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogEnd, true)
+            DBManager.instance.createDBEntry(DBEntryType.SentimentEnd, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
         }
     }
 

@@ -51,6 +51,9 @@ class DBManager {
         return Cycle().querySorted("number", Sort.DESCENDING) { equalTo("isFinished", true) }
                 .takeIf { it.isNotEmpty() }?.first()
     }
+    fun getLastFinishedCycleNumber() : Int?{
+        return getLastFinishedCycle()?.number
+    }
 
     fun getFinishedCycles(sort: Sort) : List<Cycle> {
         return Cycle().querySorted("number", sort) { equalTo("isFinished", true) }
