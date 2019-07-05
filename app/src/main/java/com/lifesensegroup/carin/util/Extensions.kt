@@ -8,10 +8,12 @@
 package com.lifesensegroup.carin.util
 
 import android.content.res.ColorStateList
+import android.widget.LinearLayout
 import androidx.core.content.res.ResourcesCompat
 import androidx.appcompat.app.AlertDialog
 import android.widget.TextView
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.tabs.TabLayout
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
 import com.lifesensegroup.carin.enumeration.WeightUnit
@@ -93,4 +95,12 @@ fun Date.offsetFrom(date: Date) : DateComponent? {
 
 fun Int?.roundUpToNearestTen() : Int {
     return (round(((this ?: 0) + 5) / 10.0) * 10).toInt()
+}
+
+fun TabLayout.disableTouch() {
+    val tabStrip = (this.getChildAt(0) as LinearLayout)
+    for (i in 0 until tabStrip.childCount) {
+        val child = tabStrip.getChildAt(i)
+        child.setOnTouchListener { _,_ ->  true}
+    }
 }
