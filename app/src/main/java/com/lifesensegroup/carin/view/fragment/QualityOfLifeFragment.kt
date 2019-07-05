@@ -50,7 +50,7 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
         for (button in sentimentComponentsList.map { it.imgBtn }) {
             button.setOnClickListener {
                 resetSentimentColours()
-                (it as? AppCompatImageButton)?.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.lifesense_dark_purple))
+                //(it as? AppCompatImageButton)?.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.lifesense_dark_purple))
                 sentimentComponentsList.find { component ->
                     component.imgBtn == it
                 }?.let { foundComponent ->

@@ -71,7 +71,6 @@ class Home : AppCompatActivity() {
         if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
                 (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
             QualityOfLifeFragment(startOfProgram).show(supportFragmentManager, "qualityOfLife")
-            Log.d("Here I am", 0.toString())
         }
     }
 
