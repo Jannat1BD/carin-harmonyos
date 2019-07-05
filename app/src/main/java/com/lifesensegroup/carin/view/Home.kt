@@ -58,7 +58,7 @@ class Home : AppCompatActivity() {
         askToUpdateSensorIfNeeded()
 
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onStop() {
