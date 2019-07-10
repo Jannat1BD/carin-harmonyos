@@ -184,7 +184,7 @@
     <string name="keep_measuring">Keep measuring</string>
     <string name="rate_condition">Rate your quality of life</string>
     <string name="rate_condition_question_start">Because of incontinence, my quality of life is...</string>
-    <string name="rate_condition_question_end">How\'s your incontinence now? After Carin my quality of life is...</string>
+    <string name="rate_condition_question_end">After Carin my quality of life is...</string>
     <string name="sentiment_1">...terrible!</string>
     <string name="sentiment_2">...bad!</string>
     <string name="sentiment_3">...satisfactory!</string>
