@@ -2,7 +2,6 @@ package com.lifesensegroup.carin.view
 
 import android.content.*
 import android.os.Bundle
-import android.util.Log
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -50,8 +49,18 @@ class Home : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+
+        setConnectionStatusBroadcastReceiver()
+        setSyncStatusBroadcastReceiver()
+
+        setUISensorConnected()
+        CycleManager.instance.finishCyclesIfNeeded()
+        SensorManager.getInstance().setSensorCommunication()
+        setUISyncStatus()
+        setSensorCycleStatus()
+        askToUpdateSensorIfNeeded()
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+        //DataManager.instance.shouldSendLogsToDB()
 
         showQualityOfLifeDialog()
     }
@@ -74,15 +83,15 @@ class Home : AppCompatActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        setConnectionStatusBroadcastReceiver()
-        setSyncStatusBroadcastReceiver()
-        checkSensorConnectivity()
-        CycleManager.instance.finishCyclesIfNeeded()
-        SensorManager.getInstance().setSensorCommunication()
-        setSyncStatus()
-        askToUpdateSensorIfNeeded()
+    override fun onStop() {
+        super.onStop()
+
+        connectionStatusBroadcastReceiver?.let {
+            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
+        }
+        syncStatusBroadcastReceiver?.let {
+            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -98,10 +107,9 @@ class Home : AppCompatActivity() {
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        connectionStatusBroadcastReceiver?.let {
-            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
+    private fun setSensorCycleStatus() {
+        if (!CycleManager.instance.isMeasuring()) {
+            CycleManager.instance.stopCycleForSensor()
         }
     }
 
@@ -191,7 +199,7 @@ class Home : AppCompatActivity() {
     private fun setConnectionStatusBroadcastReceiver() {
         connectionStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                checkSensorConnectivity()
+                setUISensorConnected()
                 askToUpdateSensorIfNeeded()
             }
         }
@@ -200,7 +208,7 @@ class Home : AppCompatActivity() {
         LocalBroadcastManager.getInstance(this).registerReceiver(connectionStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
     }
 
-    private fun checkSensorConnectivity() {
+    private fun setUISensorConnected() {
         if (SensorManager.getInstance().isConnected) {
             imgConnected.visibility = View.VISIBLE
         } else {
@@ -211,7 +219,7 @@ class Home : AppCompatActivity() {
     private fun setSyncStatusBroadcastReceiver() {
         syncStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
-                setSyncStatus()
+                setUISyncStatus()
             }
         }
         val intentFilter = IntentFilter()
@@ -219,7 +227,7 @@ class Home : AppCompatActivity() {
         LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
     }
 
-    private fun setSyncStatus() {
+    private fun setUISyncStatus() {
         if (SensorManager.getInstance().isReadingOutEvent) {
              tvSyncStatus.visibility = View.VISIBLE
              val blinkAnimation = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)

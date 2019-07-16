@@ -7,6 +7,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
 import com.vicpin.krealmextensions.querySorted
 import io.realm.Sort
@@ -22,12 +23,33 @@ class MeasureActivity : AppCompatActivity() {
         setContentView(R.layout.activity_measure)
 
         btnClose.onClick { finish() }
+    }
 
-        if (DBManager.instance.getCycles(Sort.ASCENDING).isNotEmpty()) {
-            setTabs()
-        } else {
-            setNoDataScreen()
+    override fun onResume() {
+        super.onResume()
+
+        setContent()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            setContent()
         }
+    }
+
+    private fun setContent() {
+        if (DBManager.instance.getCycles(Sort.ASCENDING).isEmpty()) {
+            setNoDataScreen()
+        } else {
+            setData()
+        }
+    }
+
+    private fun setData() {
+        linLayoutNoData.visibility = View.GONE
+        daysViewPager.visibility = View.VISIBLE
+        setTabs()
     }
 
     private fun setTabs() {
@@ -45,6 +67,8 @@ class MeasureActivity : AppCompatActivity() {
 
     private fun setNoDataScreen() {
         daysViewPager.visibility = View.GONE
+        linLayoutNoData.visibility = View.VISIBLE
+        fab.onClick { Utils.showStartMeasuringDialog(this@MeasureActivity) }
     }
 
     private fun buildFragments() : List<MeasuringDayFragment> {

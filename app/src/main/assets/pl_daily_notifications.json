@@ -1,0 +1,194 @@
+{
+	"week1": [{
+			"name": "ntf_day_w1_d1",
+			"request_code": 211,
+			"text": "Dziś jest pierwszy dzień Twojej podróży do sukcesu! Pamiętaj o aktywności. Miłego dnia!"
+		},
+		{
+			"name": "ntf_day_w1_d2",
+			"request_code": 212,
+			"text": "W ciągu następnego tygodnia pamiętaj, aby przeznaczać co najmniej 10 minut dziennie na ćwiczenia. Na pewno dasz radę! Trzymamy kciuki. Baw się dobrze!"
+		},
+		{
+			"name": "ntf_day_w1_d3",
+			"request_code": 213,
+			"text": "Jak ten czas szybko leci! Już trzeci dzień programu! Czy czujesz już mięśnie dna miednicy?"
+		},
+		{
+			"name": "ntf_day_w1_d4",
+			"request_code": 214,
+			"text": "Jak tam? Już po ćwiczeniach, czy dopiero się za nie zabierasz?"
+		},
+		{
+			"name": "ntf_day_w1_d5",
+			"request_code": 215,
+			"text": "Idzie Ci świetnie! Tak trzymaj - jeszcze tylko dwa dni do końca tygodnia."
+		},
+		{
+			"name": "ntf_day_w1_d6",
+			"request_code": 216,
+			"text": "Puk, puk! Tu Twoje mięśnie dna miednicy - pamiętasz o nas? A jeżeli jesteś już po ćwiczeniach - brawo!"
+		},
+		{
+			"name": "ntf_day_w1_d7",
+			"request_code": 217,
+			"text": "Gratulacje z powodu ukończenia ostatniego dnia ćwiczeń. Teraz zaplanuj kolejny dzień pomiarów. Jeżeli z jakichś przyczyn chciałabyś przesunąć pomiary na inny dzień - nie ma sprawy. Ale nie czekaj z tym zbyt długo, bo idzie Ci tak dobrze, że nie możesz odpuścić!"
+		}
+	],
+	"week2": [{
+			"name": "ntf_day_w2_d3",
+			"request_code": 223,
+			"text": "Każdy, nawet najmniejszy krok do przodu się liczy! Możesz osiągnąć postępy ćwicząc tylko 10 minut dziennie. Dasz radę, dziewczyno!"
+		},
+		{
+			"name": "ntf_day_w2_d4",
+			"request_code": 224,
+			"text": "Fantastyczna robota! Połowa tygodnia już za Tobą. Idziesz jak burza!"
+		},
+		{
+			"name": "ntf_day_w2_d5",
+			"request_code": 225,
+			"text": "Halo, halo? Ćwiczyłaś już dzisiaj? Jeżeli nie, to na co czekasz? Trzymam kciuki, dasz radę!"
+		},
+		{
+			"name": "ntf_day_w2_d6",
+			"request_code": 226,
+			"text": "Uff! Już prawie u celu. Jutro ostatni dzień ćwiczeń w tym tygodniu."
+		},
+		{
+			"name": "ntf_day_w2_d7",
+			"request_code": 227,
+			"text": "Brawo! Ćwiczysz już całe dwa tygodnie. Jesteśmy pełni podziwu dla Twojej wytrwałości. Możesz być z siebie dumna! Powodzenia w kolejnym tygodniu!"
+		}
+	],
+	"week3": [{
+			"name": "ntf_day_w3_d3",
+			"request_code": 233,
+			"text": "Jak Ci idzie z ćwiczeniami?"
+		},
+		{
+			"name": "ntf_day_w3_d4",
+			"request_code": 234,
+			"text": "Psst! Tylko sprawdzamy, czy tam jeszcze jesteś… Jesteś? Ćwiczysz?"
+		},
+		{
+			"name": "ntf_day_w3_d5",
+			"request_code": 235,
+			"text": "W życiu liczy się każda chwila… którą poświęcisz na napinanie mięśni dna miednicy!"
+		},
+		{
+			"name": "ntf_day_w3_d6",
+			"request_code": 236,
+			"text": "Ani się nie spostrzegłaś, a już prawie koniec tygodnia."
+		},
+		{
+			"name": "ntf_day_w3_d7",
+			"request_code": 237,
+			"text": "Brawo! W tym tygodniu dałaś czadu. Oby tak dalej - nie poddawaj się. Idzie Ci świetnie!"
+		}
+	],
+	"week4": [{
+			"name": "ntf_day_w4_d3",
+			"request_code": 243,
+			"text": "No cóż, z pustego nie nalejesz… Pamiętaj, by przede wszystkim zadbać o siebie samą!"
+		},
+		{
+			"name": "ntf_day_w4_d4",
+			"request_code": 244,
+			"text": "Wykorzystaj na ćwiczenia każdą wolną chwilę, na przykład gdy stoisz w korku albo bierzesz prysznic. Waśnie tak! Wystarczy po prostu napinać i rozluźniać mięśnie dna macicy. Zobacz, jakie to proste!"
+		},
+		{
+			"name": "ntf_day_w4_d5",
+			"request_code": 245,
+			"text": "Przed ćwiczeniami rozłóż na podłodze matę lub ręcznik. Będzie Ci wygodniej."
+		},
+		{
+			"name": "ntf_day_w4_d6",
+			"request_code": 246,
+			"text": "Zasługujesz na nagrodę za świetne ćwiczenie mięśni dna miednicy. Co sobie sprawisz w prezencie?"
+		},
+		{
+			"name": "ntf_day_w4_d7",
+			"request_code": 247,
+			"text": "Tak, tak, tak! Ostatni dzień tego tygodnia!"
+		}
+	],
+	"week5": [{
+			"name": "ntf_day_w5_d3",
+			"request_code": 253,
+			"text": "Hej, jak tam? Tak tylko chcieliśmy zapytać, co u Ciebie. A przy okazji - ćwiczysz nadal?"
+		},
+		{
+			"name": "ntf_day_w5_d4",
+			"request_code": 254,
+			"text": "Jeżeli podczas ćwiczeń korzystasz z piłki, połóż ją na dywanie albo na macie, a nie będzie Ci uciekać."
+		},
+		{
+			"name": "ntf_day_w5_d5",
+			"request_code": 255,
+			"text": "Dzień dobry! Dzisiaj mamy pytanie do Twoich mięśni dna miednicy - jak się macie?"
+		},
+		{
+			"name": "ntf_day_w5_d6",
+			"request_code": 256,
+			"text": "Mamy dobre wieści - już za chwilę koniec tygodnia. Jesteś już prawie na mecie."
+		},
+		{
+			"name": "ntf_day_w5_d7",
+			"request_code": 257,
+			"text": "Rewelacja! Świetna robota. Szykuj się na kolejny tydzień ćwiczeń."
+		}
+	],
+	"week6": [{
+			"name": "ntf_day_w6_d3",
+			"request_code": 263,
+			"text": "Najlepszą nagrodą za ciężką pracę jest to, że możesz podejmować codzienne wyzwania jeszcze bardziej pewna siebie. Powodzenia w tym tygodniu!"
+		},
+		{
+			"name": "ntf_day_w6_d4",
+			"request_code": 264,
+			"text": "Hop, hop. Tu przypominajka, żebyś nie zapomniała o swoich mięśniach dnia miednicy. Może teraz poćwiczycie?"
+		},
+		{
+			"name": "ntf_day_w6_d5",
+			"request_code": 265,
+			"text": "Puk, puk! Jesteś tam jeszcze? Pewnie jesteś zajęta, bo ćwiczysz!"
+		},
+		{
+			"name": "ntf_day_w6_d6",
+			"request_code": 266,
+			"text": "A czy Ty też już dzisiaj ćwiczyłaś?"
+		},
+		{
+			"name": "ntf_day_w6_d7",
+			"request_code": 267,
+			"text": "Mamy to! Kolejny tydzień za nami. Gratulujemy wytrwałości."
+		}
+	],
+	"week7": [{
+			"name": "ntf_day_w7_d3",
+			"request_code": 273,
+			"text": "Trzymamy kciuki za dzisiaj! Daj z siebie wszystko w tych ostatnich dniach!"
+		},
+		{
+			"name": "ntf_day_w7_d4",
+			"request_code": 274,
+			"text": "Wow! Czy wiesz, że jesteś już prawie na finiszu swojej podróży?"
+		},
+		{
+			"name": "ntf_day_w7_d5",
+			"request_code": 275,
+			"text": "Zostaw najlepsze na koniec. Niech dzisiejszy dzień będzie dniem chwały dla Twoich mięśni dna miednicy! Daj im się wykazać!"
+		},
+		{
+			"name": "ntf_day_w7_d6",
+			"request_code": 276,
+			"text": "Jeszcze trochę i będzie po wszystkim. Czujesz już i widzisz, że ciężka praca się opłaciła?"
+		},
+		{
+			"name": "ntf_day_w7_d7",
+			"request_code": 277,
+			"text": "To już jest koniec! Ukończyłaś cały program. Jesteśmy z Ciebie dumni! Brawo! Pamiętaj, by utrzymać siłę mięśni dna miednicy powtarzając ćwiczenia co jakiś czas. Życzymy Ci wszystkiego, co najlepsze! Xxx Drużyna Carin"
+		}
+	]
+}

@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 
 import com.lifesensegroup.carin.R
@@ -17,7 +18,10 @@ import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.util.disableTouch
 import kotlinx.android.synthetic.main.activity_questions.*
+import org.jetbrains.anko.sdk25.coroutines.onClick
+import org.jetbrains.anko.sdk25.coroutines.onTouch
 
 interface QuestionDelegate {
     var nextButtonDelegate: NextButtonDelegate?
@@ -85,6 +89,14 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         })
 
         showInfoDialog()
+
+        dotsTabLayout.disableTouch()
+        /*
+        dotsTabLayout.setOnTouchListener(object: View.OnTouchListener {
+            override fun onTouch(v: View?, event: MotionEvent?): Boolean {
+                return true
+            }
+        })*/
     }
 
     private fun setBackArrowButton(){
