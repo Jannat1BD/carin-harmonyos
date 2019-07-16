@@ -31,6 +31,8 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         layoutView = inflater.inflate(R.layout.fragment_quality_of_life, container, false)
 
+        dialog.setCanceledOnTouchOutside(false)
+
         createSentimentComponentsList()
         resetSentimentColours()
         setButtonsListeners()
@@ -97,6 +99,10 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
         for (button in sentimentComponentsList.map { it.imgBtn }){
             button.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.grey226))
         }
+    }
+
+    override fun setCancelable(cancelable: Boolean) {
+        super.setCancelable(false)
     }
 
 }

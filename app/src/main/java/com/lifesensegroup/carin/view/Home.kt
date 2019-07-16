@@ -59,6 +59,7 @@ class Home : AppCompatActivity() {
         setUISyncStatus()
         setSensorCycleStatus()
         askToUpdateSensorIfNeeded()
+
         // TODO disable when not testing Database! (to avoid fake logs)
         //DataManager.instance.shouldSendLogsToDB()
 
@@ -77,8 +78,7 @@ class Home : AppCompatActivity() {
             startOfProgram = true
         }
 
-        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
-                (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
+        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) || (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
             QualityOfLifeFragment(startOfProgram).show(supportFragmentManager, "qualityOfLife")
         }
     }
