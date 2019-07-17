@@ -57,8 +57,8 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
                     component.imgBtn == it
                 }?.let { foundComponent ->
                     sentimentScore = foundComponent.sentiment.score
-                    layoutView.tvSentimentLabel.text = foundComponent.sentiment.string
-                    layoutView.tvSentimentLabelDescription.text = foundComponent.sentiment.description
+                    layoutView.tvSentimentLabel.text = foundComponent.sentiment.getString()
+                    layoutView.tvSentimentLabelDescription.text = foundComponent.sentiment.getDescription()
                     foundComponent.imgBtn.imageTintList = ColorStateList.valueOf(foundComponent.sentiment.getColour())
                 }
 
@@ -78,10 +78,10 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
 
         if (atTheStartOfTheProgram) {
             SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogStart, true)
-            DBManager.instance.createDBEntry(DBEntryType.SentimentStart, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
+            DBManager.instance.createDBEntry(DBEntryType.SentimentStart, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
         } else {
             SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogEnd, true)
-            DBManager.instance.createDBEntry(DBEntryType.SentimentEnd, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
+            DBManager.instance.createDBEntry(DBEntryType.SentimentEnd, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
         }
     }
 

@@ -35,8 +35,6 @@ class Home : AppCompatActivity() {
             SensorManager.getInstance().init()
         }
 
-        //showQualityOfLifeDialog()
-
         NotificationsManager.getInstance().init(App.context())
 
         setButtonsListeners()
@@ -45,6 +43,8 @@ class Home : AppCompatActivity() {
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             fabStartMeasuring.setTypeface(font)
         }
+
+        showQualityOfLifeDialogIfNeeded()
     }
 
     override fun onStart() {
@@ -62,12 +62,11 @@ class Home : AppCompatActivity() {
 
         // TODO disable when not testing Database! (to avoid fake logs)
         //DataManager.instance.shouldSendLogsToDB()
-
-        showQualityOfLifeDialog()
     }
 
-    private fun showQualityOfLifeDialog() {
-        var startOfProgram = true
+    private fun showQualityOfLifeDialogIfNeeded() {
+        var startOfProgram : Boolean? = null
+
         DBManager.instance.getLastCycle()?.let { cycle ->
             if (cycle.number!! == 0) {
                 startOfProgram = true
@@ -78,8 +77,10 @@ class Home : AppCompatActivity() {
             startOfProgram = true
         }
 
-        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) || (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
-            QualityOfLifeFragment(startOfProgram).show(supportFragmentManager, "qualityOfLife")
+        startOfProgram?.let { start ->
+            if ((start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) || (!start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
+                QualityOfLifeFragment(start).show(supportFragmentManager, "qualityOfLife")
+            }
         }
     }
 
