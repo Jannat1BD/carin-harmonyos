@@ -1,26 +1,20 @@
 package com.lifesensegroup.carin.enumeration
 
+import androidx.annotation.ColorRes
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
 
-enum class DrinkType {
-    Water,
-    Alcohol,
-    Coffee,
-    Tea,
-    Carbonated,
-    NonCarbonated;
+enum class DrinkType(@ColorRes private val colour: Int) {
+    Water(R.color.water),
+    Alcohol(R.color.alcohol),
+    Coffee(R.color.coffee),
+    Tea(R.color.tea),
+    Carbonated(R.color.carbonated),
+    NonCarbonated(R.color.non_carbonated);
 
 
     fun getColor() : Int {
-        return when (this) {
-            Water -> App.context().resources.getColor(R.color.water)
-            Alcohol -> App.context().resources.getColor(R.color.alcohol)
-            Coffee -> App.context().resources.getColor(R.color.coffee)
-            Tea -> App.context().resources.getColor(R.color.tea)
-            Carbonated -> App.context().resources.getColor(R.color.carbonated)
-            NonCarbonated -> App.context().resources.getColor(R.color.non_carbonated)
-        }
+        return App.context().resources.getColor(colour)
     }
 
     companion object {

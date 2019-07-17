@@ -12,5 +12,5 @@ object Testing {
      * FAB UNLOCKED to freely create cycles without waiting for their end
      */
     @JvmStatic
-    val FAB_UNLOCKED = true
+    val FAB_UNLOCKED = false
 }

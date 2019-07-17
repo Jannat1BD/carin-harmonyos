@@ -1,6 +1,5 @@
 package com.lifesensegroup.carin.view.fragment
 
-import android.content.DialogInterface
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
@@ -23,7 +22,6 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
     private data class SentimentComponent(val imgBtn: AppCompatImageButton, val sentiment: Sentiment)
 
     private lateinit var layoutView: View
-    private lateinit var sentimentDate: Date
 
     private var sentimentComponentsList = listOf<SentimentComponent>()
     private var sentimentScore = 0
@@ -52,7 +50,6 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
         for (button in sentimentComponentsList.map { it.imgBtn }) {
             button.setOnClickListener {
                 resetSentimentColours()
-                //(it as? AppCompatImageButton)?.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.lifesense_dark_purple))
                 sentimentComponentsList.find { component ->
                     component.imgBtn == it
                 }?.let { foundComponent ->
@@ -68,14 +65,12 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
             }
         }
         layoutView.btnEnter.setOnClickListener {
-            //DBManager.instance.createDBEntry(DBEntryType.Sentiment, sentimentScore, Date(), Sentiment.from(sentimentScore)?.string ?: "")
+            saveAnswer()
             dismiss()
         }
     }
 
-    override fun onDismiss(dialog: DialogInterface?) {
-        super.onDismiss(dialog)
-
+    private fun saveAnswer() {
         if (atTheStartOfTheProgram) {
             SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogStart, true)
             DBManager.instance.createDBEntry(DBEntryType.SentimentStart, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
@@ -104,5 +99,4 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
     override fun setCancelable(cancelable: Boolean) {
         super.setCancelable(false)
     }
-
 }

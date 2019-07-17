@@ -25,6 +25,8 @@ class Home : AppCompatActivity() {
     private var connectionStatusBroadcastReceiver: BroadcastReceiver? = null
     private var syncStatusBroadcastReceiver: BroadcastReceiver? = null
 
+    private var qualityOfLifeFragment: QualityOfLifeFragment? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
@@ -43,8 +45,6 @@ class Home : AppCompatActivity() {
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             fabStartMeasuring.setTypeface(font)
         }
-
-        showQualityOfLifeDialogIfNeeded()
     }
 
     override fun onStart() {
@@ -61,10 +61,22 @@ class Home : AppCompatActivity() {
         askToUpdateSensorIfNeeded()
 
         // TODO disable when not testing Database! (to avoid fake logs)
-        //DataManager.instance.shouldSendLogsToDB()
+        DataManager.instance.shouldSendLogsToDB()
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        showQualityOfLifeDialogIfNeeded()
     }
 
     private fun showQualityOfLifeDialogIfNeeded() {
+        qualityOfLifeFragment?.let {
+            if (it.isVisible) {
+                return
+            }
+        }
+
         var startOfProgram : Boolean? = null
 
         DBManager.instance.getLastCycle()?.let { cycle ->
@@ -79,7 +91,8 @@ class Home : AppCompatActivity() {
 
         startOfProgram?.let { start ->
             if ((start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) || (!start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
-                QualityOfLifeFragment(start).show(supportFragmentManager, "qualityOfLife")
+                qualityOfLifeFragment = QualityOfLifeFragment(start)
+                qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
             }
         }
     }
