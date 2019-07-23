@@ -182,7 +182,6 @@
     <string name="cancel_measuring_day_confirmation_message">Are you sure you want to cancel the current measuring day and delete all related data?</string>
     <string name="cancel_measurement">Cancel measurement</string>
     <string name="keep_measuring">Keep measuring</string>
-    <string name="rate_condition">Rate your quality of life</string>
     <string name="rate_condition_question_start">Because of incontinence, my quality of life is&#8230;</string>
     <string name="rate_condition_question_end">After the Carin programme my quality of life is&#8230;</string>
     <string name="sentiment_1">&#8230;terrible!</string>
