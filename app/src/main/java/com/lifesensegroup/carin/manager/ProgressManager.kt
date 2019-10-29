@@ -1,7 +1,6 @@
 package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
-import com.vicpin.krealmextensions.save
 
 class ProgressManager {
 
@@ -15,8 +14,6 @@ class ProgressManager {
     }
 
     fun calculateProgressFor(cycle: Cycle): Int {
-        cycle.wetTime = 0
-        cycle.save()
         val wetTime = cycle.wetTime
         val previousCycles = DBManager.instance.getCyclesPreviousTo(cycle)
         if (previousCycles.isEmpty()) return 0
