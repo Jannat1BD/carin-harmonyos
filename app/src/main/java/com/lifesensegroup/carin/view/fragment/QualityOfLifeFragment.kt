@@ -42,6 +42,7 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
         }
 
         layoutView.btnEnter.isEnabled = false
+        layoutView.tvSentimentLabelDescription.text = ""
 
         return layoutView
     }
