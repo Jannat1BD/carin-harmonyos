@@ -56,6 +56,7 @@ class App : Application() {
         CycleManager()
         DataManager()
         VideoDownloadManager()
+        ProgressManager()
 
         Utils.createUUIDIfNecessary()
 

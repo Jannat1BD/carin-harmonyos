@@ -220,31 +220,29 @@ class DBManager {
         val lastCycle = getLastCycle() ?: return
         lastCycle.progress = getProgressForLastCycle()
         lastCycle.save()
-        lastCycle.save()
     }
 
     fun getProgressForLastCycle() : Int {
         val lastCycle = getLastCycle() ?: return 0
-        var totalWetTime = 0
         val currentWetTime = lastCycle.wetTime
-
-        // Get previous cycles
         val previousCycles = getPreviousCycles().takeIf { it.isNotEmpty() } ?: return 0
-        for (cycle in previousCycles){
-            totalWetTime += cycle.wetTime
-        }
+        var totalWetTime = previousCycles.sumBy { cycle -> cycle.wetTime  }
         totalWetTime /= previousCycles.size
+
         if (totalWetTime == 0){
             totalWetTime = 1
         }
 
         val progressPercentage = (100 - (currentWetTime * 100 / totalWetTime)).takeIf { it > 0 } ?: 0
-
         return progressPercentage
     }
 
-    private fun getPreviousCycles() : List<Cycle> {
+    fun getPreviousCycles() : List<Cycle> {
         return Cycle().query { lessThan("number", SettingsManager.instance.get(Setting.IntType.LastCycleNumber)) }
+    }
+
+    fun getCyclesPreviousTo(cycle: Cycle): List<Cycle> {
+        return Cycle().query { lessThan("number", cycle.number!!) }
     }
 
     fun deleteAllLogs(){

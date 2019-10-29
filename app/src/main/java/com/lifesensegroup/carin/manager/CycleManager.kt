@@ -46,6 +46,7 @@ class CycleManager {
         for (cycle in cycles){
             if (now.time > cycle.endDate!!.time && !cycle.isFinished){
                 cycle.isFinished = true
+                cycle.progress = ProgressManager.instance.calculateProgressFor(cycle)
                 cycle.save()
 
                 DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.endDate!!, "")

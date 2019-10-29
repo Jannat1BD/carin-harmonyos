@@ -116,7 +116,7 @@ class Home : AppCompatActivity() {
             if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
                 setProgressChartDefault()
             } else {
-                setProgressChart()
+                setProgress()
             }
         }
     }
@@ -158,33 +158,24 @@ class Home : AppCompatActivity() {
 
     private fun setProgressChartDefault() {
         progressDonut.progress = 0
+        tvProgressInfoPercentage.text = ""
     }
 
-    // Setting the value of the charts. Dimensions, colors and animationMode are set in the xml.
-    private fun setProgressChart(){
+    private fun setProgressWillBeAvailableState() {
+        progressDonut.progress = 0
+        tvProgressInfoPercentage.text = getString(R.string.progress_not_available)
+    }
 
-        DBManager.instance.getLastFinishedCycle()?.let { lastCycle ->
-            lastCycle.number!!.takeIf {
-                cycleNumber -> cycleNumber >= 2
-            }.run {
-                val lastFinishedCycleProgress = lastCycle.progress
-                tvProgressInfoPercentage.text = "$lastFinishedCycleProgress%"
-                progressDonut.progress = if (lastFinishedCycleProgress != 0) lastFinishedCycleProgress else 1
+    private fun setProgress() {
+        DBManager.instance.getLastCycle()?.let {
+            ProgressManager.instance.getProgressToShow()?.let { progress ->
+                progressDonut.progress = progress
+                tvProgressInfoPercentage.text = "$progress%"
+            } ?: run {
+                setProgressWillBeAvailableState()
             }
-        }
-
-        val lastCycle = DBManager.instance.getLastFinishedCycle()
-
-        lastCycle?.number?.takeIf { cycleNumber ->
-            cycleNumber >= 2
-        }?.run {
-            val lastFinishedCycleProgress = lastCycle.progress
-            tvProgressInfoPercentage.text = "$lastFinishedCycleProgress%"
-            progressDonut.progress = if (lastFinishedCycleProgress != 0) lastFinishedCycleProgress else 1
         } ?: run {
-            tvProgressInfoPercentage.visibility = View.INVISIBLE
-            tvProgressString.text = resources.getString(R.string.progress_not_available)
-            progressDonut.progress = 1
+            setProgressChartDefault()
         }
     }
 

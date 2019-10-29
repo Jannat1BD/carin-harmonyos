@@ -66,12 +66,12 @@ class VideoPlayer : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    override fun onSaveInstanceState(outState: Bundle?) {
+    override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         updateTrackSelectorParameters()
         updateStartPosition()
-        outState?.putParcelable(KEY_TRACK_SELECTOR_PARAMETERS, trackSelectorParameters)
-        outState?.putLong(KEY_POSITION, startPosition)
+        outState.putParcelable(KEY_TRACK_SELECTOR_PARAMETERS, trackSelectorParameters)
+        outState.putLong(KEY_POSITION, startPosition)
     }
 
     override fun onStart() {

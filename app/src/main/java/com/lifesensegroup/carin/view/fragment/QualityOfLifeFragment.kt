@@ -29,7 +29,7 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         layoutView = inflater.inflate(R.layout.fragment_quality_of_life, container, false)
 
-        dialog.setCanceledOnTouchOutside(false)
+        dialog?.setCanceledOnTouchOutside(false)
 
         createSentimentComponentsList()
         resetSentimentColours()

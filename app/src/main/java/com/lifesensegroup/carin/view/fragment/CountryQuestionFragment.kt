@@ -12,7 +12,6 @@ import android.widget.Spinner
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
 import kotlinx.android.synthetic.main.fragment_country_question.view.*
@@ -58,18 +57,20 @@ class CountryQuestionFragment : Fragment(), QuestionDelegate {
     }
 
     private fun setSpinnerContent(){
-        val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, countriesList.map {country -> country.name })
-        spinnerCountry.adapter = arrayAdapter
+        context?.let { thisContext ->
+            val arrayAdapter = ArrayAdapter(thisContext, android.R.layout.simple_spinner_dropdown_item, countriesList.map { country -> country.name })
+            spinnerCountry.adapter = arrayAdapter
 
-        val countriesNameList = countriesList.map { it -> it.name }
-        ProfileManager.instance.get(ProfileInfo.StringType.Country).takeIf { it.isNotBlank() }?.let { countryCode ->
-            val countryName = countriesList.single { it.code == countryCode }.name
-            spinnerCountry.setSelection(countriesNameList.indexOf(countryName))
-        } ?: (
-            spinnerCountry.setSelection(arrayAdapter.getPosition(Locale.getDefault().displayCountry))
-        )
+            val countriesNameList = countriesList.map { it.name }
+            ProfileManager.instance.get(ProfileInfo.StringType.Country).takeIf { it.isNotBlank() }?.let { countryCode ->
+                val countryName = countriesList.single { it.code == countryCode }.name
+                spinnerCountry.setSelection(countriesNameList.indexOf(countryName))
+            } ?: (
+                    spinnerCountry.setSelection(arrayAdapter.getPosition(Locale.getDefault().displayCountry))
+                    )
 
-        countryIsSelected = spinnerCountry.selectedItem.toString().isNotBlank()
+            countryIsSelected = spinnerCountry.selectedItem.toString().isNotBlank()
+        }
     }
 
     override fun saveSetting() {
