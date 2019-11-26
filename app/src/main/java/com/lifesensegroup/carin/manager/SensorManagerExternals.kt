@@ -77,7 +77,7 @@ object SensorManagerExternals {
     private fun shouldPutLeakIn(cycle: Cycle, date: Date, activity: Int) : Boolean {
         var retVal = false
 
-        if (date.before(cycle.endDate!!) && date.after(cycle.startDate!!)) {
+        if (date.before(cycle.getEndDate()!!) && date.after(cycle.startDate!!)) {
             val secondsOfThisEvent = (date.time - cycle.startDate!!.time) / 1000
             var foundDuplicate = false
             for (leak in DBManager.instance.getLeaks()) {
@@ -125,13 +125,15 @@ object SensorManagerExternals {
         }
     }
 
-    fun finishLastLeak(endDate: Date, didDry: Boolean) {
-        if (!isInTestMode) {
-            DBManager.instance.finishLastLeak(endDate, didDry)
-        } else {
-            if (didDry) {
-                currentEventType = DBEntryType.Dry
-                currentDate = endDate
+    fun finishLastLeakIfNeeded(endDate: Date, didDry: Boolean) {
+        DBManager.instance.getLastLeak()?.takeIf { it.endDate == null }?.let {
+            if (!isInTestMode) {
+                DBManager.instance.finishLastLeak(it, endDate, didDry)
+            } else {
+                if (didDry) {
+                    currentEventType = DBEntryType.Dry
+                    currentDate = endDate
+                }
             }
         }
     }

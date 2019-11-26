@@ -12,8 +12,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 112
-        versionName "2.5.3"
+        versionCode 113
+        versionName "2.5.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
@@ -52,7 +52,7 @@ dependencies {
     implementation 'com.prolificinteractive:material-calendarview:1.2.0'
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.jakewharton:butterknife:10.1.0'
-    implementation "com.github.vicpinm:krealmextensions:2.4.0"
+    implementation "com.github.vicpinm:krealmextensions:2.5.0"
     implementation "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
@@ -71,7 +71,7 @@ dependencies {
 
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
     kapt "io.realm:realm-gradle-plugin:$realm_version"
-    kapt 'com.github.vicpinm:krealmextensions:2.4.0'
+    kapt 'com.github.vicpinm:krealmextensions:2.5.0'
 }
 repositories {
     mavenCentral()

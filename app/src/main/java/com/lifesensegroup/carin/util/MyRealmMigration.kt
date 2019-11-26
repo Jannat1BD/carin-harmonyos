@@ -283,5 +283,15 @@ class MyRealmMigration : RealmMigration {
             schema.get("Drink")?.removeField("cycleDay")
             schema.get("Leak")?.removeField("cycleDay")
         }
+
+        if (oldVersion < 8) {
+            schema.get("Cycle")?.let {
+                with(it) {
+                    removeField("wetTime")
+                    removeField("progress")
+                    removeField("endDate")
+                }
+            }
+        }
     }
 }

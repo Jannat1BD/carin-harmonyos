@@ -22,4 +22,12 @@ open class Leak  (
 ) : RealmObject() {
     @PrimaryKey var id: Long? = null
     var endDate: Date? = null
+
+    fun getDuration(): Long? {
+        return endDate?.let { end ->
+            startDate?.let { start ->
+                end.time - start.time
+            }
+        }
+    }
 }

@@ -8,7 +8,9 @@
 package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.manager.CycleManager
+import com.lifesensegroup.carin.manager.ProgressManager
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.util.sumByLong
 import com.vicpin.krealmextensions.query
 import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
@@ -20,20 +22,12 @@ open class Cycle (
         @PrimaryKey var number: Int? = null,
         var startDate: Date? = null
         ) : RealmObject() {
-
-    var wetTime: Int = 0
-    var progress = 0
     var isFinished = false
-    var endDate: Date? = null
 
-    init {
-        endDate = startDate?.let {
-            getEndDate(it)
+    fun getEndDate() : Date? {
+        return startDate?.let { start ->
+            Date(start.time + Utils.MILLIS_IN_A_DAY * CycleManager.DAYS_PER_CYCLE)
         }
-    }
-
-    private fun getEndDate(startDate: Date) : Date {
-        return Date(startDate.time + Utils.MILLIS_IN_A_DAY*CycleManager.DAYS_PER_CYCLE)
     }
 
     fun getDrinks() : List<Drink> {
@@ -42,5 +36,13 @@ open class Cycle (
 
     fun getLeaks() : List<Leak> {
         return Leak().query { equalTo("cycleNumber", number) }.sortedBy { it.startDate }
+    }
+
+    fun getWetTime(): Long {
+        return getLeaks().sumByLong { it.getDuration() ?: 0 }
+    }
+
+    fun getProgress(): Int {
+        return ProgressManager.instance.calculateProgressFor(this)
     }
 }

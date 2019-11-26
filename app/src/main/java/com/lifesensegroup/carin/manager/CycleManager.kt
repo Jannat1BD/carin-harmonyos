@@ -45,20 +45,19 @@ class CycleManager {
         val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
         val now = Date()
         for (cycle in cycles){
-            if (now.time > cycle.endDate!!.time && !cycle.isFinished){
-                finishCycle(cycle, now)
+            if (now.time > cycle.getEndDate()!!.time && !cycle.isFinished){
+                finishCycle(cycle)
 
-                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.endDate!!, "")
-                DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), cycle.endDate!!, "After Day ${cycle.number!!}")
+                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.getEndDate()!!, "")
+                DBManager.instance.createDBEntry(DBEntryType.Progress, cycle.getProgress(), cycle.getEndDate()!!, "After Day ${cycle.number}")
             }
         }
     }
 
-    private fun finishCycle(cycle: Cycle, date: Date) {
+    private fun finishCycle(cycle: Cycle) {
         cycle.isFinished = true
-        cycle.progress = ProgressManager.instance.calculateProgressFor(cycle)
         cycle.save()
-        DBManager.instance.finishLastLeak(date, true)
+        SensorManagerExternals.finishLastLeakIfNeeded(cycle.getEndDate()!!, true)
     }
 
     fun getMeasuringState() : MeasuringState {

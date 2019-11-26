@@ -331,39 +331,20 @@ public class SensorManager {
         bluetoothGattForCommunication = sensor.connectGatt(context, true, callback);
     }
 
-    private boolean isCycleFinished()
-    {
-        return DBManager.instance.getLastCycle().isFinished();
-    }
-
-    private Date getEndDate() {
-        return DBManager.instance.getLastCycle().getEndDate();
-    }
-
-    private Date getStartDate() {
-        return DBManager.instance.getLastCycle().getStartDate();
-    }
-
     private void createEventEntryInLocalDB(){
 
         if (sensorEvent == null) {
-            Log.d(TAG, "createEventEntryInLocalDB: sensorEvent is NULL");                         // should not happen
+            Log.d(TAG, "createEventEntryInLocalDB: sensorEvent is NULL"); // should not happen
             return;
         }
 
         if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-            List<Leak> leaks = SensorManagerExternals.INSTANCE.getLeaks();
-            if (!leaks.isEmpty()) {
-                Leak lastLeak = leaks.get(leaks.size()-1);
-                if (lastLeak.getEndDate() == null) {
-                    SensorManagerExternals.INSTANCE.finishLastLeak(sensorEvent.getDate(), false);
-                }
-            }
+            SensorManagerExternals.INSTANCE.finishLastLeakIfNeeded(sensorEvent.getDate(), false);
             SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
         }
 
         if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
-            SensorManagerExternals.INSTANCE.finishLastLeak(sensorEvent.getDate(), true);
+            SensorManagerExternals.INSTANCE.finishLastLeakIfNeeded(sensorEvent.getDate(), true);
         }
     }
 
@@ -763,9 +744,6 @@ public class SensorManager {
     }
 
     public void startMeasure() {
-        if (SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) != 0) {
-            DBManager.instance.updateProgressForLastCycle();
-        }
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
         DBManager.instance.createCycle(measuringDayNumber, new Date());

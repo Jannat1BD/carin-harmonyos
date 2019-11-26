@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.util.sumByLong
 
 class ProgressManager {
 
@@ -14,23 +15,23 @@ class ProgressManager {
     }
 
     fun calculateProgressFor(cycle: Cycle): Int {
-        val wetTime = cycle.wetTime
+        val wetTime = cycle.getWetTime()
         val previousCycles = DBManager.instance.getCyclesPreviousTo(cycle)
         if (previousCycles.isEmpty()) return 0
-        var totalWetTime = previousCycles.sumBy { it.wetTime }
+        var totalWetTime = previousCycles.sumByLong { it.getWetTime() }
         totalWetTime /= previousCycles.size
-        if(totalWetTime == 0){
+        if(totalWetTime == 0L){
             totalWetTime = 1
         }
         val progressPercentage = (100 - (wetTime * 100 / totalWetTime))
-        return progressPercentage
+        return progressPercentage.toInt()
     }
 
     fun getProgressToShow(): Int? {
         val cycle = DBManager.instance.getLastFinishedCycle() ?: return null
         return when (cycle.number) {
             1 -> null
-            else -> cycle.progress
+            else -> cycle.getProgress()
         }
     }
 }

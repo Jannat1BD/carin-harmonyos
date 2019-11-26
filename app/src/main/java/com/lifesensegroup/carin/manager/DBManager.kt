@@ -14,8 +14,8 @@ import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
-import java.lang.Math.abs
 import java.util.*
+import kotlin.math.absoluteValue
 
 class DBManager {
 
@@ -25,7 +25,7 @@ class DBManager {
 
     companion object {
         lateinit var instance: DBManager
-        const val schemaVersion : Long = 7
+        const val schemaVersion : Long = 8
     }
 
     fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Int, date: Date) {
@@ -50,13 +50,6 @@ class DBManager {
     fun getLastFinishedCycle() : Cycle? {
         return Cycle().querySorted("number", Sort.DESCENDING) { equalTo("isFinished", true) }
                 .takeIf { it.isNotEmpty() }?.first()
-    }
-    fun getLastFinishedCycleNumber() : Int?{
-        return getLastFinishedCycle()?.number
-    }
-
-    fun getFinishedCycles(sort: Sort) : List<Cycle> {
-        return Cycle().querySorted("number", sort) { equalTo("isFinished", true) }
     }
 
     fun getLeaks() : List<Leak> {
@@ -112,7 +105,7 @@ class DBManager {
                     .append(";")
                     .append("${Utils.getStringFromDate(cycle.startDate!!, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(cycle.startDate!!, Utils.csvHourFormatHM)}")
                     .append(";")
-                    .append("${Utils.getStringFromDate(cycle.endDate!!, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(cycle.endDate!!, Utils.csvHourFormatHM)}")
+                    .append("${Utils.getStringFromDate(cycle.getEndDate()!!, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(cycle.getEndDate()!!, Utils.csvHourFormatHM)}")
                     .append(";")
                     .append(cycle.isFinished)
                     .append(";")
@@ -196,15 +189,11 @@ class DBManager {
         return leakDuration / 1000
     }
 
-    fun finishLastLeak(endDate: Date, didDry: Boolean){
-        val lastLeak = Leak().queryFirst { sort("startDate", Sort.DESCENDING) }?.takeIf { it.endDate == null } ?: return
-        val lastCycle = getLastCycle() ?: return
-        lastLeak.startDate?.let { leakStartDate ->
-            if (abs(endDate.time - leakStartDate.time) < CycleManager.MILLIS_IN_CYCLE) {
-                lastLeak.endDate = endDate
-                lastLeak.save()
-                lastCycle.wetTime += getWetTimeFor(lastLeak)?.toInt() ?: 0
-                lastCycle.save()
+    fun finishLastLeak(leak: Leak, endDate: Date, didDry: Boolean){
+        leak.startDate?.let { leakStartDate ->
+            if ((endDate.time - leakStartDate.time).absoluteValue < CycleManager.MILLIS_IN_CYCLE) {
+                leak.endDate = endDate
+                leak.save()
                 if (didDry) {
                     createDBEntry(DBEntryType.Dry, 0, endDate, "")
                 }
@@ -212,29 +201,12 @@ class DBManager {
         }
     }
 
+    fun getLastLeak(): Leak? {
+        return Leak().queryFirst { sort("startDate", Sort.DESCENDING) }
+    }
+
     fun createDBEntry(type: DBEntryType, value: Int, date: Date, extraInfo: String){
         DBEntry(type.value, value, date, extraInfo).save()
-    }
-
-    fun updateProgressForLastCycle(){
-        val lastCycle = getLastCycle() ?: return
-        lastCycle.progress = getProgressForLastCycle()
-        lastCycle.save()
-    }
-
-    fun getProgressForLastCycle() : Int {
-        val lastCycle = getLastCycle() ?: return 0
-        val currentWetTime = lastCycle.wetTime
-        val previousCycles = getPreviousCycles().takeIf { it.isNotEmpty() } ?: return 0
-        var totalWetTime = previousCycles.sumBy { cycle -> cycle.wetTime  }
-        totalWetTime /= previousCycles.size
-
-        if (totalWetTime == 0){
-            totalWetTime = 1
-        }
-
-        val progressPercentage = (100 - (currentWetTime * 100 / totalWetTime)).takeIf { it > 0 } ?: 0
-        return progressPercentage
     }
 
     fun getPreviousCycles() : List<Cycle> {

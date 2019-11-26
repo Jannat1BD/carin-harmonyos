@@ -119,7 +119,7 @@ class AddDrink : AppCompatActivity() {
                     date.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
                     val dateTime = date.time
 
-                    if (dateTime.after(cycle.startDate) && dateTime.before(cycle.endDate)) {
+                    if (dateTime.after(cycle.startDate) && dateTime.before(cycle.getEndDate())) {
                         DBManager.instance.addDrinkTo(cycle, drinkType, quantity, dateTime)
                         DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkType.name} - Day: ${cycle.number}")
                     }
