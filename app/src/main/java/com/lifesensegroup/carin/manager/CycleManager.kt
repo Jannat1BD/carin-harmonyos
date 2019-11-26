@@ -9,6 +9,7 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.MeasuringState
+import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Testing
 import com.vicpin.krealmextensions.save
 import io.realm.Sort
@@ -45,14 +46,19 @@ class CycleManager {
         val now = Date()
         for (cycle in cycles){
             if (now.time > cycle.endDate!!.time && !cycle.isFinished){
-                cycle.isFinished = true
-                cycle.progress = ProgressManager.instance.calculateProgressFor(cycle)
-                cycle.save()
+                finishCycle(cycle, now)
 
                 DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.endDate!!, "")
                 DBManager.instance.createDBEntry(DBEntryType.Progress, DBManager.instance.getProgressForLastCycle(), cycle.endDate!!, "After Day ${cycle.number!!}")
             }
         }
+    }
+
+    private fun finishCycle(cycle: Cycle, date: Date) {
+        cycle.isFinished = true
+        cycle.progress = ProgressManager.instance.calculateProgressFor(cycle)
+        cycle.save()
+        DBManager.instance.finishLastLeak(date, true)
     }
 
     fun getMeasuringState() : MeasuringState {
