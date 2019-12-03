@@ -18,10 +18,10 @@ import java.util.*
 open class Leak  (
         var activity: Int? = null,
         var cycleNumber: Int? = null,
-        var startDate: Date? = null
+        var startDate: Date? = null,
+        var endDate: Date? = null
 ) : RealmObject() {
     @PrimaryKey var id: Long? = null
-    var endDate: Date? = null
 
     fun getDuration(): Long? {
         return endDate?.let { end ->

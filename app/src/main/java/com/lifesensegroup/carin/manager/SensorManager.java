@@ -440,7 +440,7 @@ public class SensorManager {
          return obj;
     }
 
-    private void processSensorInput(String input) {
+    void processSensorInput(String input) {
         int delay = 1;
 
  		if (!input.contains("{")) // no json format so no event

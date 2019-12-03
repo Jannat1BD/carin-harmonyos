@@ -33,7 +33,7 @@ class Home : AppCompatActivity() {
 
         Utils.askForAccessCoarseLocationPermission(this)
 
-        if(!SensorManager.getInstance().bluetoothManagerIsInitialized()){
+        if (!SensorManager.getInstance().bluetoothManagerIsInitialized()) {
             SensorManager.getInstance().init()
         }
 
