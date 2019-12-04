@@ -190,14 +190,10 @@ class DBManager {
     }
 
     fun finishLastLeak(leak: Leak, endDate: Date, didDry: Boolean){
-        leak.startDate?.let { leakStartDate ->
-            if ((endDate.time - leakStartDate.time).absoluteValue < CycleManager.MILLIS_IN_CYCLE) {
-                leak.endDate = endDate
-                leak.save()
-                if (didDry) {
-                    createDBEntry(DBEntryType.Dry, 0, endDate, "")
-                }
-            }
+        leak.endDate = endDate
+        leak.save()
+        if (didDry) {
+            createDBEntry(DBEntryType.Dry, 0, endDate, "")
         }
     }
 
@@ -223,5 +219,9 @@ class DBManager {
 
     fun getDBEntries() : List<DBEntry> {
         return DBEntry().queryAll()
+    }
+
+    fun getLeaksForCycle(cycle: Cycle): List<Leak> {
+        return Leak().querySorted("startDate", Sort.ASCENDING) { equalTo("cycleNumber", cycle.number) }
     }
 }

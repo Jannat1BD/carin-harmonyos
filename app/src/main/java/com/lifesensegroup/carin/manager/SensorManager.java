@@ -334,7 +334,12 @@ public class SensorManager {
     private void createEventEntryInLocalDB(){
 
         if (sensorEvent == null) {
-            Log.d(TAG, "createEventEntryInLocalDB: sensorEvent is NULL"); // should not happen
+            Log.e(TAG, "createEventEntryInLocalDB: sensorEvent is NULL"); // should not happen
+            return;
+        }
+
+        if (sensorEvent.getEventType() == null) {
+            Log.e(TAG, "createEventEntryInLocalDB: sensorEventType is NULL"); // should not happen
             return;
         }
 
@@ -478,6 +483,8 @@ public class SensorManager {
                         createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
                     }
                     SensorManagerExternals.INSTANCE.increaseExpectedEvent();
+                } else {
+                    Log.e(TAG, "Event not valid!");
                 }
                 // clear event
                 sensorEvent = null;                                                                     // delete object
@@ -489,7 +496,7 @@ public class SensorManager {
                 try {
                     currentEventFromSensor = obj.getInt(SensorData.CUR_EVT.name());
                 }
-                catch (Exception i ) {
+                catch (Exception i) {
                     return;
                 }
 
