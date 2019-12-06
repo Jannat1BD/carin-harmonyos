@@ -153,6 +153,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
                 if (sensor.isSelected) {
                     SettingsManager.instance.set(Setting.StringType.SensorName, sensor.name)
                     SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.macAddress)
+                    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
                     break
                 }
             }
