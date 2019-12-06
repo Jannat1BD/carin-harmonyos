@@ -124,14 +124,23 @@ class DBManager {
             val startDate = leak.startDate?.let { date ->
                 "${Utils.getStringFromDate(date, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(date, Utils.csvHourFormatHM)}"
             } ?: "Unknown"
+
             val endDate = leak.endDate?.let { date ->
                 "${Utils.getStringFromDate(date, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(date, Utils.csvHourFormatHM)}"
-            } ?: "Unfinished"
+            } ?: run {
+                getCycle(leak.cycleNumber!!)!!.let { cycle ->
+                    if (cycle.isFinished) {
+                        val date = cycle.getEndDate()!!
+                        "${Utils.getStringFromDate(date, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(date, Utils.csvHourFormatHM)}"
+                    } else {
+                        "Unfinished"
+                    }
+                }
+            }
 
             val duration = leak.getDuration()?.let {
                     Utils.getTimeIntervalHMSfrom(it / 1000)
                 } ?: "Unfinished"
-
 
             val leakValues = StringBuilder()
                     .append(leak.id.toString())

@@ -29,7 +29,7 @@ open class Leak  (
         startDate?.let { start ->
             endDate?.let { end ->
                 duration = end.time - start.time
-            } ?: fun () {
+            } ?: run {
                 DBManager.instance.getCycle(cycleNumber!!)?.let { cycle ->
                     if (cycle.isFinished) {
                         val leaks = DBManager.instance.getLeaksForCycle(cycle)

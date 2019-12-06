@@ -493,11 +493,9 @@ public class SensorManager {
                         saveSensorEvent();  // only leak and dry events are supported for now, TODO: change
                     }
                     SensorManagerExternals.INSTANCE.increaseExpectedEvent();
-                } else {
-                    Log.e(TAG, "Event not valid!");
                 }
                 // clear event
-                sensorEvent = null;                                                                     // delete object
+                sensorEvent = null;      // delete object
                 sendSyncingStatusBroadcast(false);
                 readingOutEvent = false;
 
