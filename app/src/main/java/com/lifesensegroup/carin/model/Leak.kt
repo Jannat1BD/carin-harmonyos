@@ -9,7 +9,6 @@ package com.lifesensegroup.carin.model
 
 import com.lifesensegroup.carin.manager.DBManager
 import com.vicpin.krealmextensions.AutoIncrementPK
-import com.vicpin.krealmextensions.save
 import io.realm.RealmObject
 import io.realm.annotations.PrimaryKey
 import io.realm.annotations.RealmClass
@@ -25,20 +24,12 @@ open class Leak  (
 ) : RealmObject() {
     @PrimaryKey var id: Long? = null
 
-//    fun getDuration(): Long? {
-//        return endDate?.let { end ->
-//            startDate?.let { start ->
-//                end.time - start.time
-//            }
-//        }
-//    }
-
     fun getDuration(): Long? {
         var duration: Long? = null
         startDate?.let { start ->
             endDate?.let { end ->
                 duration = end.time - start.time
-            } ?: run {
+            } ?: fun () {
                 DBManager.instance.getCycle(cycleNumber!!)?.let { cycle ->
                     if (cycle.isFinished) {
                         val leaks = DBManager.instance.getLeaksForCycle(cycle)
@@ -51,8 +42,6 @@ open class Leak  (
                             val endDate = nextLeak.startDate
                             endDate!!.time - start.time
                         }
-                    } else {
-                        duration = null
                     }
                 }
             }

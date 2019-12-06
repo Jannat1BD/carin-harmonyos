@@ -15,7 +15,6 @@ import com.lifesensegroup.carin.enumeration.DrinkType
 import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*
-import kotlin.math.absoluteValue
 
 class DBManager {
 
@@ -128,9 +127,11 @@ class DBManager {
             val endDate = leak.endDate?.let { date ->
                 "${Utils.getStringFromDate(date, Utils.csvDateFormatYMD)} - ${Utils.getStringFromDate(date, Utils.csvHourFormatHM)}"
             } ?: "Unfinished"
-            val duration = getWetTimeFor(leak)?.let { seconds ->
-                Utils.getTimeIntervalHMSfrom(seconds)
-            } ?: "Unfinished"
+
+            val duration = leak.getDuration()?.let {
+                    Utils.getTimeIntervalHMSfrom(it / 1000)
+                } ?: "Unfinished"
+
 
             val leakValues = StringBuilder()
                     .append(leak.id.toString())
@@ -175,21 +176,7 @@ class DBManager {
         return csv.toString()
     }
 
-    fun getWetTimeFor(leak: Leak) : Long? {
-        val minimumLeakDuration: Long = 60 * 1000
-        var leakDuration = leak.startDate?.let { startDate ->
-            leak.endDate?.let { endDate ->
-                endDate.time - startDate.time
-            } ?: return null
-        } ?: return null
-        if (leakDuration < minimumLeakDuration){
-            leakDuration = minimumLeakDuration
-        }
-        // I return the seconds
-        return leakDuration / 1000
-    }
-
-    fun finishLastLeak(leak: Leak, endDate: Date, didDry: Boolean){
+    fun finishLeak(leak: Leak, endDate: Date, didDry: Boolean){
         leak.endDate = endDate
         leak.save()
         if (didDry) {

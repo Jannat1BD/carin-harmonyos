@@ -331,7 +331,7 @@ public class SensorManager {
         bluetoothGattForCommunication = sensor.connectGatt(context, true, callback);
     }
 
-    private void createEventEntryInLocalDB(){
+    private void saveSensorEvent(){
 
         if (sensorEvent == null) {
             Log.e(TAG, "createEventEntryInLocalDB: sensorEvent is NULL"); // should not happen
@@ -344,12 +344,22 @@ public class SensorManager {
         }
 
         if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-            SensorManagerExternals.INSTANCE.finishLastLeakIfNeeded(sensorEvent.getDate(), false);
+            Leak lastLeak = DBManager.instance.getLastLeak();
+            if (lastLeak != null) {
+                if (lastLeak.getEndDate() == null) {
+                    SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), false);
+                }
+            }
             SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
         }
 
         if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
-            SensorManagerExternals.INSTANCE.finishLastLeakIfNeeded(sensorEvent.getDate(), true);
+            Leak lastLeak = DBManager.instance.getLastLeak();
+            if (lastLeak != null) {
+                if (lastLeak.getEndDate() == null) {
+                    SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), true);
+                }
+            }
         }
     }
 
@@ -480,7 +490,7 @@ public class SensorManager {
                 // was busy with event
                 if ((readingOutEvent) && (validateEvent())) {
                     if ((sensorEvent.getEventType().contains(SensorData.LEAK.name())) || (sensorEvent.getEventType().contains(SensorData.DRY.name()))) {
-                        createEventEntryInLocalDB();                                                    // only leak and dry events are supported for now, TODO: change
+                        saveSensorEvent();  // only leak and dry events are supported for now, TODO: change
                     }
                     SensorManagerExternals.INSTANCE.increaseExpectedEvent();
                 } else {

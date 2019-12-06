@@ -125,16 +125,12 @@ object SensorManagerExternals {
         }
     }
 
-    fun finishLastLeakIfNeeded(endDate: Date, didDry: Boolean) {
-        DBManager.instance.getLastLeak()?.takeIf { it.endDate == null }?.let {
-            if (!isInTestMode) {
-                DBManager.instance.finishLastLeak(it, endDate, didDry)
-            } else {
-                if (didDry) {
-                    currentEventType = DBEntryType.Dry
-                    currentDate = endDate
-                }
-            }
+    fun finishLeak(leak: Leak, endDate: Date, didDry: Boolean) {
+        if (!isInTestMode) {
+            DBManager.instance.finishLeak(leak, endDate, didDry)
+        } else {
+            currentEventType = DBEntryType.Dry
+            currentDate = endDate
         }
     }
 
