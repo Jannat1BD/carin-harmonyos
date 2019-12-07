@@ -48,7 +48,7 @@
     <string name="october">Octobre</string>
     <string name="november">Novembre</string>
     <string name="december">Décembre</string>
-    <string name="progress">Progrès</string>
+    <string name="progress">Progrès %1$d%%</string>
     <string name="last_time_linked">Dernière connection:</string>
     <string name="linked_since">Connecté depuis:</string>
     <string name="never_linked">Aucune connection</string>

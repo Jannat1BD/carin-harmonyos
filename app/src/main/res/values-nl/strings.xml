@@ -51,7 +51,7 @@
     <string name="october">oktober</string>
     <string name="november">november</string>
     <string name="december">december</string>
-    <string name="progress">Vooruitgang</string>
+    <string name="progress">Vooruitgang %1$d%%</string>
     <string name="last_time_linked">Laatste keer verbonden:</string>
     <string name="linked_since">Verbonden vanaf</string>
     <string name="never_linked">Nooit verbonden</string>

@@ -2,9 +2,6 @@
 <resources>
     <!-- FRA: I added the real carin colors, why were there different colors?? -->
 
-    <!--<cotvNamename="colorPrimary">#3F51B5</color>-->
-    <!--<cotvNamename="colorPrimaryDark">#303F9F</color>-->
-    <!--<cotvNamename="colorAccent">#FF4081</color>-->
     <color name="lightViolet">#DBD8E3</color>
     <color name="violet">#A28E9C</color>
     <color name="persianGreen">#31B8B6</color>
@@ -28,10 +25,11 @@
 
     <color name="grey_button_pressed">#FFE5E5E5</color>
 
+    <color name="progress_chart_track">#DDDDDD</color>
+
     <color name="lifesense_dark_green">#FF25B1AF</color>
     <color name="lifesense_light_green">#FF8FC8C5</color>
     <color name="lifesense_dark_purple">#7e6779</color>
-    <!--<cotvNamename="lifesense_light_purple">#947D8F</color>-->
     <color name="lifesense_light_purple">#FFA791A4</color>
 
     <!-- RATING SCALE COLOURS-->
@@ -41,9 +39,6 @@
     <color name="rating_sentiment_3">#FFFDDF4A</color>
     <color name="rating_sentiment_4">#C6E637</color>
     <color name="rating_sentiment_5">#5EE639</color>
-<!--
-    <color name="rating_sentiment_4">#61de02</color>
-    <color name="rating_sentiment_5">#00E6B4</color> -->
 
     <!-- DRINKS -->
     <color name="alcohol">#B03580</color>

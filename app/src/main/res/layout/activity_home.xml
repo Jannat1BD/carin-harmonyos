@@ -90,9 +90,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.25"
-            tools:layout_editor_absoluteX="103dp"
-            tools:layout_editor_absoluteY="0dp" />
+            app:layout_constraintGuide_percent="0.25" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glVer2"
@@ -102,27 +100,25 @@
             app:layout_constraintGuide_percent="0.75" />
 
         <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/glVer3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.38" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/glVer4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.62" />
+
+        <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glHor1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.5" />
-
-        <!--
-    <com.txusballesteros.widgets.FitChart
-        android:id="@+id/progressDonut"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintRight_toLeftOf="@+id/glVer2"
-        app:layout_constraintBottom_toTopOf="@+id/tvProgressInfo"
-        app:layout_constraintVertical_chainStyle="packed"
-        app:backStrokeColor="@color/green_yellow"
-        app:strokeSize="5dp"
-        app:valueStrokeColor="@color/violet"
-        app:layout_constraintDimensionRatio="h,1:1"
-        app:layout_constraintLeft_toLeftOf="@+id/glVer1"
-        app:layout_constraintTop_toTopOf="@+id/glFrame" />
-        -->
 
         <ProgressBar
             android:id="@+id/progressDonut"
@@ -132,56 +128,43 @@
             android:background="@drawable/circle_shape"
             android:indeterminate="false"
             android:max="100"
-            android:progress="0"
+            android:progress="50"
             android:progressDrawable="@drawable/circular_progress"
-            app:layout_constraintBottom_toTopOf="@+id/tvProgressString"
-            app:layout_constraintDimensionRatio="h,1:1"
+            app:layout_constraintHeight_max="400dp"
+            app:layout_constraintBottom_toTopOf="@+id/tvProgress"
+            app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintLeft_toLeftOf="@+id/glVer1"
             app:layout_constraintRight_toLeftOf="@+id/glVer2"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imgCarinLogo"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_margin="40dp"
             android:tint="@color/violet"
+            app:layout_constraintHeight_max="200dp"
             app:layout_constraintBottom_toBottomOf="@+id/progressDonut"
             app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintLeft_toLeftOf="@+id/progressDonut"
-            app:layout_constraintRight_toRightOf="@+id/progressDonut"
+            app:layout_constraintLeft_toRightOf="@+id/glVer3"
+            app:layout_constraintRight_toLeftOf="@+id/glVer4"
             app:layout_constraintTop_toTopOf="@+id/progressDonut"
-            app:layout_constraintVertical_bias="0.0"
             app:srcCompat="@drawable/ic_carin_logo_black" />
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvProgressString"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:id="@+id/tvProgress"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:fontFamily="@font/futura_std_book"
+            android:gravity="center"
             android:lineSpacingExtra="3dp"
+            android:text="Progress 50%"
             android:textAlignment="center"
             android:textSize="@dimen/progressFontSize"
-            android:fontFamily="@font/futura_std_book"
+            android:layout_marginStart="56dp"
+            android:layout_marginEnd="56dp"
             app:layout_constraintBottom_toTopOf="@+id/glHor1"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintLeft_toLeftOf="@+id/progressDonut"
-            app:layout_constraintRight_toLeftOf="@+id/tvProgressInfoPercentage"
-            app:layout_constraintTop_toBottomOf="@+id/progressDonut" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvProgressInfoPercentage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:text=""
-            android:textSize="@dimen/progressFontSize"
-            android:fontFamily="@font/futura_std_book"
-            app:layout_constraintBaseline_toBaselineOf="@+id/tvProgressString"
-            app:layout_constraintLeft_toRightOf="@+id/tvProgressString"
-            app:layout_constraintRight_toRightOf="@+id/progressDonut" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
         <LinearLayout
             android:id="@+id/buttonsLayout"

@@ -51,7 +51,7 @@
     <string name="october">10月</string>
     <string name="november">11月</string>
     <string name="december">12月</string>
-    <string name="progress">改善度</string>
+    <string name="progress">改善度 %1$d%%</string>
     <string name="last_time_linked">前回接続したのは:</string>
     <string name="linked_since">接続開始は:</string>
     <string name="never_linked">接続したことがありません</string>

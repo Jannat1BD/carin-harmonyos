@@ -52,7 +52,7 @@
     <string name="october">十月</string>
     <string name="november">十一月</string>
     <string name="december">十二月</string>
-    <string name="progress">進度</string>
+    <string name="progress">進度 %1$d%%</string>
     <string name="last_time_linked">上次連結：</string>
     <string name="linked_since">連結自：</string>
     <string name="never_linked">從未連結</string>

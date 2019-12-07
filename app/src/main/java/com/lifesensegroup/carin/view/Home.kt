@@ -158,19 +158,19 @@ class Home : AppCompatActivity() {
 
     private fun setProgressChartDefault() {
         progressDonut.progress = 0
-        tvProgressInfoPercentage.text = ""
+        tvProgress.text = ""
     }
 
     private fun setProgressWillBeAvailableState() {
         progressDonut.progress = 0
-        tvProgressInfoPercentage.text = getString(R.string.progress_not_available)
+        tvProgress.text = getString(R.string.progress_not_available)
     }
 
     private fun setProgress() {
         DBManager.instance.getLastCycle()?.let {
             ProgressManager.instance.getProgressToShow()?.let { progress ->
                 progressDonut.progress = progress
-                tvProgressInfoPercentage.text = "$progress%"
+                tvProgress.text = String.format(getString(R.string.progress), progress)
             } ?: run {
                 setProgressWillBeAvailableState()
             }

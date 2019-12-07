@@ -52,7 +52,7 @@
     <string name="october">10월</string>
     <string name="november">11월</string>
     <string name="december">12월</string>
-    <string name="progress">진행내용</string>
+    <string name="progress">진행내용 %1$d%%</string>
     <string name="last_time_linked">마지막으로 연결 한 시간 :</string>
     <string name="linked_since">연결 이후 :</string>
     <string name="never_linked">연결 한 적이 없습니다.</string>

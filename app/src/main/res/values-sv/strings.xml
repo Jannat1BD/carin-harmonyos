@@ -50,7 +50,7 @@
     <string name="october">Aktober</string>
     <string name="november">November</string>
     <string name="december">December</string>
-    <string name="progress">Utveckling</string>
+    <string name="progress">Utveckling %1$d%%</string>
     <string name="last_time_linked">Senast uppkopplad:</string>
     <string name="linked_since">Uppkopplad sedan:</string>
     <string name="never_linked">Aldrig uppkopplad</string>
