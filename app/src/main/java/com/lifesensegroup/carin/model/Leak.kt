@@ -48,4 +48,10 @@ open class Leak  (
         }
         return duration
     }
+
+    fun getCycle(): Cycle? {
+        return cycleNumber?.let {
+            DBManager.instance.getCycle(it)
+        }
+    }
 }

@@ -15,9 +15,13 @@ class ProfileManager {
     private lateinit var prefs: SharedPreferences
     private lateinit var editor: SharedPreferences.Editor
 
+    init {
+        instance = this
+    }
+
     companion object {
         @JvmStatic
-        val instance = ProfileManager()
+        lateinit var instance: ProfileManager
         val VERSION = 1
     }
 

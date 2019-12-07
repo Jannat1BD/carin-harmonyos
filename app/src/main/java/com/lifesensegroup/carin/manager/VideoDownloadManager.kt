@@ -31,6 +31,7 @@ class VideoDownloadManager {
     private val cacheDir = File(Environment.getExternalStorageDirectory(), "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
 
     companion object {
+        @JvmStatic
         lateinit var instance: VideoDownloadManager
     }
 

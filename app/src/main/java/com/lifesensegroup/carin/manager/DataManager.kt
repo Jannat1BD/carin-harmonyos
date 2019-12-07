@@ -26,6 +26,7 @@ class DataManager {
     private val apiUrl = "https://dashboard.carinwear.com/api/v1/logs"
 
     companion object {
+        @JvmStatic
         lateinit var instance: DataManager
     }
 

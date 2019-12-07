@@ -23,6 +23,7 @@ class DBManager {
     }
 
     companion object {
+        @JvmStatic
         lateinit var instance: DBManager
         const val schemaVersion : Long = 8
     }

@@ -25,11 +25,12 @@ class SettingsManager {
 
     companion object {
         @JvmStatic
-        val instance = SettingsManager()
+        lateinit var instance: SettingsManager
         const val VERSION = 5
     }
 
     init {
+        instance = this
         prefs = PreferenceManager.getDefaultSharedPreferences(App.context())
         editor = prefs.edit()
         editor.apply()

@@ -42,6 +42,7 @@ object Setting {
         DidSendAppInstalledDBEntry("didSendAppInstalledDBEntry",false),
         DidShowQualityOfLifeDialogStart("didShowQualityOfLifeDialogStart", false),
         DidShowQualityOfLifeDialogEnd("didShowQualityOfLifeDialogEnd", false),
+        FixedLeaksEndDate("fixedLeaksEndDate", false)
     }
 
     enum class DateType(val value: String, val default: Date?){
