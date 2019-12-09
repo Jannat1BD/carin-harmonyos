@@ -61,6 +61,7 @@ class App : Application() {
         VideoDownloadManager()
         ProgressManager()
         OtherMigrationsManager()
+        SensorManager.createInstance()
 
         Utils.createUUIDIfNecessary()
 

@@ -49,17 +49,24 @@ import java.util.concurrent.TimeUnit;
 
 public class SensorManager {
 
-    private static SensorManager ourInstance = new SensorManager();
+    private static SensorManager instance = null;
+
     public static SensorManager getInstance() {
-        return ourInstance;
+        if (instance == null) {
+            createInstance();
+        }
+        return instance;
     }
 
-    public SensorManager init(){
-        this.context = App.context();
-        bluetoothManager = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
-        bluetoothAdapter = bluetoothManager.getAdapter();
-        return ourInstance;
+    public synchronized static void createInstance() {
+        if (instance == null) {
+            instance = new SensorManager();
+            instance.context = App.context();
+            instance.bluetoothManager = (BluetoothManager) App.context().getSystemService(Context.BLUETOOTH_SERVICE);
+            instance.bluetoothAdapter = instance.bluetoothManager.getAdapter();
+        }
     }
+
 
     private static final int REQUEST_ENABLE_BT = 1;
     private Context context;

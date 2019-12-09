@@ -33,10 +33,6 @@ class Home : AppCompatActivity() {
 
         Utils.askForAccessCoarseLocationPermission(this)
 
-        if (!SensorManager.getInstance().bluetoothManagerIsInitialized()) {
-            SensorManager.getInstance().init()
-        }
-
         NotificationsManager.getInstance().init(App.context())
 
         setButtonsListeners()

@@ -4,6 +4,8 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.widget.AppCompatButton
+import androidx.appcompat.widget.AppCompatTextView
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.SensorAction
@@ -37,7 +39,6 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
         }
 
         holder.btnBlink.onClick {
-            SensorManager()
             SensorManager.getInstance().sensorAction = SensorAction.BLINK
             SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
         }
@@ -78,8 +79,8 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
     }
 
     class SensorItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvName = view.tvSensorName
-        val tvAddress = view.tvSensorMacAddress
-        val btnBlink = view.btnBlink
+        val tvName: AppCompatTextView = view.tvSensorName
+        val tvAddress: AppCompatTextView = view.tvSensorMacAddress
+        val btnBlink: AppCompatButton = view.btnBlink
     }
 }
