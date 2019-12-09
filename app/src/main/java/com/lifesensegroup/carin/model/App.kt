@@ -12,7 +12,7 @@ import android.content.Context
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
-import com.lifesensegroup.carin.util.OtherMigrations
+import com.lifesensegroup.carin.util.OtherMigrationsManager
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
@@ -51,6 +51,8 @@ class App : Application() {
             SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
         }
 
+        // Init manager classes
+        ProfileManager()
         ProfileManager.instance.initPrefs()
         ProfileManager.instance.migrate()
         DBManager()
@@ -58,6 +60,7 @@ class App : Application() {
         DataManager()
         VideoDownloadManager()
         ProgressManager()
+        OtherMigrationsManager()
 
         Utils.createUUIDIfNecessary()
 
@@ -66,7 +69,7 @@ class App : Application() {
             SettingsManager.instance.set(Setting.StringType.SensorAddress, "TE:ST:SE:NS:OR:XD")
         }
 
-        OtherMigrations.instance.fixLeaksEndDateIfNeeded()
+        OtherMigrationsManager.instance.fixLeaksEndDateIfNeeded()
     }
 
     override fun onTerminate() {

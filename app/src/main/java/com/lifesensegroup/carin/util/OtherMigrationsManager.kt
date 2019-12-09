@@ -7,7 +7,7 @@ import com.vicpin.krealmextensions.query
 import com.vicpin.krealmextensions.save
 import java.util.*
 
-class OtherMigrations {
+class OtherMigrationsManager {
 
     init {
         instance = this
@@ -15,7 +15,7 @@ class OtherMigrations {
 
     companion object {
         @JvmStatic
-        lateinit var instance: OtherMigrations
+        lateinit var instance: OtherMigrationsManager
         private set
     }
 
