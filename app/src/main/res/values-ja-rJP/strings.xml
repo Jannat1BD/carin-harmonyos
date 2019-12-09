@@ -122,7 +122,7 @@
     <string name="seconds">秒</string>
     <string name="country">国</string>
     <string name="sensor_type_question">使用するセンサーを選んでください</string>
-    <string name="access_coarse_location_permission_reason">カリンアプリに<b>位置情報の使用を許可</b> してください。\nカリンアプリをカリンセンサーに接続してください</string>
+    <string name="access_fine_location_permission_reason">カリンアプリに<b>位置情報の使用を許可</b> してください。\nカリンアプリをカリンセンサーに接続してください</string>
     <string name="write_external_storage_permission_reason">カリンアプリはこのスマホの<b>内部メモリ</b> に測定データを保存します</string>
     <string name="history">以前のビデオを見る</string>
     <string name="exercises">エクササイズ</string>

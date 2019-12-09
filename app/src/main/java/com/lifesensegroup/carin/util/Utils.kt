@@ -53,13 +53,13 @@ object Utils {
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
     const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
 
-    fun askForAccessCoarseLocationPermission(activity: Activity) {
-        if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+    fun askForAccessFineLocationPermission(activity: Activity) {
+        if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
         {
             val dialog = AlertDialog.Builder(activity)
-                    .setMessage(activity.resources.getText(R.string.access_coarse_location_permission_reason))
+                    .setMessage(activity.resources.getText(R.string.access_fine_location_permission_reason))
                     .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _ , _ ->
-                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), RequestCode.REQUEST_COARSE_LOCATION_PERMISSIONS.value)
+                        ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), RequestCode.REQUEST_FINE_LOCATION_PERMISSIONS.value)
                     }.show()
             dialog.customized()
         }

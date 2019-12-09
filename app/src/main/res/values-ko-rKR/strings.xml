@@ -127,7 +127,7 @@
     <string name="seconds">초</string>
     <string name="country">국가</string>
     <string name="sensor_type_question">사용하는 센서를 선택하여 주십시요.</string>
-    <string name="access_coarse_location_permission_reason">Carin App에 <b>위치 정보의 사용 권한을 허락</b>하여 주십시요.\nCarin app에 센서를 연결하여 주십시오.</string>
+    <string name="access_fine_location_permission_reason">Carin App에 <b>위치 정보의 사용 권한을 허락</b>하여 주십시요.\nCarin app에 센서를 연결하여 주십시오.</string>
     <string name="write_external_storage_permission_reason">Carin App은 당신의 스마트폰 기기의 <b>내부 메모리</b> 에 측정 정보를 저장합니다.</string>
     <string name="measuring_day_notifications_channel">"측정일" 알림</string>
     <string name="daily_notifications_channel">매일 알림</string>

@@ -113,7 +113,7 @@
     <string name="seconds">Sekunden</string>
     <string name="country">Land</string>
     <string name="sensor_type_question">Welchen Sensor haben Sie?</string>
-    <string name="access_coarse_location_permission_reason">Carin benötigt die <b>Standortgenehmigung</b> die Nutzung des Bluetooth.\nErmöglichen Carin, um sich mit Ihrem Sensor zu verbinden.</string>
+    <string name="access_fine_location_permission_reason">Carin benötigt die <b>Standortgenehmigung</b> die Nutzung des Bluetooth.\nErmöglichen Carin, um sich mit Ihrem Sensor zu verbinden.</string>
     <string name="write_external_storage_permission_reason">Carin benötigt Zugriff auf die <b>internen Speicher</b> Ihres Geräts, um Ihre Zusammenfassung zu speichern.</string>
     <string name="history">Verlauf</string>
     <string name="exercises">Übungen</string>

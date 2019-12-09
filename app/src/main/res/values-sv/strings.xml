@@ -120,7 +120,7 @@
     <string name="seconds">sekunder</string>
     <string name="country">Land</string>
     <string name="sensor_type_question">Vilken sensor har du?</string>
-    <string name="access_coarse_location_permission_reason">Carin kräver <b>platsåtkomst</b> för att använda Bluetooth.\nTillåt Carin att ansluta till din sensor.</string>
+    <string name="access_fine_location_permission_reason">Carin kräver <b>platsåtkomst</b> för att använda Bluetooth.\nTillåt Carin att ansluta till din sensor.</string>
     <string name="write_external_storage_permission_reason">Carin kräver åtkomst till din enhets <b>interna minne</b> för att kunna spara din sammanställning.</string>
     <string name="history">Historik</string>
     <string name="exercises">Övningar</string>

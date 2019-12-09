@@ -86,7 +86,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == RequestCode.REQUEST_COARSE_LOCATION_PERMISSIONS.value) {
+        if (requestCode == RequestCode.REQUEST_FINE_LOCATION_PERMISSIONS.value) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startScanning()
             } else {
@@ -101,10 +101,10 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
 
     private fun shouldStartScanning() {
         if (Build.VERSION.SDK_INT >= 23) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                 startScanning()
             } else {
-                Utils.askForAccessCoarseLocationPermission(this)
+                Utils.askForAccessFineLocationPermission(this)
             }
         } else {
             startScanning()

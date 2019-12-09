@@ -156,7 +156,7 @@
     <string name="cancel_measuring_day_confirmation_message">Czy na pewno chcesz usunąć bieżący pomiar dzienny i wszystkie związane z nim dane?</string>
     <string name="cancel_measurement">Usuń pomiar</string>
     <string name="keep_measuring">Zachowaj pomiar</string>
-    <string name="access_coarse_location_permission_reason">W celu połączenia z Bluetooth Carin potrzebuje dostępu do <b>lokalizacji urządzenia</b> Zezwól Carin na połączenie z twoim czujnikiem.</string>
+    <string name="access_fine_location_permission_reason">W celu połączenia z Bluetooth Carin potrzebuje dostępu do <b>lokalizacji urządzenia</b> Zezwól Carin na połączenie z twoim czujnikiem.</string>
     <string name="write_external_storage_permission_reason">Carin potrzebuje dostępu do <b>wewnętrznej pamięci</b> by zapisywać dane i filmy.</string>
     <string name="daily_notifications_channel">Codzienne powiadomienia</string>
     <string name="mit_license">Licencja MIT</string>

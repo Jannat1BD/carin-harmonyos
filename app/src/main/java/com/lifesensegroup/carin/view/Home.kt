@@ -31,7 +31,7 @@ class Home : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        Utils.askForAccessCoarseLocationPermission(this)
+        Utils.askForAccessFineLocationPermission(this)
 
         NotificationsManager.getInstance().init(App.context())
 
