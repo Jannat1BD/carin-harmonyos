@@ -19,9 +19,7 @@ import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate
 import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.SensorManager
-import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.SensorItem
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
@@ -81,7 +79,8 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
         btnInfo.onClick { showConnectionGuide() }
         btnPair.onClick { saveNewSensorInfo() }
 
-        shouldStartScanning()
+        SensorDiscoveryManager.startDiscovery(this)
+        //shouldStartScanning()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -221,6 +220,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, ShowScannedSens
         sensorManager.unregisterReceiver()
         sensorManager.sensorActionDelegate = null
         sensorManager.showScannedSensorsDelegate = null
+        SensorDiscoveryManager.stopDiscovery()
     }
 
     override fun actionStarted() {
