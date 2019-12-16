@@ -12,8 +12,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 123
-        versionName "2.5.5"
+        versionCode 124
+        versionName "2.5.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
@@ -64,9 +64,11 @@ dependencies {
     implementation 'joda-time:joda-time:2.10.1'
     implementation 'no.nordicsemi.android:dfu:1.9.0'
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+    implementation 'no.nordicsemi.android:ble:2.1.1'
+    implementation 'no.nordicsemi.android.support.v18:scanner:1.4.2'
 
     testImplementation 'junit:junit:4.12'
-    testImplementation "com.google.truth:truth:0.42"
+    testImplementation "com.google.truth:truth:1.0"
     testImplementation 'org.json:json:20180130'
 
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'

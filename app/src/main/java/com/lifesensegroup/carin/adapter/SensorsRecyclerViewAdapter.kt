@@ -1,6 +1,8 @@
 package com.lifesensegroup.carin.adapter
 
+import android.bluetooth.BluetoothDevice
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,7 +20,7 @@ import org.jetbrains.anko.sdk25.coroutines.onClick
 
 class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<SensorsRecyclerViewAdapter.SensorItemViewHolder>() {
 
-    private val sensorsList = arrayListOf<SensorItem>()
+    private var sensorsList = mutableListOf<SensorItem>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SensorItemViewHolder {
         val itemView = LayoutInflater.from(parent.context).inflate(R.layout.sensor_item, parent, false)
@@ -48,14 +50,12 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
             sensorItem.isSelected = true
             notifyDataSetChanged()
 
-            if (context is PairNewSensor) {
-                context.enableConnectButton()
-            }
+            (context as? PairNewSensor)?.enableConnectButton()
         }
     }
 
     override fun getItemCount(): Int {
-        return sensorsList.size
+        return sensorsList.count()
     }
 
     private fun resetSelection() {
@@ -64,8 +64,10 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
         }
     }
 
-    fun addSensor(deviceCell: SensorItem) {
-        sensorsList.add(deviceCell)
+    fun setSensors(sensors: Set<BluetoothDevice>) {
+        clearList()
+        val newSensorsList = sensors.map { SensorItem(it.name, it.address) } as MutableList<SensorItem>
+        sensorsList.addAll(newSensorsList)
         notifyDataSetChanged()
     }
 

@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.manager
 
+import android.Manifest
 import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
@@ -7,60 +8,145 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Handler
+import android.os.ParcelUuid
 import android.util.Log
 import android.widget.Toast
-import androidx.core.app.ActivityCompat.startActivityForResult
+import androidx.core.content.ContextCompat
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.RequestCode
-import com.lifesensegroup.carin.model.SensorItem
-import java.util.*
+import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
+import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.BluetoothUtils
+import com.lifesensegroup.carin.util.Utils
+import no.nordicsemi.android.support.v18.scanner.BluetoothLeScannerCompat
+import no.nordicsemi.android.support.v18.scanner.ScanCallback
+import no.nordicsemi.android.support.v18.scanner.ScanResult
+import no.nordicsemi.android.support.v18.scanner.ScanSettings
+import no.nordicsemi.android.support.v18.scanner.ScanFilter
 
-object SensorDiscoveryManager {
+class SensorDiscoveryManager private constructor(private var delegate: SensorDiscovererDelegate) {
 
-    private var startDiscoveryDate: Date? = null
-    private var bluetoothAdapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
-    private var sensorsFound = mutableSetOf<SensorItem>()
+    private val SCAN_PERIOD: Long = 10000
 
-    fun startDiscovery(activity: Activity) {
-        bluetoothAdapter?.let {
-            if (!it.isEnabled) {
-                val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
-                startActivityForResult(activity, enableBtIntent, RequestCode.ENABLE_BLUETOOTH.value, null)
-            }
-            val filter = IntentFilter(BluetoothDevice.ACTION_FOUND)
-            activity.registerReceiver(receiver, filter)
-            startDiscoveryDate = Date()
-            bluetoothAdapter?.startDiscovery()
-        } ?: Toast.makeText(activity, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show()
+    companion object {
+        @Volatile
+        private var instance: SensorDiscoveryManager? = null
+
+        fun getInstance(delegate: SensorDiscovererDelegate) =
+                instance ?: synchronized(this) {
+                    instance ?: SensorDiscoveryManager(delegate).also { instance = it }
+                }
     }
 
-    fun stopDiscovery(activity: Activity) {
-        activity.unregisterReceiver(receiver)
-        sensorsFound.clear()
-        bluetoothAdapter?.cancelDiscovery()
-    }
+    private var activity = delegate as? Activity
+    private var sensorsFound = mutableSetOf<BluetoothDevice>()
+    private val handler = Handler()
+    private var scanner = BluetoothLeScannerCompat.getScanner()
+    private var isScanning = false
 
-    private val receiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            Log.d("INTENT", intent.toString())
-            intent.action?.let { action ->
-                Log.d("ACTION", action)
-                when(intent.action) {
-                    BluetoothDevice.ACTION_FOUND -> {
-                        val elapsedTime = (Date().time - startDiscoveryDate!!.time) / 1000
-                        Log.d("Scanned for...", "$elapsedTime seconds")
-                        (intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice)?.let { device ->
-                            device.name?.takeIf { it.startsWith("LSG1") && !sensorsFound.map { it.name }.contains(it) }?.let { deviceName ->
-                                val deviceHardwareAddress = device.address
-                                sensorsFound.add(SensorItem(deviceName, deviceHardwareAddress))
-                                Log.d("DEVICE FOUND", "$deviceName - $deviceHardwareAddress")
-                            }
-                        }
+    fun shouldStartDiscovery() {
+        if (App.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+            activity?.let { activity ->
+                activity.registerReceiver(broadcastReceiver, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED))
+
+                if (Build.VERSION.SDK_INT >= 23) {
+                    if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                        scanBleDevices(true)
+                    } else {
+                        Utils.askForAccessFineLocationPermission(activity)
                     }
-                    else -> {}
+                } else {
+                    scanBleDevices(true)
                 }
             }
+        } else {
+            activity?.let {
+                Toast.makeText(it, R.string.bluetooth_le_not_supported, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
+    fun stopDiscovery() {
+        sensorsFound.clear()
+        scanBleDevices(false)
+        handler.removeCallbacksAndMessages(null)
+        activity?.unregisterReceiver(broadcastReceiver)
+        instance = null
+    }
+
+    private val callback = object : ScanCallback() {
+        override fun onScanResult(callbackType: Int, result: ScanResult) {
+            val device = result.device
+            if (!sensorsFound.map { it.name }.contains(device.name)) {
+                sensorsFound.add(device)
+                delegate.setFoundSensors(sensorsFound)
+            }
+        }
+
+        override fun onScanFailed(errorCode: Int) {
+            Log.e("SCAN_FAILED", errorCode.toString())
+        }
+    }
+
+    private fun scanBleDevices(enable: Boolean) {
+        val filter = ScanFilter.Builder()
+                .setServiceUuid(ParcelUuid(BluetoothUtils.sensorUUID))
+                .build()
+
+        val settings = ScanSettings.Builder()
+                .setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES)
+                .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
+                .setUseHardwareBatchingIfSupported(true)
+                .build()
+
+        fun startScanning() {
+            delegate.discoveryStarted()
+            sensorsFound.clear()
+            delegate.setFoundSensors(emptySet())
+            isScanning = true
+            scanner.startScan(listOf(filter), settings, callback)
+            Log.d("SCANNING..", "STARTED")
+        }
+
+        fun stopScanning() {
+            delegate.discoveryFinished()
+            isScanning = false
+            scanner.stopScan(callback)
+            Log.d("SCANNING..", "FINISHED")
+        }
+
+        when (enable) {
+            true -> {
+                if (isScanning) {
+                    stopScanning()
+                }
+                handler.postDelayed({ stopScanning() }, SCAN_PERIOD)
+                startScanning()
+            }
+            false -> stopScanning()
+        }
+    }
+
+    private val broadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            intent?.let {
+                val state = it.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.STATE_OFF)
+                val prevState = it.getIntExtra(BluetoothAdapter.EXTRA_PREVIOUS_STATE, BluetoothAdapter.STATE_OFF)
+                when (state) {
+                    BluetoothAdapter.STATE_ON -> {
+                        if (prevState != BluetoothAdapter.STATE_ON && prevState == BluetoothAdapter.STATE_TURNING_ON) {
+                            scanBleDevices(true)
+                        }
+                    }
+                    BluetoothAdapter.STATE_OFF -> {
+                        if (prevState != BluetoothAdapter.STATE_OFF && prevState == BluetoothAdapter.STATE_TURNING_OFF) {
+                            scanBleDevices(false)
+                        }
+                    }
+                }
+            }
         }
     }
 }

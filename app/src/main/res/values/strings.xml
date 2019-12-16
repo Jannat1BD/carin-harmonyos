@@ -100,6 +100,7 @@
     <string name="information">information</string>
     <string name="about">About</string>
     <string name="bluetooth_not_supported">Your device doesn\'t support Bluetooth.</string>
+    <string name="bluetooth_le_not_supported">Your device doesn\'t support Bluetooth Low Energy.</string>
     <string name="app_uses_libraries">This app used the following open-source libraries:</string>
     <string name="close">Close</string>
     <string name="email_subject">Carin - Data Export</string>
@@ -195,6 +196,8 @@
     <string name="sentiment_3_description">Incontinence affects me about once a week.</string>
     <string name="sentiment_4_description">Incontinence affects me every few weeks.</string>
     <string name="sentiment_5_description">Incontinence never affects me.</string>
+    <string name="looking_for_sensors">Looking for sensors</string>
+    <string name="scan">Scan</string>
 
 
     <!-- Arrays -->

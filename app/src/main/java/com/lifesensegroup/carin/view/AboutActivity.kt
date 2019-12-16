@@ -182,6 +182,7 @@ class AboutActivity : AppCompatActivity() {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != Activity.RESULT_OK) return
         when (requestCode){
             REQUEST_ENABLE_BT -> launchDeviceSearch()
