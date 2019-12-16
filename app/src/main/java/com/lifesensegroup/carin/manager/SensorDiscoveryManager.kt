@@ -28,7 +28,7 @@ import no.nordicsemi.android.support.v18.scanner.ScanFilter
 
 class SensorDiscoveryManager private constructor(private var delegate: SensorDiscovererDelegate) {
 
-    private val SCAN_PERIOD: Long = 10000
+    private val SCAN_PERIOD: Long = 12000
 
     companion object {
         @Volatile
@@ -107,14 +107,13 @@ class SensorDiscoveryManager private constructor(private var delegate: SensorDis
             delegate.setFoundSensors(emptySet())
             isScanning = true
             scanner.startScan(listOf(filter), settings, callback)
-            Log.d("SCANNING..", "STARTED")
         }
 
         fun stopScanning() {
+            handler.removeCallbacksAndMessages(null)
             delegate.discoveryFinished()
             isScanning = false
             scanner.stopScan(callback)
-            Log.d("SCANNING..", "FINISHED")
         }
 
         when (enable) {
@@ -127,6 +126,15 @@ class SensorDiscoveryManager private constructor(private var delegate: SensorDis
             }
             false -> stopScanning()
         }
+    }
+
+    private fun interruptScanning() {
+        handler.removeCallbacksAndMessages(null)
+        delegate.discoveryFinished()
+        isScanning = false
+        scanner.stopScan(callback)
+        sensorsFound.clear()
+        delegate.setFoundSensors(emptySet())
     }
 
     private val broadcastReceiver = object : BroadcastReceiver() {
@@ -142,7 +150,7 @@ class SensorDiscoveryManager private constructor(private var delegate: SensorDis
                     }
                     BluetoothAdapter.STATE_OFF -> {
                         if (prevState != BluetoothAdapter.STATE_OFF && prevState == BluetoothAdapter.STATE_TURNING_OFF) {
-                            scanBleDevices(false)
+                            interruptScanning()
                         }
                     }
                 }

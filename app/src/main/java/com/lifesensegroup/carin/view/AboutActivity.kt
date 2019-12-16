@@ -9,13 +9,13 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import android.util.Log
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.LibrariesAdapter
 import com.lifesensegroup.carin.enumeration.License
+import com.lifesensegroup.carin.enumeration.RequestCode
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SensorFirmwareUpdateManager
@@ -33,9 +33,6 @@ import org.json.JSONObject
 import java.lang.IllegalArgumentException
 
 class AboutActivity : AppCompatActivity() {
-
-    private val REQUEST_ENABLE_BT = 0
-    private val REQUEST_CONNECT_DEVICE_BT = 1
 
     private var librariesList = emptyList<Library>().toMutableList()
 
@@ -104,8 +101,8 @@ class AboutActivity : AppCompatActivity() {
 
     private fun setButtonsListeners(){
         btnClose.setOnClickListener { finish() }
-        btnPairNewSensorElevatedFilled.setOnClickListener { connectNewSensor() }
-        btnPairNewSensorOutlined.setOnClickListener { connectNewSensor() }
+        btnPairNewSensorElevatedFilled.setOnClickListener { shouldStartPairNewSensor() }
+        btnPairNewSensorOutlined.setOnClickListener { shouldStartPairNewSensor() }
 
         tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
         tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
@@ -146,12 +143,12 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
-    private fun connectNewSensor(){
+    private fun shouldStartPairNewSensor(){
         BluetoothAdapter.getDefaultAdapter()?.let {
             if (it.isEnabled){
-                startActivityForResult(Intent(this@AboutActivity, PairNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
+                startActivity(Intent(this, PairNewSensor::class.java))
             } else {
-                startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), REQUEST_ENABLE_BT)
+                startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), RequestCode.ENABLE_BLUETOOTH.value)
             }
         } ?: (
                 AlertDialog.Builder(this@AboutActivity)
@@ -160,10 +157,6 @@ class AboutActivity : AppCompatActivity() {
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .show()
                 )
-    }
-
-    private fun launchDeviceSearch(){
-        startActivityForResult(Intent(this@AboutActivity, PairNewSensor::class.java), REQUEST_CONNECT_DEVICE_BT)
     }
 
     private fun setUpdateFirmwareButton() {
@@ -183,14 +176,11 @@ class AboutActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode != Activity.RESULT_OK) return
         when (requestCode){
-            REQUEST_ENABLE_BT -> launchDeviceSearch()
-            REQUEST_CONNECT_DEVICE_BT -> {
-                val name = data?.getStringExtra(PairNewSensor.EXTRA_DEVICE_NAME)
-                val address = data?.getStringExtra(PairNewSensor.EXTRA_DEVICE_ADDRESS)
-                Log.d("Extra tvName", name)
-                Log.d("Extra tvAddress", address)
+            RequestCode.ENABLE_BLUETOOTH.value -> {
+                if (resultCode == Activity.RESULT_OK) {
+                    shouldStartPairNewSensor()
+                }
             }
         }
     }

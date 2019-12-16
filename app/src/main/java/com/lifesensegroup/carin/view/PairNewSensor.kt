@@ -1,32 +1,22 @@
 package com.lifesensegroup.carin.view
 
-import android.Manifest
+import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
-import android.util.AttributeSet
-import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.util.Log
 import android.view.View
 import android.widget.Toast
-import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
 import com.lifesensegroup.carin.enumeration.*
-import com.lifesensegroup.carin.interfaces.SensorActionDelegate
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
-import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate
 import com.lifesensegroup.carin.manager.*
-import com.lifesensegroup.carin.model.SensorItem
-import com.lifesensegroup.carin.util.BluetoothUtils
-import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_pair_new_sensor.*
 import org.jetbrains.anko.clearTop
@@ -36,15 +26,11 @@ import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.uiThread
 import java.util.*
 
-class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate, ShowScannedSensorsDelegate,*/ SensorDiscovererDelegate {
+class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate*/ SensorDiscovererDelegate {
 
     companion object {
-        const val EXTRA_DEVICE_NAME = "device_name"
-        const val EXTRA_DEVICE_ADDRESS = "device_address"
         const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
         const val EXTRA_SHOULD_CONNECT_AFTER_CLOSING = "should_connect_after_closing"
-
-        private const val REQUEST_ENABLE_BT = 1
     }
 
     private lateinit var sensorsRecyclerViewAdapter: SensorsRecyclerViewAdapter
@@ -84,25 +70,24 @@ class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate, ShowScannedSe
         sensorManager.sensorActionDelegate = this
         */
 
-
         btnInfo.onClick { showConnectionGuide() }
         btnPair.onClick { saveNewSensorInfo() }
         btnScan.onClick {
             disableConnectButton()
-            SensorDiscoveryManager.getInstance(this@PairNewSensor).shouldStartDiscovery()
+            shouldStartDiscovery()
+
         }
 
+        hideScanningUI()
         disableConnectButton()
-        SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
-        //shouldStartScanning()
+        shouldStartDiscovery()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == RequestCode.REQUEST_FINE_LOCATION_PERMISSIONS.value) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                //startScanning()
-                SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
+                shouldStartDiscovery()
             } else {
                 if (comingFromQuestions) {
                     startActivity(intentFor<Home>().clearTop())
@@ -113,19 +98,35 @@ class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate, ShowScannedSe
         }
     }
 
-    private fun startScanning() {
-        sensorsRecyclerViewAdapter.clearList()
-        sensorManager.discoveredSensors.clear()
-        sensorManager.scanForSensors()
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            RequestCode.ENABLE_BLUETOOTH.value -> {
+                if (resultCode == Activity.RESULT_OK) {
+                    shouldStartDiscovery()
+                }
+            }
+        }
     }
 
-    private fun checkBluetoothConnection() {
-        bluetoothAdapter?.let {
-            if (!it.isEnabled) {
-                val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
-                startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT)
+    private fun shouldStartDiscovery() {
+        BluetoothAdapter.getDefaultAdapter()?.let {
+            if (packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+                if (it.isEnabled) {
+                    SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
+                } else {
+                    startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), RequestCode.ENABLE_BLUETOOTH.value)
+                }
+            } else {
+                Toast.makeText(this, R.string.bluetooth_le_not_supported, Toast.LENGTH_LONG).show()
             }
-        } ?: Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show()
+        } ?: Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_LONG).show()
+    }
+
+    private fun hideScanningUI() {
+        tvScanning.visibility = View.INVISIBLE
+        scanningProgressCircle.visibility = View.INVISIBLE
+        btnScan.visibility = View.INVISIBLE
     }
 
     private fun showConnectionGuide() {
@@ -239,12 +240,6 @@ class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate, ShowScannedSe
     override fun actionFinished() {
         closeActionPopup()
     }
-
-    override fun newSensorDiscovered(sensor: BluetoothDevice) {
-        sensorsRecyclerViewAdapter.addSensor(SensorItem(sensor.name, sensor.address))
-        if (scanningProgressCircle.visibility == View.VISIBLE) {
-            scanningProgressCircle.visibility = View.GONE
-        }
     }*/
 
     override fun setFoundSensors(sensors: Set<BluetoothDevice>) {
