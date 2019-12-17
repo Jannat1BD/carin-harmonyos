@@ -23,7 +23,13 @@ class ProgressManager {
         if(totalWetTime == 0L){
             totalWetTime = 1
         }
-        val progressPercentage = (100 - (wetTime * 100 / totalWetTime))
+        var progressPercentage = (100 - (wetTime * 100 / totalWetTime))
+        if (progressPercentage < 0) {
+            progressPercentage = 0
+        }
+        if (progressPercentage > 100) {
+            progressPercentage = 100
+        }
         return progressPercentage.toInt()
     }
 
