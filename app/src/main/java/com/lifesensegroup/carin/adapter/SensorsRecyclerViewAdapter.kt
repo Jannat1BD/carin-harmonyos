@@ -2,7 +2,6 @@ package com.lifesensegroup.carin.adapter
 
 import android.bluetooth.BluetoothDevice
 import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,8 +9,8 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.SensorAction
-import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.interfaces.SensorActionDelegate
+import com.lifesensegroup.carin.manager.SensorBlinking.SensorBlinkingManager
 import com.lifesensegroup.carin.model.SensorItem
 import com.lifesensegroup.carin.view.PairNewSensor
 import kotlinx.android.synthetic.main.sensor_item.view.*
@@ -41,8 +40,12 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
         }
 
         holder.btnBlink.onClick {
-            SensorManager.getInstance().sensorAction = SensorAction.BLINK
-            SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
+            (context as? SensorActionDelegate)?.let {
+                SensorBlinkingManager.getInstance(it).blinkSensor(sensorItem.macAddress)
+            }
+
+//            SensorManager.getInstance().sensorAction = SensorAction.BLINK
+//            SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
         }
 
         holder.itemView.onClick {
