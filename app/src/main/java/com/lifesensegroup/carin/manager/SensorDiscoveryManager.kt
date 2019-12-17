@@ -92,7 +92,7 @@ class SensorDiscoveryManager private constructor(private var delegate: SensorDis
 
     private fun scanBleDevices(enable: Boolean) {
         val filter = ScanFilter.Builder()
-                .setServiceUuid(ParcelUuid(BluetoothUtils.sensorUUID))
+                .setServiceUuid(ParcelUuid(BluetoothUtils.serviceUUID))
                 .build()
 
         val settings = ScanSettings.Builder()

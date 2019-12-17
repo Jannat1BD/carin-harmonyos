@@ -12,7 +12,8 @@ import java.util.*
 
 object BluetoothUtils {
 
-    val sensorUUID: UUID = UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E")
+    val serviceUUID: UUID = UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E")
+    val charUUID: UUID = UUID.fromString("00001525-3EDB-ECAC-9B4B-631F8A7F885E")
 
     fun askToTurnOnBluetoothIfNeeded(activity: Activity) {
         val btManager = activity.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager?

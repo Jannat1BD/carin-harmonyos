@@ -23,7 +23,6 @@ import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.SensorCommand;
 import com.lifesensegroup.carin.enumeration.SensorData;
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
-import com.lifesensegroup.carin.interfaces.ShowScannedSensorsDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
@@ -34,7 +33,6 @@ import com.lifesensegroup.carin.util.SensorEvent;
 
 import org.json.JSONObject;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -114,13 +112,10 @@ public class SensorManager {
 
     private boolean isInTestMode = false;
 
-    public BluetoothManager bluetoothManager;
-    public BluetoothAdapter bluetoothAdapter;
-
-    public List<BluetoothDevice> discoveredSensors = new ArrayList<>();
+    private BluetoothManager bluetoothManager;
+    private BluetoothAdapter bluetoothAdapter;
 
     public SensorActionDelegate sensorActionDelegate;
-    public ShowScannedSensorsDelegate showScannedSensorsDelegate;
 
     private UpdateAlert alertForSensorFirmwareUpdateProgress = null;
 
@@ -130,7 +125,7 @@ public class SensorManager {
         isInTestMode = true;
     }
 
-    public void scanForSensors(){
+    private void scanForSensors(){
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -164,25 +159,6 @@ public class SensorManager {
                                     autoReconnect = false;
                                     bluetoothAdapter.cancelDiscovery();
                                     startCommunication(device);
-                                }
-                            }
-
-                            if(showScannedSensorsDelegate != null){
-                                boolean sensorIsInList = false;
-
-                                // FRA: I check if the sensor isn't already in the list, to avoid duplicates
-                                for (BluetoothDevice sensor : discoveredSensors) {
-                                    if (sensor.getName().equals(deviceName)) {
-                                        sensorIsInList = true;
-                                    }
-                                }
-
-                                // FRA: I exclude the sensors already in the list and my current saved sensor
-                                if (!sensorIsInList) {
-                                    Log.d("Sensor found", deviceName);
-
-                                    discoveredSensors.add(device);
-                                    showScannedSensorsDelegate.newSensorDiscovered(device);
                                 }
                             }
                         }

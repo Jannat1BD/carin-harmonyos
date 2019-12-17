@@ -15,6 +15,7 @@ import android.widget.Toast
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
 import com.lifesensegroup.carin.enumeration.*
+import com.lifesensegroup.carin.interfaces.SensorActionDelegate
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.customized
@@ -26,7 +27,7 @@ import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.uiThread
 import java.util.*
 
-class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate*/ SensorDiscovererDelegate {
+class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovererDelegate {
 
     companion object {
         const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
@@ -56,19 +57,11 @@ class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate*/ SensorDiscov
 
         sensorsRecyclerViewAdapter = SensorsRecyclerViewAdapter(this)
         sensorManager = SensorManager.getInstance()
-        //bluetoothAdapter = sensorManager.bluetoothAdapter
-
-//        BluetoothUtils.askToTurnOnBluetoothIfNeeded(this)
-//        checkBluetoothConnection()
 
         rvSensorsList.adapter = sensorsRecyclerViewAdapter
         rvSensorsList.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-
-        //scanningProgressCircle.visibility = View.VISIBLE
-/*
-        sensorManager.showScannedSensorsDelegate = this
         sensorManager.sensorActionDelegate = this
-        */
+
 
         btnInfo.onClick { showConnectionGuide() }
         btnPair.onClick { saveNewSensorInfo() }
@@ -228,11 +221,9 @@ class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate*/ SensorDiscov
         bluetoothAdapter?.cancelDiscovery()
         sensorManager.unregisterReceiver()
         sensorManager.sensorActionDelegate = null
-        sensorManager.showScannedSensorsDelegate = null
         SensorDiscoveryManager.getInstance(this).stopDiscovery()
     }
 
-    /*
     override fun actionStarted() {
         showActionPopup()
     }
@@ -240,7 +231,6 @@ class PairNewSensor : AppCompatActivity(), /*SensorActionDelegate*/ SensorDiscov
     override fun actionFinished() {
         closeActionPopup()
     }
-    }*/
 
     override fun setFoundSensors(sensors: Set<BluetoothDevice>) {
         sensorsRecyclerViewAdapter.setSensors(sensors)
