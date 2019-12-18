@@ -211,7 +211,7 @@ public class SensorManager {
                 });
             }
         };
-        bluetoothGattForBlink = sensor.connectGatt(context, true, callback);
+        bluetoothGattForBlink = sensor.connectGatt(context, false, callback);
     }
 
     private void blinkLed(final int times, final long intervalInMillis){
