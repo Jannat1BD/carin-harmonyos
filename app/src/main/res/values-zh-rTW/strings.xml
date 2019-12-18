@@ -173,4 +173,17 @@
     <string name="update_interrupted">更新中斷</string>
     <string name="updating_sensor">更新感測器</string>
     <string name="weeks">週</string>
+    <string name="rate_condition_question_start">尿失禁導致我的生活品質如何&#8230;</string>
+    <string name="rate_condition_question_end">使用Carin之後讓我的生活品質如何&#8230;</string>
+    <string name="sentiment_1">&#8230;可怕!</string>
+    <string name="sentiment_2">&#8230;糟糕!</string>
+    <string name="sentiment_3">&#8230;滿意!</string>
+    <string name="sentiment_4">&#8230;很好!</string>
+    <string name="sentiment_5">&#8230;精彩!</string>
+    <string name="make_a_choice">選擇</string>
+    <string name="sentiment_1_description">尿失禁每天困擾我很多次</string>
+    <string name="sentiment_2_description">尿失禁每周困擾我很多次</string>
+    <string name="sentiment_3_description">我大約一周只尿失禁一次</string>
+    <string name="sentiment_4_description">我每隔幾周會有尿失禁一次</string>
+    <string name="sentiment_5_description">我沒有尿失禁的問題</string>
 </resources>
