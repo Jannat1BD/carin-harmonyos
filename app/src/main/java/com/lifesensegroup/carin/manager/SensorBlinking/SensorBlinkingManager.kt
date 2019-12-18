@@ -13,14 +13,15 @@ import android.os.Handler
 import android.util.Log
 import com.lifesensegroup.carin.enumeration.SensorCommand
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate
-import com.lifesensegroup.carin.manager.SensorBlinking.callback.BlinkingManagerCallbacks
+import com.lifesensegroup.carin.manager.SensorBlinking.callback.SensorLedCallback
 import com.lifesensegroup.carin.manager.SensorBlinking.callback.SensorLedDataCallback
+import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.util.BluetoothUtils
 import no.nordicsemi.android.ble.BleManager
 import no.nordicsemi.android.ble.data.Data
 
 
-class SensorBlinkingManager private constructor(delegate: SensorActionDelegate): BleManager<BlinkingManagerCallbacks>(delegate as Context) {
+class SensorBlinkingManager private constructor(delegate: SensorActionDelegate): BleManager<SensorBlinkingManagerCallbacks>(delegate as Context) {
 
     private val NUMBER_OF_BLINKS = 3
     private val INTERVAL_BETWEEN_BLINKS: Long = 1000
@@ -47,25 +48,19 @@ class SensorBlinkingManager private constructor(delegate: SensorActionDelegate):
     private var mSupported = false
 
     fun blinkSensor(macAddress: String) {
-
+        val sensor = SensorManager.getInstance().getSensorWith(macAddress)
+        connect(sensor)
+        sendLed(true)
     }
 
     private val sensorLedDataCallback = object: SensorLedDataCallback() {
-        override fun onDataReceived(device: BluetoothDevice, data: Data) {
-            super.onDataReceived(device, data)
-        }
-
-        override fun onDataSent(device: BluetoothDevice, data: Data) {
-            super.onDataSent(device, data)
+        override fun onLedStateChanged(sensor: BluetoothDevice, on: Boolean) {
+            isLedOn = on
+            mCallbacks.onLedStateChanged(sensor, on)
         }
 
         override fun onInvalidDataReceived(device: BluetoothDevice, data: Data) {
-            super.onInvalidDataReceived(device, data)
-        }
-        override fun onLedStateChanged(sensor: BluetoothDevice, on: Boolean) {
-            super.onLedStateChanged(sensor, on)
-
-            Log.d("LED", on.toString())
+            Log.w("Invalid data received", data.toString())
         }
     }
 
@@ -90,16 +85,12 @@ class SensorBlinkingManager private constructor(delegate: SensorActionDelegate):
             return mSupported
         }
 
-        override fun onDeviceReady() {
-            super.onDeviceReady()
-        }
-
         override fun onDeviceDisconnected() {
             char = null
         }
     }
 
-    private fun sendLedOn(on: Boolean) {
+    fun sendLed(on: Boolean) {
         if (isLedOn == on) {
             return
         }
@@ -114,7 +105,7 @@ class SensorBlinkingManager private constructor(delegate: SensorActionDelegate):
         handler.apply {
             val runnable = object: Runnable {
                 override fun run() {
-                    sendLedOn(isLedOn)
+                    sendLed(isLedOn)
                     handler.postDelayed(this, INTERVAL_BETWEEN_BLINKS)
                 }
             }
