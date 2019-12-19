@@ -26,7 +26,7 @@ import no.nordicsemi.android.support.v18.scanner.ScanResult
 import no.nordicsemi.android.support.v18.scanner.ScanSettings
 import no.nordicsemi.android.support.v18.scanner.ScanFilter
 
-class SensorDiscoveryManager private constructor(private var delegate: SensorDiscovererDelegate) {
+class SensorDiscoveryManager private constructor(private val delegate: SensorDiscovererDelegate) {
 
     private val SCAN_PERIOD: Long = 12000
 
@@ -40,7 +40,7 @@ class SensorDiscoveryManager private constructor(private var delegate: SensorDis
                 }
     }
 
-    private var activity = delegate as? Activity
+    private val activity = delegate as? Activity
     private var sensorsFound = mutableSetOf<BluetoothDevice>()
     private val handler = Handler()
     private var scanner = BluetoothLeScannerCompat.getScanner()
@@ -68,12 +68,15 @@ class SensorDiscoveryManager private constructor(private var delegate: SensorDis
         }
     }
 
-    fun stopDiscovery() {
+    fun stopAndKillDiscovery() {
         sensorsFound.clear()
         scanBleDevices(false)
-        handler.removeCallbacksAndMessages(null)
         activity?.unregisterReceiver(broadcastReceiver)
         instance = null
+    }
+
+    fun stopDiscovery() {
+        scanBleDevices(false)
     }
 
     private val callback = object : ScanCallback() {

@@ -2,7 +2,6 @@ package com.lifesensegroup.carin.adapter
 
 import android.bluetooth.BluetoothDevice
 import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,8 +9,8 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.SensorAction
-import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.interfaces.SensorBlinkerDelegate
+import com.lifesensegroup.carin.manager.SensorBlinkingManager
 import com.lifesensegroup.carin.model.SensorItem
 import com.lifesensegroup.carin.view.PairNewSensor
 import kotlinx.android.synthetic.main.sensor_item.view.*
@@ -29,10 +28,11 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
 
     override fun onBindViewHolder(holder: SensorItemViewHolder, position: Int) {
         val sensorItem = sensorsList[position]
-        holder.tvName.text = sensorItem.name
-        holder.tvAddress.text = sensorItem.macAddress
+        val device = sensorItem.device
+        holder.tvName.text = device.name
+        holder.tvAddress.text = device.address
 
-        if (sensorsList[position].isSelected) {
+        if (sensorItem.isSelected) {
             holder.itemView.setBackgroundColor(context.resources.getColor(R.color.grey226))
             holder.btnBlink.visibility = View.VISIBLE
         } else {
@@ -41,8 +41,12 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
         }
 
         holder.btnBlink.onClick {
-            SensorManager.getInstance().sensorAction = SensorAction.BLINK
-            SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
+            (context as? SensorBlinkerDelegate)?.let {
+                SensorBlinkingManager.getInstance(it).blink(device)
+            }
+
+            //SensorManager.getInstance().sensorAction = SensorAction.BLINK
+            //SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
         }
 
         holder.itemView.onClick {
@@ -66,12 +70,12 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
 
     fun setSensors(sensors: Set<BluetoothDevice>) {
         clearList()
-        val newSensorsList = sensors.map { SensorItem(it.name, it.address) } as MutableList<SensorItem>
+        val newSensorsList = sensors.map { SensorItem(it) }
         sensorsList.addAll(newSensorsList)
         notifyDataSetChanged()
     }
 
-    fun clearList() {
+    private fun clearList() {
         sensorsList.clear()
         notifyDataSetChanged()
     }

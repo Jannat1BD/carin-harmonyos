@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.interfaces.SensorActionDelegate
+import com.lifesensegroup.carin.interfaces.SensorBlinkerDelegate
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.customized
@@ -27,7 +28,7 @@ import org.jetbrains.anko.sdk25.coroutines.onClick
 import org.jetbrains.anko.uiThread
 import java.util.*
 
-class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovererDelegate {
+class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovererDelegate, SensorBlinkerDelegate {
 
     companion object {
         const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
@@ -145,14 +146,19 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovere
         showActionPopup()
 
         doAsync {
-            for (sensor in sensorsRecyclerViewAdapter.getSensorsList()) {
-                if (sensor.isSelected) {
-                    SettingsManager.instance.set(Setting.StringType.SensorName, sensor.name)
-                    SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.macAddress)
-                    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
-                    break
-                }
+            sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }?.let { sensor ->
+                SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
+                SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.device.address)
+                SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
             }
+//            for (sensor in sensorsRecyclerViewAdapter.getSensorsList()) {
+//                if (sensor.isSelected) {
+//                    SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
+//                    SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.device.address)
+//                    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
+//                    break
+//                }
+//            }
 
             val timeToWait = MIN_SAVING_TIME_MILLIS - (Date().time - startSavingTime)
             if (timeToWait > 0) {
@@ -221,7 +227,7 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovere
         bluetoothAdapter?.cancelDiscovery()
         sensorManager.unregisterReceiver()
         sensorManager.sensorActionDelegate = null
-        SensorDiscoveryManager.getInstance(this).stopDiscovery()
+        SensorDiscoveryManager.getInstance(this).stopAndKillDiscovery()
     }
 
     override fun actionStarted() {
@@ -246,5 +252,17 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovere
         scanningProgressCircle.visibility = View.GONE
         tvScanning.visibility = View.GONE
         btnScan.visibility = View.VISIBLE
+    }
+
+    override fun connectingToSensor() {
+        Log.d("CONNECTING", "start")
+    }
+
+    override fun blinkingStarted() {
+        Log.d("BLINKING STARTED", "STARTED")
+    }
+
+    override fun blinkingFinished() {
+        Log.d("BLINKING FINISHED", "STARTED")
     }
 }

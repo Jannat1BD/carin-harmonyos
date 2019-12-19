@@ -8,6 +8,8 @@
 package com.lifesensegroup.carin.util
 
 import android.content.res.ColorStateList
+import android.os.Handler
+import android.util.Log
 import android.widget.LinearLayout
 import androidx.core.content.res.ResourcesCompat
 import androidx.appcompat.app.AlertDialog
@@ -111,4 +113,27 @@ inline fun <T> Iterable<T>.sumByLong(selector: (T) -> Long): Long {
         sum += selector(element)
     }
     return sum
+}
+
+fun Handler.loop(block: () -> Unit, finalBlock: () -> Unit, interval: Long, times: Int) {
+    var counter = 0
+    val innerBlock: () -> Unit = {
+        block()
+        counter++
+    }
+
+    this.apply {
+        val runnable = object: Runnable {
+            override fun run() {
+                if (counter < times) {
+                    innerBlock()
+                    postDelayed(this, interval)
+                } else if (counter == times) {
+                    finalBlock()
+                }
+            }
+        }
+        innerBlock()
+        postDelayed(runnable, interval)
+    }
 }
