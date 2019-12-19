@@ -7,5 +7,8 @@ package com.lifesensegroup.carin.enumeration
 enum class Broadcast {
 
     CONNECTION_STATUS_CHANGED,
-    SYNCING_STATUS_CHANGED
+    SYNCING_STATUS_CHANGED,
+    BLINKING_STARTED,
+    BLINKING_FINISHED,
+    PAIRING_FINISHED
 }

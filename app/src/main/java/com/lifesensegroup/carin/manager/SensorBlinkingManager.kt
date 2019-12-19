@@ -119,5 +119,6 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
     private fun stopAndKillBlinking() {
         gatt?.disconnect()
         instance = null
+        delegate.blinkingFinished()
     }
 }

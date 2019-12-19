@@ -12,23 +12,21 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.SensorsRecyclerViewAdapter
 import com.lifesensegroup.carin.enumeration.*
-import com.lifesensegroup.carin.interfaces.SensorActionDelegate
 import com.lifesensegroup.carin.interfaces.SensorBlinkerDelegate
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
+import com.lifesensegroup.carin.interfaces.SensorPairerDelegate
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_pair_new_sensor.*
-import org.jetbrains.anko.clearTop
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.intentFor
+import org.jetbrains.anko.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
-import org.jetbrains.anko.uiThread
 import java.util.*
 
-class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovererDelegate, SensorBlinkerDelegate {
+class PairNewSensor : AppCompatActivity(), SensorPairerDelegate, SensorDiscovererDelegate, SensorBlinkerDelegate {
 
     companion object {
         const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
@@ -57,11 +55,11 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovere
         }
 
         sensorsRecyclerViewAdapter = SensorsRecyclerViewAdapter(this)
-        sensorManager = SensorManager.getInstance()
+        //sensorManager = SensorManager.getInstance()
 
         rvSensorsList.adapter = sensorsRecyclerViewAdapter
         rvSensorsList.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        sensorManager.sensorActionDelegate = this
+        //sensorManager.sensorActionDelegate = this
 
 
         btnInfo.onClick { showConnectionGuide() }
@@ -230,13 +228,13 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovere
         SensorDiscoveryManager.getInstance(this).stopAndKillDiscovery()
     }
 
-    override fun actionStarted() {
-        showActionPopup()
-    }
-
-    override fun actionFinished() {
-        closeActionPopup()
-    }
+//    override fun actionStarted() {
+//        showActionPopup()
+//    }
+//
+//    override fun actionFinished() {
+//        closeActionPopup()
+//    }
 
     override fun setFoundSensors(sensors: Set<BluetoothDevice>) {
         sensorsRecyclerViewAdapter.setSensors(sensors)
@@ -255,14 +253,22 @@ class PairNewSensor : AppCompatActivity(), SensorActionDelegate, SensorDiscovere
     }
 
     override fun connectingToSensor() {
-        Log.d("CONNECTING", "start")
+        startActivity<SensorActionPopup>("action" to SensorAction.BLINK.name)
     }
 
     override fun blinkingStarted() {
-        Log.d("BLINKING STARTED", "STARTED")
+        LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(Broadcast.BLINKING_STARTED.name))
     }
 
     override fun blinkingFinished() {
-        Log.d("BLINKING FINISHED", "STARTED")
+        LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(Broadcast.BLINKING_FINISHED.name))
+    }
+
+    override fun pairingStarted() {
+        startActivity<SensorActionPopup>("action" to SensorAction.PAIR.name)
+    }
+
+    override fun pairingFinished() {
+        LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
     }
 }

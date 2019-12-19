@@ -44,9 +44,6 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
             (context as? SensorBlinkerDelegate)?.let {
                 SensorBlinkingManager.getInstance(it).blink(device)
             }
-
-            //SensorManager.getInstance().sensorAction = SensorAction.BLINK
-            //SensorManager.getInstance().blinkSensor(context, SensorManager.getInstance().getSensorWith(sensorItem.macAddress))
         }
 
         holder.itemView.onClick {
