@@ -1,6 +1,5 @@
 package com.lifesensegroup.carin.manager;
 
-import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothGatt;
@@ -17,14 +16,11 @@ import android.content.IntentFilter;
 import androidx.appcompat.app.AlertDialog;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
-import android.os.Handler;
 
 import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.SensorCommand;
 import com.lifesensegroup.carin.enumeration.SensorData;
-import com.lifesensegroup.carin.interfaces.SensorActionDelegate;
 import com.lifesensegroup.carin.enumeration.Broadcast;
-import com.lifesensegroup.carin.enumeration.SensorAction;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.interfaces.UpdateAlert;
 import com.lifesensegroup.carin.model.App;
@@ -69,7 +65,6 @@ public class SensorManager {
     private static final int REQUEST_ENABLE_BT = 1;
     private Context context;
     private BluetoothGatt bluetoothGattForCommunication;
-    private BluetoothGatt bluetoothGattForBlink;
     private BluetoothGattService service;
     private BluetoothGattCharacteristic characteristic;
     private static boolean connected = false;
@@ -84,13 +79,6 @@ public class SensorManager {
     private static final UUID serviceUUID = UUID.fromString("00001523-3EDB-ECAC-9B4B-631F8A7F885E");
     private static final UUID characteristicUUID = UUID.fromString("00001525-3EDB-ECAC-9B4B-631F8A7F885E");
 
-    //// BLINK STUFF
-    private Boolean isLedOn = false;
-    private int blinkCounter;
-    private Handler blinkHandler;
-    ////
-
-    private SensorAction sensorAction;
     public boolean autoReconnect = false;
 
     private static final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
@@ -114,8 +102,6 @@ public class SensorManager {
 
     private BluetoothManager bluetoothManager;
     private BluetoothAdapter bluetoothAdapter;
-
-    public SensorActionDelegate sensorActionDelegate;
 
     private UpdateAlert alertForSensorFirmwareUpdateProgress = null;
 
@@ -173,90 +159,6 @@ public class SensorManager {
         context.registerReceiver(broadcastReceiver, intentFilter);
         if(bluetoothAdapter != null) {
             bluetoothAdapter.startDiscovery();
-        }
-    }
-
-    public void blinkSensor(final Context context, BluetoothDevice sensor) {
-        // FRA: I don't know if it's the right choice, but for now I cancel discovery if I blink
-        bluetoothAdapter.cancelDiscovery();
-        if(sensorActionDelegate != null){
-            sensorActionDelegate.actionStarted();
-        }
-        BluetoothGattCallback callback = new BluetoothGattCallback() {
-
-            @Override
-            public void onConnectionStateChange(BluetoothGatt gatt, int status, int newState) {
-                super.onConnectionStateChange(gatt, status, newState);
-
-                if(newState == STATE_CONNECTED){
-                    gatt.discoverServices();
-                }
-            }
-
-            @Override
-            public void onServicesDiscovered(BluetoothGatt gatt, int status) {
-                super.onServicesDiscovered(gatt, status);
-
-                service = gatt.getService(serviceUUID);
-                characteristic = service.getCharacteristic(characteristicUUID);
-                gatt.setCharacteristicNotification(characteristic, true);
-
-                ((Activity) context).runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        blinkCounter = 0;
-                        blinkHandler = new Handler();
-                        blinkLed(3, 1000);
-                    }
-                });
-            }
-        };
-        bluetoothGattForBlink = sensor.connectGatt(context, false, callback);
-    }
-
-    private void blinkLed(final int times, final long intervalInMillis){
-        writeLedStatus();
-        isLedOn = true;
-        alternateLed(times, intervalInMillis);
-    }
-
-    private void alternateLed(final int times, final long interval){
-        if(isLedOn){
-            blinkCounter += 1;
-        }
-        blinkHandler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                writeLedStatus();
-                isLedOn = !isLedOn;
-                blinkHandler.postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        if(blinkCounter < times){
-                            alternateLed(times, interval);
-                        } else {
-                            if(sensorActionDelegate != null){
-                                sensorActionDelegate.actionFinished();
-                                bluetoothGattForBlink.disconnect();
-                            }
-                        }
-                    }
-                }, interval);
-            }
-        }, interval);
-    }
-
-    public BluetoothDevice getSensorWith(String sensorMacAddress){
-        return bluetoothAdapter.getRemoteDevice(sensorMacAddress);
-    }
-
-    private void writeLedStatus(){
-        if(isLedOn){
-            characteristic.setValue(SensorCommand.LED_OFF.getValue());
-            bluetoothGattForBlink.writeCharacteristic(characteristic);
-        } else {
-            characteristic.setValue(SensorCommand.LED_ON.getValue());
-            bluetoothGattForBlink.writeCharacteristic(characteristic);
         }
     }
 
@@ -587,7 +489,6 @@ public class SensorManager {
             // FRA: If I'm in a measuring day, I connect to my sensor
             if(CycleManager.instance.isMeasuring()){
                 if(!isConnected()){
-                    sensorAction = SensorAction.READ;
                     if (bluetoothAdapter != null) {
                         connectToMySensor();
                     }
@@ -675,34 +576,6 @@ public class SensorManager {
     }
 
     public boolean isConnected() { return connected; }
-
-    public void setSensorAction(SensorAction sensorAction){
-        if (sensorAction == SensorAction.PAIR)
-        {
-            SensorManagerExternals.INSTANCE.setFWVersion(0); // check for FW version again
-            sendCheckFirmware = 1;
-        }
-        this.sensorAction = sensorAction;
-    }
-
-    public SensorAction getSensorAction(){
-        return sensorAction;
-    }
-
-    public void unregisterReceiver(){
-        if (context != null){
-            try {
-                context.unregisterReceiver(broadcastReceiver);
-            } catch (Exception e) {
-                Log.i("", "BroadcastReceiver already unregistered");
-                e.printStackTrace();
-            }
-        }
-    }
-
-    public boolean bluetoothManagerIsInitialized(){
-        return (bluetoothManager != null);
-    }
 
     private void sendConnectionStatusBroadcast(boolean newStatus){
         if(connected != newStatus) {

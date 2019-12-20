@@ -28,6 +28,9 @@ class SensorActionPopup : AppCompatActivity() {
                 setBroadcastReceiverForBlinking()
                 tvActionName.text = getString(R.string.connecting)
             }
+            SensorAction.PAIR.name -> {
+                tvActionName.text = getString(R.string.pairing)
+            }
             else -> Log.d("Action", "Not valid")
         }
 

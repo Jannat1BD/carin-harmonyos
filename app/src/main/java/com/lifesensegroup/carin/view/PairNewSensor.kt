@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -23,6 +24,7 @@ import com.lifesensegroup.carin.util.customized
 import kotlinx.android.synthetic.main.activity_pair_new_sensor.*
 import org.jetbrains.anko.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
+import java.util.*
 
 class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlinkerDelegate {
 
@@ -190,6 +192,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         super.onDestroy()
         bluetoothAdapter?.cancelDiscovery()
         SensorDiscoveryManager.getInstance(this).stopAndKillDiscovery()
+        SensorBlinkingManager.getInstance(this).kill()
     }
 
     override fun setFoundSensors(sensors: Set<BluetoothDevice>) {

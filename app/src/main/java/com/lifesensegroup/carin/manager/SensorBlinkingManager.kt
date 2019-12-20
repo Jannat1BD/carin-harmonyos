@@ -21,11 +21,10 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
         @Volatile
         private var instance: SensorBlinkingManager? = null
 
-        fun getInstance(delegate: SensorBlinkerDelegate): SensorBlinkingManager {
-            return instance ?: synchronized(this) {
-                instance ?: SensorBlinkingManager(delegate).also { instance = it }
-            }
-        }
+        fun getInstance(delegate: SensorBlinkerDelegate): SensorBlinkingManager =
+                instance ?: synchronized(this) {
+                    instance ?: SensorBlinkingManager(delegate).also { instance = it }
+                }
     }
 
     private val activity = delegate as? Activity
@@ -53,12 +52,16 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
         sensor.connectGatt(activity, false, callback)
     }
 
-    private val callback = object: BluetoothGattCallback() {
+    private val callback = object : BluetoothGattCallback() {
 
         override fun onConnectionStateChange(gatt: BluetoothGatt?, status: Int, newState: Int) {
             when (newState) {
-                BluetoothGatt.STATE_CONNECTED -> gatt?.discoverServices()
-                BluetoothGatt.STATE_DISCONNECTED -> Log.d("DISCONNECTED", "YES")
+                BluetoothProfile.STATE_CONNECTING -> Log.d("BT_BLINK_GATT", "Connecting")
+                BluetoothProfile.STATE_CONNECTED -> {
+                    Log.d("BT_BLINK_GATT", "Connected")
+                    gatt?.discoverServices()
+                }
+                BluetoothProfile.STATE_DISCONNECTED -> Log.d("BT_BLINK_GATT", "Disconnected")
             }
         }
 
@@ -70,11 +73,8 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
                         service = btService
                         btService.getCharacteristic(BluetoothUtils.charUUID)?.let { characteristic ->
                             char = characteristic
-                            gatt.setCharacteristicNotification(characteristic, true)
-                            activity?.runOnUiThread {
-                                delegate.blinkingStarted()
-                                alternateBlink()
-                            }
+                            delegate.blinkingStarted()
+                            alternateBlink()
                         }
                     }
                 }
@@ -85,7 +85,9 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
             characteristic?.let {
                 Log.d("Characteristic written", it.getStringValue(0))
                 if (shouldStopBlinking) {
-                    stopAndKillBlinking()
+                    shouldStopBlinking = false
+                    ledOn = false
+                    stopBlinking()
                 }
             }
         }
@@ -100,7 +102,7 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
                     localGatt.writeCharacteristic(localChar)
                 }
             }
-        },{
+        }, {
             prepareToStopBlinking()
         }, BLINKING_INTERVAL, NUMBER_OF_BLINKS * 2)
     }
@@ -116,9 +118,13 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
         }
     }
 
-    private fun stopAndKillBlinking() {
+    private fun stopBlinking() {
+        handler.removeCallbacksAndMessages(null)
         gatt?.disconnect()
-        instance = null
         delegate.blinkingFinished()
+    }
+
+    fun kill() {
+        instance = null
     }
 }

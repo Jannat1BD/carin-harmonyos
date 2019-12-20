@@ -7,6 +7,7 @@
 
 package com.lifesensegroup.carin.util
 
+import android.bluetooth.BluetoothGattCharacteristic
 import android.content.res.ColorStateList
 import android.os.Handler
 import android.util.Log
@@ -115,13 +116,14 @@ inline fun <T> Iterable<T>.sumByLong(selector: (T) -> Long): Long {
     return sum
 }
 
-fun Handler.loop(block: () -> Unit, finalBlock: () -> Unit, interval: Long, times: Int) {
+fun Handler.loop(block: () -> Unit, finalBlock: (() -> Unit)?, interval: Long, times: Int) {
     var counter = 0
     val innerBlock: () -> Unit = {
         block()
         counter++
     }
 
+    innerBlock()
     this.apply {
         val runnable = object: Runnable {
             override fun run() {
@@ -129,11 +131,11 @@ fun Handler.loop(block: () -> Unit, finalBlock: () -> Unit, interval: Long, time
                     innerBlock()
                     postDelayed(this, interval)
                 } else if (counter == times) {
-                    finalBlock()
+                    finalBlock?.let { it() }
+                    counter = 0
                 }
             }
         }
-        innerBlock()
         postDelayed(runnable, interval)
     }
 }
