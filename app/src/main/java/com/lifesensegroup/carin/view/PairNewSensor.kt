@@ -24,7 +24,7 @@ import kotlinx.android.synthetic.main.activity_pair_new_sensor.*
 import org.jetbrains.anko.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
 
-class PairNewSensor : AppCompatActivity(),/* SensorPairerDelegate,*/ SensorDiscovererDelegate, SensorBlinkerDelegate {
+class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlinkerDelegate {
 
     companion object {
         const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
@@ -134,6 +134,7 @@ class PairNewSensor : AppCompatActivity(),/* SensorPairerDelegate,*/ SensorDisco
     }
 
     private fun pairNewSensor() {
+        SensorDiscoveryManager.getInstance(this).stopDiscovery()
         sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }?.let { sensor ->
             SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
             SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.device.address)
