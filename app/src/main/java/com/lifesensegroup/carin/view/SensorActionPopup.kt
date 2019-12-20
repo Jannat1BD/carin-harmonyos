@@ -28,10 +28,6 @@ class SensorActionPopup : AppCompatActivity() {
                 setBroadcastReceiverForBlinking()
                 tvActionName.text = getString(R.string.connecting)
             }
-            SensorAction.PAIR.name -> {
-                setBroadCastReceiverForPairing()
-                tvActionName.text = getString(R.string.pairing)
-            }
             else -> Log.d("Action", "Not valid")
         }
 
@@ -49,22 +45,6 @@ class SensorActionPopup : AppCompatActivity() {
                     when (action) {
                         Broadcast.BLINKING_STARTED.name -> tvActionName.text = getString(R.string.blinking)
                         Broadcast.BLINKING_FINISHED.name -> finish()
-                    }
-                }
-            }
-        }
-        broadcastReceiver?.let {
-            LocalBroadcastManager.getInstance(this).registerReceiver(it, filter)
-        }
-    }
-
-    private fun setBroadCastReceiverForPairing() {
-        val filter = IntentFilter(Broadcast.PAIRING_FINISHED.name)
-        broadcastReceiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context?, intent: Intent?) {
-                intent?.action?.let { action ->
-                    if (action == Broadcast.PAIRING_FINISHED.name) {
-                        // TODO
                     }
                 }
             }
