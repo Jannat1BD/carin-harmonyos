@@ -2,7 +2,10 @@ package com.lifesensegroup.carin.view
 
 import android.app.Activity
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Paint
 import android.os.Build
 import android.os.Bundle
@@ -10,10 +13,13 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
+import android.widget.Toast
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.LibrariesAdapter
+import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.License
 import com.lifesensegroup.carin.enumeration.RequestCode
 import com.lifesensegroup.carin.manager.SettingsManager
@@ -34,6 +40,8 @@ import java.lang.IllegalArgumentException
 
 class AboutActivity : AppCompatActivity() {
 
+    private var broadcastReceiver: BroadcastReceiver? = null
+
     private var librariesList = emptyList<Library>().toMutableList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,6 +61,7 @@ class AboutActivity : AppCompatActivity() {
         setButtonsListeners()
         setSensorInfo()
         setPairSensorButton()
+        setBroadcastReceiver()
 
         // Enable Notification Channel for Android OREO
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -67,6 +76,22 @@ class AboutActivity : AppCompatActivity() {
             setUpdateFirmwareButton()
             setSensorInfo()
             setPairSensorButton()
+        }
+    }
+
+    private fun setBroadcastReceiver() {
+        val filter = IntentFilter(Broadcast.PAIRING_FINISHED.name)
+        broadcastReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                intent?.action?.let { action ->
+                    when (action) {
+                        Broadcast.PAIRING_FINISHED.name -> Toast.makeText(this@AboutActivity, R.string.sensor_paired, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+        broadcastReceiver?.let {
+            LocalBroadcastManager.getInstance(this).registerReceiver(it, filter)
         }
     }
 
@@ -182,6 +207,13 @@ class AboutActivity : AppCompatActivity() {
                     shouldStartPairNewSensor()
                 }
             }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        broadcastReceiver?.let {
+            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
         }
     }
 }

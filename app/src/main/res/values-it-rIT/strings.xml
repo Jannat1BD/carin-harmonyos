@@ -166,5 +166,6 @@
         <item name="train_body">Allena\nil tuo corpo</item>
         <item name="measure_progress">Misura\ni tuoi progressi</item>
     </string-array>
+    <string name="sensor_paired">Sensore associato</string>
 
 </resources>

@@ -6,6 +6,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.view.View
+import android.widget.Toast
 import androidx.core.content.res.ResourcesCompat
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
@@ -57,7 +58,7 @@ class Home : AppCompatActivity() {
         askToUpdateSensorIfNeeded()
 
         // TODO disable when not testing Database! (to avoid fake logs)
-//        DataManager.instance.shouldSendLogsToDB()
+        DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {

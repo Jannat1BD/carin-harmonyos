@@ -198,7 +198,7 @@
     <string name="sentiment_5_description">Incontinence never affects me.</string>
     <string name="looking_for_sensors">Looking for sensors</string>
     <string name="scan">Scan</string>
-
+    <string name="sensor_paired">Sensor paired</string>
 
     <!-- Arrays -->
     <string-array name="liquid_volume_units">

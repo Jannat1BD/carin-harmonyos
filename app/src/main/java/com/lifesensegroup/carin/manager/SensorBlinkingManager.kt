@@ -11,6 +11,8 @@ import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.loop
+import org.jetbrains.anko.doAsync
+import org.jetbrains.anko.uiThread
 
 class SensorBlinkingManager private constructor(private val delegate: SensorBlinkerDelegate) {
 
@@ -35,12 +37,23 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
     private var ledOn = false
     private var shouldStopBlinking = false
 
+    private var connected = false
+    private val connectionTimeHandler = Handler()
+    private val CONNECTION_TIMEOUT: Long = 40000
+
     private val bluetoothAdapter: BluetoothAdapter? by lazy(LazyThreadSafetyMode.NONE) {
         val bluetoothManager = App.context().getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
         bluetoothManager.adapter
     }
 
     fun blink(sensor: BluetoothDevice) {
+        connected = false
+        connectionTimeHandler.postDelayed({
+            if (!connected) {
+                abortBlinking()
+                delegate.connectionFailed()
+            }
+        }, CONNECTION_TIMEOUT)
         (delegate as? SensorDiscovererDelegate)?.let {
             SensorDiscoveryManager.getInstance(it).stopDiscovery()
         }
@@ -59,6 +72,7 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
                 BluetoothProfile.STATE_CONNECTING -> Log.d("BT_BLINK_GATT", "Connecting")
                 BluetoothProfile.STATE_CONNECTED -> {
                     Log.d("BT_BLINK_GATT", "Connected")
+                    connected = true
                     gatt?.discoverServices()
                 }
                 BluetoothProfile.STATE_DISCONNECTED -> Log.d("BT_BLINK_GATT", "Disconnected")
@@ -73,8 +87,13 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
                         service = btService
                         btService.getCharacteristic(BluetoothUtils.charUUID)?.let { characteristic ->
                             char = characteristic
-                            delegate.blinkingStarted()
-                            alternateBlink()
+                            doAsync {
+                                Thread.sleep(500)
+                                uiThread {
+                                    delegate.blinkingStarted()
+                                    alternateBlink()
+                                }
+                            }
                         }
                     }
                 }
@@ -120,8 +139,17 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
 
     private fun stopBlinking() {
         handler.removeCallbacksAndMessages(null)
+        connectionTimeHandler.removeCallbacksAndMessages(null)
         gatt?.disconnect()
         delegate.blinkingFinished()
+    }
+
+    fun abortBlinking() {
+        prepareToStopBlinking()
+        doAsync {
+            Thread.sleep(700)
+            stopBlinking()
+        }
     }
 
     fun kill() {
