@@ -312,62 +312,6 @@
                 android:background="#e0e0e0" >
 
                 <TextView
-                    android:id="@+id/tvStopMeasureTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@string/cancel_measurement"
-                    style="@style/Settings_Title_Row" />
-            </FrameLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="60">
-
-                <TextView
-                    android:id="@+id/tvStopMeasure"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="20dp"
-                    android:text="@string/cancel_measuring_day"
-                    style="@style/Settings_Normal_Row" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnStopMeasure"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="?android:selectableItemBackground"/>
-
-                <FrameLayout
-                    android:id="@+id/stopMeasureMask"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@android:color/white"
-                    android:alpha="0.8"
-                    android:visibility="invisible">
-
-                </FrameLayout>
-
-            </RelativeLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="22.5"
-            android:divider="@drawable/home_menu_divider"
-            android:showDividers="beginning|middle">
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="40"
-                android:background="#e0e0e0" >
-
-                <TextView
                     android:id="@+id/tvInfoTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
