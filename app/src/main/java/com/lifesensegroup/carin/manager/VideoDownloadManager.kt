@@ -28,7 +28,7 @@ class VideoDownloadManager {
 
     private val MAX_CACHE_SIZE: Long = 1024 * 1024 * 60
 
-    private val cacheDir = File(Environment.getExternalStorageDirectory(), "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
+    private val cacheDir = File(App.context().cacheDir, "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
 
     companion object {
         @JvmStatic
