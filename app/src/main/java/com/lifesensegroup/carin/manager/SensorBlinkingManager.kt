@@ -145,7 +145,6 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
     }
 
     fun abortBlinking() {
-        prepareToStopBlinking()
         doAsync {
             Thread.sleep(700)
             stopBlinking()
