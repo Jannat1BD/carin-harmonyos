@@ -135,16 +135,21 @@ class VideoPlayer : AppCompatActivity() {
     private fun initializePlayer() {
         if (player == null) {
             videoSource = VideoDownloadManager.instance.getMediaSource(videoUri, this)
-            trackSelector = VideoDownloadManager.instance.getTrackSelector()
-            trackSelector?.parameters = trackSelectorParameters
-            player = ExoPlayerFactory.newSimpleInstance(this, trackSelector)
+            trackSelector = VideoDownloadManager.instance.getTrackSelector().also {
+                player = ExoPlayerFactory.newSimpleInstance(this, it)
+            }
+            trackSelectorParameters?.let { params ->
+                trackSelector?.parameters = params
+            }
         }
 
         with(player!!){
             playWhenReady = true
             addListener(PlayerEventListener())
             playerView.player = player
-            prepare(videoSource)
+            videoSource?.let {
+                prepare(it)
+            }
         }
     }
 
