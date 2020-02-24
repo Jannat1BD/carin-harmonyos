@@ -7,13 +7,13 @@ apply plugin: 'realm-android'
 
 android {
     compileSdkVersion 29
-    buildToolsVersion '29.0.0'
+    buildToolsVersion '29.0.3'
     defaultConfig {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 131
-        versionName "2.5.7"
+        versionCode 132
+        versionName "2.5.8"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
