@@ -14,6 +14,7 @@ import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
@@ -56,8 +57,9 @@ class Home : AppCompatActivity() {
         setUISyncStatus()
         setSensorCycleStatus()
 
-        // TODO disable when not testing Database! (to avoid fake logs)
-//        DataManager.instance.shouldSendLogsToDB()
+        if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
+            DataManager.instance.shouldSendLogsToDB()
+        }
     }
 
     override fun onResume() {

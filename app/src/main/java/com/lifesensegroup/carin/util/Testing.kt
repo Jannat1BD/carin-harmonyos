@@ -3,6 +3,12 @@ package com.lifesensegroup.carin.util
 object Testing {
 
     /**
+     *
+     */
+    @JvmStatic
+    val AVOID_SENDING_LOGS_TO_DB = false
+
+    /**
      *  FAKE_TEST_SENSOR
      */
     @JvmStatic
