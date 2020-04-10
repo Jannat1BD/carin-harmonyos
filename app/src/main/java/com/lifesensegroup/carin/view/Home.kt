@@ -55,10 +55,9 @@ class Home : AppCompatActivity() {
         SensorManager.getInstance().setSensorCommunication()
         setUISyncStatus()
         setSensorCycleStatus()
-        askToUpdateSensorIfNeeded()
 
         // TODO disable when not testing Database! (to avoid fake logs)
-        DataManager.instance.shouldSendLogsToDB()
+//        DataManager.instance.shouldSendLogsToDB()
     }
 
     override fun onResume() {
@@ -202,7 +201,6 @@ class Home : AppCompatActivity() {
         connectionStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 setUISensorConnected()
-                askToUpdateSensorIfNeeded()
             }
         }
         val intentFilter = IntentFilter()
@@ -237,16 +235,6 @@ class Home : AppCompatActivity() {
         } else {
              tvSyncStatus.clearAnimation()
              tvSyncStatus.visibility = View.INVISIBLE
-        }
-    }
-
-    private fun askToUpdateSensorIfNeeded() {
-        if (SensorFirmwareUpdateManager.sensorUpdateAvailable() && SensorManager.getInstance().isConnected) {
-            SettingsManager.instance.get(Setting.DateType.LastTimeDidAskToUpdateSensor)?.let {
-                if (Utils.elapsedDaysBetweenDate(1, it, Date())){
-                    Utils.showShouldUpdateSensorDialog(this)
-                }
-            } ?: Utils.showShouldUpdateSensorDialog(this)
         }
     }
 }

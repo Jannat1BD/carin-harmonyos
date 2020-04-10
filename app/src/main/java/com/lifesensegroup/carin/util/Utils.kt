@@ -290,7 +290,7 @@ object Utils {
         return String.format("%02d:%02d:%02d", hh, mm, ss)
     }
 
-    fun showShouldUpdateSensorDialog(activity: Activity) {
+    private fun showShouldUpdateSensorDialog(activity: Activity) {
         SettingsManager.instance.set(Setting.DateType.LastTimeDidAskToUpdateSensor, Date())
         AlertDialog.Builder(activity)
                 .setTitle(R.string.sensor_update_available_title)
@@ -338,5 +338,15 @@ object Utils {
             values.add(i)
         }
         return values
+    }
+
+    fun askToUpdateSensorIfNeeded(activity: Activity) {
+        if (SensorFirmwareUpdateManager.sensorUpdateAvailable() && SensorManager.getInstance().isConnected) {
+            SettingsManager.instance.get(Setting.DateType.LastTimeDidAskToUpdateSensor)?.let {
+                if (elapsedDaysBetweenDate(7, it, Date())){
+                    showShouldUpdateSensorDialog(activity)
+                }
+            } ?: showShouldUpdateSensorDialog(activity)
+        }
     }
 }
