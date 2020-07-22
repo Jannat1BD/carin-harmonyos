@@ -28,7 +28,7 @@ class SplashActivity : AppCompatActivity() {
                     if (Utils.getUnansweredQuestions().isNotEmpty()){
                         startActivity<QuestionsActivity>()
                     } else {
-                        startActivity<Home>()
+                        startActivity<ExercisesActivity>()
                     }
                 } else {
                     startActivity<IntroActivity>()
