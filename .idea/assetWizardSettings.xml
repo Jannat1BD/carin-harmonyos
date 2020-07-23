@@ -14,8 +14,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_uitlezensensor" />
-                            <entry key="sourceFile" value="C:\Users\m_lif\Downloads\uitlezenSensor.svg" />
+                            <entry key="outputName" value="ic_app_carin_pro_selected" />
+                            <entry key="sourceFile" value="C:\code\GitHub\Carin_android_july\app\src\main\res\drawable\app_carin_pro_selected.svg" />
                           </map>
                         </option>
                       </PersistentState>

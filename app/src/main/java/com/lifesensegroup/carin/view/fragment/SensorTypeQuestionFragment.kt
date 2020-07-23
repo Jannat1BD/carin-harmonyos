@@ -27,10 +27,11 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
                               savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_sensor_type_question, container, false)
 
-        buttonsList = listOf(view.btnSensor_2_0, view.btnSensor_2_1)
+        buttonsList = listOf(view.btnSensor_mini, view.btnSensor_pro)
 
-        view.btnSensor_2_0.tag = SensorVersion.V2_0.name
-        view.btnSensor_2_1.tag = SensorVersion.V2_1.name
+        view.btnSensor_mini.tag = SensorVersion.MINI.name
+        view.btnSensor_pro.tag = SensorVersion.PRO.name
+       // view.btnSensor_training.tag = SensorVersion.TRAINING.name
 
         ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorTypeString ->
             setButtonsImages(buttonsList.single { button ->
