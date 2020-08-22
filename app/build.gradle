@@ -17,8 +17,14 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
     }
+
     buildTypes {
+        def appId = "carinrealmdb-taqpu"
+        debug {
+            buildConfigField "String", "MONGODB_REALM_APP_ID", "\"${appId}\""
+        }
         release {
+            buildConfigField "String", "MONGODB_REALM_APP_ID", "\"${appId}\""
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -33,6 +39,10 @@ android {
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8
     }
+}
+
+realm {
+    syncEnabled = true
 }
 
 dependencies {
@@ -53,6 +63,7 @@ dependencies {
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.jakewharton:butterknife:10.1.0'
     implementation "com.github.vicpinm:krealmextensions:2.5.0"
+    implementation 'org.mongodb:stitch-android-sdk:4.2+'
     implementation "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
     implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
@@ -66,14 +77,15 @@ dependencies {
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
     implementation 'no.nordicsemi.android:ble:2.1.1'
     implementation 'no.nordicsemi.android.support.v18:scanner:1.4.2'
+    implementation "io.realm:android-adapters:4.0.0"
 
     testImplementation 'junit:junit:4.12'
     testImplementation "com.google.truth:truth:1.0"
     testImplementation 'org.json:json:20180130'
 
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
-    kapt "io.realm:realm-gradle-plugin:$realm_version"
-    kapt 'com.github.vicpinm:krealmextensions:2.5.0'
+//    kapt "io.realm:realm-gradle-plugin:$realm_version"
+//    kapt 'com.github.vicpinm:krealmextensions:2.5.0'
 }
 repositories {
     mavenCentral()

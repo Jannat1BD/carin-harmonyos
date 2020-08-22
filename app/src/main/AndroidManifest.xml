@@ -25,7 +25,7 @@
         android:icon="@mipmap/app_icon"
         android:label="@string/app_short_name"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme"
+          android:theme="@style/AppTheme"
         tools:replace="android:label">
 
         <provider
