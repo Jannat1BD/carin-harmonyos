@@ -9,7 +9,6 @@ package com.lifesensegroup.carin.model
 
 import android.app.Application
 import android.content.Context
-import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.MyRealmMigration
@@ -18,9 +17,6 @@ import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
-import io.realm.mongodb.AppConfiguration
-
-lateinit var taskApp : io.realm.mongodb.App
 
 class App : Application() {
 
@@ -41,9 +37,6 @@ class App : Application() {
         super.onCreate()
 
         Realm.init(this)
-   //     taskApp = io.realm.mongodb.App(
-   //             AppConfiguration.Builder(BuildConfig.MONGODB_REALM_APP_ID)
-   //                     .build())
         val realmConfiguration = RealmConfiguration.Builder()
                 .schemaVersion(DBManager.schemaVersion)
                 .migration(MyRealmMigration())
