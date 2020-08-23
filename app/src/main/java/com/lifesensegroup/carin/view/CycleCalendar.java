@@ -15,8 +15,12 @@ import android.text.style.LineBackgroundSpan;
 import android.util.Log;
 import android.view.View;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.mongodb.lang.NonNull;
+import com.mongodb.stitch.android.core.auth.StitchUser;
+import com.mongodb.stitch.core.auth.providers.anonymous.AnonymousCredential;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
 import com.prolificinteractive.materialcalendarview.DayViewFacade;
@@ -32,12 +36,33 @@ import android.text.style.StyleSpan;
 import android.text.style.RelativeSizeSpan;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 
 import io.realm.Sort;
+
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+
+
+import com.google.android.gms.tasks.Task;
+import com.mongodb.stitch.android.core.Stitch;
+import com.mongodb.stitch.android.core.StitchAppClient;
+import com.mongodb.stitch.android.services.mongodb.remote.RemoteMongoClient;
+import com.mongodb.stitch.android.services.mongodb.remote.RemoteMongoCollection;
+import com.mongodb.stitch.core.internal.common.BsonUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.bson.BsonObjectId;
+import org.bson.BsonValue;
+import org.bson.Document;
+import org.bson.codecs.configuration.CodecRegistries;
+import org.bson.types.ObjectId;
 
 public class CycleCalendar extends AppCompatActivity {
 
@@ -66,6 +91,35 @@ public class CycleCalendar extends AppCompatActivity {
             cal.setMaximumDate(date);
             createDecorators(cal, App.context());
         }
+
+
+
+
+
+        StitchAppClient client = Stitch.getDefaultAppClient();
+        client.getAuth().loginWithCredential(new AnonymousCredential()).addOnCompleteListener(new OnCompleteListener<StitchUser>() {
+            @Override
+            public void onComplete(@NonNull Task<StitchUser> task)
+            {
+                if (!task.isSuccessful()) {
+                    Log.e("stitch", "Failed to log in!", task.getException());
+                    return;
+                }
+
+                client.callFunction("sum", Arrays.asList(3, 4), BsonValue.class)
+                        .addOnCompleteListener(new OnCompleteListener<BsonValue>()
+                        {
+                            @Override
+                            public void onComplete(@NonNull final Task<BsonValue> task) {
+                                if (task.isSuccessful()) {
+                                    Log.d("stitch", String.format("%s", task.getResult())); // Output: 7
+                                } else {
+                                    Log.e("stitch", "Error calling function:", task.getException());
+                                }
+                            }
+                        }                    );
+            }
+        }                                                                                 );
     }
 
     // ToDo FRA: To test well, it crashes if I change date
