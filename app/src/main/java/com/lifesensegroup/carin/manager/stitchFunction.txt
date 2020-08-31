@@ -1,0 +1,67 @@
+exports = async function(log,user){
+  /*
+    Accessing application's values:
+    var x = context.values.get("value_name");
+
+    Accessing a mongodb service:
+    var collection = context.services.get("mongodb-atlas").db("dbname").collection("coll_name");
+    var doc = collection.findOne({owner_id: context.user.id});
+
+    To call other named functions:
+    var result = context.functions.execute("function_name", arg1, arg2);
+
+    Try running in the console below.
+  */
+  
+
+   
+   var errorstr = null;
+  try {
+    const atlas = context.services.get('mongodb-atlas');
+    var retVal = null;
+    var res = null;
+    var users = atlas.db("carinDB").collection("users");
+    
+    if (Array.isArray(user))
+    {
+       user = user[0];
+    }
+    
+    users.replaceOne({user_code: user.user_code},user,{upsert: true});
+    res =  await atlas.db('carinDB').collection('users').find({  user_code:  user.user_code}).limit(1).toArray();
+    console.log(res)
+    //users.find({ user_code:  user_info.user_code}).limit(10).toArray();
+    if (res.length > 1)
+    {
+      docs[0] = docs[docs.length-1];
+      errorstr = "user has more then 1 user entrys, using the last one"
+    }
+    
+    var logs =  atlas.db('carinDB').collection('carin_logs');
+    if (Array.isArray(log))
+    {
+       var i = 0;
+       for (i=0; i< log.length ; i++)
+       {
+          log[i].user_id = res[0]._id;
+          await logs.insertOne(log[i]);
+       }
+    }
+    else
+    {
+      log.user_id = res[0]._id;  // link user_id of this log with the _id of the user in the users-collection
+      await logs.insertOne(log);
+    }
+    res = await logs.find({ user_id: res[0]._id }).limit(100).toArray();
+ 
+    if (Array.isArray(res))
+      retVal = res;
+   // retVal = user
+  }catch(error)
+  {
+    errorstr = error;
+  }
+
+  return {retVal, errorstr};
+
+}

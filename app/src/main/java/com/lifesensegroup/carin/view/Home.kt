@@ -58,7 +58,9 @@ class Home : AppCompatActivity() {
         setSensorCycleStatus()
 
         if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
-            DataManager.instance.shouldSendLogsToDB()
+            DataManager.instance.shouldSendLogsToDB(this)
+
+
         }
     }
 

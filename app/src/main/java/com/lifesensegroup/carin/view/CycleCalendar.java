@@ -16,8 +16,11 @@ import android.util.Log;
 import android.view.View;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
+import com.lifesensegroup.carin.manager.ProfileManager;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.mongodb.DBObject;
 import com.mongodb.lang.NonNull;
 import com.mongodb.stitch.android.core.auth.StitchUser;
 import com.mongodb.stitch.core.auth.providers.anonymous.AnonymousCredential;
@@ -63,6 +66,22 @@ import org.bson.BsonValue;
 import org.bson.Document;
 import org.bson.codecs.configuration.CodecRegistries;
 import org.bson.types.ObjectId;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.bson.Document;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+import org.bson.Document;
+
+
+import com.mongodb.client.FindIterable;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoCursor;
+import com.mongodb.client.MongoDatabase;
+
 
 public class CycleCalendar extends AppCompatActivity {
 
@@ -106,7 +125,69 @@ public class CycleCalendar extends AppCompatActivity {
                     return;
                 }
 
-                client.callFunction("sum", Arrays.asList(3, 4), BsonValue.class)
+                JSONObject jsonObject = new JSONObject();
+                try {
+
+                        jsonObject.put("email", SettingsManager.instance.get(Setting.StringType.Email));
+                    jsonObject.put("name", null);
+                    jsonObject.put("surname", null);
+                    jsonObject.put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country));
+                    jsonObject.put("age", ProfileManager.instance.get(ProfileInfo.IntType.Age));
+                    jsonObject.put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight));
+                    jsonObject.put("length", null);
+                    jsonObject.put("children", null);
+    //                jsonObject.put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
+     //                       ProfileManager.UrineLossPeriod(it).toString() })
+                    jsonObject.put("life_impact", null);
+                    jsonObject.put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers));
+                } catch (JSONException e){
+                e.printStackTrace();
+            }
+
+                Document emp1 = new Document();
+
+                emp1.put("user_code", "BBF67A2E-7B89-46BB-8824-3814CC272E79");
+                emp1.put("email", SettingsManager.instance.get(Setting.StringType.Email));
+                emp1.put("name", "marc");
+                emp1.put("surname", null);
+                emp1.put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country));
+                emp1.put("age", ProfileManager.instance.get(ProfileInfo.IntType.Age));
+                emp1.put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight));
+                emp1.put("length", null);
+                emp1.put("children", null);
+
+                emp1.put("life_impact", null);
+                emp1.put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers));
+
+
+
+
+ //               DBObject jsonObject = new DBObject();
+ //               try {
+ //                   jsonObject.put("email", "email");
+ //                   jsonObject.put("name", "name");
+ //                   jsonObject.put("surname", "surname");
+ //                   jsonObject.put("country", "nl");
+ //                   jsonObject.put("age", 15);
+ //                   jsonObject.put("weight",100);
+ //                   jsonObject.put("length", null);
+ //                   jsonObject.put("children", null);
+ //                   jsonObject.put("urine_loss_period", 2);
+ //                   jsonObject.put("life_impact", null);
+ //                   jsonObject.put("targetFibers", "fibers");
+ //               } catch (JSONException e) {
+ //                   e.printStackTrace();
+ //               }
+
+   //             DBObject bson;
+   //             bson.putAll(jsonObject)//;
+
+   //             = (DBObject) JSON.parse( jsonObject );
+   //             final Document doc = new Document(jsonObject);
+
+              //  client.callFunction("sum", Arrays.asList(3, 4), BsonValue.class)
+
+                  client.callFunction("AddData",Arrays.asList("",emp1),BsonValue.class)
                         .addOnCompleteListener(new OnCompleteListener<BsonValue>()
                         {
                             @Override
