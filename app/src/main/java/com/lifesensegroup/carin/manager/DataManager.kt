@@ -29,8 +29,6 @@ class DataManager {
 
     private val apiUrl = "https://dashboard.carinwear.com/api/v1/logs"
     private val userBsonObject = Document()
-    private val logsBsonObject = Document()
-    private val emptyStringArray = arrayOf<Document>()
     private val lisLogsBsonObjects: MutableList<Document> = ArrayList()
 
 
@@ -73,14 +71,24 @@ class DataManager {
             Log.d("user_code", getUUID())
 
             val mongo = mongoDBcalls();
-            mongo.callfunction(userBsonObject, lisLogsBsonObjects);
+
+            if (mongo.callfunction(userBsonObject, lisLogsBsonObjects))
+            {
+                println("Json sent successfully")
+                SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
+                DBManager.instance.deleteAllLogs()
+
+            }
+
 
             // TODO: use userBsonObject.putall to put the complete JSON at once!
-            callDatabase(apiUrl, jsonObject.toString())
+            //callDatabase(apiUrl, jsonObject.toString())
 
         } catch (e: JSONException){
             e.printStackTrace()
         }
+        userBsonObject.clear()               // delete mongodb data objects always they are filled again when method is called again
+        lisLogsBsonObjects.clear()
     }
 
     private fun getUUID() : String {
@@ -157,6 +165,7 @@ class DataManager {
                   //  logsBsonObject.put("extra_info", entry.extraInfo)
                 }
                 jsonArray.put(jsonObject)
+                val logsBsonObject = Document()
                 logsBsonObject.putAll( Document.parse(jsonObject.toString()));
                 logsBsonObject.put("user_id","") // create this field here, but will be filled in the realm/stitch remote function
                 lisLogsBsonObjects.add(logsBsonObject);
