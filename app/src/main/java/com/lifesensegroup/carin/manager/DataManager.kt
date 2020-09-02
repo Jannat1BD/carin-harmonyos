@@ -47,12 +47,14 @@ class DataManager {
     }
 
     fun shouldSendLogsToDB(activity: Activity){
-        SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
-            // I try to send the log to DB every @minimumDays
-            if (Utils.elapsedDaysBetweenDate(1, it, Date())){
-                sendJson(activity)
-            }
-        } ?: sendJson(activity) // I've never sent the logs -> Send them without checking the date difference
+        sendJson(activity);
+
+        //SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
+        //    // I try to send the log to DB every @minimumDays
+        //    if (Utils.elapsedDaysBetweenDate(1, it, Date())){
+        //        sendJson(activity)
+        //    }
+       // } ?: sendJson(activity) // I've never sent the logs -> Send them without checking the date difference
     }
 
     private fun sendJson(activity: Activity){
@@ -82,13 +84,13 @@ class DataManager {
 
 
             // TODO: use userBsonObject.putall to put the complete JSON at once!
-            //callDatabase(apiUrl, jsonObject.toString())
+            callDatabase(apiUrl, jsonObject.toString())
 
         } catch (e: JSONException){
             e.printStackTrace()
         }
-        userBsonObject.clear()               // delete mongodb data objects always they are filled again when method is called again
-        lisLogsBsonObjects.clear()
+     //   userBsonObject.clear()               // delete mongodb data objects always they are filled again when method is called again
+     //   lisLogsBsonObjects.clear()
     }
 
     private fun getUUID() : String {
@@ -102,7 +104,7 @@ class DataManager {
                 put("email", SettingsManager.instance.get(Setting.StringType.Email))
                 userBsonObject.put("email", SettingsManager.instance.get(Setting.StringType.Email))
                put("name", null)
-                userBsonObject.put("name", "marc");
+                userBsonObject.put("name", null);
                 put("surname", null)
                 userBsonObject.put("surname", null);
                 put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country))
