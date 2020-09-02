@@ -59,6 +59,9 @@ class DataManager {
 
     private fun sendJson(activity: Activity){
 
+        userBsonObject.clear()               // delete mongodb data objects always they are filled again in the get... methods
+        lisLogsBsonObjects.clear()
+
         val jsonObject = JSONObject()
         try {
             with(jsonObject){
@@ -69,16 +72,13 @@ class DataManager {
                 put("logs", getLogsData())
             }
 
-
             Log.d("user_code", getUUID())
 
             val mongo = mongoDBcalls();
 
             if (mongo.callfunction(userBsonObject, lisLogsBsonObjects))
             {
-                println("Json sent successfully")
-                SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
-                DBManager.instance.deleteAllLogs()
+
 
             }
 
@@ -89,8 +89,7 @@ class DataManager {
         } catch (e: JSONException){
             e.printStackTrace()
         }
-     //   userBsonObject.clear()               // delete mongodb data objects always they are filled again when method is called again
-     //   lisLogsBsonObjects.clear()
+
     }
 
     private fun getUUID() : String {
