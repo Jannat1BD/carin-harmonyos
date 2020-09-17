@@ -31,12 +31,6 @@ class DataManager {
     private val userBsonObject = Document()
     private val lisLogsBsonObjects: MutableList<Document> = ArrayList()
 
-
-
-
-
- //   val jsonArray = JSONArray()
-
     companion object {
         @JvmStatic
         lateinit var instance: DataManager
@@ -78,10 +72,8 @@ class DataManager {
 
             if (mongo.callfunction(userBsonObject, lisLogsBsonObjects))
             {
-
-
+                // no direct actions needed function will be finished mush later
             }
-
 
             // TODO: use userBsonObject.putall to put the complete JSON at once!
             callDatabase(apiUrl, jsonObject.toString())
