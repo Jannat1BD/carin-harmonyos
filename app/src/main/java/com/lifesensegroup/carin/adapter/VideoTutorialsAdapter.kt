@@ -46,5 +46,7 @@ class VideoTutorialsAdapter(val context: Context, private val videoTutorialsList
         val tvNumber: AppCompatTextView = view.tvNumber
         val tvTitle: AppCompatTextView = view.tvTitle
         val btnPlay: MaterialButton = view.btnPlay
+
+
     }
 }

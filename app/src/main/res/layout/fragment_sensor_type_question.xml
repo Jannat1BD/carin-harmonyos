@@ -1,55 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".view.fragment.SensorTypeQuestionFragment">
+
+    <ImageButton
+        android:id="@+id/imageButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="128dp"
+        android:layout_marginTop="68dp"
+        android:src="@drawable/ic_app_carin_training"
+        app:layout_constraintStart_toStartOf="parent"
+		 android:layout_gravity="center"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="@+id/tvSensorTypeQuestion" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnSensor_pro"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginStart="144dp"
+        android:layout_marginTop="380dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_app_carin_pro" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnSensor_mini"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+
+        android:layout_marginStart="144dp"
+        android:layout_marginTop="240dp"
+        android:scaleType="fitXY"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_app_carin_mini" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvSensorTypeQuestion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginStart="114dp"
+        android:layout_marginTop="58dp"
         android:fontFamily="@font/futura_std_heavy"
         android:text="@string/sensor_type_question"
         android:textColor="@color/lifesense_dark_purple"
         android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/btnSensor_mini"
-        app:layout_constraintEnd_toEndOf="parent"
+		 android:layout_gravity="center"
+        android:gravity="center"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
-
-    <androidx.appcompat.widget.AppCompatImageButton
-        android:id="@+id/btnSensor_mini"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="40dp"
-        android:scaleType="fitXY"
-
-        app:layout_constraintBottom_toTopOf="@+id/btnSensor_pro"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvSensorTypeQuestion"
-        app:layout_constraintWidth_max="120dp"
-        app:srcCompat="@drawable/ic_app_carin_mini" />
-
-    <androidx.appcompat.widget.AppCompatImageButton
-        android:id="@+id/btnSensor_pro"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="32dp"
-        android:scaleType="fitCenter"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnSensor_mini"
-        app:srcCompat="@drawable/ic_app_carin_pro" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

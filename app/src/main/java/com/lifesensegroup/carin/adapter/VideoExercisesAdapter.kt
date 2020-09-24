@@ -17,7 +17,11 @@ import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.cell_week_header.view.*
 import kotlinx.android.synthetic.main.cell_history_button.view.*
 import kotlinx.android.synthetic.main.cell_exercise_video.view.*
+import kotlinx.android.synthetic.main.cell_exercise_video.view.btnPlay
+import kotlinx.android.synthetic.main.cell_exercise_video.view.tvTitle
+import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
 import org.jetbrains.anko.startActivity
+
 
 class VideoExercisesAdapter(private val context: Context, private val entitiesList: List<ListEntity>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -30,6 +34,8 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
         val imgThumb: AppCompatImageView = view.imgThumb
         val btnPlay: AppCompatButton = view.btnPlay
         val btnInfo: AppCompatImageButton = view.btnInfo
+        val vinkThumb:  AppCompatImageView = view.vinkTumb
+
     }
 
     inner class SeeHistoryButtonViewHolder(view: View): RecyclerView.ViewHolder(view){
@@ -91,6 +97,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
                             .customized()
                 }
             }
+            holder.vinkThumb.visibility = View.VISIBLE
             Picasso.get().load(video.thumb).into(holder.imgThumb)
         }
         if(holder is WeekHeaderViewHolder){
