@@ -102,6 +102,8 @@ object TrainingManager {
         val list = getStandardVideoExercisesFor(weeks).toMutableList()
         list.addAll(getPersonalisedVideoExercisesFor(weeks))
         return list
+
+
     }
 
     private fun getStandardVideoExercisesFor(weeks: List<Int>) : List<VideoExercise> {
@@ -121,6 +123,7 @@ object TrainingManager {
 
         val videos = mutableListOf<VideoExercise>()
         val weeklyVideoCodes = getStandardWeeklyVideoCodesFor(weeks)
+
 
         val videosString = App.context().assets.open(App.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
@@ -185,8 +188,10 @@ object TrainingManager {
         return videos
     }
 
+
     private fun getPersonalisedVideoExercisesFor(weeks: List<Int>) : List<VideoExercise> {
         val videos = mutableListOf<VideoExercise>()
+
         val weeklyVideoCodes = getPersonalisedWeeklyVideoCodesFor(weeks)
 
         val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
@@ -199,9 +204,11 @@ object TrainingManager {
             return listOf()
         }
 
+
         for (weeklyVideoCodesSingle in weeklyVideoCodes){
             for (i in 0 until videosArray.length()){
                 val videoObject = videosArray[i] as JSONObject
+
                 if (weeklyVideoCodesSingle.codes.contains(videoObject.getString("code"))) {
                     val videoModel = VideoExercise(
                             videoObject.getString("code"),

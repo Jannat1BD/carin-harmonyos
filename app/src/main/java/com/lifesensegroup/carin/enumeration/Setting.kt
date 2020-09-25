@@ -28,7 +28,8 @@ object Setting {
         SensorAddress("sensorAddress", ""),
         Email("email", ""),
         Name("name", ""),
-        UUID("uuid", "")
+        UUID("uuid", ""),
+        VideosWatched("video", "")
     }
 
     enum class BooleanType(val value: String, val default: Boolean){

@@ -42,6 +42,12 @@ class ExercisesActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        populateVideosLists()
+        super.onResume()
+
+    }
+    
     private fun setWeekTitle() {
         if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             //tvWeekTitle.height = 0

@@ -9,6 +9,8 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.*
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
@@ -97,7 +99,20 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
                             .customized()
                 }
             }
-            holder.vinkThumb.visibility = View.VISIBLE
+
+
+            var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+
+            var codeStr = "," + video.code
+            if (codeStr in watchedVideosStringNumbers)
+            {
+                holder.vinkThumb.visibility = View.VISIBLE
+            }
+            else
+            {
+                holder.vinkThumb.visibility = View.INVISIBLE
+            }
+
             Picasso.get().load(video.thumb).into(holder.imgThumb)
         }
         if(holder is WeekHeaderViewHolder){
