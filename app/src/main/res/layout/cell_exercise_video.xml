@@ -37,19 +37,19 @@
         app:layout_constraintStart_toEndOf="@+id/guideline"
         app:layout_constraintTop_toTopOf="parent" />
 
+
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/btnInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:srcCompat="@drawable/ic_info_outline_black_24dp"
         android:background="?attr/selectableItemBackground"
         android:padding="8dp"
-        android:layout_marginEnd="6dp"
-        app:tint="@color/lifesense_light_purple"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
-
+        app:layout_constraintVertical_bias="0.705"
+        app:srcCompat="@drawable/ic_info_outline_black_24dp"
+        app:tint="@color/lifesense_light_purple" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnPlay"
@@ -67,16 +67,16 @@
         android:id="@+id/vinkTumb"
         android:layout_width="0dp"
         android:layout_height="36dp"
-        android:layout_marginStart="232dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginStart="304dp"
+        android:layout_marginTop="8dp"
         android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.484"
+        app:layout_constraintVertical_bias="0.195"
         app:srcCompat="@drawable/ic_vink_tumb"
-        app:tint="@color/violet" />
+        app:tint="@color/lifesense_light_green" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
