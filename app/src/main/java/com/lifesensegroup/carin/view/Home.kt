@@ -144,7 +144,8 @@ class Home : AppCompatActivity() {
         btnCalendar.setOnClickListener { startActivity<CycleCalendar>() }
         btnExercise.setOnClickListener {
             if (Utils.isConnectedToInternet()){
-                startActivity<ExercisesActivity>()
+              //  startActivity<ProgressActivity>()
+              startActivity<ExercisesActivity>()
             } else {
                 toast(R.string.internet_connection_required)
             }

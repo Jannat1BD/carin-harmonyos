@@ -74,6 +74,10 @@
             android:name=".view.VideoPlayer"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:theme="@style/FullscreenTheme" />
+		<activity
+            android:name=".view.ProgressActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme" />
         <activity
             android:name=".view.MeasureActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"

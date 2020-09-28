@@ -70,12 +70,15 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvVideos"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scrollbars="vertical"
+            android:layout_width="411dp"
+            android:layout_height="417dp"
+            android:layout_marginBottom="32dp"
             android:scrollbarDefaultDelayBeforeFade="2000"
+            android:scrollbars="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvWeekTitle"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintVertical_bias="0.0"
+            tools:layout_editor_absoluteX="0dp" />
 
         <ProgressBar
             android:id="@+id/progressCircle"
@@ -86,7 +89,23 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
 
+
+          <WebView
+			android:layout_height="69dp"
+			android:layout_width="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:layout_marginBottom="3dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+			android:id="@+id/webView"/>
+        
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+	
+	
+
 
 
 </LinearLayout>

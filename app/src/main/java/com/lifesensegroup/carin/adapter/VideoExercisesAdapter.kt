@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.util.*
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.activity_exercises.view.*
 import kotlinx.android.synthetic.main.cell_week_header.view.*
 import kotlinx.android.synthetic.main.cell_history_button.view.*
 import kotlinx.android.synthetic.main.cell_exercise_video.view.*
