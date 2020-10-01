@@ -4,6 +4,7 @@
     package="com.lifesensegroup.carin"
     android:installLocation="auto">
 
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -13,11 +14,13 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <uses-feature
         android:name="android.hardware.bluetooth_le"
-        android:required="true" />
+        android:required="true"
+        android:usesCleartextTraffic="true" />
 
     <application
         android:name=".model.App"
@@ -25,13 +28,16 @@
         android:icon="@mipmap/app_icon"
         android:label="@string/app_short_name"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
         android:theme="@style/AppTheme"
+        tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:label">
 
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
             android:exported="false"
+            android:usesCleartextTraffic="true"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -130,6 +136,7 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.ExercisesActivity"
+            android:usesCleartextTraffic="true"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
             android:screenOrientation="portrait" />

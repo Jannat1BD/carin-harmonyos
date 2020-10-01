@@ -9,7 +9,6 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
@@ -23,9 +22,20 @@ import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_exercises.*
+import org.java_websocket.WebSocketImpl
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
+import java.util.*
 
+
+private var s: WSserver? = null
+private var sMessage: String? = null
+
+
+internal interface WSEventListener {
+    // this can be any type of method
+    fun onGeekEvent()
+}
 
 class ExercisesActivity : AppCompatActivity() {
 
@@ -47,10 +57,13 @@ class ExercisesActivity : AppCompatActivity() {
             Utils.askForWriteExternalStoragePermission(this)
         }
 
+        startWebSocket();
+
         wv1 = findViewById<View>(R.id.webView) as WebView
+        wv1!!.getSettings().setDomStorageEnabled(true);
         wv1!!.setWebViewClient(MyBrowser())
 
-            val url = "https://www.javatutorial.net/"
+            val url = "file:///android_asset/index.html"
             wv1!!.getSettings().loadsImagesAutomatically = true
             wv1!!.getSettings().javaScriptEnabled = true
             wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
@@ -107,5 +120,56 @@ class ExercisesActivity : AppCompatActivity() {
         if (TrainingManager.getTrainingWeek() > 1) list.add(ButtonEntity())
         return list
     }
+
+    private fun startWebSocket() {
+        WebSocketImpl.DEBUG = true
+        val port = 8080 // 843 flash policy port
+        try {
+            s = WSserver(port, this)
+            s!!.start()
+            //
+            System.out.println("WSserver started on port: " + s!!.getPort())
+            s!!.broadcast("Running")
+            s!!.methodToCallBack()
+            val timer = Timer()
+            val schedTask: TimerTask = object : TimerTask() {
+                override fun run() {
+                    checkWS()
+                }
+            }
+            // schedule the task to run starting now and then every hour...
+            timer.schedule(schedTask, 0L, 100 * 60)
+        } catch (e: Exception) {
+        }
+    }
+
+
+    private fun checkWS() {
+        try {
+            sMessage = s?.methodToCallBack()
+
+
+        } catch (e: java.lang.Exception) {
+            sMessage = "Error in WebSocket communication"
+            // maybe sMessage was empty or null, just continue
+        }
+    }
+
+
+    private fun WebSocketSend(txt: String) {
+        s?.broadcast(txt)
+    }
+
+    private fun checkOk() {
+
+        WebSocketSend("command finished")
+        //onBackPressed();
+//finish();
+    }
+
+
+
+
+
 }
 
