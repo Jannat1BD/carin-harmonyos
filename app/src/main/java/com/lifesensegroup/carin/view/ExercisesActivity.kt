@@ -31,17 +31,25 @@ import java.util.*
 private var s: WSserver? = null
 private var sMessage: String? = null
 
-
-internal interface WSEventListener {
+//interface CallBack {                   //declare an interface with the callback methods, so you can use on more than one class and just refer to the interface
+//    String methodToCallBack();
+//}
+interface OnGeekEventListener {
     // this can be any type of method
-    fun onGeekEvent()
+    fun onGeekEvent(txt: String)
 }
 
-class ExercisesActivity : AppCompatActivity() {
+
+class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var videos = listOf<VideoExercise>()
 
     private var wv1: WebView? = null
+
+     override fun onGeekEvent(txt: String) {
+        System.out.println("Performing callback after synchronous Task : $txt");
+        // perform some routine operation
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -126,6 +134,7 @@ class ExercisesActivity : AppCompatActivity() {
         val port = 8080 // 843 flash policy port
         try {
             s = WSserver(port, this)
+            s!!.registerOnGeekEventListener(::onGeekEvent);
             s!!.start()
             //
             System.out.println("WSserver started on port: " + s!!.getPort())
