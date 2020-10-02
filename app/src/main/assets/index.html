@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+  <style>
+progress[value] {
+  /* Reset the default appearance */
+  -webkit-appearance: none;
+   appearance: none;
+
+  width: 80vw;
+  height: 20vh;
+}
+progress[value]::-webkit-progress-bar {
+  background-color: #eee;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25) inset;
+}
+
+progress[value]::-webkit-progress-value {
+  
+   background-image:
+
+	   -webkit-linear-gradient(left, #15B4B0, #40E4E0);
+	   
+    border-radius: 8px; 
+
+}
+
+
+.row {
+  display: flex;
+}
+
+.column-left {
+  flex: 80%;
+}
+.column-right {
+  flex: 20%
+
+}
+h2{
+  color: "grey";
+  text-align:left;
+  margin-left: 8px;
+}
+
+img {
+  width: 90%;
+}
+
+
+.rcorners{
+  border-radius: 25px;
+   background: #73AD21;
+    padding: 20px; 
+  width: 30%;
+  height: 30%;  
+}
+
+.column-one {
+  flex: 30%;
+
+}
+.column-two {
+  flex: 30%
+
+}
+.column-three {
+  flex: 30%
+}
+</style>
+<body>
+  
+<div class="row">
+  <div class="column-one">
+    <img src="Challence.png">
+  </div>
+  
+  <div class="column-two">
+  <p id="boxTxt" class="rcorners">Rounded corners!</p>
+  </div>
+  
+  
+</div>  
+
+ <div class="row">
+  <div class="column-left">
+    <progress id="progressbar" max="100" value="80"></progress>
+  </div>
+  <div class="column-right">
+    <h2 id = "percTxt"> 50% </h2>
+  </div>
+
+
+  
+
+</body>
+  <script>
+  
+  webSocket = new WebSocket("ws://localhost:8080"); 
+  webSocket.onopen = function (event) {
+  webSocket.send("Here's some text that the server is urgently awaiting!"); 
+};
+
+ var elem = document.getElementById("progressbar");
+ elem.value = 50;
+ var elem2 = document.getElementById("percTxt");
+ elem2.innerText = "20%"
+ 
+  </script>
+</html>
+
