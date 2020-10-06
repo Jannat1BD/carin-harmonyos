@@ -27,8 +27,8 @@ import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
 import java.util.*
 
-
 private var s: WSserver? = null
+
 private var sMessage: String? = null
 
 //interface CallBack {                   //declare an interface with the callback methods, so you can use on more than one class and just refer to the interface
@@ -45,6 +45,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     private var videos = listOf<VideoExercise>()
 
     private var wv1: WebView? = null
+
+
 
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
@@ -133,36 +135,18 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         WebSocketImpl.DEBUG = true
         val port = 8080 // 843 flash policy port
         try {
-            s = WSserver(port, this)
-            s!!.registerOnGeekEventListener(::onGeekEvent);
-            s!!.start()
-            //
-            System.out.println("WSserver started on port: " + s!!.getPort())
-            s!!.broadcast("Running")
-            s!!.methodToCallBack()
-            val timer = Timer()
-            val schedTask: TimerTask = object : TimerTask() {
-                override fun run() {
-                    checkWS()
-                }
+            if (s == null) {
+                s = WSserver(port, this)
+                s!!.registerOnGeekEventListener(::onGeekEvent);
+                s!!.start()
+                System.out.println("WSserver started on port: " + s!!.getPort())
+                s!!.broadcast("Running")
             }
-            // schedule the task to run starting now and then every hour...
-            timer.schedule(schedTask, 0L, 100 * 60)
+
         } catch (e: Exception) {
         }
     }
 
-
-    private fun checkWS() {
-        try {
-            sMessage = s?.methodToCallBack()
-
-
-        } catch (e: java.lang.Exception) {
-            sMessage = "Error in WebSocket communication"
-            // maybe sMessage was empty or null, just continue
-        }
-    }
 
 
     private fun WebSocketSend(txt: String) {
@@ -172,8 +156,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     private fun checkOk() {
 
         WebSocketSend("command finished")
-        //onBackPressed();
-//finish();
     }
 
 

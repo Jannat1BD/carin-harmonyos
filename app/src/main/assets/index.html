@@ -1,13 +1,16 @@
 <!doctype html>
 <html>
   <style>
+  
+html, body {margin: 0; height: 100%; overflow: hidden}
+  
 progress[value] {
   /* Reset the default appearance */
   -webkit-appearance: none;
    appearance: none;
 
   width: 80vw;
-  height: 20vh;
+  height: 10vh;
 }
 progress[value]::-webkit-progress-bar {
   background-color: #eee;
@@ -25,28 +28,11 @@ progress[value]::-webkit-progress-value {
 
 }
 
-
-.row {
-  display: flex;
-}
-
-.column-left {
-  flex: 80%;
-}
-.column-right {
-  flex: 20%
-  text-align: center
-}
 h2{
   color: "grey";
   text-align:left;
   margin-left: 8px;
 }
-
-img {
-  width: 90%;
-}
-
 
 .rcorners{
   border-radius: 25px;
@@ -56,42 +42,59 @@ img {
   height: 30%;  
 }
 
-.column-one {
-  flex: 30%;
+
+
+// flex box for the row with video picture, text and info button
+
+* {box-sizing: border-box;}
+
+    
+.wrapper > div {
+    border-radius: 5px;
+    background-color: rgb(207,232,220);
+   // padding: 1em;
+	
+}
+    .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
 }
-.column-two {
-  flex: 30%
 
+.flexGrow{
+  flex: 1;
 }
-.column-three {
-  flex: 30%
+
+img.align-self {
+  align-self: center;
+  width: 2%;
+  min-width: 20px;
 }
+
 </style>
 <body>
   
-<div class="row">
-  <div class="column-one">
-    <img src="Challence.png">
-  </div>
-  
-  <div class="column-two">
-  <p id="boxTxt" class="rcorners">Rounded corners!</p>
-  </div>
+
+<div class="wrapper">
+ 
+  <img src="Challence.png">  
+  <p id="boxTxt" class="rcorners flexGrow">Rounded corners!</p>
+  <img class="align-self" src="infoButton.png">
+</div>
   
   
 </div>  
 
- <div class="row">
-  <div class="column-left">
+ <div width="90%" class = "wrapper">
+  <div>
     <progress id="progressbar" max="100" value="80"></progress>
   </div>
-  <div class="column-right">
+
     <h2 id = "percTxt"> 50% </h2>
-  </div>
 
+ </div>
 
-  
 
 </body>
   <script>
