@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <style>
+ 
+// make sure we have no scrollbars on any side 
+html, body {margin: 0; height: 100%; overflow: hidden}
+  
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 2%;
+  width: 50%;
+}
+
+.extraWide {
+
+  width: 80%;
+}
+
+.txt{
+  text-align: center;
+}
+ 
+</style>
+<body>
+
+ <img src="CarinChallenge_Howdiditgo.png" class = "center">
+ 
+<h2  class = "center extraWide txt">  How many jumps could you do ? </h2>
+
+
+<input type="range" id="points" name="points" min="0" max="10">
+
+<img src="CarinChallenge_Howdiditgo002.png" class = "center">
+
+<h2 class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
+
+ 
+
+</body>
+  <script>
+  
+  webSocket = new WebSocket("ws://localhost:8080"); 
+  webSocket.onopen = function (event) {
+  webSocket.send("Here's some text that the server is urgently awaiting!"); 
+};
+
+ 
+  </script>
+</html>
+
