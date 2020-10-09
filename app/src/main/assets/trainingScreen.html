@@ -6,17 +6,28 @@ div.images {
   background-position: center center;
   background-repeat: no-repeat;
   background-size: contain;
-  height: 20vh;
+  height: 14vh;
+  width: 25vh;
 }
 div.img1 {
   background-image: url('CarinChallenge_Howdiditgo.png');
-
+  border-radius: 10px;
+  border: 2px solid grey;
   }
- 
+
 div.img2 {
   background-image: url('CarinChallenge_Howdiditgo002.png');
-
-  }
+  border-radius: 10px;
+  border: 2px solid grey;
+ }
+ 
+ img{
+   display: block;
+   height: 14vh;
+   width: 18vh;
+   border-radius: 25px;
+  border: 2px solid grey;
+ }
  
 // make sure we have no scrollbars on any side 
 html, body {margin: 0; height: 100%; overflow: hidden}
@@ -36,24 +47,128 @@ html, body {margin: 0; height: 100%; overflow: hidden}
 
 .txt{
   text-align: center;
-  font-size: 4vh;
+  font-size: 2vh;
 }
+
+.txtBig{
+  text-align: center;
+  font-size: 3vh;
+}
+
+/* for the sliders */
+
+.range-wrap {
+  position: relative;
+  margin: 0 auto 2rem;
+}
+.range {
+  width: 100%;
+}
+.bubble {
+  background: grey;
+  color: white;
+  padding: 4px 12px;
+  position: absolute;
+  border-radius: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: ;
+  top: -1px;
+  left: 50%;
+}
+
+body {
+  margin: 2rem;
+}
+
+.labels{
+  width:80%
+}
+
+.button {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-size: 4hv;
+}
+
+
  
 </style>
 <body>
+
+<datalist id="custom-list">
+    <option value="1"></option>
+    <option value="2"></option>
+    <option value="3"></option>
+    <option value="4"></option>
+    <option value="5"></option>
+    <option value="6"></option>
+    <option value="7"></option>
+    <option value="8"></option>
+    <option value="9"></option>
+    <option value="10"></option>
+    <option value="11"></option>
+	<option value="12"></option>
+  </datalist>
+
+<datalist id="custom-list2">
+    <option value="1"></option>
+    <option value="2"></option>
+    <option value="3"></option>
+    <option value="4"></option>
+    <option value="5"></option>
+    <option value="6"></option>
+    <option value="7"></option>
+    <option value="8"></option>
+    <option value="9"></option>
+    <option value="10"></option>
+    <option value="11"></option>
+	<option value="12"></option>
+	<option value="13"></option>
+    <option value="14"></option>
+    <option value="15"></option>
+    <option value="16"></option>
+    <option value="17"></option>
+    <option value="18"></option>
+	<option value="19"></option>
+	<option value="20"></option>
+  </datalist>
+
+<h2 class = "center extraWide txtBig">How did it go ? </h2>
+<h2 class = "center extraWide txt"> Please fill in how many repititions you could until you had a leakage </h2>
+
+
 
 <div class="img1 center images"></div>
  
 <h2  class = "center extraWide txt">  How many jumps could you do ? </h2>
 
+<div id="jumps" class="range-wrap" style="width: 75%;">
+  <input type="range" class="range" min="0" max="12" step="1" list="custom-list">
+  <output class="bubble"></output>
+</div>
 
-<input type="range" id="points" name="points" min="0" max="10">
 
 <div class="img2 center images"></div>
 
 <h2 class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
 
+<div id="jumps" class="range-wrap" style="width: 75%;">
+  <input type="range" class="range" min="0" max="20" step="1" list="custom-list2">
+  <output class="bubble"></output>
+</div>
  
+<button type="button">Click Me!</button>
 
 </body>
   <script>
@@ -63,6 +178,31 @@ html, body {margin: 0; height: 100%; overflow: hidden}
   webSocket.send("Here's some text that the server is urgently awaiting!"); 
 };
 
+ 
+ 
+ /* for the sliders */
+    const allRanges = document.querySelectorAll(".range-wrap");
+allRanges.forEach(wrap => {
+  const range = wrap.querySelector(".range");
+  const bubble = wrap.querySelector(".bubble");
+
+  range.addEventListener("input", () => {
+    setBubble(range, bubble);
+  });
+  setBubble(range, bubble);
+});
+
+function setBubble(range, bubble) {
+  const val = range.value;
+  const min = range.min ? range.min : 0;
+  const max = range.max ? range.max : 100;
+  const newVal = Number(((val - min) * 100) / (max - min));
+  bubble.innerHTML = val;
+
+  // Sorta magic numbers based on size of the native UI thumb
+  bubble.style.left = `calc(${newVal}% + (${12 - newVal * 0.15}px))`;
+}
+ 
  
   </script>
 </html>
