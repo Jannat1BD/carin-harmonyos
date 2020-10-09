@@ -83,22 +83,23 @@ html, body {margin: 0; height: 100%; overflow: hidden}
   left: 50%;
 }
 
-body {
-  margin: 2rem;
-}
 
 .labels{
   width:80%
 }
 
-.button {
-  background-color: #4CAF50; /* Green */
+button {
+  margin-top: 10vh;
+
+  background-color: grey; 
   border: none;
   color: white;
   text-align: center;
   text-decoration: none;
   display: block;
-  font-size: 4hv;
+  font-size: 4vh;
+  width : 96vw;
+  height: 10vh;
 }
 
 
@@ -144,8 +145,8 @@ body {
 	<option value="20"></option>
   </datalist>
 
-<h2 class = "center extraWide txtBig">How did it go ? </h2>
-<h2 class = "center extraWide txt"> Please fill in how many repititions you could until you had a leakage </h2>
+<h2 style = "margin-top: 7vh"  class = "center extraWide txtBig">How did it go ? </h2>
+<h2 class = "center extraWide txt"> Please fill in how many repetitions you could until you had a leakage </h2>
 
 
 
@@ -168,7 +169,7 @@ body {
   <output class="bubble"></output>
 </div>
  
-<button type="button">Click Me!</button>
+<button id="continue" type="button">Continue</button>
 
 </body>
   <script>
