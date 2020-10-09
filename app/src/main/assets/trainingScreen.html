@@ -2,6 +2,22 @@
 <html>
   <style>
  
+div.images {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  height: 20vh;
+}
+div.img1 {
+  background-image: url('CarinChallenge_Howdiditgo.png');
+
+  }
+ 
+div.img2 {
+  background-image: url('CarinChallenge_Howdiditgo002.png');
+
+  }
+ 
 // make sure we have no scrollbars on any side 
 html, body {margin: 0; height: 100%; overflow: hidden}
   
@@ -20,19 +36,20 @@ html, body {margin: 0; height: 100%; overflow: hidden}
 
 .txt{
   text-align: center;
+  font-size: 4vh;
 }
  
 </style>
 <body>
 
- <img src="CarinChallenge_Howdiditgo.png" class = "center">
+<div class="img1 center images"></div>
  
 <h2  class = "center extraWide txt">  How many jumps could you do ? </h2>
 
 
 <input type="range" id="points" name="points" min="0" max="10">
 
-<img src="CarinChallenge_Howdiditgo002.png" class = "center">
+<div class="img2 center images"></div>
 
 <h2 class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
 
