@@ -25,7 +25,9 @@ import kotlinx.android.synthetic.main.activity_exercises.*
 import org.java_websocket.WebSocketImpl
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
-import java.util.*
+import org.json.JSONArray
+import org.json.JSONObject
+
 
 private var s: WSserver? = null
 
@@ -47,10 +49,20 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     private var wv1: WebView? = null
 
 
+    private var  jArrayProgressArray: JSONArray? = null; // = new JSONArray();
+
+    private var  jObjectType: JSONObject?  = null; //new JSONObject();
 
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
-        // perform some routine operation
+
+         try {
+             val obj = JSONObject(txt)
+             val action = obj.getString("text")
+             System.out.println("Action : $action");
+         }catch (e: Exception) {
+             System.out.println("parsing exception  ");
+         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -73,11 +85,16 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         wv1!!.getSettings().setDomStorageEnabled(true);
         wv1!!.setWebViewClient(MyBrowser())
 
-            val url = "file:///android_asset/index.html"
-            wv1!!.getSettings().loadsImagesAutomatically = true
-            wv1!!.getSettings().javaScriptEnabled = true
-            wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
-            wv1!!.loadUrl(url)
+        val url = "file:///android_asset/index.html"
+        wv1!!.getSettings().loadsImagesAutomatically = true
+        wv1!!.getSettings().javaScriptEnabled = true
+        wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
+        wv1!!.loadUrl(url)
+
+        jArrayProgressArray = JSONArray()
+        jObjectType = JSONObject()
+        // put elements into the object as a key-value pair
+
 
     }
 
@@ -120,6 +137,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, RecyclerView.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, entitiesList)
+                /* update the progress bar */
+                val  progress:Int = 10;
+                jObjectType!!.put("progress", progress.toString())
+                WebSocketSend(jObjectType.toString())
             }
         }
     }
@@ -153,10 +174,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         s?.broadcast(txt)
     }
 
-    private fun checkOk() {
 
-        WebSocketSend("command finished")
-    }
 
 
 

@@ -59,6 +59,7 @@ h2{
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 10vh;
 
 }
 
@@ -66,24 +67,42 @@ h2{
   flex: 1;
 }
 
-img.align-self {
-  align-self: center;
-  width: 2%;
-  min-width: 20px;
-}
 
+
+button {
+  margin-top: 10vh;
+  margin-left: 1vw;
+  margin-right: 1vw;
+  margin-bottom: 10vh;
+  
+  background-color: #15B4B0;
+   border-radius: 3vw;
+   border-color: #15B4B0;
+   box-shadow: 0.2vw 0.4vw #888888;
+
+
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-size: 10vh;
+  width : 96vw;
+  height: 30vh;
+}
+button:focus { outline-style: none; }
+
+.txt{
+top-margin : 4vh;
+  font-size: 4vh;
+}
 </style>
 <body>
   
 
-<div class="wrapper">
+<button onclick="startChallenge()" id="start" type="button">Start Carin Challenge</button>
+  
+<h2 class = "txt"> Progress   </h2>
  
-  <img src="Challence.png">  
-  <p id="boxTxt" class="rcorners flexGrow">Rounded corners!</p>
-  <img class="align-self" src="infoButton.png">
-</div>
-  
-  
 </div>  
 
  <div width="90%" class = "wrapper">
@@ -115,24 +134,29 @@ img.align-self {
 function sendText() {
   // Construct a msg object containing the data the server needs to process the message from the chat client.
   var msg = {
-    type: "message",
-    text: "test",
-    id:   clientID,
-    date: Date.now()
+    type: "action",
+    text: "button_pressed",
   };
 
   // Send the msg object as a JSON-formatted string.
-  exampleSocket.send(JSON.stringify(msg));
+  webSocket.send(JSON.stringify(msg));
   
 } 
+
+function startChallenge() {
+  sendText();
+}
 
     webSocket.onmessage = function (event) {
         console.log(event.data);
 		var obj = JSON.parse(event.data);
-		var txt = obj.progress;
-		var integer = parseInt(txt, 10);
-		elem.value = integer;
-		elem2.innerText = txt + '%'
+		if (typeof obj.progress != 'undefined') {
+		
+			var txt = obj.progress;
+			var integer = parseInt(txt, 10);
+			elem.value = integer;
+			elem2.innerText = txt + '%'
+		}
     }
   </script>
 </html>

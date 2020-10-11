@@ -60,9 +60,9 @@ class WSserver : WebSocketServer {
         broadcast("new connection: " + handshake.resourceDescriptor) //This method sends a message to all clients connected
         println(conn.remoteSocketAddress.address.hostAddress + " entered the room!")
         // check if listener is registered.
-        if (this::mListener.isInitialized) {
-            mListener("testje");
-        }
+   //     if (this::mListener.isInitialized) {
+   //         mListener("testje");
+   //     }
 
     }
 
@@ -75,6 +75,10 @@ class WSserver : WebSocketServer {
         broadcast(message)
         println("$conn: $message")
         StrMessage = message
+
+        if (this::mListener.isInitialized) {
+            mListener(message);
+        }
     }
 
     override fun onMessage(conn: WebSocket, message: ByteBuffer) {
