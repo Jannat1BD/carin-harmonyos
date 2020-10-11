@@ -24,6 +24,7 @@ import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_exercises.*
 import org.java_websocket.WebSocketImpl
 import org.jetbrains.anko.doAsync
+import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
 import org.json.JSONArray
 import org.json.JSONObject
@@ -60,6 +61,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              val obj = JSONObject(txt)
              val action = obj.getString("text")
              System.out.println("Action : $action");
+             if (action=="button_pressed")
+             {
+                 startActivity<ProgressActivity>()
+             }
          }catch (e: Exception) {
              System.out.println("parsing exception  ");
          }
@@ -161,7 +166,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 s!!.registerOnGeekEventListener(::onGeekEvent);
                 s!!.start()
                 System.out.println("WSserver started on port: " + s!!.getPort())
-                s!!.broadcast("Running")
+             //   s!!.broadcast("Running")
             }
 
         } catch (e: Exception) {

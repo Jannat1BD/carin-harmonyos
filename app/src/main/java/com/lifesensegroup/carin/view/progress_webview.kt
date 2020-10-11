@@ -32,6 +32,6 @@ class ProgressActivity : AppCompatActivity() {
                 return true
             }
         }
-        webView.loadUrl("https://www.google.co.in/")
+        webView.loadUrl("file:///android_asset/trainingScreen.html")
     }
 }

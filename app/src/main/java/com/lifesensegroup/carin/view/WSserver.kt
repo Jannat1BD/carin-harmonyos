@@ -56,8 +56,8 @@ class WSserver : WebSocketServer {
     }
 */
     override fun onOpen(conn: WebSocket, handshake: ClientHandshake) {
-        conn.send("Welcome to the server!") //This method sends a message to the new client
-        broadcast("new connection: " + handshake.resourceDescriptor) //This method sends a message to all clients connected
+      //  conn.send("Welcome to the server!") //This method sends a message to the new client
+      //  broadcast("new connection: " + handshake.resourceDescriptor) //This method sends a message to all clients connected
         println(conn.remoteSocketAddress.address.hostAddress + " entered the room!")
         // check if listener is registered.
    //     if (this::mListener.isInitialized) {
