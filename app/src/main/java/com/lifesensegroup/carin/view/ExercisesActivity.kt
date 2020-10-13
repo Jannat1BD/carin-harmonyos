@@ -65,6 +65,17 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              {
                  startActivity<ProgressActivity>()
              }
+             if (action=="connection")
+             {
+
+                 val jsonObject = JSONObject()
+                 val  progress:Int = 10;
+                 jsonObject.put("progress", progress.toString())  // make type:action  text:connection
+
+            //     val  progress:Int = 10;
+            //     jObjectType!!.put("progress", progress.toString())
+                 WebSocketSend(jsonObject.toString())
+             }
          }catch (e: Exception) {
              System.out.println("parsing exception  ");
          }
@@ -143,9 +154,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, RecyclerView.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, entitiesList)
                 /* update the progress bar */
-                val  progress:Int = 10;
-                jObjectType!!.put("progress", progress.toString())
-                WebSocketSend(jObjectType.toString())
+          //      val  progress:Int = getProgress();
+          //      jObjectType!!.put("progress", progress.toString())
+          //      WebSocketSend(jObjectType.toString())
+
             }
         }
     }
@@ -179,6 +191,13 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         s?.broadcast(txt)
     }
 
+    private fun getProgress(): Int {
+
+        var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+        System.out.println("nr of videos " + watchedVideosStringNumbers.length)
+
+        return watchedVideosStringNumbers.length;
+    }
 
 
 

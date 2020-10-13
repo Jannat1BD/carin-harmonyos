@@ -4,6 +4,8 @@ import android.content.Context
 import org.java_websocket.WebSocket
 import org.java_websocket.handshake.ClientHandshake
 import org.java_websocket.server.WebSocketServer
+import org.json.JSONArray
+import org.json.JSONObject
 import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.sql.DriverManager.println
@@ -60,9 +62,16 @@ class WSserver : WebSocketServer {
       //  broadcast("new connection: " + handshake.resourceDescriptor) //This method sends a message to all clients connected
         println(conn.remoteSocketAddress.address.hostAddress + " entered the room!")
         // check if listener is registered.
-   //     if (this::mListener.isInitialized) {
-   //         mListener("testje");
-   //     }
+
+        var message: String;
+        val jsonObject = JSONObject()
+
+        jsonObject.put("text", "connection")  // make type:action  text:connection
+        message = jsonObject.toString()
+
+        if (this::mListener.isInitialized) {
+            mListener(message);
+        }
 
     }
 
