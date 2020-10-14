@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -49,6 +50,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var wv1: WebView? = null
 
+    private var challengeDone = false;
 
     private var  jArrayProgressArray: JSONArray? = null; // = new JSONArray();
 
@@ -63,17 +65,29 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              System.out.println("Action : $action");
              if (action=="button_pressed")
              {
-                 startActivity<ProgressActivity>()
+                 //startActivity<ProgressActivity>()
+                // var link = "https://vimeo.com/456482798/c7e29e559e
+                // var link = "https://player.vimeo.com/user43672141/review/456482798/ff0933bc2f&profile_id=119"
+               //  var link = "https://vimeo.com/456482798/c7e29e559e"
+                 var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
+                 if (Utils.isConnectedToInternet()){
+                     this@ExercisesActivity.startActivity<VideoPlayer>(
+                             "uri" to link,
+                             "exercise" to true,
+                             "code" to "1234",
+                             "title" to "Carin Challenge"
+                     )
+                     challengeDone = true;
+                 } else {
+                     Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                 }
              }
              if (action=="connection")
              {
-
-                 val jsonObject = JSONObject()
-                 val  progress:Int = 10;
+                val jsonObject = JSONObject()
+                 val  progress:Int = getProgress();
                  jsonObject.put("progress", progress.toString())  // make type:action  text:connection
 
-            //     val  progress:Int = 10;
-            //     jObjectType!!.put("progress", progress.toString())
                  WebSocketSend(jsonObject.toString())
              }
          }catch (e: Exception) {
@@ -81,6 +95,14 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
          }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (challengeDone == true)
+        {
+            challengeDone = false;
+            startActivity<ProgressActivity>()
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises)
