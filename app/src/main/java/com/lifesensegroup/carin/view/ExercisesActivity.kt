@@ -1,19 +1,24 @@
 package com.lifesensegroup.carin.view
 
 import android.Manifest
+import android.app.ActionBar
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -28,6 +33,7 @@ import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_exercises.*
+import kotlinx.android.synthetic.main.activity_exercises.view.*
 import org.java_websocket.WebSocketImpl
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
@@ -36,7 +42,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 
- var s: WSserver? = null
+var s: WSserver? = null
 
 private var sMessage: String? = null
 
@@ -115,11 +121,32 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             SendProgress()
             firstTime = false;
         }
+        else {
 
-        /* refresh screen */
-        setWeekTitle()
-        calculateExercises {
-            populateVideosLists()
+            Handler(Looper.getMainLooper()).postDelayed({
+                val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
+
+                setWeekTitle()
+                calculateExercises {
+                    populateVideosLists()
+                }
+                //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
+                layout.invalidate()
+                layout.requestLayout()
+
+            }, 1000); // Millisecond 1000 = 1 sec
+            /* refresh screen */
+            val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
+            layout.invalidate()
+            layout.requestLayout()
+
+            setWeekTitle()
+            calculateExercises {
+                populateVideosLists()
+            }
+      //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
+            layout.invalidate()
+            layout.requestLayout()
         }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -130,7 +157,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         btnClose.setOnClickListener {finish()}
 
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
-
+        if (sensorStr == "PRO") {
+            val layout = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
+            layout.visibility = View.INVISIBLE
+        }
         val i: Intent
         if (sensorStr != "PRO") {
             if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
@@ -164,8 +194,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             }
 
         }
-
-
 
         calculateExercises {
             populateVideosLists()
