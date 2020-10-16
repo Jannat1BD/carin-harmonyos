@@ -14,6 +14,10 @@ import com.lifesensegroup.carin.R
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient
+import android.widget.Toast
+import com.lifesensegroup.carin.util.Utils
+import org.jetbrains.anko.startActivity
+import org.json.JSONObject
 
 
 class ProgressActivity : AppCompatActivity() {
@@ -33,5 +37,24 @@ class ProgressActivity : AppCompatActivity() {
             }
         }
         webView.loadUrl("file:///android_asset/trainingScreen.html")
+        s!!.registerOnGeekEventListener(::onGeekEvent);
     }
+
+     fun onGeekEvent(txt: String) {
+        System.out.println("progress activity  callback  : $txt");
+
+        try {
+            val obj = JSONObject(txt)
+            val action = obj.getString("text")
+            System.out.println("Action : $action");
+            if (action=="button_pressed")
+            {
+                finish()
+            }
+
+        }catch (e: Exception) {
+            System.out.println("parsing exception  ");
+        }
+    }
+
 }

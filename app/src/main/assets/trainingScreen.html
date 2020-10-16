@@ -169,17 +169,30 @@ button {
   <output class="bubble"></output>
 </div>
  
-<button id="continue" type="button">Continue</button>
+<button onclick="goBack()" id="continue" type="button">Continue</button>
 
 </body>
   <script>
   
   webSocket = new WebSocket("ws://localhost:8080"); 
   webSocket.onopen = function (event) {
-  webSocket.send("Here's some text that the server is urgently awaiting!"); 
+  
 };
 
- 
+function goBack() {
+  sendText()
+}
+function sendText() {
+  // Construct a msg object containing the data the server needs to process the message from the chat client.
+  var msg = {
+    type: "action",
+    text: "button_pressed",
+  };
+
+  // Send the msg object as a JSON-formatted string.
+  webSocket.send(JSON.stringify(msg));
+  
+}  
  
  /* for the sliders */
     const allRanges = document.querySelectorAll(".range-wrap");

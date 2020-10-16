@@ -76,12 +76,12 @@ class WSserver : WebSocketServer {
     }
 
     override fun onClose(conn: WebSocket, code: Int, reason: String, remote: Boolean) {
-        broadcast("$conn has left the room!")
+     //   broadcast("$conn has left the room!")
         println("$conn has left the room!")
     }
 
     override fun onMessage(conn: WebSocket, message: String) {
-        broadcast(message)
+      //  broadcast(message)
         println("$conn: $message")
         StrMessage = message
 
@@ -91,7 +91,7 @@ class WSserver : WebSocketServer {
     }
 
     override fun onMessage(conn: WebSocket, message: ByteBuffer) {
-        broadcast(message.array())
+      //  broadcast(message.array())
         println("$conn: $message")
     }
 

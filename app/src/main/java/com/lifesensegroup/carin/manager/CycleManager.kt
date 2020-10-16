@@ -54,6 +54,19 @@ class CycleManager {
         }
     }
 
+    fun finishCyclesCarinMiniAndPro(){
+        val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
+        val now = Date()
+        for (cycle in cycles){
+            if (  !cycle.isFinished){
+                finishCycle(cycle)
+
+                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.getEndDate()!!, "")
+                DBManager.instance.createDBEntry(DBEntryType.Progress, cycle.getProgress(), cycle.getEndDate()!!, "After Day ${cycle.number}")
+            }
+        }
+    }
+
 //    fun finishLeaksIfNeeded() {
 //        DBManager.instance.getCycles(Sort.ASCENDING).map { cycle ->
 //            val leaks = DBManager.instance.getLeaksForCycle(cycle)

@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.enumeration.VideosGettingOption
+import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.model.ButtonEntity
@@ -31,7 +32,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 
-private var s: WSserver? = null
+ var s: WSserver? = null
 
 private var sMessage: String? = null
 
@@ -56,6 +57,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var  jObjectType: JSONObject?  = null; //new JSONObject();
 
+    private var firstTime = true;
+
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
 
@@ -65,11 +68,11 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              System.out.println("Action : $action");
              if (action=="button_pressed")
              {
-                 //startActivity<ProgressActivity>()
-                // var link = "https://vimeo.com/456482798/c7e29e559e
-                // var link = "https://player.vimeo.com/user43672141/review/456482798/ff0933bc2f&profile_id=119"
-               //  var link = "https://vimeo.com/456482798/c7e29e559e"
-                 var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
+
+               var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+
+
+              //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
                  if (Utils.isConnectedToInternet()){
                      this@ExercisesActivity.startActivity<VideoPlayer>(
                              "uri" to link,
@@ -84,11 +87,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              }
              if (action=="connection")
              {
-                val jsonObject = JSONObject()
-                 val  progress:Int = getProgress();
-                 jsonObject.put("progress", progress.toString())  // make type:action  text:connection
-
-                 WebSocketSend(jsonObject.toString())
+                 SendProgress()
              }
          }catch (e: Exception) {
              System.out.println("parsing exception  ");
@@ -100,7 +99,23 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         if (challengeDone == true)
         {
             challengeDone = false;
-            startActivity<ProgressActivity>()
+            CycleManager.instance.finishCyclesCarinMiniAndPro()
+            startActivity<ProgressActivity>() // will takeover WS callback handler
+        }
+        else
+        {
+            s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
+        }
+        if (firstTime == true)
+        {
+            SendProgress()
+            firstTime = false;
+        }
+
+        /* refresh screen */
+        setWeekTitle()
+        calculateExercises {
+            populateVideosLists()
         }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -175,11 +190,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, RecyclerView.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, entitiesList)
-                /* update the progress bar */
-          //      val  progress:Int = getProgress();
-          //      jObjectType!!.put("progress", progress.toString())
-          //      WebSocketSend(jObjectType.toString())
-
             }
         }
     }
@@ -198,8 +208,9 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             if (s == null) {
                 s = WSserver(port, this)
                 s!!.registerOnGeekEventListener(::onGeekEvent);
+                s!!.setReuseAddr( true );
                 s!!.start()
-                System.out.println("WSserver started on port: " + s!!.getPort())
+                println("WSserver started on port: " + s!!.getPort())
              //   s!!.broadcast("Running")
             }
 
@@ -213,12 +224,44 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         s?.broadcast(txt)
     }
 
+    private fun SendProgress() {
+        val jsonObject = JSONObject()
+        val progress: Int = getProgress();
+        jsonObject.put("progress", progress.toString())  // make type:action  text:connection
+
+        WebSocketSend(jsonObject.toString())
+    }
+
+    private fun removedubbelsAndCount(str: String): Int{
+
+        val strs = str.split(",").toTypedArray()
+        val stringArrayCnt: MutableList<String> = ArrayList()
+
+
+        strs.forEach {
+            if (!(it in stringArrayCnt)){
+                       stringArrayCnt.add(it)
+            }
+        }
+        return stringArrayCnt.count()
+    }
+
     private fun getProgress(): Int {
 
         var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
-        System.out.println("nr of videos " + watchedVideosStringNumbers.length)
 
-        return watchedVideosStringNumbers.length;
+        var unique = removedubbelsAndCount(watchedVideosStringNumbers);
+
+        System.out.println("nr of videos " + unique)
+
+        var progress:Int
+         progress = unique * 2
+        if (progress < 0)
+            progress = 0
+        if (progress > 100)
+            progress = 100
+
+        return progress;
     }
 
 
