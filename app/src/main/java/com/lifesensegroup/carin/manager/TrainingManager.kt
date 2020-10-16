@@ -18,9 +18,9 @@ object TrainingManager {
     fun getTrainingWeek() : Int {
         var week = 1
         DBManager.instance.getLastFinishedCycle()?.let { cycle ->
-            if (SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank()){
-                week = cycle.number!! + 1
-            }
+               if (SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank()){
+                    week = cycle.number!! + 1
+                }
         }
         return week.takeIf {
             it <= MAX_WEEKS_NUMBER

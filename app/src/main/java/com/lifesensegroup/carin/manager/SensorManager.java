@@ -614,6 +614,20 @@ public class SensorManager {
         }
     }
 
+    public void startMeasureCarinMini() {
+        SettingsManager.getInstance().increaseLastCycleNumber();
+        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        DBManager.instance.createCycle(measuringDayNumber, new Date());
+        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
+        SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
+
+        NotificationsManager.getInstance().scheduleMeasureDayNotifications(App.context());
+        NotificationsManager.getInstance().scheduleDailyNotifications(App.context());
+
+        SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
+
+    }
+
     public void startMeasure() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);

@@ -60,7 +60,6 @@ class CycleManager {
         for (cycle in cycles){
             if (  !cycle.isFinished){
                 finishCycle(cycle)
-
                 DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.getEndDate()!!, "")
                 DBManager.instance.createDBEntry(DBEntryType.Progress, cycle.getProgress(), cycle.getEndDate()!!, "After Day ${cycle.number}")
             }

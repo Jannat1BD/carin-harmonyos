@@ -1,24 +1,28 @@
 package com.lifesensegroup.carin.view
 
 import android.Manifest
+import android.content.DialogInterface
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.EditText
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.enumeration.VideosGettingOption
-import com.lifesensegroup.carin.manager.CycleManager
-import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.manager.TrainingManager
+import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.ButtonEntity
 import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
@@ -68,8 +72,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              System.out.println("Action : $action");
              if (action=="button_pressed")
              {
-
-               var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+                 SensorManager.getInstance().startMeasureCarinMini();
+                 var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
 
 
               //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
@@ -124,6 +128,45 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         setWeekTitle()
         btnClose.setOnClickListener {finish()}
+
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+
+        val i: Intent
+        if (sensorStr != "PRO") {
+            if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
+                var value: String
+                val alert = AlertDialog.Builder(this)
+                alert.setTitle("Unlock code needed")
+                alert.setMessage("Please type number :")
+                alert.setCancelable(false)
+
+
+// Set an EditText view to get user input
+                // Set an EditText view to get user input
+                val input = EditText(this)
+                alert.setView(input)
+
+                alert.setPositiveButton("Ok", DialogInterface.OnClickListener { dialog, whichButton ->
+                    value = input.text.toString()
+                    if (value == "12345") {
+                        SettingsManager.instance.set(Setting.StringType.SensorName, "MINI")
+                        Log.d("", "Pin Value : $value")
+                        return@OnClickListener
+                    }
+                })
+
+                alert.setNegativeButton("Cancel",
+                        DialogInterface.OnClickListener { dialog, which ->
+                            // TODO Auto-generated method stub
+                            return@OnClickListener
+                        })
+                alert.show()
+            }
+
+        }
+
+
+
         calculateExercises {
             populateVideosLists()
         }

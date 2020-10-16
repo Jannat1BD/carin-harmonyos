@@ -1,30 +1,28 @@
 package com.lifesensegroup.carin.view
 
-import androidx.fragment.app.Fragment
+import android.content.DialogInterface
 import android.content.Intent
-import androidx.viewpager.widget.ViewPager
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
+import android.util.Log
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.View
-
+import android.widget.EditText
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import androidx.viewpager.widget.ViewPager
 import com.lifesensegroup.carin.R
-
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.util.disableTouch
 import kotlinx.android.synthetic.main.activity_questions.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
-import org.jetbrains.anko.sdk25.coroutines.onTouch
-import org.jetbrains.anko.startActivity
+
 
 interface QuestionDelegate {
     var nextButtonDelegate: NextButtonDelegate?
@@ -134,7 +132,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             }
             else  // for carin training and carin
             {
-                i = Intent(this, ExercisesActivity::class.java)
+                 i = Intent(this, ExercisesActivity::class.java)
             }
             /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
             val finishIntroIntent = Intent(IntroActivity.INTENT_FINISH_INTRO)
