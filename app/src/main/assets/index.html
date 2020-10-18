@@ -55,11 +55,13 @@ h2{
    // padding: 1em;
 	
 }
-    .wrapper {
+.wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 10vh;
+  margin-left: 2vw;
+  margin-right: 2vw;
 
 }
 
@@ -95,9 +97,16 @@ button:focus { outline-style: none; }
 top-margin : 4vh;
   font-size: 10vh;
 }
+
+.horizontalLine {
+  height: 2vh;
+  width: 100%
+}
+
 </style>
 <body>
   
+<hr class = "horizontalLine">
 
 <button onclick="startChallenge()" id="start" type="button">Start Carin Challenge</button>
   

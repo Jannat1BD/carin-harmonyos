@@ -116,12 +116,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         {
             s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
         }
-        if (firstTime == true)
-        {
-            SendProgress()
-            firstTime = false;
-        }
-        else {
 
             Handler(Looper.getMainLooper()).postDelayed({
                 val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
@@ -130,24 +124,12 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 calculateExercises {
                     populateVideosLists()
                 }
+                SendProgress()
                 //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
                 layout.invalidate()
                 layout.requestLayout()
 
             }, 1000); // Millisecond 1000 = 1 sec
-            /* refresh screen */
-            val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
-            layout.invalidate()
-            layout.requestLayout()
-
-            setWeekTitle()
-            calculateExercises {
-                populateVideosLists()
-            }
-      //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
-            layout.invalidate()
-            layout.requestLayout()
-        }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -232,11 +214,15 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     private fun setWeekTitle() {
         if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             //tvWeekTitle.height = 0
-            tvWeekTitle.visibility = View.GONE
+            //tvWeekTitle.visibility = View.GONE
+
+
         } else {
-            tvWeekTitle.text = getString(R.string.week, TrainingManager.getTrainingWeek())
+           // tvWeekTitle.text = getString(R.string.week, TrainingManager.getTrainingWeek())
+            tvExercisesTitle.text = getString(R.string.week, TrainingManager.getTrainingWeek())
         }
     }
+
 
     private fun calculateExercises(didFinish: () -> Unit){
         showLoading(true)
