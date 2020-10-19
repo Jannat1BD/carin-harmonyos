@@ -78,22 +78,22 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              System.out.println("Action : $action");
              if (action=="button_pressed")
              {
-                 SensorManager.getInstance().startMeasureCarinMini();
-                 var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+                     SensorManager.getInstance().startMeasureCarinMini();
+                     var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
 
 
-              //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
-                 if (Utils.isConnectedToInternet()){
-                     this@ExercisesActivity.startActivity<VideoPlayer>(
-                             "uri" to link,
-                             "exercise" to true,
-                             "code" to "1234",
-                             "title" to "Carin Challenge"
-                     )
-                     challengeDone = true;
-                 } else {
-                     Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
-                 }
+                     //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
+                     if (Utils.isConnectedToInternet()){
+                         this@ExercisesActivity.startActivity<VideoPlayer>(
+                                 "uri" to link,
+                                 "exercise" to true,
+                                 "code" to "1234",
+                                 "title" to "Carin Challenge"
+                         )
+                         challengeDone = true;
+                     } else {
+                         Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                     }
              }
              if (action=="connection")
              {
@@ -118,7 +118,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         }
 
             Handler(Looper.getMainLooper()).postDelayed({
-                val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
+                val layout = findViewById<LinearLayout>(R.id.content)   // do not show carin challenge for the pro version
 
                 setWeekTitle()
                 calculateExercises {
