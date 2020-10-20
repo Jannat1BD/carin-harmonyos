@@ -72,6 +72,10 @@ dependencies {
     testImplementation "com.google.truth:truth:1.0"
     testImplementation 'org.json:json:20180130'
 
+    // only for the carin challenge popup
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
+
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
     kapt "io.realm:realm-gradle-plugin:$realm_version"
     kapt 'com.github.vicpinm:krealmextensions:2.5.0'

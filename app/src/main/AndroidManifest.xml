@@ -4,54 +4,17 @@
     package="com.lifesensegroup.carin"
     android:installLocation="auto">
 
-
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.BLUETOOTH" />
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-
-    <uses-feature
-        android:name="android.hardware.bluetooth_le"
-        android:required="true"
-        android:usesCleartextTraffic="true" />
-
     <application
         android:name=".model.App"
         android:allowBackup="false"
         android:icon="@mipmap/app_icon"
         android:label="@string/app_short_name"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
         android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:label">
-
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.provider"
-            android:exported="false"
-            android:usesCleartextTraffic="true"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_provider_path" />
-        </provider>
-
-        <receiver android:name=".manager.NotificationsManager">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="com.lsg.carin.model.NotificationsManager" />
-            </intent-filter>
-        </receiver>
-
-        <service android:name=".dfu.DfuService" />
+        <activity android:name=".view.PopupActivity"></activity>
 
         <activity
             android:name=".view.SplashActivity"
@@ -63,10 +26,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".view.IntroActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".view.AddDrink"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -76,11 +41,12 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.lifesensegroup.carin.view.Home" />
         </activity>
+
         <activity
             android:name=".view.VideoPlayer"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:theme="@style/FullscreenTheme" />
-		<activity
+        <activity
             android:name=".view.ProgressActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:theme="@style/FullscreenTheme" />
@@ -110,12 +76,12 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.LicensePopupActivity"
-            android:theme="@style/AppCompatDialog" />
+            android:theme="@style/Theme.Transparent" />
         <activity
             android:name=".view.PairNewSensor"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait" />
-        <activity
+	    <activity
             android:name=".view.SensorActionPopup"
             android:theme="@style/PopupLightDarkOutsideNoTouchOutside" />
         <activity
@@ -136,16 +102,50 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.ExercisesActivity"
-            android:usesCleartextTraffic="true"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.Home"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:usesCleartextTraffic="true" />
         <activity
             android:name=".view.ExercisesHistoryActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:parentActivityName=".view.ExercisesActivity"
             android:screenOrientation="portrait" />
         <activity android:name=".view.SensorConnectionGuidePopup" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:usesCleartextTraffic="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_path" />
+        </provider>
+        <receiver android:name=".manager.NotificationsManager">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.lsg.carin.model.NotificationsManager" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".dfu.DfuService" />
     </application>
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true"
+        android:usesCleartextTraffic="true" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
 </manifest>

@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.view
 
 import android.Manifest
 import android.app.ActionBar
+import android.app.Activity
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -10,12 +11,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.Gravity
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -78,22 +78,31 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              System.out.println("Action : $action");
              if (action=="button_pressed")
              {
-                     SensorManager.getInstance().startMeasureCarinMini();
-                     var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+                 val intent = Intent(this, PopupActivity::class.java)
+                 intent.putExtra("popuptitle", "Start the Carin Challenge?")
+                 intent.putExtra("popuptext", "Do you want to start the challenge and proceed to the next level?")
+                 intent.putExtra("popupbtn", "OK" )
+                 intent.putExtra("popupbtnCancel", "LATER")
+                 intent.putExtra("darkstatusbar", false)
+                 startActivityForResult(intent, 1);   // since we need the result
 
 
-                     //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
-                     if (Utils.isConnectedToInternet()){
-                         this@ExercisesActivity.startActivity<VideoPlayer>(
-                                 "uri" to link,
-                                 "exercise" to true,
-                                 "code" to "1234",
-                                 "title" to "Carin Challenge"
-                         )
-                         challengeDone = true;
-                     } else {
-                         Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
-                     }
+                  //   SensorManager.getInstance().startMeasureCarinMini();
+                  //   var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+
+
+                   //  //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
+                   //  if (Utils.isConnectedToInternet()){
+                   //      this@ExercisesActivity.startActivity<VideoPlayer>(
+                   //              "uri" to link,
+                   //              "exercise" to true,
+                   //              "code" to "1234",
+                   //              "title" to "Carin Challenge"
+                   //      )
+                   //      challengeDone = true;
+                   //  } else {
+                   //      Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                   //  }
              }
              if (action=="connection")
              {
@@ -106,19 +115,26 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     override fun onResume() {
         super.onResume()
-        if (challengeDone == true)
-        {
-            challengeDone = false;
-            CycleManager.instance.finishCyclesCarinMiniAndPro()
-            startActivity<ProgressActivity>() // will takeover WS callback handler
-        }
-        else
-        {
-            s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
-        }
 
             Handler(Looper.getMainLooper()).postDelayed({
                 val layout = findViewById<LinearLayout>(R.id.content)   // do not show carin challenge for the pro version
+
+                var watchedVideosStringNumbers = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+                //  if (challengeDone == true)
+                if (watchedVideosStringNumbers.contains(",1234", ignoreCase = true))
+                {
+                    watchedVideosStringNumbers = watchedVideosStringNumbers.replace(",1234","")
+                    SettingsManager.instance.set(Setting.StringType.VideosWatched, watchedVideosStringNumbers) //
+
+                    //  challengeDone = false;
+                    CycleManager.instance.finishCyclesCarinMiniAndPro()
+                    startActivity<ProgressActivity>() // will takeover WS callback handler
+                }
+                else
+                {
+                    s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
+                }
+
 
                 setWeekTitle()
                 calculateExercises {
@@ -130,6 +146,36 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 layout.requestLayout()
 
             }, 1000); // Millisecond 1000 = 1 sec
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        // If you have multiple activities returning results then you should include unique request codes for each
+        if (requestCode == 1) {
+
+            // The result code from the activity started using startActivityForResults
+            if (resultCode == Activity.RESULT_OK) {
+
+                SensorManager.getInstance().startMeasureCarinMini();
+                var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+
+
+                //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
+                if (Utils.isConnectedToInternet()){
+                    this@ExercisesActivity.startActivity<VideoPlayer>(
+                            "uri" to link,
+                            "exercise" to true,
+                            "code" to "1234",
+                            "title" to "Carin Challenge"
+                    )
+                    challengeDone = true;
+                } else {
+                    Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
+                }
+
+            }
+        }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -197,12 +243,9 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
         wv1!!.loadUrl(url)
 
-        jArrayProgressArray = JSONArray()
-        jObjectType = JSONObject()
-        // put elements into the object as a key-value pair
-
-
     }
+
+
 
     private class MyBrowser : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
@@ -213,12 +256,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private fun setWeekTitle() {
         if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
-            //tvWeekTitle.height = 0
-            //tvWeekTitle.visibility = View.GONE
-
-
         } else {
-           // tvWeekTitle.text = getString(R.string.week, TrainingManager.getTrainingWeek())
             tvExercisesTitle.text = getString(R.string.week, TrainingManager.getTrainingWeek())
         }
     }
