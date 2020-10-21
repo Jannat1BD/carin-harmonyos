@@ -69,6 +69,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var firstTime = true;
 
+    private var nrJumps = 6;  // if html default changed also change this !!!!!!!!!!!!!!!!!!!!!
+
+    private var holdTime = 10;   // if html default changed also change this !!!!!!!!!!!!!!!!!!!!!
+
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
 
@@ -76,6 +80,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              val obj = JSONObject(txt)
              val action = obj.getString("text")
              System.out.println("Action : $action");
+
              if (action=="button_pressed")
              {
                  val intent = Intent(this, PopupActivity::class.java)
@@ -86,23 +91,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                  intent.putExtra("darkstatusbar", false)
                  startActivityForResult(intent, 1);   // since we need the result
 
-
-                  //   SensorManager.getInstance().startMeasureCarinMini();
-                  //   var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
-
-
-                   //  //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
-                   //  if (Utils.isConnectedToInternet()){
-                   //      this@ExercisesActivity.startActivity<VideoPlayer>(
-                   //              "uri" to link,
-                   //              "exercise" to true,
-                   //              "code" to "1234",
-                   //              "title" to "Carin Challenge"
-                   //      )
-                   //      challengeDone = true;
-                   //  } else {
-                   //      Toast.makeText(this@ExercisesActivity, R.string.internet_connection_required, Toast.LENGTH_LONG).show()
-                   //  }
              }
              if (action=="connection")
              {
@@ -189,7 +177,30 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             val layout = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
             layout.visibility = View.INVISIBLE
         }
-        val i: Intent
+        var value: String
+        val alert = AlertDialog.Builder(this, R.style.CustomDialog)
+
+        wv1 = WebView(this);
+        wv1!!.getSettings().setDomStorageEnabled(true);
+        wv1!!.setWebViewClient(MyBrowser())
+
+        val urlStartHelp = "file:///android_asset/Intro.html"
+        wv1!!.getSettings().loadsImagesAutomatically = true
+        wv1!!.getSettings().javaScriptEnabled = true
+        wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
+        wv1!!.loadUrl(urlStartHelp)
+        webView.setBackgroundColor(0x00000000);
+        wv1!!.setBackgroundColor(0x00000000)
+
+       alert.setView(wv1);
+
+        alert.setPositiveButton("Ok", DialogInterface.OnClickListener { dialog, whichButton ->
+                return@OnClickListener
+        })
+
+        alert.show()
+
+
         if (sensorStr != "PRO") {
             if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
                 var value: String
@@ -242,6 +253,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         wv1!!.getSettings().javaScriptEnabled = true
         wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
         wv1!!.loadUrl(url)
+
 
     }
 
