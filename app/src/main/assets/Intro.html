@@ -1,0 +1,78 @@
+<!doctype html>
+<meta name="viewport" content='width=device-width, initial-scale=1.0,text/html,charset=utf-8' >
+<html>
+  
+<style>
+body {
+  background-color: transparent
+  backdrop-filter: blur(6px);
+}
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 2%;
+  width: 80%;
+  text-align: center;
+}
+</style>
+
+<body>
+  
+<hr class = "horizontalLine">
+
+
+  
+<h1 class = "center" style="color:white"> Hello! Welcome to Carin.   </h1>
+<h2 class = "center" style="color:white"> This app will guide you through a 6-8 week programme with new videos released each week.   </h2>
+<h2 class = "center" style="color:white"> Don't forget to follow the Carin Challenge each week & check your progress.  </h2>
+ 
+
+<hr class = "horizontalLine">
+
+</body>
+  <script>
+  
+  webSocket = new WebSocket("ws://localhost:8080"); 
+  webSocket.onopen = function (event) {
+  //webSocket.send("Here's some text that the server is urgently awaiting!");
+};
+
+ var elem = document.getElementById("progressbar");
+ elem.value = 1;
+ var elem2 = document.getElementById("percTxt");
+ elem2.innerText = "1%"
+ 
+ 
+ 
+ // Send text to all users through the server
+function sendText() {
+  // Construct a msg object containing the data the server needs to process the message from the chat client.
+  var msg = {
+    type: "action",
+    text: "button_pressed",
+  };
+
+  // Send the msg object as a JSON-formatted string.
+  webSocket.send(JSON.stringify(msg));
+  
+} 
+
+function startChallenge() {
+  sendText();
+}
+
+    webSocket.onmessage = function (event) {
+       // console.log(event.data);
+		var obj = JSON.parse(event.data);
+		if (typeof obj.progress != 'undefined') {
+		
+			var txt = obj.progress;
+			var integer = parseInt(txt, 10);
+			elem.value = integer;
+			elem2.innerText = txt + '%'
+		}
+    }
+  </script>
+</html>
+
