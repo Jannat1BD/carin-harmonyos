@@ -31,6 +31,7 @@ import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.ButtonEntity
 import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
+import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_exercises.*
 import kotlinx.android.synthetic.main.activity_exercises.view.*
@@ -69,9 +70,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var firstTime = true;
 
-    private var nrJumps = 6;  // if html default changed also change this !!!!!!!!!!!!!!!!!!!!!
-
-    private var holdTime = 10;   // if html default changed also change this !!!!!!!!!!!!!!!!!!!!!
 
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
@@ -80,6 +78,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              val obj = JSONObject(txt)
              val action = obj.getString("text")
              System.out.println("Action : $action");
+
 
              if (action=="button_pressed")
              {
@@ -90,7 +89,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                  intent.putExtra("popupbtnCancel", "LATER")
                  intent.putExtra("darkstatusbar", false)
                  startActivityForResult(intent, 1);   // since we need the result
-
              }
              if (action=="connection")
              {
@@ -169,6 +167,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises)
 
+
+
         setWeekTitle()
         btnClose.setOnClickListener {finish()}
 
@@ -176,6 +176,12 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         if (sensorStr == "PRO") {
             val layout = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
             layout.visibility = View.INVISIBLE
+        }
+        else
+        {
+            if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
+                DataManager.instance.shouldSendLogsToDB()
+            }
         }
         var value: String
         val alert = AlertDialog.Builder(this, R.style.CustomDialog)

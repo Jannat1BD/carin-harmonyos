@@ -15,14 +15,22 @@ import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient
 import android.widget.Toast
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.util.Utils
 import org.jetbrains.anko.startActivity
 import org.json.JSONObject
+import java.util.*
 
 
 class ProgressActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+
+    private var nrJumps:String = "6";  // if html default changed also change this !!!!!!!!!!!!!!!!!!!!!
+
+    private var holdTime:String = "10";   // if html default changed also change this !!!!!!!!!!!!!!!!!!!!!
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,8 +55,21 @@ class ProgressActivity : AppCompatActivity() {
             val obj = JSONObject(txt)
             val action = obj.getString("text")
             System.out.println("Action : $action");
+            if (action == "nrJumps")
+            {
+                val str = obj.getString("value")
+                nrJumps = str
+            }
+            if (action == "holdTime")
+            {
+                val str = obj.getString("value")
+                holdTime = str
+            }
             if (action=="button_pressed")
             {
+                var date = Date()
+                var str = nrJumps + " , " + holdTime;
+                DBManager.instance.createDBEntry(DBEntryType.ChallengeResult, 0, date, str)
                 finish()
             }
 

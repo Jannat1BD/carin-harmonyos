@@ -154,7 +154,7 @@ button {
  
 <h2  class = "center extraWide txt">  How many jumps could you do ? </h2>
 
-<div id="jumps" class="range-wrap" style="width: 75%;">
+<div id="nrJumps" class="range-wrap" style="width: 75%;">
   <input type="range" class="range" min="0" max="12" step="1" list="custom-list">
   <output class="bubble"></output>
 </div>
@@ -164,7 +164,7 @@ button {
 
 <h2 class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
 
-<div id="jumps" class="range-wrap" style="width: 75%;">
+<div id="holdTime" class="range-wrap" style="width: 75%;">
   <input type="range" class="range" min="0" max="20" step="1" list="custom-list2">
   <output class="bubble"></output>
 </div>
@@ -194,6 +194,19 @@ function sendText() {
   
 }  
  
+async function sendVal(id,value) {
+  // Construct a msg object containing the data the server needs to process the message from the chat client.
+  var msg = {
+    type: "action",
+    text: id,
+	value: value
+  };
+
+  // Send the msg object as a JSON-formatted string.
+  webSocket.send(JSON.stringify(msg));
+  
+}   
+ 
  /* for the sliders */
     const allRanges = document.querySelectorAll(".range-wrap");
 allRanges.forEach(wrap => {
@@ -207,12 +220,14 @@ allRanges.forEach(wrap => {
 });
 
 function setBubble(range, bubble) {
+
+  const id = range.parentElement.id;
   const val = range.value;
   const min = range.min ? range.min : 0;
   const max = range.max ? range.max : 100;
   const newVal = Number(((val - min) * 100) / (max - min));
   bubble.innerHTML = val;
-
+  sendVal(id, val);
   // Sorta magic numbers based on size of the native UI thumb
   bubble.style.left = `calc(${newVal}% + (${12 - newVal * 0.15}px))`;
 }
