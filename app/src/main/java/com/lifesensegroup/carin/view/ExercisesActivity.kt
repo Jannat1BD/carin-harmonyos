@@ -167,8 +167,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercises)
 
-
-
         setWeekTitle()
         btnClose.setOnClickListener {finish()}
 
@@ -183,29 +181,19 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 DataManager.instance.shouldSendLogsToDB()
             }
         }
-        var value: String
-        val alert = AlertDialog.Builder(this, R.style.CustomDialog)
 
-        wv1 = WebView(this);
-        wv1!!.getSettings().setDomStorageEnabled(true);
-        wv1!!.setWebViewClient(MyBrowser())
+        var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
 
-        val urlStartHelp = "file:///android_asset/Intro.html"
-        wv1!!.getSettings().loadsImagesAutomatically = true
-        wv1!!.getSettings().javaScriptEnabled = true
-        wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
-        wv1!!.loadUrl(urlStartHelp)
-        webView.setBackgroundColor(0x00000000);
-        wv1!!.setBackgroundColor(0x00000000)
-
-       alert.setView(wv1);
-
-        alert.setPositiveButton("Ok", DialogInterface.OnClickListener { dialog, whichButton ->
-                return@OnClickListener
-        })
-
-        alert.show()
-
+        if (watchedVideosStringNumbers == "") {
+            val intent = Intent(this, PopupActivityIntro::class.java)
+            intent.putExtra("popuptitle", "Hello! Welcome to Carin.")
+            intent.putExtra("popuptext", "This app will guide you through a 6-8 week programme with new videos released each week. \n\r " +
+                    "Don't forget to follow the Carin Challenge each week & check your progress. ")
+            intent.putExtra("popupbtn", "OK")
+            intent.putExtra("popupbtnCancel", "")
+            intent.putExtra("darkstatusbar", false)
+            startActivityForResult(intent, 1);   // since we need the result
+        }
 
         if (sensorStr != "PRO") {
             if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {

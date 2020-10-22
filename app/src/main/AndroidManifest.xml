@@ -15,6 +15,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:label">
         <activity android:name=".view.PopupActivity"></activity>
+		 <activity android:name=".view.PopupActivityIntro"></activity>
 
         <activity
             android:name=".view.SplashActivity"
