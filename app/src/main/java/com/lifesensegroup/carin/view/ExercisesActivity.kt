@@ -71,6 +71,47 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     private var firstTime = true;
 
 
+    fun displayUnlock()
+    {
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr != "PRO") {
+            if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
+                var value: String
+                val alert = AlertDialog.Builder(this)
+                alert.setTitle("Unlock code needed")
+                alert.setMessage("Please type number :")
+                alert.setCancelable(false)
+
+
+                // Set an EditText view to get user input
+                // Set an EditText view to get user input
+                val input = EditText(this)
+                alert.setView(input)
+
+                alert.setPositiveButton("Ok", DialogInterface.OnClickListener { dialog, whichButton ->
+                    value = input.text.toString()
+                    if (value == "8763243") {
+                        SettingsManager.instance.set(Setting.StringType.SensorName, "MINI")
+                        Log.d("", "Pin Value : $value")
+                        return@OnClickListener
+                    }
+                    else
+                    {
+                        Toast.makeText(this, "wrong unlock code, please try again!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+
+                alert.setNegativeButton("Cancel",
+                        DialogInterface.OnClickListener { dialog, which ->
+                            // TODO Auto-generated method stub
+                            return@OnClickListener
+                        })
+                alert.show()
+            }
+
+        }
+    }
+
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
 
@@ -99,8 +140,38 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
          }
     }
 
+    fun canDoChallenge(){
+        var list = TrainingManager.getVideoExercises(VideosGettingOption.Current);
+        var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+        var activateChallenge = true;
+
+        for (video in list) {
+            var codeStr = "," + video.code
+            if (!(codeStr in watchedVideosStringNumbers)) {
+                activateChallenge = false;
+            }
+        }
+        if (activateChallenge)
+        {
+            val jsonObject = JSONObject()
+            val progress: Int = getProgress();
+            jsonObject.put("activateButton", "true")  // make type:action  text:connection
+
+            WebSocketSend(jsonObject.toString())
+        }
+        else
+        {
+            val jsonObject = JSONObject()
+            val progress: Int = getProgress();
+            jsonObject.put("activateButton", "false")  // make type:action  text:connection
+
+            WebSocketSend(jsonObject.toString())
+        }
+
+    }
     override fun onResume() {
         super.onResume()
+        displayUnlock()
 
             Handler(Looper.getMainLooper()).postDelayed({
                 val layout = findViewById<LinearLayout>(R.id.content)   // do not show carin challenge for the pro version
@@ -114,6 +185,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
                     //  challengeDone = false;
                     CycleManager.instance.finishCyclesCarinMiniAndPro()
+                    SensorManager.getInstance().startMeasureCarinMini();
+
                     startActivity<ProgressActivity>() // will takeover WS callback handler
                 }
                 else
@@ -126,6 +199,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 calculateExercises {
                     populateVideosLists()
                 }
+                canDoChallenge()
                 SendProgress()
                 //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
                 layout.invalidate()
@@ -143,7 +217,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             // The result code from the activity started using startActivityForResults
             if (resultCode == Activity.RESULT_OK) {
 
-                SensorManager.getInstance().startMeasureCarinMini();
+                //SensorManager.getInstance().startMeasureCarinMini();
                 var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
 
 
@@ -162,6 +236,17 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
             }
         }
+    }
+    fun infoText() {
+        val intent = Intent(this, PopupActivityIntro::class.java)
+
+        intent.putExtra("popuptitle", "Hello! Welcome to Carin.")
+        intent.putExtra("popuptext", "This app will guide you through a 6-8 week programme with new videos released each week. \n\r " +
+                "Don't forget to follow the Carin Challenge each week & check your progress. ")
+        intent.putExtra("popupbtn", "OK")
+        intent.putExtra("popupbtnCancel", "")
+        intent.putExtra("darkstatusbar", false)
+        startActivityForResult(intent, 1);   // since we need the result
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -185,46 +270,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
 
         if (watchedVideosStringNumbers == "") {
-            val intent = Intent(this, PopupActivityIntro::class.java)
-            intent.putExtra("popuptitle", "Hello! Welcome to Carin.")
-            intent.putExtra("popuptext", "This app will guide you through a 6-8 week programme with new videos released each week. \n\r " +
-                    "Don't forget to follow the Carin Challenge each week & check your progress. ")
-            intent.putExtra("popupbtn", "OK")
-            intent.putExtra("popupbtnCancel", "")
-            intent.putExtra("darkstatusbar", false)
-            startActivityForResult(intent, 1);   // since we need the result
-        }
 
-        if (sensorStr != "PRO") {
-            if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
-                var value: String
-                val alert = AlertDialog.Builder(this)
-                alert.setTitle("Unlock code needed")
-                alert.setMessage("Please type number :")
-                alert.setCancelable(false)
-
-
-// Set an EditText view to get user input
-                // Set an EditText view to get user input
-                val input = EditText(this)
-                alert.setView(input)
-
-                alert.setPositiveButton("Ok", DialogInterface.OnClickListener { dialog, whichButton ->
-                    value = input.text.toString()
-                    if (value == "12345") {
-                        SettingsManager.instance.set(Setting.StringType.SensorName, "MINI")
-                        Log.d("", "Pin Value : $value")
-                        return@OnClickListener
-                    }
-                })
-
-                alert.setNegativeButton("Cancel",
-                        DialogInterface.OnClickListener { dialog, which ->
-                            // TODO Auto-generated method stub
-                            return@OnClickListener
-                        })
-                alert.show()
-            }
+            infoText()
 
         }
 
@@ -248,7 +295,11 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
         wv1!!.loadUrl(url)
 
-
+        // get reference to button
+        val Questionbutton = findViewById(R.id.helpQuestionMark) as ImageButton
+        Questionbutton.setOnClickListener {
+            infoText()
+        }
     }
 
 
@@ -344,7 +395,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                        stringArrayCnt.add(it)
             }
         }
-        return stringArrayCnt.count()
+        return stringArrayCnt.count() - 1 // 1 str is always there
     }
 
     private fun getProgress(): Int {

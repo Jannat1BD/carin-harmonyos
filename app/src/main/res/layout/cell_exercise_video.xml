@@ -67,14 +67,14 @@
         android:id="@+id/vinkTumb"
         android:layout_width="0dp"
         android:layout_height="36dp"
-        android:layout_marginStart="304dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginTop="2dp"
         android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.195"
+        app:layout_constraintVertical_bias="0.095"
         app:srcCompat="@drawable/ic_vink_tumb"
         app:tint="@color/lifesense_light_green" />
 

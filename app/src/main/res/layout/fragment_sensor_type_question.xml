@@ -21,29 +21,95 @@
         android:textColor="@color/lifesense_dark_purple"
         android:textSize="18sp" />
 
-    <androidx.appcompat.widget.AppCompatImageButton
-        android:id="@+id/btnSensor_pro"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-		android:layout_weight="1"
-		android:background="#00000000"
-        android:src="@drawable/ic_app_carin_pro" />
 
-    <androidx.appcompat.widget.AppCompatImageButton
-        android:id="@+id/btnSensor_mini"
+   <LinearLayout
+        android:id="@+id/LinearLayout02"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
 		android:layout_weight="1"
 		android:background="#00000000"
-        app:srcCompat="@drawable/ic_app_carin_mini" />
+		android:gravity="center"
+		android:orientation="horizontal"
+        >
+
+
+			  <androidx.appcompat.widget.AppCompatImageButton
+				android:id="@+id/btnSensor_pro"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="#00000000"
+				android:src="@drawable/ic_app_carin_pro" />
+				
+			  <TextView
+				android:id="@+id/editTextCarinPro"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="#00000000"
+				android:text="carinPro" />
 		
-	<androidx.appcompat.widget.AppCompatImageButton
-        android:id="@+id/btnSensor_training"
+    </LinearLayout>
+
+
+
+	<LinearLayout
+        android:id="@+id/LinearLayout03"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
 		android:layout_weight="1"
 		android:background="#00000000"
-        app:srcCompat="@drawable/ic_app_carin_training" />
+		android:gravity="center"
+		android:orientation="horizontal"
+        >
 
-    
+			<androidx.appcompat.widget.AppCompatImageButton
+				android:id="@+id/btnSensor_mini"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="#00000000"
+				app:srcCompat="@drawable/ic_app_carin_mini" />
+
+			<TextView
+				android:id="@+id/textViewCarinMini"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="#00000000"
+				android:text="CarinMini" />
+				
+
+	</LinearLayout>
+
+
+	<LinearLayout
+        android:id="@+id/LinearLayout04"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+		android:layout_weight="1"
+		android:background="#00000000"
+		android:gravity="center"
+		android:orientation="horizontal"
+        >
+		
+			<androidx.appcompat.widget.AppCompatImageButton
+				android:id="@+id/btnSensor_training"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="#00000000"
+				app:srcCompat="@drawable/ic_app_carin_training" />
+				
+			<TextView
+				android:id="@+id/textViewCarinTraining"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="#00000000"
+				android:text="CarinTraining" />
+
+	</LinearLayout>
+
+
 </LinearLayout>

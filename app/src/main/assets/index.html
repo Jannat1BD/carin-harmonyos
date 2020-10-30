@@ -133,11 +133,13 @@ top-margin : 4vh;
 };
 
  var elem = document.getElementById("progressbar");
- elem.value = 1;
+ elem.value = 0;
  var elem2 = document.getElementById("percTxt");
- elem2.innerText = "1%"
- 
- 
+ elem2.innerText = "0%"
+ var elemStart = document.getElementById("start");
+ elemStart.disabled = true;
+ elemStart.style.background='grey';
+ elemStart.style.borderColor='white';
  
  // Send text to all users through the server
 function sendText() {
@@ -165,6 +167,21 @@ function startChallenge() {
 			var integer = parseInt(txt, 10);
 			elem.value = integer;
 			elem2.innerText = txt + '%'
+		}
+		if (typeof obj.activateButton != 'undefined') {
+		    var txt = obj.activateButton;
+			if (txt == 'true')
+			{
+				elemStart.disabled = false;
+				elemStart.style.background='#15B4B0';
+				elemStart.style.bordercolor='#15B4B0';
+			}
+			else
+			{
+				elemStart.disabled = true;
+				elemStart.style.background='grey';
+				elemStart.style.borderColor='white';
+			}
 		}
     }
   </script>
