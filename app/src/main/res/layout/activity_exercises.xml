@@ -66,6 +66,7 @@
             android:layout_height="wrap_content"
             app:srcCompat="@drawable/ic_question_mark"
 			android:background="#00000000"
+			android:padding="14dp"
             app:layout_constraintRight_toRightOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

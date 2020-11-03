@@ -113,8 +113,9 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             {
                 holder.vinkThumb.visibility = View.INVISIBLE
             }
-
             Picasso.get().load(video.thumb).into(holder.imgThumb)
+           // Picasso.get().load(video.thumb)
+           //         .transform(BlurTransformation(25,3)).into(holder.imgThumb)
         }
         if(holder is WeekHeaderViewHolder){
             holder.tvWeek.text = context.resources.getString(R.string.week, (entity as HeaderEntity).week)

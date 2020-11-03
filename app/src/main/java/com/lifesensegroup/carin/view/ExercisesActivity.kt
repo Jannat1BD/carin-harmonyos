@@ -70,6 +70,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var firstTime = true;
 
+    private var firstTimeOnresume = true;
+
 
     fun displayUnlock()
     {
@@ -171,7 +173,12 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     }
     override fun onResume() {
         super.onResume()
-        displayUnlock()
+        // nice, it seems that its called twice in the beginning. Probably a refresh from the introduction screen
+        // So a hack until we found a better solution, the first time onResume is called ignore it.
+        if (firstTimeOnresume)
+            firstTimeOnresume = false;
+        else
+           displayUnlock()
 
             Handler(Looper.getMainLooper()).postDelayed({
                 val layout = findViewById<LinearLayout>(R.id.content)   // do not show carin challenge for the pro version
@@ -258,7 +265,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr == "PRO") {
             val layout = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
-            layout.visibility = View.INVISIBLE
+            layout.visibility = View.GONE
         }
         else
         {
@@ -269,7 +276,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
 
-        if (watchedVideosStringNumbers == "") {
+        if ((watchedVideosStringNumbers == "") && (sensorStr != "PRO")) {
 
             infoText()
 
