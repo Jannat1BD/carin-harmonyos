@@ -25,8 +25,7 @@ div.img2 {
    display: block;
    height: 14vh;
    width: 18vh;
-   border-radius: 25px;
-  border: 2px solid grey;
+
  }
  
 // make sure we have no scrollbars on any side 
@@ -102,7 +101,21 @@ button {
   height: 10vh;
 }
 
+.row {
+  display: flex;
+  
+  justify-content: space-between;
+}
 
+.columnImage {
+flex-grow: 0; 
+  flex-shrink: 0; 
+  flex-basis: 45%;
+
+
+ border-radius: 10px;
+  border: 2px solid grey;
+}
  
 </style>
 <body>
@@ -168,6 +181,21 @@ button {
   <input type="range" class="range" min="0" max="20" step="1" list="custom-list2">
   <output class="bubble"></output>
 </div>
+
+<h2 class = "center extraWide txt"> You have a leakage during  ?  </h2>
+<div id="activityFeedback" class="row">
+  <div class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
+  
+    <img src="leakage_exercising.svg" alt="fast" style="width:100%">
+	<figcaption class="caption center txt">High activity including jumping</figcaption>
+  </div>
+  <div class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
+    <img src="leakage_sleeping.svg" alt="slow" style="width:100%">
+	<figcaption class="caption center txt">Low activity including walking</figcaption>
+  </div>
+  
+</div>
+
  
 <button onclick="goBack()" id="continue" type="button">Continue</button>
 
@@ -232,6 +260,19 @@ function setBubble(range, bubble) {
   bubble.style.left = `calc(${newVal}% + (${12 - newVal * 0.15}px))`;
 }
  
+ var divItems = document.getElementsByClassName("selectableItem");
+
+function selected(item) {
+    this.clear();
+    item.style.backgroundColor = 'grey';
+}
+
+function clear() {
+    for(var i=0; i < divItems.length; i++) {
+        var item = divItems[i];
+        item.style.backgroundColor = 'white';
+    }
+}
  
   </script>
 </html>

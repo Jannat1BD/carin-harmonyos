@@ -153,8 +153,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 activateChallenge = false;
             }
         }
-        if (activateChallenge)
-        {
+        if (activateChallenge) {
             val jsonObject = JSONObject()
             val progress: Int = getProgress();
             jsonObject.put("activateButton", "true")  // make type:action  text:connection
@@ -173,21 +172,22 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     }
     override fun onResume() {
         super.onResume()
-        // nice, it seems that its called twice in the beginning. Probably a refresh from the introduction screen
-        // So a hack until we found a better solution, the first time onResume is called ignore it.
-        if (firstTimeOnresume)
-            firstTimeOnresume = false;
-        else
-           displayUnlock()
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr != "PRO") {
+            // nice, it seems that its called twice in the beginning. Probably a refresh from the introduction screen
+            // So a hack until we found a better solution, the first time onResume is called ignore it.
+            if (firstTimeOnresume)
+                firstTimeOnresume = false;
+            else
+                displayUnlock()
 
             Handler(Looper.getMainLooper()).postDelayed({
                 val layout = findViewById<LinearLayout>(R.id.content)   // do not show carin challenge for the pro version
 
                 var watchedVideosStringNumbers = SettingsManager.instance.get(Setting.StringType.VideosWatched)
                 //  if (challengeDone == true)
-                if (watchedVideosStringNumbers.contains(",1234", ignoreCase = true))
-                {
-                    watchedVideosStringNumbers = watchedVideosStringNumbers.replace(",1234","")
+                if (watchedVideosStringNumbers.contains(",1234", ignoreCase = true)) {
+                    watchedVideosStringNumbers = watchedVideosStringNumbers.replace(",1234", "")
                     SettingsManager.instance.set(Setting.StringType.VideosWatched, watchedVideosStringNumbers) //
 
                     //  challengeDone = false;
@@ -195,9 +195,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                     SensorManager.getInstance().startMeasureCarinMini();
 
                     startActivity<ProgressActivity>() // will takeover WS callback handler
-                }
-                else
-                {
+                } else {
                     s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
                 }
 
@@ -213,6 +211,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 layout.requestLayout()
 
             }, 1000); // Millisecond 1000 = 1 sec
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -264,8 +263,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr == "PRO") {
-            val layout = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
-            layout.visibility = View.GONE
+            val layoutWV = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
+            layoutWV.visibility = View.GONE
+            val layoutQM = findViewById<ImageButton>(R.id.helpQuestionMark)   // do not show carin challenge for the pro version
+            layoutQM.visibility = View.GONE
         }
         else
         {
@@ -290,22 +291,25 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             Utils.askForWriteExternalStoragePermission(this)
         }
 
-        startWebSocket();
 
-        wv1 = findViewById<View>(R.id.webView) as WebView
-        wv1!!.getSettings().setDomStorageEnabled(true);
-        wv1!!.setWebViewClient(MyBrowser())
+        if (sensorStr != "PRO") {
+            startWebSocket();
 
-        val url = "file:///android_asset/index.html"
-        wv1!!.getSettings().loadsImagesAutomatically = true
-        wv1!!.getSettings().javaScriptEnabled = true
-        wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
-        wv1!!.loadUrl(url)
+            wv1 = findViewById<View>(R.id.webView) as WebView
+            wv1!!.getSettings().setDomStorageEnabled(true);
+            wv1!!.setWebViewClient(MyBrowser())
 
-        // get reference to button
-        val Questionbutton = findViewById(R.id.helpQuestionMark) as ImageButton
-        Questionbutton.setOnClickListener {
-            infoText()
+            val url = "file:///android_asset/index.html"
+            wv1!!.getSettings().loadsImagesAutomatically = true
+            wv1!!.getSettings().javaScriptEnabled = true
+            wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
+            wv1!!.loadUrl(url)
+
+            // get reference to button
+            val Questionbutton = findViewById(R.id.helpQuestionMark) as ImageButton
+            Questionbutton.setOnClickListener {
+                infoText()
+            }
         }
     }
 
