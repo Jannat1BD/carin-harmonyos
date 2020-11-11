@@ -184,12 +184,12 @@ flex-grow: 0;
 
 <h2 class = "center extraWide txt"> You have a leakage during  ?  </h2>
 <div id="activityFeedback" class="row">
-  <div class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
+  <div id="highActivity" class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
   
     <img src="leakage_exercising.svg" alt="fast" style="width:100%">
 	<figcaption class="caption center txt">High activity including jumping</figcaption>
   </div>
-  <div class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
+  <div id="lowActivity" class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
     <img src="leakage_sleeping.svg" alt="slow" style="width:100%">
 	<figcaption class="caption center txt">Low activity including walking</figcaption>
   </div>
@@ -207,6 +207,8 @@ flex-grow: 0;
   
 };
 
+   var selectedActivity = "";
+   
 function goBack() {
   sendText()
 }
@@ -263,6 +265,7 @@ function setBubble(range, bubble) {
  var divItems = document.getElementsByClassName("selectableItem");
 
 function selected(item) {
+    sendVal("activity",item.id)
     this.clear();
     item.style.backgroundColor = 'grey';
 }
@@ -274,6 +277,24 @@ function clear() {
     }
 }
  
+  webSocket.onmessage = function (event) {
+       // console.log(event.data);
+		var obj = JSON.parse(event.data);
+		if (typeof obj.activity != 'undefined') {
+		
+			var txt = obj.activity;
+			if (txt == "fast")
+			{
+			   var item = document.getElementById("highActivity");
+			   item.style.backgroundColor = 'grey';
+			}
+			else
+			{
+			   var item = document.getElementById("lowActivity");
+			   item.style.backgroundColor = 'grey';
+			}
+		}
+	}	
   </script>
 </html>
 

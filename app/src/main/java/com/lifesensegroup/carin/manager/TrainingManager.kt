@@ -34,26 +34,41 @@ object TrainingManager {
     private fun calculateTargetFibersFor(cycle: Int) : ProfileManager.TargetFibersValues {
         var lowActivityDuration: Long = 0
         var mediumHighActivityDuration: Long = 0
-        DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && didDetectLeaksFor(it.number!!) }?.run {
-            for (leak in this.getLeaks()) {
-                leak.getDuration()?.let { wetTime ->
-                    if (ActivityLevel.isLow(leak.activity!!)) {
-                        lowActivityDuration += wetTime
-                    } else {
-                        mediumHighActivityDuration += wetTime
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr == "PRO") {
+            DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && didDetectLeaksFor(it.number!!) }?.run {
+                for (leak in this.getLeaks()) {
+                    leak.getDuration()?.let { wetTime ->
+                        if (ActivityLevel.isLow(leak.activity!!)) {
+                            lowActivityDuration += wetTime
+                        } else {
+                            mediumHighActivityDuration += wetTime
+                        }
                     }
                 }
+                return when {
+                    mediumHighActivityDuration > lowActivityDuration -> ProfileManager.TargetFibersValues.Fast
+                    lowActivityDuration > mediumHighActivityDuration -> ProfileManager.TargetFibersValues.Slow
+                    else -> ProfileManager.TargetFibersValues.Both
+                }
+            } ?: run {
+                return calculateTargetFibersFromAnswers()
             }
-            return when {
-                mediumHighActivityDuration > lowActivityDuration -> ProfileManager.TargetFibersValues.Fast
-                lowActivityDuration > mediumHighActivityDuration -> ProfileManager.TargetFibersValues.Slow
-                else -> ProfileManager.TargetFibersValues.Both
-            }
-        } ?: run {
-            return calculateTargetFibersFromAnswers()
+        }
+        else
+        {
+            return calculateTargetFibersFromAnswers() // only check the answer from customer
         }
     }
+    fun slowOrFastFibers() : String
+    {
 
+        if (calculateTargetFibersFromAnswers() == ProfileManager.TargetFibersValues.Slow)
+            return "slow"
+        else
+            return "fast"
+
+    }
     private fun calculateTargetFibersFromAnswers(): ProfileManager.TargetFibersValues {
         // FRA: I set "Slow" as default. Is it ok? Maybe ask Valer
         var targetFibers = ProfileManager.TargetFibersValues.Slow
