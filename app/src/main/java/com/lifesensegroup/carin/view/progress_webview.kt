@@ -1,30 +1,18 @@
 package com.lifesensegroup.carin.view
 
-import androidx.fragment.app.Fragment
-import android.content.Intent
-import androidx.viewpager.widget.ViewPager
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AlertDialog
-import android.view.KeyEvent
-import android.view.MotionEvent
-import android.view.View
-
-import com.lifesensegroup.carin.R
-
-import android.os.Bundle;
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.webkit.WebView;
+import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.TrainingManager
-import com.lifesensegroup.carin.util.Utils
-import org.jetbrains.anko.startActivity
 import org.json.JSONObject
 import java.util.*
 
@@ -50,7 +38,14 @@ class ProgressActivity : AppCompatActivity() {
                 return true
             }
         }
-        webView.loadUrl("file:///android_asset/trainingScreen.html")
+        val b = intent.extras
+        var value = -1 // or other values
+
+        if (b != null) value = b.getInt("key")
+        if (value == 1)
+            webView.loadUrl("https://www.lifesense-group.com/")
+        else
+            webView.loadUrl("file:///android_asset/trainingScreen.html")
         s!!.registerOnGeekEventListener(::onGeekEvent);
 
 

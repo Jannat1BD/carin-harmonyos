@@ -126,6 +126,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
              if (action=="button_pressed")
              {
                  val intent = Intent(this, PopupActivity::class.java)
+
+
                  intent.putExtra("popuptitle", "Start the Carin Challenge?")
                  intent.putExtra("popuptext", "Do you want to start the challenge and proceed to the next level?")
                  intent.putExtra("popupbtn", "OK" )
@@ -245,15 +247,15 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         }
     }
     fun infoText() {
-        val intent = Intent(this, PopupActivityIntro::class.java)
 
-        intent.putExtra("popuptitle", "Hello! Welcome to Carin.")
-        intent.putExtra("popuptext", "This app will guide you through a 6-8 week programme with new videos released each week. \n\r " +
-                "Don't forget to follow the Carin Challenge each week & check your progress. ")
-        intent.putExtra("popupbtn", "OK")
-        intent.putExtra("popupbtnCancel", "")
-        intent.putExtra("darkstatusbar", false)
-        startActivityForResult(intent, 1);   // since we need the result
+
+        var intent =  Intent(this,ProgressActivity::class.java);
+        var b = Bundle();
+        b.putInt("key", 1); //Your id
+        intent.putExtras(b); //Put your id to your next Intent
+        startActivity(intent);
+       // finish();
+
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
