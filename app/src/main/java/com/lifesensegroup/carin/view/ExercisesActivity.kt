@@ -33,6 +33,7 @@ import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import kotlinx.android.synthetic.main.activity_exercises.*
 import kotlinx.android.synthetic.main.activity_exercises.view.*
 import org.java_websocket.WebSocketImpl
@@ -64,20 +65,41 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var challengeDone = false;
 
-    private var  jArrayProgressArray: JSONArray? = null; // = new JSONArray();
-
-    private var  jObjectType: JSONObject?  = null; //new JSONObject();
-
-    private var firstTime = true;
-
     private var firstTimeOnresume = true;
 
+    private var qualityOfLifeFragment: QualityOfLifeFragment? = null
+
+    fun startOfTraining()
+    {
+        // this is the start of the whole training program (so day 1)
+        if (  !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) {
+            qualityOfLifeFragment = QualityOfLifeFragment(true)
+            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
+        }
+        infoText()
+    }
+
+    fun endOfTraining()
+    {
+       // this is the end of the whole training program
+
+        qualityOfLifeFragment?.let {
+            if (it.isVisible) {
+                return
+            }
+        }
+
+        if (  !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd)) {
+            qualityOfLifeFragment = QualityOfLifeFragment(false)
+            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
+        }
+    }
 
     fun displayUnlock()
     {
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr != "PRO") {
-            if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
+            if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {  // is blank also works with Mini, sensor MAC will be filled in as "MINI"
                 var value: String
                 val alert = AlertDialog.Builder(this)
                 alert.setTitle("Unlock code needed")
@@ -183,6 +205,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             else
                 displayUnlock()
 
+
             Handler(Looper.getMainLooper()).postDelayed({
                 val layout = findViewById<LinearLayout>(R.id.content)   // do not show carin challenge for the pro version
 
@@ -196,7 +219,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                     CycleManager.instance.finishCyclesCarinMiniAndPro()
                     SensorManager.getInstance().startMeasureCarinMini();
 
-                    startActivity<ProgressActivity>() // will takeover WS callback handler
+                    startActivity<GeneralWebActivity>() // will takeover WS callback handler
                 } else {
                     s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
                 }
@@ -247,10 +270,12 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         }
     }
     fun infoText() {
+        // show the carin mini product information at the beginning of the program
 
-
-        var intent =  Intent(this,ProgressActivity::class.java);
+       // TODO change to GeneralWebActivity
+        var intent =  Intent(this,GeneralWebActivity::class.java);
         var b = Bundle();
+        // for now a number to choice the website, TODO: give the whole link ??
         b.putInt("key", 1); //Your id
         intent.putExtras(b); //Put your id to your next Intent
         startActivity(intent);
@@ -280,10 +305,21 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
 
-        if ((watchedVideosStringNumbers == "") && (sensorStr != "PRO")) {
+        if (sensorStr != "PRO") {
+            if (watchedVideosStringNumbers == "")
+                startOfTraining();
+            else {
 
-            infoText()
-
+                var end = false;
+                // read cycle nr
+                DBManager.instance.getLastCycle()?.let { cycle ->
+                    if (cycle.number!! >= 8) {
+                        end = true
+                    }
+                    if (end)
+                      endOfTraining();
+                }
+            }
         }
 
         calculateExercises {

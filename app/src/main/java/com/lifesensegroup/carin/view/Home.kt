@@ -68,7 +68,7 @@ class Home : AppCompatActivity() {
         showQualityOfLifeDialogIfNeeded()
     }
 
-    private fun showQualityOfLifeDialogIfNeeded() {
+    fun showQualityOfLifeDialogIfNeeded() {
         qualityOfLifeFragment?.let {
             if (it.isVisible) {
                 return

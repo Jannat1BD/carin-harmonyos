@@ -17,7 +17,7 @@ import org.json.JSONObject
 import java.util.*
 
 
-class ProgressActivity : AppCompatActivity() {
+class GeneralWebActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
 
@@ -43,7 +43,7 @@ class ProgressActivity : AppCompatActivity() {
 
         if (b != null) value = b.getInt("key")
         if (value == 1)
-            webView.loadUrl("https://www.lifesense-group.com/")
+            webView.loadUrl("https://www.carinwear.com/pages/carin-app-help-page")
         else
             webView.loadUrl("file:///android_asset/trainingScreen.html")
         s!!.registerOnGeekEventListener(::onGeekEvent);
