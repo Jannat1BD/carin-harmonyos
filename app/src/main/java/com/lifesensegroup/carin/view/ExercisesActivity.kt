@@ -76,7 +76,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             qualityOfLifeFragment = QualityOfLifeFragment(true)
             qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
         }
-        infoText()
+        infoText("atBegin")
     }
 
     fun endOfTraining()
@@ -269,17 +269,29 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             }
         }
     }
-    fun infoText() {
-        // show the carin mini product information at the beginning of the program
+    fun infoText(str:String) {
 
-       // TODO change to GeneralWebActivity
-        var intent =  Intent(this,GeneralWebActivity::class.java);
-        var b = Bundle();
-        // for now a number to choice the website, TODO: give the whole link ??
-        b.putInt("key", 1); //Your id
-        intent.putExtras(b); //Put your id to your next Intent
-        startActivity(intent);
-       // finish();
+        lateinit  var intent: Intent
+
+        if (str=="atBegin") {
+            intent = Intent(this, PopupActivityIntro::class.java)
+            intent.putExtra("popuptitle", "Hello! Welcome to Carin.")
+            intent.putExtra("popuptext", "This app will guide you through a 6-8 week programme with new videos released each week. \n\r " +
+                    "Don't forget to follow the Carin Challenge each week & check your progress. ")
+            intent.putExtra("popupbtn", "OK")
+            intent.putExtra("popupbtnCancel", "")
+            intent.putExtra("darkstatusbar", false)
+            startActivityForResult(intent, 1);   // since we need the result
+        }
+        else {
+            // TODO change to GeneralWebActivity
+            var intent = Intent(this, GeneralWebActivity::class.java);
+            var b = Bundle();
+            // for now a number to choice the website, TODO: give the whole link ??
+            b.putInt("key", 1); //Your id
+            intent.putExtras(b); //Put your id to your next Intent
+            startActivity(intent);
+       }
 
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -347,7 +359,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             // get reference to button
             val Questionbutton = findViewById(R.id.helpQuestionMark) as ImageButton
             Questionbutton.setOnClickListener {
-                infoText()
+                infoText("showHelp")
             }
         }
     }
