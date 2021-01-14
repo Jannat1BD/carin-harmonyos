@@ -28,7 +28,7 @@ class GeneralWebActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.progress_webview)
+        setContentView(R.layout.general_webview)
 
         webView = findViewById(R.id.webview)
         webView.settings.javaScriptEnabled = true
