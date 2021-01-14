@@ -158,14 +158,14 @@ flex-grow: 0;
 	<option value="20"></option>
   </datalist>
 
-<h2 style = "margin-top: 7vh"  class = "center extraWide txtBig">How did it go ? </h2>
-<h2 class = "center extraWide txt"> Please fill in how many repetitions you could do until you had a leakage </h2>
+<h2 id="HowDitItGoTxt" style = "margin-top: 7vh"  class = "center extraWide txtBig">How did it go ? </h2>
+<h2 id = "RepetitionsTxt" class = "center extraWide txt"> Please fill in how many repetitions you could do until you had a leakage </h2>
 
 
 
 <div class="img1 center images"></div>
  
-<h2  class = "center extraWide txt">  How many jumps could you do ? </h2>
+<h2 id="JumpTxt" class = "center extraWide txt">  How many jumps could you do ? </h2>
 
 <div id="nrJumps" class="range-wrap" style="width: 75%;">
   <input type="range" class="range" min="0" max="12" step="1" list="custom-list">
@@ -175,29 +175,29 @@ flex-grow: 0;
 
 <div class="img2 center images"></div>
 
-<h2 class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
+<h2 id="HowLongTxt" class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
 
 <div id="holdTime" class="range-wrap" style="width: 75%;">
   <input type="range" class="range" min="0" max="20" step="1" list="custom-list2">
   <output class="bubble"></output>
 </div>
 
-<h2 class = "center extraWide txt"> You have a leakage during  ?  </h2>
+<h2 id="LeaksDuringTxt" class = "center extraWide txt"> You have a leakage during  ?  </h2>
 <div id="activityFeedback" class="row">
   <div id="highActivity" class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
   
     <img src="leakage_exercising.svg" alt="fast" style="width:100%">
-	<figcaption class="caption center txt">High activity including jumping</figcaption>
+	<figcaption id="HighActivityTxt" class="caption center txt">High activity including jumping</figcaption>
   </div>
   <div id="lowActivity" class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
     <img src="leakage_sleeping.svg" alt="slow" style="width:100%">
-	<figcaption class="caption center txt">Low activity including walking</figcaption>
+	<figcaption id="LowActivityTxt" class="caption center txt">Low activity including walking</figcaption>
   </div>
   
 </div>
 
  
-<button onclick="goBack()" id="continue" type="button">Continue</button>
+<button onclick="goBack()" id="ContinueTxt" type="button">Continue</button>
 
 </body>
   <script>
@@ -280,20 +280,51 @@ function clear() {
   webSocket.onmessage = function (event) {
        // console.log(event.data);
 		var obj = JSON.parse(event.data);
-		if (typeof obj.activity != 'undefined') {
 		
-			var txt = obj.activity;
-			if (txt == "fast")
-			{
-			   var item = document.getElementById("highActivity");
-			   item.style.backgroundColor = 'grey';
-			}
-			else
-			{
-			   var item = document.getElementById("lowActivity");
-			   item.style.backgroundColor = 'grey';
-			}
+		if (typeof obj.type != 'undefined')
+		{
+		  var type = obj.type
+		  
+		  switch (type)
+		  {
+		     case "IDtext": 
+			    // load all the keys, in our case the UID 
+				// and then get the values and change the text of all the ids
+			    var keys = [];
+				for(var id_key in obj) 
+				{
+				  if (id_key != 'type')
+				  {
+					var item = document.getElementById(id_key);
+					item.innerHTML = obj[id_key];
+				  }
+				}
+				
+				
+			 break;
+			 
+			 case "settings":
+				if (typeof obj.activity != 'undefined') {
+		
+					var txt = obj.activity;
+					if (txt == "fast")
+					{
+						var item = document.getElementById("highActivity");
+						item.style.backgroundColor = 'grey';
+					}
+					else
+					{
+						var item = document.getElementById("lowActivity");
+						item.style.backgroundColor = 'grey';
+					}
+				}
+			 break;
+		  
+		  }
+		
 		}
+		
+		
 	}	
   </script>
 </html>

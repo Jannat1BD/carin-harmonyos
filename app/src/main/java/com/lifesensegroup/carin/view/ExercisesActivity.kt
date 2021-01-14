@@ -438,6 +438,26 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         s?.broadcast(txt)
     }
 
+    private fun SendLocalizedStrings()
+    {
+
+        val str = "{\n" +
+                "  \"type\": \"IDtext\",\n" +
+                "  \"HowDitItGoTxt\": \"How did it go ?\",\n" +
+                "  \"RepetitionsTxt\":\"Please fill in how many repetitions you could do until you had a leakage\",\n" +
+                "  \"JumpTxt\": \"How many jumps could you do ?\",\n" +
+                "  \"HowLongTxt\" : \"How long could you hold the contraction during the squat ? \",\n" +
+                "  \"LeaksDuringTxt\" : \"You have a leakage during  ?\"\n" +
+                "  \"HighActivityTxt\" : \"High activity including jumping\"\n" +
+                "  \"LowActivityTxt\" : \"Low activity including walking\"\n" +
+                "  \"ContinueTxt\" : \"Continue\"\n" +
+                "}";
+
+
+
+        WebSocketSend(str)
+    }
+
     private fun SendProgress() {
         val jsonObject = JSONObject()
         val progress: Int = getProgress();

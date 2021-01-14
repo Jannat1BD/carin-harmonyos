@@ -54,10 +54,30 @@ class GeneralWebActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // wait for the html websocket to be active before sending data
         Handler(Looper.getMainLooper()).postDelayed({SendActivity()}, 1000)
+        Handler(Looper.getMainLooper()).postDelayed({SendLocalizedStrings()}, 800)
     }
     private fun WebSocketSend(txt: String) {
         s?.broadcast(txt)
+    }
+
+    private fun SendLocalizedStrings()
+    {
+
+        val str = "{\n" +
+                "  \"type\": \"IDtext\",\n" +
+                "  \"HowDitItGoTxt\": \"How did it go ?\",\n" +
+                "  \"RepetitionsTxt\":\"Please fill in how many repetitions you could do until you had a leakage\",\n" +
+                "  \"JumpTxt\": \"How many jumps could you do ?\",\n" +
+                "  \"HowLongTxt\" : \"How long could you hold the contraction during the squat ? \",\n" +
+                "  \"LeaksDuringTxt\" : \"You have a leakage during  ?\",\n" +
+                "  \"HighActivityTxt\" : \"High activity including jumping\",\n" +
+                "  \"LowActivityTxt\" : \"Low activity including walking\",\n" +
+                "  \"ContinueTxt\" : \"Continue\"\n" +
+                "}";
+
+        WebSocketSend(str)
     }
 
     private fun SendActivity() {
