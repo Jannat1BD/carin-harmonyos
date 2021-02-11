@@ -30,7 +30,7 @@ class DBManager {
 
     fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Int, date: Date) {
         val drink = Drink(type.name, quantity, date, cycle.number)
-        drink.save()
+        drink.save() // TODO: How is this data actually saved? 04.02.2021
     }
 
     fun addLeakTo(cycle: Cycle, startDate: Date, activity: Int){

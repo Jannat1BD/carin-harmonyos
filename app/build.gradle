@@ -49,6 +49,16 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'
 
+    //for PowerMock
+    implementation 'org.powermock:powermock-api-mockito2:2.0.9'
+    implementation 'org.powermock:powermock-module-junit4-rule:2.0.9'
+    testImplementation group: 'org.powermock', name: 'powermock-classloading-xstream', version: '2.0.9'
+    testImplementation 'io.reactivex.rxjava2:rxjava:2.1.5'
+    // for Robolectric
+    implementation 'org.robolectric:robolectric:3.0'
+    // for Realm
+//    implementation 'io.realm:realm:0.69.0'
+
     implementation 'com.prolificinteractive:material-calendarview:1.2.0'
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.jakewharton:butterknife:10.1.0'
