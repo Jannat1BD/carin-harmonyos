@@ -5,43 +5,41 @@ import com.lifesensegroup.carin.manager.ProfileManager
 import org.junit.Test
 
 import org.junit.Assert.*
+import org.junit.Before
+import org.mockito.Mock
+import org.mockito.Mockito
+import org.mockito.Mockito.RETURNS_SMART_NULLS
+import org.mockito.Mockito.withSettings
+import org.mockito.MockitoAnnotations
+import org.mockito.internal.MockitoCore
+import org.powermock.core.classloader.MockClassLoader
+import org.powermock.core.classloader.MockClassLoaderBuilder
 
 class SensorItemTest {
-    @Test
-    fun assertTrue()
-    {
-        assert(true)
+
+    @Before
+    fun setup() {
+        MockitoAnnotations.initMocks(this)
     }
-    // Later: Integration Tests Phase. DO NOT DO THIS HERE!! DO IT IN "androidTest" section. Could be even considered Hardware Logic Test, somehow!!!!!
-    // FIXME: No idea if this even makes sense. I am going to skip it for now
-//    var mockBle : BluetoothDevice? = null
-//
-//    var bluetoothDeviceMock : BluetoothDevice? = mockBle
-//    var sensorItemTest : SensorItem? = null
-//
-//    @Test
-//    fun isSelectedInitFalse() {
-//        if (sensorItemTest?.isSelected == false)
-//            assert(true)
-//        else
-//            assert(false)
-//    }
-//
-//    @Test
-//    fun testSelectedDType() {
-//        if (sensorItemTest?.isSelected is Boolean) {
-//            assert(true)
-//            return
-//        }
-//        assert(false)
-//    }
-//
-//    @Test
-//    fun testDeviceDType() {
-//        if (sensorItemTest?.device is BluetoothDevice) {
-//            assert(true)
-//            return
-//        }
-//        assert(false)
-//    }
+    // TODO: Use the Mock Above and Below to mock other difficult objects like BluetoothDevice here
+    val mockito = MockitoCore()
+    var mockBluetoothDevice = mockito.mock(BluetoothDevice::class.java,
+            withSettings().defaultAnswer(RETURNS_SMART_NULLS).name("BluetoothMock"))
+
+    var sensorItemTest = SensorItem(mockBluetoothDevice)
+
+    @Test
+    fun testIsSelectedDType() {
+        if (sensorItemTest.isSelected is Boolean) {
+            assert(true)
+            return
+        }
+        assert(false)
+    }
+
+    @Test
+    fun testIsSelectedInitFalse() {
+        assertFalse(sensorItemTest.isSelected)
+    }
+
 }
