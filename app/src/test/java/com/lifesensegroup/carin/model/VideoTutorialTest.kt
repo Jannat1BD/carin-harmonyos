@@ -9,7 +9,7 @@ class VideoTutorialTest {
     var videoTutorialTest : VideoTutorial = VideoTutorial(0, "Week 1", "www.lsg.com")
 
     @Test
-    fun testNumberDType() {
+    fun `test data type of number`() {
         if (videoTutorialTest.number is Int) {
             assert(true)
             return
@@ -18,7 +18,7 @@ class VideoTutorialTest {
     }
 
     @Test
-    fun testTitleDType() {
+    fun `test data type of title`() {
         if (videoTutorialTest.title is String) {
             assert(true)
             return
@@ -27,7 +27,7 @@ class VideoTutorialTest {
     }
 
     @Test
-    fun testLinkDType() {
+    fun `test data type of link`() {
         if (videoTutorialTest.link is String) {
             assert(true)
             return

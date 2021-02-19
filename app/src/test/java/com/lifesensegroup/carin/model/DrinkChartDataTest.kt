@@ -25,7 +25,7 @@ class DrinkChartDataTest {
     }
 
     @Test
-    fun testDrinkTypeDType() {
+    fun `test data type of drinkType`() {
         if (drinkChartDataTest?.drinkType is DrinkType?) {
             assert(true)
             return
@@ -34,7 +34,7 @@ class DrinkChartDataTest {
     }
 
     @Test
-    fun testBarDataSetDType() {
+    fun `test data type of barDataSet`() {
         if (drinkChartDataTest?.barDataSet is BarDataSet?) {
             assert(true)
             return
@@ -43,7 +43,7 @@ class DrinkChartDataTest {
     }
 
     @Test
-    fun testTvDrinksNumberDType() {
+    fun `test data type of tvDrinksNumber`() {
         if (drinkChartDataTest?.tvDrinksNumber is AppCompatTextView?) {
             assert(true)
             return
@@ -52,7 +52,7 @@ class DrinkChartDataTest {
     }
 
     @Test
-    fun testTvDrinksQuantityDType() {
+    fun `test data type of tvDrinksQuantity`() {
         if (drinkChartDataTest?.tvDrinksQuantity is AppCompatTextView?) {
             assert(true)
             return

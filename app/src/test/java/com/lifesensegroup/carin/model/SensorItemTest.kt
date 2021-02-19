@@ -29,7 +29,7 @@ class SensorItemTest {
     var sensorItemTest = SensorItem(mockBluetoothDevice)
 
     @Test
-    fun testIsSelectedDType() {
+    fun `test data type of isSelected`() {
         if (sensorItemTest.isSelected is Boolean) {
             assert(true)
             return
@@ -38,7 +38,7 @@ class SensorItemTest {
     }
 
     @Test
-    fun testIsSelectedInitFalse() {
+    fun `checking if isSelected is initialised as False`() {
         assertFalse(sensorItemTest.isSelected)
     }
 

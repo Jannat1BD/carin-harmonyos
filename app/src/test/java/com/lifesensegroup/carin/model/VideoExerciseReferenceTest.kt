@@ -9,7 +9,7 @@ class VideoExerciseReferenceTest {
     var videoExerciseReferenceTest : VideoExerciseReference = VideoExerciseReference()
 
     @Test
-    fun testCodeDType() {
+    fun `test data type of code`() {
         if (videoExerciseReferenceTest.code is String?) {
             assert(true)
             return
@@ -18,7 +18,7 @@ class VideoExerciseReferenceTest {
     }
 
     @Test
-    fun testWeekDType() {
+    fun `test data type of week`() {
         if (videoExerciseReferenceTest.week is Int?) {
             assert(true)
             return
@@ -27,7 +27,7 @@ class VideoExerciseReferenceTest {
     }
 
     @Test
-    fun testFibersDType() {
+    fun `test data type of fibers`() {
         if (videoExerciseReferenceTest.fibers is String?) {
             assert(true)
             return

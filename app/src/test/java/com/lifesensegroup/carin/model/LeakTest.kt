@@ -10,7 +10,7 @@ class LeakTest {
     var leakTest : Leak = Leak()
 
     @Test
-    fun testIdDType() {
+    fun `test data type of id`() {
         if (leakTest.id is Long?) {
             assert(true)
             return
@@ -19,7 +19,7 @@ class LeakTest {
     }
 
     @Test
-    fun testActivityDType() {
+    fun `test data type of activity`() {
         if (leakTest.activity is Int?) {
             assert(true)
             return
@@ -28,7 +28,7 @@ class LeakTest {
     }
 
     @Test
-    fun testCycleNumberDType() {
+    fun `test data type of cycleNumber`() {
         if (leakTest.cycleNumber is Int?) {
             assert(true)
             return
@@ -37,7 +37,7 @@ class LeakTest {
     }
 
     @Test
-    fun testStartDateDType() {
+    fun `test data type of startDate`() {
         if (leakTest.startDate is Date?) {
             assert(true)
             return
@@ -46,7 +46,7 @@ class LeakTest {
     }
 
     @Test
-    fun testEndDateDType() {
+    fun `test data type of endDate`() {
         if (leakTest.endDate is Date?) {
             assert(true)
             return

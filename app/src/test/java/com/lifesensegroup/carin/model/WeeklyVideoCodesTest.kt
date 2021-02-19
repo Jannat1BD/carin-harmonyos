@@ -10,7 +10,7 @@ class WeeklyVideoCodesTest {
     var weeklyVideoCodesTest : WeeklyVideoCodes = WeeklyVideoCodes(1, listOf("Aha", "Bhb"), null)
 
     @Test
-    fun testWeekDType() {
+    fun `test data type of week`() {
         if (weeklyVideoCodesTest.week is Int) {
             assert(true)
             return
@@ -19,7 +19,7 @@ class WeeklyVideoCodesTest {
     }
 
     @Test
-    fun testCodesDType() {
+    fun `test data type of codes`() {
         if (weeklyVideoCodesTest.codes is List<String>) {
             assert(true)
             return
@@ -28,7 +28,7 @@ class WeeklyVideoCodesTest {
     }
 
     @Test
-    fun testFibersDType() {
+    fun `test data type of fibers`() {
         if (weeklyVideoCodesTest.fibers is ProfileManager.TargetFibersValues?) {
             assert(true)
             return

@@ -9,14 +9,14 @@ class VideoExerciseTest {
     var videoExerciseTest : VideoExercise = VideoExercise("A1B1", "Crunches", "This is an exercise", "www.lsg.com", "thumb.jpg", 1)
 
     @Test
-    fun typeTest() {
+    fun `test of type() method`() {
         var expected = ListEntityEnum.Video
         var classResult : ListEntityEnum = videoExerciseTest.type()
         assertEquals(expected, classResult)
     }
 
     @Test
-    fun testCodeDType() {
+    fun `test data type of code`() {
         if (videoExerciseTest.code is String) {
             assert(true)
             return
@@ -25,7 +25,7 @@ class VideoExerciseTest {
     }
 
     @Test
-    fun testTitleDType() {
+    fun `test data type of title`() {
         if (videoExerciseTest.title is String) {
             assert(true)
             return
@@ -34,7 +34,7 @@ class VideoExerciseTest {
     }
 
     @Test
-    fun testDescriptionDType() {
+    fun `test data type of description`() {
         if (videoExerciseTest.description is String) {
             assert(true)
             return
@@ -43,7 +43,7 @@ class VideoExerciseTest {
     }
 
     @Test
-    fun testLinkDType() {
+    fun `test data type of link`() {
         if (videoExerciseTest.link is String) {
             assert(true)
             return
@@ -52,7 +52,7 @@ class VideoExerciseTest {
     }
 
     @Test
-    fun testThumbDType() {
+    fun `test data type of thumb`() {
         if (videoExerciseTest.thumb is String) {
             assert(true)
             return
@@ -61,7 +61,7 @@ class VideoExerciseTest {
     }
 
     @Test
-    fun testWeekDType() {
+    fun `test data type of week`() {
         if (videoExerciseTest.week is Int) {
             assert(true)
             return

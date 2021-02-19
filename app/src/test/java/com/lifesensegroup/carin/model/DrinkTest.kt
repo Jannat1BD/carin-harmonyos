@@ -7,7 +7,7 @@ class DrinkTest : TestCase() {
 
     var drinkTest : Drink = Drink();
 
-    fun testIdDType() {
+    fun `test data type of id`() {
 
         if (drinkTest.id is Long?) {
             assert(true)
@@ -16,7 +16,7 @@ class DrinkTest : TestCase() {
         assert(false)
     }
 
-    fun testTypeDType() {
+    fun `test data type of type`() {
         if (drinkTest.type is String?) {
             assert(true)
             return
@@ -24,15 +24,15 @@ class DrinkTest : TestCase() {
         assert(false)
     }
 
-    fun testQuantityDType() {
-        if (drinkTest.id is Long?) {
+    fun `test data type of quantity`() {
+        if (drinkTest.quantity is Int?) {
             assert(true)
             return
         }
         assert(false)
     }
 
-    fun testDateDType() {
+    fun `test data type of date`() {
         if (drinkTest.date is Date?) {
             assert(true)
             return
@@ -40,7 +40,7 @@ class DrinkTest : TestCase() {
         assert(false)
     }
 
-    fun testCycleNumberDType() {
+    fun `test data type of cycleNumber`() {
         if (drinkTest.cycleNumber is Int?) {
             assert(true)
             return

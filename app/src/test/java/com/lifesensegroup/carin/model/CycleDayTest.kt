@@ -10,7 +10,7 @@ class CycleDayTest {
     var cycleDayTest : CycleDay = CycleDay(1)
 
     @Test
-    fun verifyInitialisation() {
+    fun `testing if all variables are initialised with 0`() {
         if (cycleDayTest.numCoffee == 0 &&
                 cycleDayTest.numAlcohol == 0 &&
                 cycleDayTest.numWater == 0 &&
@@ -33,7 +33,7 @@ class CycleDayTest {
 
 
     @Test
-    fun testAdd() {
+    fun `testing add() method`() {
         var initialisedPlusOne = 1
         cycleDayTest.add(DrinkType.Water)
         cycleDayTest.add(DrinkType.NonCarbonated)
@@ -52,7 +52,7 @@ class CycleDayTest {
     }
 
     @Test
-    fun testIncreaseQuantityOf() {
+    fun `testing increaseQuantityOf() method`() {
         cycleDayTest.increaseQuantityOf(DrinkType.Water, -2)
         cycleDayTest.increaseQuantityOf(DrinkType.NonCarbonated, -1)
         cycleDayTest.increaseQuantityOf(DrinkType.Coffee, 0)
@@ -69,13 +69,13 @@ class CycleDayTest {
     }
 
     @Test
-    fun testAddLeak() {
+    fun `testing addLeak() method`() {
         cycleDayTest.addLeak()
         assertEquals(1, cycleDayTest.numLeaks)
     }
 
     @Test
-    fun testNumberDType() {
+    fun `test data type of number`() {
         if (cycleDayTest.number is Int) {
             assert(true)
             return

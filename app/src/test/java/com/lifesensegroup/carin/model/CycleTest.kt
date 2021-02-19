@@ -12,7 +12,7 @@ class CycleTest {
     var cycleTest : Cycle = Cycle()
 
     @Test
-    fun testIsFinishedDType() {
+    fun `test data type of isFinished`() {
         if (cycleTest.isFinished is Boolean) {
             assert(true)
             return
@@ -21,7 +21,7 @@ class CycleTest {
     }
 
     @Test
-    fun testIsFinishedValue() {
+    fun `test value of isFinished`() {
         if (!cycleTest.isFinished)
         {
             assert(true)
@@ -31,7 +31,7 @@ class CycleTest {
     }
 
     @Test
-    fun testNumberDType() {
+    fun `test data type of number`() {
         if (cycleTest.number is Int?) {
             assert(true)
             return
@@ -40,7 +40,7 @@ class CycleTest {
     }
 
     @Test
-    fun testStartDateDType() {
+    fun `test data type of startDate`() {
         if (cycleTest.startDate is Date?) {
             assert(true)
             return

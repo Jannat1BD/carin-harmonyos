@@ -80,6 +80,7 @@ dependencies {
     testImplementation 'junit:junit:4.12'
     testImplementation "com.google.truth:truth:1.0"
     testImplementation 'org.json:json:20180130'
+    testImplementation  "pl.pragmatists:JUnitParams:1.1.1"
 
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
     kapt "io.realm:realm-gradle-plugin:$realm_version"

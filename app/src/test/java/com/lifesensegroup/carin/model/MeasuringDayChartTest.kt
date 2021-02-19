@@ -12,7 +12,7 @@ class MeasuringDayChartTest {
     var measuringDayChartTest : MeasuringDayChart = MeasuringDayChart()
 
     @Test
-    fun testNumberOfLeaksDType() {
+    fun `test data type of numberOfLeaks`() {
         if (measuringDayChartTest.numberOfLeaks is Int) {
             assert(true)
             return
@@ -21,7 +21,7 @@ class MeasuringDayChartTest {
     }
 
     @Test
-    fun testDrinksDataDType() {
+    fun `test data type of drinksData`() {
         if (measuringDayChartTest.drinksData is BarData?) {
             assert(true)
             return
@@ -30,7 +30,7 @@ class MeasuringDayChartTest {
     }
 
     @Test
-    fun testLeaksDataDType() {
+    fun `test data type of leaksData`() {
         if (measuringDayChartTest.leaksData is ScatterData?) {
             assert(true)
             return
@@ -39,7 +39,7 @@ class MeasuringDayChartTest {
     }
 
     @Test
-    fun testActivityDataDType() {
+    fun `test data type of activityData`() {
         if (measuringDayChartTest.activityData is ScatterData?) {
             assert(true)
             return
@@ -48,7 +48,7 @@ class MeasuringDayChartTest {
     }
 
     @Test
-    fun testDrinksDType() {
+    fun `test data type of drinks`() {
         println(measuringDayChartTest.drinks)
         if (measuringDayChartTest.drinks is MutableList<*>) {
             for (drink in measuringDayChartTest.drinks)
@@ -71,7 +71,7 @@ class MeasuringDayChartTest {
     }
 
     @Test
-    fun testIncreaseLeaksNumber() {
+    fun `testing increaseLeaksNumber() method`() {
         var expectedNumberOfLeaks : Int = 1
         measuringDayChartTest.increaseLeaksNumber()
         assertEquals(expectedNumberOfLeaks, measuringDayChartTest.numberOfLeaks)

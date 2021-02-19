@@ -10,7 +10,7 @@ class DBEntryTest {
     var dbEntryTest : DBEntry = DBEntry();
 
     @Test
-    fun testIdDType() {
+    fun `test data type of id`() {
         if (dbEntryTest.id is Long?) {
             assert(true)
             return
@@ -19,7 +19,7 @@ class DBEntryTest {
     }
 
     @Test
-    fun testTypeDType() {
+    fun `test data type of type`() {
         if (dbEntryTest.type is String?) {
             assert(true)
             return
@@ -28,7 +28,7 @@ class DBEntryTest {
     }
 
     @Test
-    fun testgetValueDType() {
+    fun `test data type of value`() {
         if (dbEntryTest.value is Int?) {
             assert(true)
             return
@@ -37,7 +37,7 @@ class DBEntryTest {
     }
 
     @Test
-    fun testgetDateDType() {
+    fun `test data type of date`() {
         if (dbEntryTest.date is Date?) {
             assert(true)
             return
@@ -46,7 +46,7 @@ class DBEntryTest {
     }
 
     @Test
-    fun testgetExtraInfoDType() {
+    fun `test data type of extraInfo`() {
         if (dbEntryTest.extraInfo is String?) {
             assert(true)
             return

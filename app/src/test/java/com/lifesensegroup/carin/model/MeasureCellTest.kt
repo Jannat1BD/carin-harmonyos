@@ -11,7 +11,7 @@ class MeasureCellTest {
     var measureCellTest : MeasureCell = MeasureCell()
 
     @Test
-    fun testCycleNumberDType() {
+    fun `test data type of cycleNumber`() {
         if (measureCellTest.cycleNumber is Int?) {
             assert(true)
             return
@@ -20,7 +20,7 @@ class MeasureCellTest {
     }
 
     @Test
-    fun testDrinksDataDType() {
+    fun `test data type of drinksData`() {
         if (measureCellTest.drinksData is BarData?) {
             assert(true)
             return
@@ -29,7 +29,7 @@ class MeasureCellTest {
     }
 
     @Test
-    fun testLeaksDataDType() {
+    fun `test data type of leaksData`() {
         if (measureCellTest.leaksData is ScatterData?) {
             assert(true)
             return
@@ -38,7 +38,7 @@ class MeasureCellTest {
     }
 
     @Test
-    fun testActivityDataDType() {
+    fun `test data type of activityData`() {
         if (measureCellTest.activityData is ScatterData?) {
             assert(true)
             return
@@ -47,7 +47,7 @@ class MeasureCellTest {
     }
 
     @Test
-    fun testCycleDaysDType() {
+    fun `test data type of cycleDays`() {
         if (measureCellTest.cycleDays is ArrayList<CycleDay>?) {
             assert(true)
             return
@@ -56,7 +56,7 @@ class MeasureCellTest {
     }
 
     @Test
-    fun testAddLeak() {
+    fun `testing addLeak() method`() {
         var expectedValue = 1
         measureCellTest.addLeak()
         assertEquals(expectedValue, measureCellTest.getLeaksNumber())

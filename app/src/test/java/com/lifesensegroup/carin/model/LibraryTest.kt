@@ -8,7 +8,7 @@ class LibraryTest {
 
     var libraryTest : Library = Library("A", "AB", "AB BV", "CC")
     @Test
-    fun testNameDType() {
+    fun `test data type of name`() {
         if (libraryTest.name is String) {
             assert(true)
             return
@@ -17,7 +17,7 @@ class LibraryTest {
     }
 
     @Test
-    fun testLinkDType() {
+    fun `test data type of link`() {
         if (libraryTest.link is String) {
             assert(true)
             return
@@ -26,7 +26,7 @@ class LibraryTest {
     }
 
     @Test
-    fun testCopyrightDType() {
+    fun `test data type of copyright`() {
         if (libraryTest.copyright is String) {
             assert(true)
             return
@@ -35,7 +35,7 @@ class LibraryTest {
     }
 
     @Test
-    fun testLicenseDType() {
+    fun `test data type of license`() {
         if (libraryTest.license is String) {
             assert(true)
             return

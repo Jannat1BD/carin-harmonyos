@@ -9,7 +9,7 @@ class ButtonEntityTest {
     var buttonEntityTest : ButtonEntity = ButtonEntity()
 
     @Test
-    fun typeTest() {
+    fun `test type() method`() {
         var expected = ListEntityEnum.Button
         var classResult = buttonEntityTest.type()
         assertEquals(expected, classResult)

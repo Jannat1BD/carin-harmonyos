@@ -9,7 +9,7 @@ class DateComponentTest {
     var dateComponentTest : DateComponent = DateComponent(0, "sec")
 
     @Test
-    fun testValueDType() {
+    fun `test data type of value`() {
         if (dateComponentTest.value is Int) {
             assert(true)
             return
@@ -18,7 +18,7 @@ class DateComponentTest {
     }
 
     @Test
-    fun testTimeUnitDType() {
+    fun `test data type of timeUnit`() {
         if (dateComponentTest.timeUnit is String) {
             assert(true)
             return

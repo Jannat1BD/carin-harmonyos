@@ -8,7 +8,7 @@ import org.junit.Assert.*
 class ListEntityEnumTest {
 
     @Test
-    fun testValuesFromEnum() {
+    fun `testing values from the actual enum`() {
         assertThat(ListEntityEnum.valueOf("Button"), notNullValue())
         assertThat(ListEntityEnum.valueOf("Header"), notNullValue())
         assertThat(ListEntityEnum.valueOf("Video"), notNullValue())
