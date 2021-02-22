@@ -17,11 +17,11 @@ class ActivityLevelTest {
         "-11, true",
         "-9999, true",
         "10, true",
-        "101, false",
+        "11, false",
         "9999, false"
     ])
     fun `testing boundaries of low`(inputNumber: Int, expectedResult : Boolean) {
-        var activityLevelTest = ActivityLevel
+        val activityLevelTest = ActivityLevel
 
         assertEquals(activityLevelTest.isLow(inputNumber), expectedResult)
     }
@@ -32,11 +32,11 @@ class ActivityLevelTest {
         "55, true",
         "-9999, false",
         "11, true",
-        "4, false",
-        "105, false"
+        "10, false",
+        "101, false"
     ])
     fun `testing boundaries of medium`(inputNumber: Int, expectedResult : Boolean) {
-        var activityLevelTest = ActivityLevel
+        val activityLevelTest = ActivityLevel
 
         assertEquals(activityLevelTest.isMedium(inputNumber), expectedResult)
     }
@@ -46,12 +46,12 @@ class ActivityLevelTest {
         "101, true",
         "9999, true",
         "-9999, false",
-        "10, false",
+        "100, false",
         "150, true",
         "200, true"
     ])
     fun `testing boundaries of high`(inputNumber: Int, expectedResult : Boolean) {
-        var activityLevelTest = ActivityLevel
+        val activityLevelTest = ActivityLevel
 
         assertEquals(activityLevelTest.isHigh(inputNumber), expectedResult)
     }
