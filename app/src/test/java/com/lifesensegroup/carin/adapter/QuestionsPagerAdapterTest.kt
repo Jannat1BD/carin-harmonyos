@@ -21,9 +21,6 @@ class QuestionsPagerAdapterTest {
 //    }
 
 
-
-
-
     @Test
     fun getItem() {
     }
