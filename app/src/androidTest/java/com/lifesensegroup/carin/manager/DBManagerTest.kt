@@ -76,6 +76,7 @@ class DBManagerTest {
         val activity_extracted = leaksList[id].activity
         val startDate_extracted = leaksList[id].startDate
 
+
         // Assert
         assertEquals(id + 1, id_extracted)
         assertEquals(434, cycleNumber_extracted)
