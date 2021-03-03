@@ -13,9 +13,10 @@ import java.util.*
 import java.util.logging.Logger
 import org.junit.Assert.*
 import kotlin.reflect.typeOf
+import com.google.common.truth.Truth
 
 class DBManagerTest {
-    private var realm: Realm? = null
+    private lateinit var realm: Realm
 
     @Before
     @Throws(Exception::class)
@@ -28,7 +29,7 @@ class DBManagerTest {
     @Throws(java.lang.Exception::class)
     fun tearDown() {
 //        realm!!.deleteAll()
-        realm!!.close()
+        realm.close()
     }
 
     @Test
@@ -38,21 +39,21 @@ class DBManagerTest {
         val date = Calendar.getInstance()
         val dateTime = date.time
         val drinkType : DrinkType = DrinkType.NonCarbonated
-        val cycle = Cycle(434, dateTime)
+        val cycle = Cycle(1, dateTime)
 
         // Act
         DBManager.instance.addDrinkTo(cycle, drinkType, quantity, dateTime)
         val drinksList = DBManager.instance.getDrinks()
         val id = drinksList.size.toInt() - 1
-        val id_extracted = drinksList[id].id?.toInt()
+
         val cycleNumber_extracted = drinksList[id].cycleNumber
         val date_extracted = drinksList[id].date
         val quantity_extracted = drinksList[id].quantity
         val drinkType_extracted = drinksList[id].type
 
         // Assert
-        assertEquals(id + 1, id_extracted)
-        assertEquals(434, cycleNumber_extracted)
+
+        assertEquals(1, cycleNumber_extracted)
         assertEquals(dateTime, date_extracted)
         assertEquals(1, quantity_extracted)
         assertEquals(drinkType.toString(), drinkType_extracted)
@@ -81,7 +82,8 @@ class DBManagerTest {
         assertEquals(id + 1, id_extracted)
         assertEquals(434, cycleNumber_extracted)
         assertEquals(activity, activity_extracted)
-        assertEquals(dateTime, startDate_extracted)
+//        assertEquals(dateTime, startDate_extracted)
+        Truth.assertThat(dateTime).isEqualTo(startDate_extracted)
         // TODO: try to delete things already stored after running test once
     }
 }

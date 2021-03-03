@@ -5,7 +5,7 @@ import java.util.*
 
 class DrinkTest : TestCase() {
 
-    var drinkTest : Drink = Drink();
+    var drinkTest : Drink = Drink()
 
     fun `test data type of id`() {
 

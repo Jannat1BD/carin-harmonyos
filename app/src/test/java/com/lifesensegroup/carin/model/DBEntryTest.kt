@@ -7,7 +7,7 @@ import java.util.*
 
 class DBEntryTest {
 
-    var dbEntryTest : DBEntry = DBEntry();
+    var dbEntryTest : DBEntry = DBEntry()
 
     @Test
     fun `test data type of id`() {
