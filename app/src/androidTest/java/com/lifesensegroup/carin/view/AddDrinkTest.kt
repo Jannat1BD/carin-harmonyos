@@ -198,7 +198,7 @@ class AddDrinkTest {
         Log.e("TimeNow", "MINUTE: " + minutePicked.toString())
         onView(withId(R.id.txtDrinkQuantity)).perform(click())
         onView(withId(R.id.txtDrinkQuantity)).perform(typeText(quantity_expected.toString()), closeSoftKeyboard())
-        onView(withId(R.id.pickerDrinkDate)).perform(PickerActions.setTime(hourPicked, minutePicked))
+        onView(withId(R.id.pickerDrinkDate)).perform(PickerActions.setTime(hourPicked, minutePicked + 1))
 
         onView(withId(R.id.btnEnter)).perform(click())
 
@@ -210,7 +210,7 @@ class AddDrinkTest {
         Log.e("DrinksPrint", drinks.last().type)
 
 
-//        Assert.assertEquals(minutePicked, date_extracted?.minutes)
+//        Assert.assertEquals(minutePicked + 1, date_extracted?.minutes)
 //        Assert.assertEquals(hourPicked, date_extracted?.hours)
         Assert.assertEquals(quantity_expected, quantity_extracted)
         Assert.assertEquals(drinkTypeString, drinks.last().type)
