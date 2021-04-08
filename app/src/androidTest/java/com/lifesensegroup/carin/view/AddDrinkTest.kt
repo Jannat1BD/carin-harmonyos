@@ -43,6 +43,7 @@ class AddDrinkTest {
             onView(withId(R.id.txtEmail)).perform(click(), typeText("test@test.nl"), closeSoftKeyboard())
             onView(withId(R.id.switchTerms)).perform(swipeRight())
             onView(withId(R.id.switchPrivacyPolicy)).perform(swipeRight())
+            onView(withId(R.id.btnStart)).perform(click())
         }
         catch (e: java.lang.Exception)
         {
@@ -67,6 +68,7 @@ class AddDrinkTest {
             Log.i("InitializedAlreadyException", "The app was already initialized")
         }
     }
+
     fun print_get_drinks(drinks : List<Drink>) {
         val drink = drinks.last()
         Log.e("PrintOnlyLastDrink", drink.cycleNumber.toString())
