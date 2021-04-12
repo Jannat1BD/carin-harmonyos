@@ -133,5 +133,6 @@ class QuestionsActivityTest
         val leakPeriodTest =  ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)
         Log.e("leakPeriodTest: ", leakPeriodTest.toString())
         assertEquals(leakPeriodTest.toString(), "{Exercising=false, Sleeping=false, Sneezing=true, StayingStill=false}")
+        //TODO: This way of asserting can create itself bugs. Recommended to find a more proper way of asserting this last line
     }
 }
