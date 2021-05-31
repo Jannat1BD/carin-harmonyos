@@ -294,11 +294,8 @@ public class SensorManager {
                 retVal = true;
             }
             if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-                retVal = false;
-                if ((sensorEvent.getActivity() != -1) && (sensorEvent.getQuantity() != -1))    // null was not possible for int types !?
-                {
-                    retVal = true;
-                }
+                // null was not possible for int types !?
+                retVal = (sensorEvent.getActivity() != -1) && (sensorEvent.getQuantity() != -1);
             }
         }
 
@@ -326,7 +323,7 @@ public class SensorManager {
     }
 
     private JSONObject parseJson(String input) {
-        String str1 = input.replace("\'", "\"");
+        String str1 = input.replace("'", "\"");
         String str2 = chopOffBadCharacters(str1);
 
         JSONObject obj;

@@ -10,12 +10,13 @@ android {
     buildToolsVersion '29.0.3'
     defaultConfig {
         applicationId "com.lifesensegroup.carin"
-        minSdkVersion 21
+        minSdkVersion 26 //Changed by Valentin, 24.02.2021, from 21 to 26
         targetSdkVersion 29
         versionCode 133
         versionName "2.5.9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
+        testInstrumentationRunnerArguments clearPackageData: 'true'
     }
     buildTypes {
         release {
@@ -33,14 +34,15 @@ android {
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8
     }
+
+    testOptions {
+        animationsDisabled = true
+//        execution 'ANDROID_TEST_ORCHESTRATOR'
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-
-    androidTestImplementation('androidx.test.espresso:espresso-core:3.1.0-alpha4', {
-        exclude group: 'com.android.support', module: 'support-annotations'
-    })
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'androidx.core:core:1.1.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
@@ -48,7 +50,14 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'
+    //for PowerMock
+    implementation 'org.powermock:powermock-api-mockito2:2.0.9'
+    implementation 'org.powermock:powermock-module-junit4-rule:2.0.9'
+    // for Robolectric
+    implementation 'org.robolectric:robolectric:3.0'
 
+    // for Realm
+//    implementation 'io.realm:realm:0.69.0'
     implementation 'com.prolificinteractive:material-calendarview:1.2.0'
     implementation 'com.txusballesteros:FitChart:1.0'
     implementation 'com.jakewharton:butterknife:10.1.0'
@@ -67,9 +76,27 @@ dependencies {
     implementation 'no.nordicsemi.android:ble:2.1.1'
     implementation 'no.nordicsemi.android.support.v18:scanner:1.4.2'
 
-    testImplementation 'junit:junit:4.12'
-    testImplementation "com.google.truth:truth:1.0"
-    testImplementation 'org.json:json:20180130'
+    testImplementation 'junit:junit:4.13.1'
+    testImplementation 'org.json:json:20180813'
+    testImplementation  "pl.pragmatists:JUnitParams:1.1.1"
+    testImplementation 'androidx.test.ext:junit:' + rootProject.extJUnitVersion
+    testImplementation "com.google.truth:truth:1.1.2"
+    testImplementation group: 'org.powermock', name: 'powermock-classloading-xstream', version: '2.0.9'
+    testImplementation 'io.reactivex.rxjava2:rxjava:2.1.5'
+
+    debugImplementation 'androidx.fragment:fragment-testing:1.3.0'
+    debugImplementation 'androidx.test:core:1.4.0-alpha04'
+
+    androidTestImplementation 'androidx.test:rules:1.3.0'
+    androidTestImplementation 'com.android.support.test.espresso:espresso-contrib:3.0.2'
+    androidTestImplementation 'androidx.test:core:' + rootProject.coreVersion
+    androidTestImplementation 'androidx.test.ext:junit:' + rootProject.extJUnitVersion
+    androidTestImplementation "com.google.truth:truth:1.1.2"
+    androidTestImplementation('androidx.test.espresso:espresso-core:3.1.0-alpha4', {
+        exclude group: 'com.android.support', module: 'support-annotations'
+    })
+    androidTestImplementation "com.android.support.test.espresso:espresso-intents:3.0.1"
+
 
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
     kapt "io.realm:realm-gradle-plugin:$realm_version"

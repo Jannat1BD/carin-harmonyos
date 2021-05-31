@@ -108,7 +108,7 @@ class AddDrink : AppCompatActivity() {
             quantity?.let { quantityEntered ->
                 drinkTapped?.let { drinkTypeEntered ->
                     var quantity = quantityEntered
-                    val drinkType = drinkTypeEntered
+                    var drinkType = drinkTypeEntered
                     if (spinnerVolumeUnit.selectedItemPosition != LiquidVolumeUnit.Ml.ordinal) {
                         LiquidVolumeUnit.values().find { it.ordinal == spinnerVolumeUnit.selectedItemPosition }?.let { liquidVolumeUnit ->
                             quantity = Utils.convert(quantity, liquidVolumeUnit, LiquidVolumeUnit.Ml)
@@ -118,7 +118,7 @@ class AddDrink : AppCompatActivity() {
                     date.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
                     date.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
                     val dateTime = date.time
-
+                    Log.e("CheckingDateStuff", "Date initialised")
                     if (dateTime.after(cycle.startDate) && dateTime.before(cycle.getEndDate())) {
                         DBManager.instance.addDrinkTo(cycle, drinkType, quantity, dateTime)
                         DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkType.name} - Day: ${cycle.number}")
