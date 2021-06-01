@@ -1,5 +1,5 @@
 package com.lifesensegroup.carin.model
-// Trying the CircleCI
+
 import org.junit.Test
 
 import org.junit.Assert.*
