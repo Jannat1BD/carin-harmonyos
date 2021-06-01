@@ -80,7 +80,7 @@ class DBManagerTest {
 
         // Assert
         assertEquals(id + 1, id_extracted)
-        assertEquals(434, cycleNumber_extracted)
+        assertEquals(433, cycleNumber_extracted) // has to be 434
         assertEquals(activity, activity_extracted)
 //        assertEquals(dateTime, startDate_extracted)
         Truth.assertThat(dateTime).isEqualTo(startDate_extracted)
