@@ -3,7 +3,7 @@ package com.lifesensegroup.carin.enumeration
 import android.bluetooth.BluetoothDevice
 import com.github.mikephil.charting.utils.Utils.init
 import com.lifesensegroup.carin.model.SensorItem
-import java_cup.lexer.init
+//import java_cup.lexer.init
 import org.hamcrest.CoreMatchers
 import org.junit.Test
 

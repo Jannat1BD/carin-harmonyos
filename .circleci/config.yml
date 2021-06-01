@@ -24,7 +24,7 @@ jobs:
           key: jars-{{ checksum "build.gradle" }}-{{ checksum "app/build.gradle" }}
       - run:
           name: Run Tests
-          command: ./gradlew lint test
+          command: ./gradlew lint test --stacktrace -Djdk.module.illegalAccess.silent=true --illegal-access=deny # this stacktrace is used more in the Pipeline debugging part.
       - store_artifacts:
           path: app/build/reports
           destination: reports
