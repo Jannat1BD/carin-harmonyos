@@ -9,7 +9,7 @@ class DrinkTest : TestCase() {
 
     fun `test data type of id`() {
 
-        if (drinkTest.id is Int?) {
+        if (drinkTest.id is Long?) {
             assert(true)
             return
         }
