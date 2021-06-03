@@ -44,6 +44,9 @@ jobs:
       - run:
           name: chmod permissions
           command: chmod +x ./gradlew
+      - run:
+          name: Unlock Screen
+          command: adb shell input keyevent 82
       - android/start-emulator-and-run-tests: #Having only the AddDrinks Test for checking the Tests
           test-command: ./gradlew connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.lifesensegroup.carin.view.AddDrinkTest
           system-image: << parameters.system-image >>
