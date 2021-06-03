@@ -7,7 +7,7 @@
 
 package com.lifesensegroup.carin.manager
 
-import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.DBEntryTyp
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Testing
