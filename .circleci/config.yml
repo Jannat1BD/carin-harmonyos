@@ -33,7 +33,7 @@ jobs:
         - android/start-emulator-and-run-tests:
             test-command: ./gradlew connectedDebugAndroidTest
             system-image: << parameters.system-image >>
-          - run:
+          - run: #new identation
                   name: Save test results
                   command: |
                     mkdir -p ~/test-results/junit/
