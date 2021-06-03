@@ -129,7 +129,7 @@ class AddDrinkTest {
 
     @Test
     fun trying_add_carbonated() {
-        Assert.assertTrue(false);
+        drink_add_screen_optioned(R.id.btnCarbonated, "Carbonated")
     }
 
     @Test
