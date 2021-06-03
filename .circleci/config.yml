@@ -21,12 +21,13 @@ jobs:
           restore-gradle-cache-prefix: v1a
       - android/run-tests:
           test-command: ./gradlew connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.lifesensegroup.carin.view.AddDrinkTest
-      - android/save-gradle-cache:
-          cache-prefix: v1a
       - store_test_results:
           path: ~/test-results
       - store_artifacts:
-          path: ~/test-results/junit
+                path: ~/test-results/junit
+      - android/save-gradle-cache:
+          cache-prefix: v1a
+
 workflows:
   test:
     jobs:
