@@ -12,8 +12,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 26 //Changed by Valentin, 24.02.2021, from 21 to 26
         targetSdkVersion 29
-        versionCode 133
-        versionName "2.5.9"
+        versionCode 134
+        versionName "2.5.10"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
         testInstrumentationRunnerArguments clearPackageData: 'true'
