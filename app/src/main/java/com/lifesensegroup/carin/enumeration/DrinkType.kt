@@ -4,7 +4,7 @@ import androidx.annotation.ColorRes
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.App
 
-enum class DrinkType(@ColorRes private val colour: Int) {
+enum class DrinkType(@ColorRes val colour: Int) { // Valentin, 22.02.2021: Changed colour from private part on this line
     Water(R.color.water),
     Alcohol(R.color.alcohol),
     Coffee(R.color.coffee),
