@@ -33,8 +33,8 @@ import java.util.Calendar;
 public class NotificationsManager extends BroadcastReceiver {
 
     private static Context applicationContext;
-    public void init(Context applicationContext) { this.applicationContext = applicationContext; }
-    private static NotificationsManager ourInstance = new NotificationsManager();
+    public void init(Context applicationContext) { NotificationsManager.applicationContext = applicationContext; }
+    private static final NotificationsManager ourInstance = new NotificationsManager();
 
     public static NotificationsManager getInstance() {
         return ourInstance;
@@ -67,7 +67,7 @@ public class NotificationsManager extends BroadcastReceiver {
         // FRA: Here I set the hour when I want the daily notification to appear
         time.set(Calendar.HOUR_OF_DAY, 18);
         time.set(Calendar.MINUTE, 0);
-        String week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
+        String week = "week" + SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
         try {
             JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getResources().getString(R.string.daily_notifications_json_uri));
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
@@ -85,7 +85,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void scheduleMeasureDayNotifications(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Calendar time = Calendar.getInstance();
-        String day = "day" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
+        String day = "day" + SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
         try {
             JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getResources().getString(R.string.measure_day_notifications_json_uri));
             JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);

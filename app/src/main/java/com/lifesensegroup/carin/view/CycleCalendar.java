@@ -134,7 +134,7 @@ class CycleDayDecorator implements DayViewDecorator {
     private final int color;
     private final HashSet<CalendarDay> dates;
     private final Context applicationContext;
-    private int type;
+    private final int type;
     private int cycleNumber = 0;
     private float density = 0;
 
@@ -203,7 +203,7 @@ class CircleSpan extends DotSpan{
     private final float radius;
     private final int color;
     private final boolean empty;
-    private float density;
+    private final float density;
 
     public CircleSpan(float radius, int color, float density, boolean empty) {
         this.radius = radius;
@@ -245,7 +245,7 @@ class CircleSpan extends DotSpan{
 class TextSpan implements LineBackgroundSpan {
 
     private int cycleNumber = 0;
-    private int color = Color.LTGRAY;
+    private final int color = Color.LTGRAY;
     private float density;
     private Context context;
 
@@ -279,7 +279,7 @@ class TextSpan implements LineBackgroundSpan {
 
 class MonthFormatter implements TitleFormatter{
 
-    private Context applicationContext;
+    private final Context applicationContext;
 
     public MonthFormatter(Context applicationContext) {
         this.applicationContext = applicationContext;

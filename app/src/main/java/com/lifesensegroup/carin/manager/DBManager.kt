@@ -16,7 +16,7 @@ import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*
 
-class DBManager {
+class  DBManager {
 
     init {
         instance = this

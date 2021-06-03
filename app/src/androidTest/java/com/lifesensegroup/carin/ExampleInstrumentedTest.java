@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getTargetContext();
 
-        assertEquals("com.lsg.carinexercise", appContext.getPackageName());
+        assertEquals("com.lifesensegroup.carin", appContext.getPackageName());
     }
 }
