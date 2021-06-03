@@ -28,7 +28,7 @@ jobs:
       - store_artifacts:
           path: ~/test-results/junit
 
-  test:
+  ui-test:
     executor:
       name: android/android-machine
       resource-class: medium
@@ -62,5 +62,5 @@ jobs:
 workflows:
   test:
     jobs:
-      - test
+      - ui-test
       - unit-test
