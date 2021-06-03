@@ -16,7 +16,7 @@ import com.vicpin.krealmextensions.*
 import io.realm.Sort
 import java.util.*
 
-class DBManager {
+class  DBManager {
 
     init {
         instance = this
@@ -30,7 +30,7 @@ class DBManager {
 
     fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Int, date: Date) {
         val drink = Drink(type.name, quantity, date, cycle.number)
-        drink.save() // TODO: How is this data actually saved? 04.02.2021
+        drink.save()
     }
 
     fun addLeakTo(cycle: Cycle, startDate: Date, activity: Int){

@@ -1,4 +1,4 @@
-package com.lifesensegroup.carin.view
+ package com.lifesensegroup.carin.view
 
 import android.util.Log
 import android.view.View
@@ -33,7 +33,7 @@ class VideoPlayerTest {
     fun setUp() {
         val config = RealmConfiguration.Builder().inMemory().name("test-realm").build()
         realmTest = Realm.getInstance(config)
-//        realmTest.refresh()
+
         Log.e("DB", "DB Started")
         try {
             Espresso.onView(ViewMatchers.withId(R.id.txtEmail)).perform(
