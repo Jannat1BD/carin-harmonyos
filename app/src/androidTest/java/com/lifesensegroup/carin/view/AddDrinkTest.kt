@@ -35,7 +35,7 @@ class AddDrinkTest {
     private lateinit var realmTest: Realm
 
     @Rule @JvmField
-    val grantPermissionRule: GrantPermissionRule = GrantPermissionRule.grant(android.Manifest.permission.ACCESS_FINE_LOCATION)
+    val grantPermissionRule: GrantPermissionRule = GrantPermissionRule.grant(Manifest.permission.ACCESS_FINE_LOCATION)
     @Before
     @Throws(Exception::class)
     fun setUp() {
