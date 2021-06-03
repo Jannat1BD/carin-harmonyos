@@ -1,43 +1,48 @@
 package com.lifesensegroup.carin.view
+
+import android.Manifest
+import android.support.test.InstrumentationRegistry
+import android.support.test.runner.AndroidJUnit4
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.UiController
 import androidx.test.espresso.ViewAction
 import androidx.test.espresso.action.ViewActions.*
-import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.contrib.PickerActions
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.espresso.matcher.ViewMatchers.isRoot
+import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.rules.ActivityScenarioRule
-
+import androidx.test.rule.GrantPermissionRule
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Drink
-import com.lifesensegroup.carin.util.customized
 import io.realm.Realm
 import io.realm.RealmConfiguration
-import junit.framework.TestSuite
 import org.hamcrest.Description
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers
 import org.hamcrest.TypeSafeMatcher
 import org.junit.*
+
 import java.util.*
 
 
 class AddDrinkTest {
     private lateinit var realmTest: Realm
 
+    @Rule @JvmField
+    val grantPermissionRule: GrantPermissionRule = GrantPermissionRule.grant(android.Manifest.permission.ACCESS_FINE_LOCATION)
     @Before
     @Throws(Exception::class)
     fun setUp() {
         val config = RealmConfiguration.Builder().inMemory().name("test-realm").build()
         realmTest = Realm.getInstance(config)
 //        realmTest.refresh()
+
         Log.e("DB", "DB Started")
         try {
             onView(withId(R.id.txtEmail)).perform(click(), typeText("test@test.nl"), closeSoftKeyboard())

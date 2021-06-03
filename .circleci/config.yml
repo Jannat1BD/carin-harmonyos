@@ -44,8 +44,8 @@ jobs:
       - run:
           name: chmod permissions
           command: chmod +x ./gradlew
-      - android/start-emulator-and-run-tests:
-          test-command: ./gradlew connectedDebugAndroidTest
+      - android/start-emulator-and-run-tests: #Having only the AddDrinks Test for checking the Tests
+          test-command: ./ gradlew app:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.lifesensegroup.carin.view.AddDrinkTest
           system-image: << parameters.system-image >>
       - run:
           name: Save test results
