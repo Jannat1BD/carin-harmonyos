@@ -8,6 +8,9 @@ jobs:
       resource-class: medium
     steps:
       - checkout
+      - run:
+          name: chmod permissions
+          command: chmod +x ./gradlew
       - android/create-avd:
           avd-name: myavd
           install: true
