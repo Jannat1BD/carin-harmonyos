@@ -78,7 +78,7 @@ workflows:
           name: android-test-<<matrix.system-image>>
           filters:
             branches:
-              only: main
+              ignore: main
       - release-build:
           requires:
             - unit-test
