@@ -15,6 +15,8 @@ class ProgressManager {
     }
 
     fun calculateProgressFor(cycle: Cycle): Int {
+        // TODO: Try this one, but maybe you should Mock it
+        // TODO: You can even split the responsiblities here to improve readability and testing capabilities
         val wetTime = cycle.getWetTime()
         val previousCycles = DBManager.instance.getCyclesPreviousTo(cycle)
         if (previousCycles.isEmpty()) return 0
