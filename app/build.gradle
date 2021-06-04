@@ -55,7 +55,7 @@ dependencies {
     implementation 'org.powermock:powermock-api-mockito2:2.0.9'
     implementation 'org.powermock:powermock-module-junit4-rule:2.0.9'
     // for Robolectric
-//    implementation 'org.robolectric:robolectric:4.4'
+    testImplementation 'org.robolectric:robolectric:4.4'
 
     // for Realm
 //    implementation 'io.realm:realm:0.69.0'
