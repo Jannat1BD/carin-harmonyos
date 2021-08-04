@@ -40,14 +40,14 @@
 				android:layout_weight="1"
 				android:background="#00000000"
 				android:src="@drawable/ic_app_carin_pro" />
-				
-			  <TextView
-				android:id="@+id/editTextCarinPro"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_weight="1"
-				android:background="#00000000"
-				android:text="carinPro" />
+
+	   <TextView
+		   android:id="@+id/editTextCarinPro"
+		   android:layout_width="match_parent"
+		   android:layout_height="wrap_content"
+		   android:layout_weight="1"
+		   android:background="#00000000"
+		   android:text="Carin Pro" />
 		
     </LinearLayout>
 
@@ -71,13 +71,13 @@
 				android:background="#00000000"
 				app:srcCompat="@drawable/ic_app_carin_mini" />
 
-			<TextView
-				android:id="@+id/textViewCarinMini"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_weight="1"
-				android:background="#00000000"
-				android:text="CarinMini" />
+		<TextView
+			android:id="@+id/textViewCarinMini"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:background="#00000000"
+			android:text="Carin Mini" />
 				
 
 	</LinearLayout>
@@ -100,14 +100,14 @@
 				android:layout_weight="1"
 				android:background="#00000000"
 				app:srcCompat="@drawable/ic_app_carin_training" />
-				
-			<TextView
-				android:id="@+id/textViewCarinTraining"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_weight="1"
-				android:background="#00000000"
-				android:text="CarinTraining" />
+
+		<TextView
+			android:id="@+id/textViewCarinTraining"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:background="#00000000"
+			android:text="Carin Training" />
 
 	</LinearLayout>
 

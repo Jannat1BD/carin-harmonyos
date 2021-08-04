@@ -453,8 +453,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 "  \"ContinueTxt\" : \"Continue\"\n" +
                 "}";
 
-
-
         WebSocketSend(str)
     }
 

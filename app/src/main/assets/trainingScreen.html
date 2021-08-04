@@ -268,6 +268,7 @@ function selected(item) {
     sendVal("activity",item.id)
     this.clear();
     item.style.backgroundColor = 'grey';
+	document.getElementById("ContinueTxt").style.backgroundColor = '#15B4B0'; 	
 }
 
 function clear() {
@@ -311,12 +312,18 @@ function clear() {
 					{
 						var item = document.getElementById("highActivity");
 						item.style.backgroundColor = 'grey';
+						
+						item = document.getElementById("ContinueTxt");
+						elemStart.style.bordercolor='#15B4B0';
 					}
 					else
 					{
 						var item = document.getElementById("lowActivity");
 						item.style.backgroundColor = 'grey';
+						item = document.getElementById("ContinueTxt");
+						elemStart.style.bordercolor='#15B4B0';
 					}
+					document.getElementById("ContinueTxt").style.backgroundColor = '#15B4B0'; 
 				}
 			 break;
 		  
