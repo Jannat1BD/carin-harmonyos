@@ -1,12 +1,12 @@
 package com.lifesensegroup.carin.adapter
 
 import android.content.Context
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.*
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.*
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Setting
@@ -17,13 +17,14 @@ import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_exercises.view.*
-import kotlinx.android.synthetic.main.cell_week_header.view.*
-import kotlinx.android.synthetic.main.cell_history_button.view.*
 import kotlinx.android.synthetic.main.cell_exercise_video.view.*
 import kotlinx.android.synthetic.main.cell_exercise_video.view.btnPlay
 import kotlinx.android.synthetic.main.cell_exercise_video.view.tvTitle
+import kotlinx.android.synthetic.main.cell_history_button.view.*
 import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
+import kotlinx.android.synthetic.main.cell_week_header.view.*
 import org.jetbrains.anko.startActivity
+import java.io.InputStream
 
 
 class VideoExercisesAdapter(private val context: Context, private val entitiesList: List<ListEntity>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -113,7 +114,9 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             {
                 holder.vinkThumb.visibility = View.INVISIBLE
             }
-            Picasso.get().load(video.thumb).into(holder.imgThumb)
+            //val ims: InputStream = this.context.getAssets().open("1.jpg")
+            var str = "file:///android_asset/images/" + video.code.toString() + ".jpg"
+            Picasso.get().load(str).into(holder.imgThumb)
            // Picasso.get().load(video.thumb)
            //         .transform(BlurTransformation(25,3)).into(holder.imgThumb)
         }
