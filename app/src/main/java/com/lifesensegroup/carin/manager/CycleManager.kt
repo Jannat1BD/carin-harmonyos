@@ -64,7 +64,7 @@ class CycleManager {
                 DBManager.instance.createDBEntry(DBEntryType.Progress, cycle.getProgress(), cycle.getEndDate()!!, "After Day ${cycle.number}")
             }
         }
-    }
+     }
 
 //    fun finishLeaksIfNeeded() {
 //        DBManager.instance.getCycles(Sort.ASCENDING).map { cycle ->

@@ -211,13 +211,14 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
                 var watchedVideosStringNumbers = SettingsManager.instance.get(Setting.StringType.VideosWatched)
                 //  if (challengeDone == true)
+                // challenge video id = '1234'
                 if (watchedVideosStringNumbers.contains(",1234", ignoreCase = true)) {
                     watchedVideosStringNumbers = watchedVideosStringNumbers.replace(",1234", "")
                     SettingsManager.instance.set(Setting.StringType.VideosWatched, watchedVideosStringNumbers) //
 
                     //  challengeDone = false;
                     CycleManager.instance.finishCyclesCarinMiniAndPro()
-                    SensorManager.getInstance().startMeasureCarinMini();
+                  //  SensorManager.getInstance().startMeasureCarinMini();
 
                     startActivity<GeneralWebActivity>() // will takeover WS callback handler
                 } else {
@@ -255,6 +256,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
                 //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
                 if (Utils.isConnectedToInternet()){
+                    SensorManager.getInstance().startMeasureCarinMini();
                     this@ExercisesActivity.startActivity<VideoPlayer>(
                             "uri" to link,
                             "exercise" to true,
