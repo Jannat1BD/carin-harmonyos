@@ -230,8 +230,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 calculateExercises {
                     populateVideosLists()
                 }
-                canDoChallenge()
                 SendProgress()
+                canDoChallenge()
                 //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
                 layout.invalidate()
                 layout.requestLayout()
@@ -405,7 +405,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesActivity, RecyclerView.VERTICAL, false)
-                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesActivity, entitiesList)
+                rvVideos.adapter = VideoExercisesAdapter(false,this@ExercisesActivity, entitiesList)
             }
         }
     }

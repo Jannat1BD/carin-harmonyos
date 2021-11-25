@@ -31,7 +31,7 @@ class VideoPlayer : AppCompatActivity() {
     private val KEY_POSITION = "position"
 
     // FEEL FREE TO CHANGE the minimum watching time
-    private val MINIMUM_SECS_FOR_DBENTRY = 15
+    private val MINIMUM_SECS_FOR_DBENTRY = 1
 
     private lateinit var openedVideoDate: Date
 

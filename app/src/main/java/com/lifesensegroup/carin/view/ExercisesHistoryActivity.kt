@@ -51,7 +51,7 @@ class ExercisesHistoryActivity : AppCompatActivity() {
             uiThread {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, RecyclerView.VERTICAL, false)
-                rvVideos.adapter = VideoExercisesAdapter(this@ExercisesHistoryActivity, entitiesList)
+                rvVideos.adapter = VideoExercisesAdapter(true,this@ExercisesHistoryActivity, entitiesList)
             }
         }
     }

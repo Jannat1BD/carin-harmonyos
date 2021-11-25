@@ -15,10 +15,12 @@ import android.util.Log;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.NotificationsChannel;
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.Home;
+import com.lifesensegroup.carin.view.ExercisesActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -130,10 +132,20 @@ public class NotificationsManager extends BroadcastReceiver {
 
         String message = getNotifTextByRequestCode(id, context);
 
-        Intent resultIntent = new Intent(context, Home.class);
-        TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
-        stackBuilder.addParentStack(Home.class);
-        stackBuilder.addNextIntent(resultIntent);
+        String sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        TaskStackBuilder stackBuilder;
+        if (sensorStr != "PRO") {
+            Intent resultIntent = new Intent(context, ExercisesActivity.class);
+             stackBuilder = TaskStackBuilder.create(context);
+            stackBuilder.addParentStack(ExercisesActivity.class);
+            stackBuilder.addNextIntent(resultIntent);
+        }
+        else {
+            Intent resultIntent = new Intent(context, Home.class);
+            stackBuilder = TaskStackBuilder.create(context);
+            stackBuilder.addParentStack(Home.class);
+            stackBuilder.addNextIntent(resultIntent);
+        }
 
         PendingIntent contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
 

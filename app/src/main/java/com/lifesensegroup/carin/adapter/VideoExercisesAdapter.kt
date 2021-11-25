@@ -24,14 +24,15 @@ import kotlinx.android.synthetic.main.cell_history_button.view.*
 import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
 import kotlinx.android.synthetic.main.cell_week_header.view.*
 import org.jetbrains.anko.startActivity
-import java.io.InputStream
 
 
-class VideoExercisesAdapter(private val context: Context, private val entitiesList: List<ListEntity>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class VideoExercisesAdapter(private val isHistory: Boolean,private val context: Context, private val entitiesList: List<ListEntity>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val VIDEO = 0
     private val WEEK_HEADER = 1
     private val SEE_HISTORY_BUTTON = 2
+    private var current_element_nr = -1
+    private var lastInfoClicked = ""
 
     inner class VideoExerciseViewHolder(view: View): RecyclerView.ViewHolder(view){
         val tvTitle: AppCompatTextView = view.tvTitle
@@ -64,6 +65,7 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+
         return when(viewType){
             VIDEO -> VideoExerciseViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_exercise_video, parent, false))
             WEEK_HEADER -> WeekHeaderViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.cell_week_header, parent, false))
@@ -92,11 +94,13 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             if (video.description.isNullOrBlank()) {
                 holder.btnInfo.visibility = View.INVISIBLE
             } else {
+                holder.btnInfo.visibility = View.VISIBLE
                 holder.btnInfo.setOnClickListener {
+                    lastInfoClicked = video.code
                     AlertDialog.Builder(context)
                             .setMessage(video.description)
                             .setPositiveButton(R.string.got_it){ dialog, _ ->
-                                dialog.dismiss()
+                                dialog.dismiss(); this.notifyDataSetChanged();
                             }.show()
                             .customized()
                 }
@@ -109,11 +113,43 @@ class VideoExercisesAdapter(private val context: Context, private val entitiesLi
             if (codeStr in watchedVideosStringNumbers)
             {
                 holder.vinkThumb.visibility = View.VISIBLE
+                current_element_nr = position;
+                holder.btnInfo.alpha = 1F
+                holder.btnPlay.alpha = 1F
+                holder.imgThumb.alpha = 1F
+                holder.tvTitle.alpha = 1F
+                holder.vinkThumb.alpha = 1F
+
             }
             else
             {
                 holder.vinkThumb.visibility = View.INVISIBLE
+                if (!isHistory) {
+                    // disable the other videos focus on the current to watch
+                    if ((position != 0) && (current_element_nr != (position - 1))) {
+                        holder.btnInfo.alpha = 0.2F
+                        holder.btnPlay.alpha = 0.2F
+                        holder.imgThumb.alpha = 0.2F
+                        holder.tvTitle.alpha = 0.2F
+                        holder.vinkThumb.alpha = 0.2F
+                    }
+                    else
+                    {
+                        if (video.code != lastInfoClicked) {
+                            if (!video.description.isNullOrBlank()) {
+                                holder.imgThumb.alpha = 0.2F
+                                holder.tvTitle.alpha = 0.2F
+                            }
+                            holder.btnInfo.alpha = 1F  // needed ? remove
+                        }
+                        else {
+                            holder.imgThumb.alpha = 1F
+                            holder.tvTitle.alpha = 1F
+                        }
+                    }
+                }
             }
+
             //val ims: InputStream = this.context.getAssets().open("1.jpg")
             var str = "file:///android_asset/images/" + video.code.toString() + ".jpg"
             Picasso.get().load(str).into(holder.imgThumb)
