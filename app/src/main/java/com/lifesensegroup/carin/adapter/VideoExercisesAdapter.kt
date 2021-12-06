@@ -140,7 +140,7 @@ class VideoExercisesAdapter(private val isHistory: Boolean,private val context: 
                                 holder.imgThumb.alpha = 0.2F
                                 holder.tvTitle.alpha = 0.2F
                             }
-                            holder.btnInfo.alpha = 1F  // needed ? remove
+                            holder.btnInfo.alpha = 1F  // just to make sure alpha is restored
                         }
                         else {
                             holder.imgThumb.alpha = 1F

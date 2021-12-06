@@ -198,6 +198,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         super.onResume()
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr != "PRO") {
+            canDoChallenge()
             // nice, it seems that its called twice in the beginning. Probably a refresh from the introduction screen
             // So a hack until we found a better solution, the first time onResume is called ignore it.
             if (firstTimeOnresume)
@@ -224,17 +225,18 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 } else {
                     s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
                 }
-
+                canDoChallenge()
 
                 setWeekTitle()
                 calculateExercises {
                     populateVideosLists()
                 }
                 SendProgress()
-                canDoChallenge()
+
                 //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
                 layout.invalidate()
                 layout.requestLayout()
+                canDoChallenge()
 
             }, 1000); // Millisecond 1000 = 1 sec
         }
