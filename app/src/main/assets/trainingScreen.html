@@ -1,7 +1,17 @@
 <!doctype html>
 <html>
+  
+
   <style>
  
+
+ /* some defines tobe used in different classes so we always have the same values */
+ :root {
+   /* here we use vh as unit wich is perc of the screen height so it scales with the screen size height */
+  --custom-height_number_input: 9vh; /* the size of the number input*/
+}
+
+/* css settings for the jump and squad images */
 div.images {
   background-position: center center;
   background-repeat: no-repeat;
@@ -9,6 +19,8 @@ div.images {
   height: 14vh;
   width: 25vh;
 }
+/* images are included via URL in the stylesheet
+*/
 div.img1 {
   background-image: url('CarinChallenge_Howdiditgo.png');
   border-radius: 10px;
@@ -21,6 +33,7 @@ div.img2 {
   border: 2px solid grey;
  }
  
+ /* activity selection images */ 
  img{
    display: block;
    height: 14vh;
@@ -28,14 +41,16 @@ div.img2 {
 
  }
  
-// make sure we have no scrollbars on any side 
-html, body {margin: 0; height: 100%; overflow: hidden}
-  
+
+/*  when scrolling is not needed anymore  enable next line 
+html, body {margin: 0; height: 100%; overflow: hidden} */
+ 
+/* center is used to center the text and other block elements */
 .center {
   display: block;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 2%;
+  margin-top: 1%;
   width: 50%;
 }
 
@@ -47,159 +62,231 @@ html, body {margin: 0; height: 100%; overflow: hidden}
 .txt{
   text-align: center;
   font-size: 2vh;
+  color:
+#7e6779;
+  
+  
 }
 
 .txtBig{
   text-align: center;
   font-size: 3vh;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color:
+#7e6779;
+  
 }
 
-/* for the sliders */
+/* settings for the continue button */
 
-.range-wrap {
+
+/* to display the activity images next to eachother we use a flexbox            */
+/* see: https://www.quackit.com/css/flexbox/tutorial/  for more details how to  */ 
+/* use a flexbox                                                                */
+
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.columnImage {
+  flex-grow: 0; 
+  flex-shrink: 0; 
+  flex-basis: 45%;
+  border-radius: 10px;
+  border: 2px solid grey;
+}
+
+/* number input settings */
+
+/* we use a normal number input but wit the apearance of a textfield */
+input[type="number"] {
+  -webkit-appearance: textfield;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  color:
+#7e6779;
+  
+}
+
+/* disable the normal spinner of the web browser (we are going to make customs) */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  color:
+#7e6779;
+  
+}
+
+.number-input {
+  border: 2px solid #ddd;
+  display: inline-flex;
+  border-radius: 25px;
+  color:
+#7e6779;
+  
+  
+}
+
+.number-input,
+.number-input * {
+  box-sizing: border-box;
+  color:
+#7e6779;
+  
+}
+
+.number-input button {
+  outline:none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  border: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: var(--custom-height_number_input);
+  cursor: pointer;
+  margin: 0;
   position: relative;
-  margin: 0 auto 2rem;
-}
-.range {
-  width: 100%;
-}
-.bubble {
-  background: grey;
-  color: white;
-  padding: 4px 12px;
-  position: absolute;
-  border-radius: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.bubble::after {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: ;
-  top: -1px;
-  left: 50%;
+  color:
+#7e6779;
+  
 }
 
+/* make the custom part before and after the input box */
+.number-input button:before,
+.number-input button:after {
+  display: inline-block;
+  position: absolute;
+  content: '';
+  width: 1rem;
+  height: 2px;   /* the thickness of the + and - sign */
+  background-color: #212121;
+  transform: translate(-50%, -50%);
+  color:
+#7e6779;
+  
+}
+.number-input button.plus:after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
 
-.labels{
-  width:80%
+.number-input input[type=number] {
+  font-family: sans-serif;
+  max-width: 5rem;
+  padding: .5rem;
+  border: solid #ddd;
+  border-width: 0 2px;
+  font-size: 2rem;  /* font size of the number */
+  height: var(--custom-height_number_input);
+  font-weight: bold;
+  text-align: center;
+  color:
+#7e6779;
+  
+}
+
+/* to make the custom number input centered */
+.centeredInput {
+  height:var(--custom-height_number_input); 
+  /* absolute means it will still scroll with the screen but it does not 
+      take any space for its own, so it is ignored by all other elements 
+      see:  https://www.w3schools.com/css/css_positioning.asp  */
+  position: absolute;
+  left: 50%;  /* base position is in the middle */
+  /* transform to make it always in the middle 
+     left 50% means that the element (for example picture) begins at 50% so if it is a wide element 
+     it will never be exaclty in the middle but always shifted to the right.
+     Transform translate will put it 50% of the element size up and 50% to the left. 
+     see : https://developer.mozilla.org/en-US/docs/Web/CSS/transform
+  */
+  transform: translate(-50%, -50%);   
 }
 
 button {
-  margin-top: 10vh;
+    margin: auto;
 
-  background-color: grey; 
+  background-color: #7e6779; 
   border: none;
   color: white;
   text-align: center;
   text-decoration: none;
   display: block;
   font-size: 4vh;
-  width : 96vw;
+  width : 50vw;
   height: 10vh;
+  border-radius: 9px;
 }
 
-.row {
-  display: flex;
+
+body {
+    background-color: #f2f2f2;
+}
+
+/* because the input does not take up any space anymore we have to add space in
+   the HTML, we use a normal block div with the height of the number input */
+.takeupSpaceForNumberInput{
+  display:block;
+  height: var(--custom-height_number_input);
+  color:
+#7e6779;
   
-  justify-content: space-between;
 }
 
-.columnImage {
-flex-grow: 0; 
-  flex-shrink: 0; 
-  flex-basis: 45%;
-
-
- border-radius: 10px;
-  border: 2px solid grey;
-}
- 
 </style>
 <body>
 
-<datalist id="custom-list">
-    <option value="1"></option>
-    <option value="2"></option>
-    <option value="3"></option>
-    <option value="4"></option>
-    <option value="5"></option>
-    <option value="6"></option>
-    <option value="7"></option>
-    <option value="8"></option>
-    <option value="9"></option>
-    <option value="10"></option>
-    <option value="11"></option>
-	<option value="12"></option>
-  </datalist>
+<script src="js/script.js"></script>
 
-<datalist id="custom-list2">
-    <option value="1"></option>
-    <option value="2"></option>
-    <option value="3"></option>
-    <option value="4"></option>
-    <option value="5"></option>
-    <option value="6"></option>
-    <option value="7"></option>
-    <option value="8"></option>
-    <option value="9"></option>
-    <option value="10"></option>
-    <option value="11"></option>
-	<option value="12"></option>
-	<option value="13"></option>
-    <option value="14"></option>
-    <option value="15"></option>
-    <option value="16"></option>
-    <option value="17"></option>
-    <option value="18"></option>
-	<option value="19"></option>
-	<option value="20"></option>
-  </datalist>
-
-<h2 id="HowDitItGoTxt" style = "margin-top: 7vh"  class = "center extraWide txtBig">How did it go ? </h2>
-<h2 id = "RepetitionsTxt" class = "center extraWide txt"> Please fill in how many repetitions you could do until you had a leakage </h2>
+<h2 id="HowDitItGoTxt" style = "margin-top: 3vh"  class = "center extraWide txtBig">How did it go ? </h2>
 
 
-
+<!-- Show the image. -->
 <div class="img1 center images"></div>
  
-<h2 id="JumpTxt" class = "center extraWide txt">  How many jumps could you do ? </h2>
+<h2 id="JumpTxt" class = "center extraWide txt" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">  How many jumps could you do until you had a leakage ? </h2>
 
-<div id="nrJumps" class="range-wrap" style="width: 75%;">
-  <input type="range" class="range" min="0" max="12" step="1" list="custom-list">
-  <output class="bubble"></output>
+<!-- Show the number of jumps input. -->
+<div class="takeupSpaceForNumberInput"></div>
+
+<div class="centeredInput">
+  <div class="number-input ">
+    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" ></button>
+    <input id="nrJumps" class="quantity" min="0" name="quantity" value="1" type="number">
+    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="plus"></button>
+  </div>
 </div>
 
+<div class="takeupSpaceForNumberInput"></div>
+<!-- End Show the number of jumps input. -->
 
+
+<!-- Show the image. -->
 <div class="img2 center images"></div>
 
-<h2 id="HowLongTxt" class = "center extraWide txt"> How long could you hold the contraction during the squat ?  </h2>
+<h2 id="HowLongTxt" class = "center extraWide txt" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"> How many seconds could you hold the contraction during the squat ? </h2>
 
-<div id="holdTime" class="range-wrap" style="width: 75%;">
-  <input type="range" class="range" min="0" max="20" step="1" list="custom-list2">
-  <output class="bubble"></output>
+<!-- Show the number of jumps input. -->
+<div class="takeupSpaceForNumberInput"></div>
+
+<div class="centeredInput">
+  <div class="number-input ">
+    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" ></button>
+    <input id="contractionTime" class="quantity" min="0" name="quantity" value="1" type="number">
+    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="plus"></button>
+  </div>
 </div>
 
-<h2 id="LeaksDuringTxt" class = "center extraWide txt"> You have a leakage during  ?  </h2>
-<div id="activityFeedback" class="row">
-  <div id="highActivity" class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
-  
-    <img src="leakage_exercising.svg" alt="fast" style="width:100%">
-	<figcaption id="HighActivityTxt" class="caption center txt">High activity including jumping</figcaption>
-  </div>
-  <div id="lowActivity" class="columnImage selectableItem" onclick=selected(this) style="cursor: pointer;">
-    <img src="leakage_sleeping.svg" alt="slow" style="width:100%">
-	<figcaption id="LowActivityTxt" class="caption center txt">Low activity including walking</figcaption>
-  </div>
-  
-</div>
+<div class="takeupSpaceForNumberInput"></div>
+<!-- End Show the number of jumps input. -->
 
- 
-<button onclick="goBack()" id="ContinueTxt" type="button">Continue</button>
+<button onclick="window.location.href='trainingScreenSecondScreen.html';">
+  Continue
+</button>
 
-</body>
+
+</body>  <!-- End of the HTML part, the rest is only to talk to the native APP.      -->
+
   <script>
   
   webSocket = new WebSocket("ws://localhost:8080"); 
@@ -210,7 +297,7 @@ flex-grow: 0;
    var selectedActivity = "";
    
 function goBack() {
-  sendText()
+  endChallenge()
 }
 function sendText() {
   // Construct a msg object containing the data the server needs to process the message from the chat client.
@@ -237,30 +324,8 @@ async function sendVal(id,value) {
   
 }   
  
- /* for the sliders */
-    const allRanges = document.querySelectorAll(".range-wrap");
-allRanges.forEach(wrap => {
-  const range = wrap.querySelector(".range");
-  const bubble = wrap.querySelector(".bubble");
+ 
 
-  range.addEventListener("input", () => {
-    setBubble(range, bubble);
-  });
-  setBubble(range, bubble);
-});
-
-function setBubble(range, bubble) {
-
-  const id = range.parentElement.id;
-  const val = range.value;
-  const min = range.min ? range.min : 0;
-  const max = range.max ? range.max : 100;
-  const newVal = Number(((val - min) * 100) / (max - min));
-  bubble.innerHTML = val;
-  sendVal(id, val);
-  // Sorta magic numbers based on size of the native UI thumb
-  bubble.style.left = `calc(${newVal}% + (${12 - newVal * 0.15}px))`;
-}
  
  var divItems = document.getElementsByClassName("selectableItem");
 
@@ -303,29 +368,7 @@ function clear() {
 				
 				
 			 break;
-			 
-			 case "settings":
-				if (typeof obj.activity != 'undefined') {
-		
-					var txt = obj.activity;
-					if (txt == "fast")
-					{
-						var item = document.getElementById("highActivity");
-						item.style.backgroundColor = 'grey';
-						
-						item = document.getElementById("ContinueTxt");
-						elemStart.style.bordercolor='#15B4B0';
-					}
-					else
-					{
-						var item = document.getElementById("lowActivity");
-						item.style.backgroundColor = 'grey';
-						item = document.getElementById("ContinueTxt");
-						elemStart.style.bordercolor='#15B4B0';
-					}
-					document.getElementById("ContinueTxt").style.backgroundColor = '#15B4B0'; 
-				}
-			 break;
+
 		  
 		  }
 		
