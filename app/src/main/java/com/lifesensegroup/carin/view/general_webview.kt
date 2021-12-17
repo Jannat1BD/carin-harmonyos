@@ -3,9 +3,13 @@ package com.lifesensegroup.carin.view
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.webkit.WebViewAssetLoader
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.LeakDuring
@@ -31,7 +35,69 @@ class GeneralWebActivity : AppCompatActivity() {
         setContentView(R.layout.general_webview)
 
         webView = findViewById(R.id.webview)
-        webView.settings.javaScriptEnabled = true
+
+        // Setup asset loader to handle local asset paths
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build();
+
+        // Override WebView client, and if request is to local file, intercept and serve local
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView,
+                request: WebResourceRequest
+            ): WebResourceResponse? {
+                return assetLoader.shouldInterceptRequest(request.url);
+            }
+        }
+
+     //   webView.loadUrl("https://appassets.androidplatform.net/assets/my-file.html");
+
+
+
+
+
+        val webViewSettings = webView.settings
+        // Setting this off for security. Off by default for SDK versions >= 16.
+        // Setting this off for security. Off by default for SDK versions >= 16.
+        webViewSettings.allowFileAccessFromFileURLs = false
+        // Off by default, deprecated for SDK versions >= 30.
+        // Off by default, deprecated for SDK versions >= 30.
+        webViewSettings.allowUniversalAccessFromFileURLs = false
+        // Keeping these off is less critical but still a good idea, especially if your app is not
+        // using file:// or content:// URLs.
+        // Keeping these off is less critical but still a good idea, especially if your app is not
+        // using file:// or content:// URLs.
+        webViewSettings.allowFileAccess = false
+        webViewSettings.allowContentAccess = false
+        webViewSettings.javaScriptEnabled = true
+
+        // Assets are hosted under http(s)://appassets.androidplatform.net/assets/... .
+        // If the application's assets are in the "main/assets" folder this will read the file
+        // from "main/assets/www/index.html" and load it as if it were hosted on:
+        // https://appassets.androidplatform.net/assets/www/index.html
+
+        // Assets are hosted under http(s)://appassets.androidplatform.net/assets/... .
+        // If the application's assets are in the "main/assets" folder this will read the file
+        // from "main/assets/www/index.html" and load it as if it were hosted on:
+        // https://appassets.androidplatform.net/assets/www/index.html
+
+        val b = intent.extras
+        var value = -1 // or other values
+
+        if (b != null) value = b.getInt("key")
+        if (value == 1)
+            webView.loadUrl("https://www.carinwear.com/pages/carin-app-help-page")
+        else
+            webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+
+
+
+
+
+
+
+   /*     webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                 var  intermediate:String = ""
@@ -50,6 +116,8 @@ class GeneralWebActivity : AppCompatActivity() {
             webView.loadUrl("https://www.carinwear.com/pages/carin-app-help-page")
         else
             webView.loadUrl("file:///android_asset/trainingScreen.html")
+
+    */
         s!!.registerOnGeekEventListener(::onGeekEvent);
 
     }
