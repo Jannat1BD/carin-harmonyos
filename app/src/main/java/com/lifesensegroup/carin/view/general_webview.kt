@@ -34,7 +34,11 @@ class GeneralWebActivity : AppCompatActivity() {
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                view?.loadUrl(url)
+                var  intermediate:String = ""
+                if (url != null) {
+                    intermediate = url
+                }
+                view?.loadUrl(intermediate)
                 return true
             }
         }
@@ -48,8 +52,6 @@ class GeneralWebActivity : AppCompatActivity() {
             webView.loadUrl("file:///android_asset/trainingScreen.html")
         s!!.registerOnGeekEventListener(::onGeekEvent);
 
-
-
     }
 
     override fun onResume() {
@@ -58,6 +60,7 @@ class GeneralWebActivity : AppCompatActivity() {
         Handler(Looper.getMainLooper()).postDelayed({SendActivity()}, 1000)
         Handler(Looper.getMainLooper()).postDelayed({SendLocalizedStrings()}, 800)
     }
+
     private fun WebSocketSend(txt: String) {
         s?.broadcast(txt)
     }
@@ -108,6 +111,7 @@ class GeneralWebActivity : AppCompatActivity() {
                 val str = obj.getString("value")
                 holdTime = str
             }
+
             if (action=="button_pressed")
             {
                 var date = Date()
@@ -127,13 +131,22 @@ class GeneralWebActivity : AppCompatActivity() {
                             LeakDuring.StayingStill to false
                     ))
                 }
-                else
+                if (str == "lowActivity")
                 {
                     ProfileManager.instance.set(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod, hashMapOf(
                             LeakDuring.Sleeping to true,
                             LeakDuring.Sneezing to false,
                             LeakDuring.Exercising to false,
                             LeakDuring.StayingStill to true
+                    ))
+                }
+                if (str == "bothActivity")
+                {
+                    ProfileManager.instance.set(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod, hashMapOf(
+                        LeakDuring.Sleeping to true,
+                        LeakDuring.Sneezing to true,
+                        LeakDuring.Exercising to true,
+                        LeakDuring.StayingStill to true
                     ))
                 }
             }

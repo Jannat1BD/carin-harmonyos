@@ -240,6 +240,19 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
             }, 1000); // Millisecond 1000 = 1 sec
         }
+        else
+        {
+            Handler(Looper.getMainLooper()).postDelayed({
+            calculateExercises {
+                populateVideosLists()
+            }
+            val layout = findViewById<LinearLayout>(R.id.content)
+
+            //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
+            layout.invalidate()
+            layout.requestLayout()
+            }, 1000); // Millisecond 1000 = 1 sec
+        }
     }
 
 

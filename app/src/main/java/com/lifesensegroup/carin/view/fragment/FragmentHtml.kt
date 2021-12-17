@@ -16,7 +16,7 @@ class FragmentHtml : Fragment() {
         val view = LayoutInflater.from(context).inflate(R.layout.fragment_html, container, false)
 
         htmlString?.let {
-            view.webView.loadData(htmlString, "text/html", "UTF-8")
+            view.webView.loadData(htmlString ?: "" , "text/html", "UTF-8")
         }
 
         return view
