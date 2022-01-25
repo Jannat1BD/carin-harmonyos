@@ -102,8 +102,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {  // is blank also works with Mini, sensor MAC will be filled in as "MINI"
                 var value: String
                 val alert = AlertDialog.Builder(this)
-                alert.setTitle("Unlock code needed")
-                alert.setMessage("Please type number :")
+                alert.setTitle(getString(R.string.unlock_code))
+                alert.setMessage(R.string.type_number)
                 alert.setCancelable(false)
 
 
@@ -112,7 +112,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 val input = EditText(this)
                 alert.setView(input)
 
-                alert.setPositiveButton("Ok", DialogInterface.OnClickListener { dialog, whichButton ->
+                alert.setPositiveButton(getString(R.string.ok), DialogInterface.OnClickListener { dialog, whichButton ->
                     value = input.text.toString()
                     if (value == "8763243") {
                         SettingsManager.instance.set(Setting.StringType.SensorName, "MINI")
@@ -121,11 +121,11 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                     }
                     else
                     {
-                        Toast.makeText(this, "wrong unlock code, please try again!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.wrong_code), Toast.LENGTH_SHORT).show();
                     }
                 })
 
-                alert.setNegativeButton("Cancel",
+                alert.setNegativeButton(getString(R.string.cancel),
                         DialogInterface.OnClickListener { dialog, which ->
                             // TODO Auto-generated method stub
                             return@OnClickListener
@@ -150,10 +150,10 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                  val intent = Intent(this, PopupActivity::class.java)
 
 
-                 intent.putExtra("popuptitle", "Start the Carin Challenge?")
-                 intent.putExtra("popuptext", "Do you want to start the challenge and proceed to the next level?")
-                 intent.putExtra("popupbtn", "OK" )
-                 intent.putExtra("popupbtnCancel", "LATER")
+                 intent.putExtra("popuptitle", getString(R.string.start_carin_challenge))
+                 intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
+                 intent.putExtra("popupbtn", getString(R.string.yes))
+                 intent.putExtra("popupbtnCancel", getString(R.string.cancel))
                  intent.putExtra("darkstatusbar", false)
                  startActivityForResult(intent, 1);   // since we need the result
              }
@@ -290,12 +290,13 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         lateinit  var intent: Intent
 
+
+
         if (str=="atBegin") {
             intent = Intent(this, PopupActivityIntro::class.java)
-            intent.putExtra("popuptitle", "Hello! Welcome to Carin.")
-            intent.putExtra("popuptext", "This app will guide you through a 6-8 week programme with new videos released each week. \n\r " +
-                    "Don't forget to follow the Carin Challenge each week & check your progress. ")
-            intent.putExtra("popupbtn", "OK")
+            intent.putExtra("popuptitle", getString(R.string.hello_welkom_to_carin) )
+            intent.putExtra("popuptext", getString(R.string.welcome_text_carin_mini) )
+            intent.putExtra("popupbtn", getString(R.string.close))
             intent.putExtra("popupbtnCancel", "")
             intent.putExtra("darkstatusbar", false)
             startActivityForResult(intent, 1);   // since we need the result
@@ -367,7 +368,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             wv1!!.getSettings().setDomStorageEnabled(true);
             wv1!!.setWebViewClient(MyBrowser())
 
-            val url = "file:///android_asset/index.html"
+            val url = "file:///android_asset/www/progress/index.html"
             wv1!!.getSettings().loadsImagesAutomatically = true
             wv1!!.getSettings().javaScriptEnabled = true
             wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
@@ -453,24 +454,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private fun WebSocketSend(txt: String) {
         s?.broadcast(txt)
-    }
-
-    private fun SendLocalizedStrings()
-    {
-
-        val str = "{\n" +
-                "  \"type\": \"IDtext\",\n" +
-                "  \"HowDitItGoTxt\": \"How did it go ?\",\n" +
-                "  \"RepetitionsTxt\":\"Please fill in how many repetitions you could do until you had a leakage\",\n" +
-                "  \"JumpTxt\": \"How many jumps could you do ?\",\n" +
-                "  \"HowLongTxt\" : \"How long could you hold the contraction during the squat ? \",\n" +
-                "  \"LeaksDuringTxt\" : \"You have a leakage during  ?\"\n" +
-                "  \"HighActivityTxt\" : \"High activity including jumping\"\n" +
-                "  \"LowActivityTxt\" : \"Low activity including walking\"\n" +
-                "  \"ContinueTxt\" : \"Continue\"\n" +
-                "}";
-
-        WebSocketSend(str)
     }
 
     private fun SendProgress() {

@@ -214,5 +214,13 @@
         <item name="kg">kg</item>
         <item name="lb">lb</item>
     </string-array>
+    <string name="hello_welkom_to_carin">Hello! Welcome to Carin</string>
+    <string name="welcome_text_carin_mini">-\tThis app will guide you through a 6-8 week program with new videos released each week. Follow the program diligently by making sure to train 10 minutes per day, every day. Check your weekly progress with the Carin Challenge!</string>
+    <string name="start_carin_challenge">Start the Carin Challenge?</string>
+    <string name="start_carin_challenge_question">Do you want to start the challenge and proceed to the next level?</string>
+    <string name="wrong_code">wrong unlock code, please try again!</string>
+    <string name="ok">OK</string>
+    <string name="unlock_code">Unlock code needed</string>
+    <string name="type_number">Please type number :</string>
 
 </resources>
