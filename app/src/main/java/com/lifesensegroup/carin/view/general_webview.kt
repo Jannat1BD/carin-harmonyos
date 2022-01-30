@@ -167,7 +167,7 @@ class GeneralWebActivity : AppCompatActivity() {
     }
 
     private fun SendWeekNr() {
-        val txt = TrainingManager.getTrainingWeek()
+        val txt = TrainingManager.getTrainingWeek() - 1
 
         val jsonObject = JSONObject()
 

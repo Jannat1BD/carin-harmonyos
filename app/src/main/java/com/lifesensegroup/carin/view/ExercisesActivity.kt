@@ -379,6 +379,13 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         if (sensorStr != "PRO") {
             startWebSocket();
 
+
+
+            Handler(Looper.getMainLooper()).postDelayed({
+
+
+
+
             wv1 = findViewById<View>(R.id.webView) as WebView
 
             // Setup asset loader to handle local asset paths
@@ -416,6 +423,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             Questionbutton.setOnClickListener {
                 infoText("showHelp")
             }
+            }, 200)
         }
     }
 
