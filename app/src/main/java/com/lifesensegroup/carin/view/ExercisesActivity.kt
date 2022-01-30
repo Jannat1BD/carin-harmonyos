@@ -1,7 +1,6 @@
 package com.lifesensegroup.carin.view
 
 import android.Manifest
-import android.app.ActionBar
 import android.app.Activity
 import android.content.DialogInterface
 import android.content.Intent
@@ -11,17 +10,15 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.Gravity
 import android.view.View
-import android.webkit.WebView
-import android.webkit.WebViewClient
+import android.webkit.*
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.webkit.WebViewAssetLoader
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
@@ -40,7 +37,6 @@ import org.java_websocket.WebSocketImpl
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
-import org.json.JSONArray
 import org.json.JSONObject
 
 
@@ -57,6 +53,7 @@ interface OnGeekEventListener {
 }
 
 
+
 class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var videos = listOf<VideoExercise>()
@@ -68,6 +65,19 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
     private var firstTimeOnresume = true;
 
     private var qualityOfLifeFragment: QualityOfLifeFragment? = null
+
+    class JSBridge( opr: () -> Int ){
+        @JavascriptInterface
+        fun processMessageInNative(message:String){
+            //Received message from webview in native, process data
+            if (message == "challengeButton")
+            {
+              //  startChallenge()
+            }
+
+        }
+    }
+
 
     fun startOfTraining()
     {
@@ -135,6 +145,19 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         }
     }
+    fun startChallenge(): Int {
+        val intent = Intent(this, PopupActivity::class.java)
+
+
+        intent.putExtra("popuptitle", getString(R.string.start_carin_challenge))
+        intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
+        intent.putExtra("popupbtn", getString(R.string.start))
+        intent.putExtra("popupbtnCancel", getString(R.string.stop))
+        intent.putExtra("darkstatusbar", false)
+        startActivityForResult(intent, 1);   // since we need the result
+
+        return 1;
+    }
 
      override fun onGeekEvent(txt: String) {
         System.out.println("Performing callback after synchronous Task : $txt");
@@ -147,15 +170,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
              if (action=="button_pressed")
              {
-                 val intent = Intent(this, PopupActivity::class.java)
-
-
-                 intent.putExtra("popuptitle", getString(R.string.start_carin_challenge))
-                 intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
-                 intent.putExtra("popupbtn", getString(R.string.yes))
-                 intent.putExtra("popupbtnCancel", getString(R.string.cancel))
-                 intent.putExtra("darkstatusbar", false)
-                 startActivityForResult(intent, 1);   // since we need the result
+                 startChallenge();
              }
              if (action=="connection")
              {
@@ -365,14 +380,36 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             startWebSocket();
 
             wv1 = findViewById<View>(R.id.webView) as WebView
+
+            // Setup asset loader to handle local asset paths
+            val assetLoader = WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
+            // Override WebView client, and if request is to local file, intercept and serve local
+            wv1!!.webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(
+                    view: WebView,
+                    request: WebResourceRequest
+                ): WebResourceResponse? {
+                    return assetLoader.shouldInterceptRequest(request.url);
+                }
+            }
+
             wv1!!.getSettings().setDomStorageEnabled(true);
+  //          wv1!!.addJavascriptInterface(JSBridge { this.startChallenge() },"JSBridge")
             wv1!!.setWebViewClient(MyBrowser())
 
-            val url = "file:///android_asset/www/progress/index.html"
+
+            val url = "file:///android_asset/index.html"
+            //val url = "file:///android_asset/www/progress/index.html"
             wv1!!.getSettings().loadsImagesAutomatically = true
             wv1!!.getSettings().javaScriptEnabled = true
             wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
             wv1!!.loadUrl(url)
+          //  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+          //      wv1!!.setWebContentsDebuggingEnabled(true);
+         //   }
 
             // get reference to button
             val Questionbutton = findViewById(R.id.helpQuestionMark) as ImageButton

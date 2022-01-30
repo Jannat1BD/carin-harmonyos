@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.view
 
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -7,7 +8,6 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.webkit.WebViewAssetLoader
 import com.lifesensegroup.carin.R
@@ -71,6 +71,17 @@ class GeneralWebActivity : AppCompatActivity() {
         webViewSettings.allowFileAccess = false
         webViewSettings.allowContentAccess = false
         webViewSettings.javaScriptEnabled = true
+        webViewSettings.domStorageEnabled = true
+
+       // webViewSettings.setDomStorageEnabled(true) // Open DOM storage function
+
+   //     webViewSettings.setAppCacheMaxSize(1024 * 1024 * 8)
+   //     val appCachePath: String = context.getApplicationContext().getCacheDir().getAbsolutePath()
+   //     webViewSettings.setAppCachePath(appCachePath)
+   //     webViewSettings.setAllowFileAccess(true) // Readable file cache
+
+    //   webViewSettings.setAppCacheEnabled(true) //Turn on the H5(APPCache) caching function
+
 
         // Assets are hosted under http(s)://appassets.androidplatform.net/assets/... .
         // If the application's assets are in the "main/assets" folder this will read the file
@@ -91,7 +102,9 @@ class GeneralWebActivity : AppCompatActivity() {
         else
             webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
 
-
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
 
 
 
@@ -119,6 +132,7 @@ class GeneralWebActivity : AppCompatActivity() {
 
     */
         s!!.registerOnGeekEventListener(::onGeekEvent);
+        Handler(Looper.getMainLooper()).postDelayed({SendWeekNr()}, 1000)
 
     }
 
@@ -127,6 +141,7 @@ class GeneralWebActivity : AppCompatActivity() {
         // wait for the html websocket to be active before sending data
         Handler(Looper.getMainLooper()).postDelayed({SendActivity()}, 1000)
         Handler(Looper.getMainLooper()).postDelayed({SendLocalizedStrings()}, 800)
+       // Handler(Looper.getMainLooper()).postDelayed({SendWeekNr()}, 800)
     }
 
     private fun WebSocketSend(txt: String) {
@@ -149,6 +164,16 @@ class GeneralWebActivity : AppCompatActivity() {
                 "}";
 
         WebSocketSend(str)
+    }
+
+    private fun SendWeekNr() {
+        val txt = TrainingManager.getTrainingWeek()
+
+        val jsonObject = JSONObject()
+
+        jsonObject.put("weeknrTxt", txt)  // make type:action  text:connection
+
+        WebSocketSend(jsonObject.toString())
     }
 
     private fun SendActivity() {
