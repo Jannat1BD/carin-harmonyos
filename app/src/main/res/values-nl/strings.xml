@@ -181,6 +181,7 @@
     <string name="sentiment_1">&#8230;zeer slecht!</string>
     <string name="start_carin_challenge">Start Carin Challenge ?</string>
     <string name="start_carin_challenge_question">"Voor de Carin Challenge heb je nodig&#10; - Een Carin Mini-sensor, stickers en extra ondergoed. &#10; Voordat je de challenge start, bevestig je de sensor aan het ondergoed zoals omschreven in de handleiding. &#10; Start de challenge en tel hoeveel sprongen je lekvrij kunt maken. &#10; Zodra er een lekkage optreedt, pauzeer en noteer het aantal sprongen, verwissel het ondergoed en ga verder met de squats. &#10; Hou de tijd in de gaten totdat een lekkage optreedt. &#10; Verwijder Carin Mini van het ondergoed en reinig deze.  \t&#10; &#13;  Ja! Ik ben klaar om de challenge aan te gaan en verder te gaan naar het volgende niveau. "</string>
-    <string name="welcome_text_carin_mini">"Deze app helpt je via een trainingsprogramma van 6-8 weken om je bekkenbodem te herkennen, trainen en versterken.&#10; Elke week komen er video’s bij op basis van jouw persoonlijke programma.&#10; Voor sommige oefeningen heb je een bal of stoel nodig.&#10; Elke week eindigt met een Carin Challenge om je voortgang te volgen. "</string>
+    <string name="welcome_text_carin_mini">"Deze app helpt je via een trainingsprogramma van 6-8 weken om je bekkenbodem te herkennen, trainen en versterken.&#10; Elke week komen er video’s bij op basis van jouw persoonlijke programma.&#10; Voor sommige oefeningen heb je een bal of stoel nodig.&#10; "</string>
+    <string name="Welcome_to_carin_continue">Elke week eindigt met een Carin Challenge om je voortgang te volgen.</string>
 
 </resources>

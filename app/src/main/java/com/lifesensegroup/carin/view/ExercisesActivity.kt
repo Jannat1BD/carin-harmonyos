@@ -151,6 +151,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
         intent.putExtra("popuptitle", getString(R.string.start_carin_challenge))
         intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
+     //   intent.putExtra("popuptext",getString(R.string.Welcome_to_carin_continue))
         intent.putExtra("popupbtn", getString(R.string.start))
         intent.putExtra("popupbtnCancel", getString(R.string.stop))
         intent.putExtra("darkstatusbar", false)
@@ -310,7 +311,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         if (str=="atBegin") {
             intent = Intent(this, PopupActivityIntro::class.java)
             intent.putExtra("popuptitle", getString(R.string.hello_welkom_to_carin) )
-            intent.putExtra("popuptext", getString(R.string.welcome_text_carin_mini) )
+            intent.putExtra("popuptext", getString(R.string.welcome_text_carin_mini))
+          //  intent.putExtra("popuptext", getString(R.string.Welcome_to_carin_continue) )
             intent.putExtra("popupbtn", getString(R.string.close))
             intent.putExtra("popupbtnCancel", "")
             intent.putExtra("darkstatusbar", false)
