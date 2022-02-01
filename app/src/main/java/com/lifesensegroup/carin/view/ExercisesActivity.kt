@@ -142,7 +142,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                         })
                 alert.show()
             }
-
         }
     }
     fun startChallenge(): Int {
@@ -150,10 +149,14 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
 
         intent.putExtra("popuptitle", getString(R.string.start_carin_challenge))
-        intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
-     //   intent.putExtra("popuptext",getString(R.string.Welcome_to_carin_continue))
-        intent.putExtra("popupbtn", getString(R.string.start))
-        intent.putExtra("popupbtnCancel", getString(R.string.stop))
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr == "MINI")
+            intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
+        else
+            intent.putExtra("popuptext", getString(R.string.start_training_challenge_question))
+     //   intent.putExtra("popuptext",getString(R.string.Welcome_to_carin_continue)
+        intent.putExtra("popupbtnCancel", getString(R.string.later))
+        intent.putExtra("popupbtn", getString(R.string.ok))
         intent.putExtra("darkstatusbar", false)
         startActivityForResult(intent, 1);   // since we need the result
 
@@ -199,6 +202,11 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             jsonObject.put("activateButton", "true")  // make type:action  text:connection
 
             WebSocketSend(jsonObject.toString())
+
+            wv1!!.evaluateJavascript("enableChallengeButton()",
+                ValueCallback<String?> { s ->
+                    Log.d("LogName", s!!) // Log is written, but s is always null
+                })
         }
         else
         {
@@ -214,7 +222,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         super.onResume()
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr != "PRO") {
-            canDoChallenge()
+           // canDoChallenge()
             // nice, it seems that its called twice in the beginning. Probably a refresh from the introduction screen
             // So a hack until we found a better solution, the first time onResume is called ignore it.
             if (firstTimeOnresume)
@@ -252,7 +260,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
                 layout.invalidate()
                 layout.requestLayout()
-                canDoChallenge()
+             //   canDoChallenge()
 
             }, 1000); // Millisecond 1000 = 1 sec
         }
@@ -381,12 +389,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         if (sensorStr != "PRO") {
             startWebSocket();
 
-
-
             Handler(Looper.getMainLooper()).postDelayed({
-
-
-
 
             wv1 = findViewById<View>(R.id.webView) as WebView
 

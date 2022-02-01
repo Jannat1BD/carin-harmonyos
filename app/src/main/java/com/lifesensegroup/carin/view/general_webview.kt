@@ -97,10 +97,23 @@ class GeneralWebActivity : AppCompatActivity() {
         var value = -1 // or other values
 
         if (b != null) value = b.getInt("key")
-        if (value == 1)
-            webView.loadUrl("https://www.carinwear.com/pages/carin-app-help-page")
-        else
+        if (value == 1) {
+           val cur=  Locale.getDefault().getDisplayLanguage()
+           var t = "nl"
+            var l = "NL"
+
+           if ((cur == t.toString()) || (cur == l.toString()))
+            {
+                webView.loadUrl("https://appassets.androidplatform.net/assets/Carin App - Help Page - Carin - Pelvic Floor Train.html")
+            }
+            else
+            {
+                webView.loadUrl("https://appassets.androidplatform.net/assets/Carin App - Help Page - Carin - Pelvic Floor Train_EN.html")
+            }
+           }
+            else {
             webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
             WebView.setWebContentsDebuggingEnabled(true);
@@ -148,7 +161,7 @@ class GeneralWebActivity : AppCompatActivity() {
         s?.broadcast(txt)
     }
 
-    private fun SendLocalizedStrings()
+    private fun SendLocalizedStrings() // TODO: remove
     {
 
         val str = "{\n" +
@@ -167,7 +180,7 @@ class GeneralWebActivity : AppCompatActivity() {
     }
 
     private fun SendWeekNr() {
-        val txt = TrainingManager.getTrainingWeek() - 1
+        val txt = TrainingManager.getTrainingWeek()
 
         val jsonObject = JSONObject()
 

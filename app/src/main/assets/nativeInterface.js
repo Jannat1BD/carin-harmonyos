@@ -49,6 +49,7 @@ function enableChallengeButton()
     elemx.disabled = false;
     elemx.style.background='#15B4B0'
     elemx.style.bordercolor='#15B4B0'
+	console.log("enable challenge button")
 }
 
 function disableChallengeButton()
