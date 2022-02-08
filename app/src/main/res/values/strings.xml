@@ -214,5 +214,15 @@
         <item name="kg">kg</item>
         <item name="lb">lb</item>
     </string-array>
+    <string name="hello_welkom_to_carin">Hello, welcome to Carin</string>
+    <string name="welcome_text_carin_mini">"This app will guide you through a 6-8 week training program to recognize, train and strengthen your pelvic floor. &#10; Each week new videos are released based on your personal program.&#10; For some exercises you will need a ball or chair. &#10;.  "</string>
+    <string name="start_carin_challenge">Start the Carin Challenge?</string>
+    <string name="start_carin_challenge_question">"For the Carin Challenge you will need  &#10; - A Carin Mini sensor, stickers and an extra underwear. &#10; To start the challenge, attach the sensor to your underwear as instructed in the manual. &#10; Start the challenge and count how many jumps you can do leak free. &#10; Once a leakage occurs pause, and take note of the number of jumps, change underwear and proceed with the squats. &#10;Keep track of the contraction time until a leakage occurs. &#10; Remove Carin Mini from the underwear and wipe clean.  &#10; &#10; Yes! I am ready to start the challenge and proceed to the next level. "</string>
+    <string name="wrong_code">wrong unlock code, please try again!</string>
+    <string name="ok">OK</string>
+    <string name="unlock_code">Unlock code needed</string>
+    <string name="type_number">Please type number :</string>
+    <string name="Welcome_to_carin_continue">Each week ends with a Carin Challenge to monitor your progression</string>
+    <string name="start_training_challenge_question">Start the challenge and count how many jumps you can do leak free. &#10; Once a leakage occurs pause, and take note of the number of jumps, change underwear and proceed with the squats. &#10;Keep track of the contraction time until a leakage occurs. &#10;  &#10; &#13; Yes! I am ready to start the challenge and proceed to the next level.</string>
 
 </resources>

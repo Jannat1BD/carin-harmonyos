@@ -14,8 +14,11 @@ import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
 import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.manager.VideoDownloadManager
+import kotlinx.android.synthetic.main.activity_intro.*
 import kotlinx.android.synthetic.main.activity_video_player.*
 import kotlinx.android.synthetic.main.exo_playback_control_view.*
 import org.jetbrains.anko.sdk25.coroutines.onClick
@@ -28,7 +31,7 @@ class VideoPlayer : AppCompatActivity() {
     private val KEY_POSITION = "position"
 
     // FEEL FREE TO CHANGE the minimum watching time
-    private val MINIMUM_SECS_FOR_DBENTRY = 15
+    private val MINIMUM_SECS_FOR_DBENTRY = 1
 
     private lateinit var openedVideoDate: Date
 
@@ -124,6 +127,10 @@ class VideoPlayer : AppCompatActivity() {
             val videoTitle = intent.getStringExtra("title")
             if (totalWatchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
                 DBManager.instance.createDBEntry(DBEntryType.Video, totalWatchedTime, openedVideoDate, "$videoCode - $videoTitle")
+
+                var watchedVideosStringNumbers = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+                watchedVideosStringNumbers += ",$videoCode"
+                SettingsManager.instance.set(Setting.StringType.VideosWatched, watchedVideosStringNumbers) // checked how long a string max can be in REALM this can become large, is 16MB
             }
         }
 

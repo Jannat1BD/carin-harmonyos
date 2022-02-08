@@ -15,9 +15,11 @@ import android.util.Log;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.NotificationsChannel;
+import com.lifesensegroup.carin.enumeration.ProfileInfo;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.App;
 import com.lifesensegroup.carin.util.Utils;
+import com.lifesensegroup.carin.view.ExercisesActivity;
 import com.lifesensegroup.carin.view.Home;
 
 import org.json.JSONArray;
@@ -67,7 +69,7 @@ public class NotificationsManager extends BroadcastReceiver {
         // FRA: Here I set the hour when I want the daily notification to appear
         time.set(Calendar.HOUR_OF_DAY, 18);
         time.set(Calendar.MINUTE, 0);
-        String week = "week" + SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        String week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
         try {
             JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getResources().getString(R.string.daily_notifications_json_uri));
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
@@ -85,7 +87,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void scheduleMeasureDayNotifications(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Calendar time = Calendar.getInstance();
-        String day = "day" + SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        String day = "day" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
         try {
             JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getResources().getString(R.string.measure_day_notifications_json_uri));
             JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
@@ -130,10 +132,20 @@ public class NotificationsManager extends BroadcastReceiver {
 
         String message = getNotifTextByRequestCode(id, context);
 
+        String sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        TaskStackBuilder stackBuilder;
+        if (sensorStr != "PRO") {
+            Intent resultIntent = new Intent(context, ExercisesActivity.class);
+             stackBuilder = TaskStackBuilder.create(context);
+            stackBuilder.addParentStack(ExercisesActivity.class);
+            stackBuilder.addNextIntent(resultIntent);
+        }
+        else {
         Intent resultIntent = new Intent(context, Home.class);
-        TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
+            stackBuilder = TaskStackBuilder.create(context);
         stackBuilder.addParentStack(Home.class);
         stackBuilder.addNextIntent(resultIntent);
+        }
 
         PendingIntent contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
 

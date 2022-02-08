@@ -164,5 +164,23 @@
     <string name="update_interrupted">アップデートが中断されました</string>
     <string name="updating_sensor">センサーをアップデートします</string>
     <string name="weeks">週</string>
+    <string name="rate_condition_question_start">尿漏れであなたはどのくらい困っていますか</string>
+    <string name="sentiment_1">&#8230;とても困っている!</string>
+    <string name="make_a_choice">選んでください</string>
+    <string name="sentiment_2">&#8230;困っている</string>
+    <string name="sentiment_3">&#8230;それほど困っていない!</string>
+    <string name="sentiment_4">&#8230;ほとんど問題ない!</string>
+    <string name="sentiment_5">&#8230;全然問題ない!</string>
+    <string name="sentiment_1_description">一日数回漏れる</string>
+    <string name="sentiment_2_description">一週間に２．３回</string>
+    <string name="sentiment_3_description">一週間に１回くらい</string>
+    <string name="sentiment_4_description">２．３週間に一回くらい</string>
+    <string name="sentiment_5_description">全然漏れない</string>
+    <string name="hello_welkom_to_carin">こんにちは！ようこそカリントレーニングへ</string>
+    <string name="welcome_text_carin_mini">"このアプリは6－8週間のエクササイズアプリで毎週新しいビデオを見ることができます。  毎日１０分間きちんとすべてのビデオエクササイズを行ってください。毎週の成果をカリンチャレンジでチェックしましょう。 "</string>
+    <string name="start_carin_challenge">カリンチャレンジを始めますか？</string>
+    <string name="start_carin_challenge_question">カリンチャレンジを行って次のサイクルに進みますか？</string>
+    <string name="wrong_code">暗証番号が間違っています。もう一度入力してください。</string>
+    <string name="rate_condition_question_end">カリントレーニングの後で漏れの回数はどうなりましたか？</string>
 
 </resources>

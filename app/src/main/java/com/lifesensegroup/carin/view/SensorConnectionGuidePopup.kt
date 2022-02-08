@@ -26,8 +26,7 @@ class SensorConnectionGuidePopup : AppCompatActivity() {
     private fun setGuideText() {
         tvSensorConnectionGuide.text =
             when (ProfileManager.instance.get(ProfileInfo.StringType.SensorType)) {
-                SensorVersion.V2_0.name -> resources.getText(R.string.sensor_pairing_guide_sensor_v2_0)
-                SensorVersion.V2_1.name -> resources.getText(R.string.sensor_pairing_guide_sensor_v2_1)
+                 SensorVersion.PRO.name -> resources.getText(R.string.sensor_pairing_guide_sensor_v2_1)
                 else -> ""
             }
     }

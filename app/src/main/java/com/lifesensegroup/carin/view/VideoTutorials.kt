@@ -59,7 +59,8 @@ class VideoTutorials : AppCompatActivity() {
 
             var linkKey = "link"
             if (!videoJson.has(linkKey)){
-                linkKey += "_" + ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+             //   linkKey += "_" + ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+                linkKey += "_V2_1"
                 if (!videoJson.has(linkKey)){
                     linkKey += "_android"
                 }

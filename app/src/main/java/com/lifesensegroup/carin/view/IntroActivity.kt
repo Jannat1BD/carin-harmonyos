@@ -15,8 +15,10 @@ import org.jetbrains.anko.startActivity
 
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.isEmail
 import kotlinx.android.synthetic.main.activity_intro.*
@@ -143,6 +145,13 @@ class IntroActivity : AppCompatActivity() {
         broadcastReceiver?.let {
             unregisterReceiver(it)
         }
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr == "PRO") {
         SettingsManager.instance.set(Setting.IntType.NotificationFilter, 2)
+        }
+        else
+        {
+            SettingsManager.instance.set(Setting.IntType.NotificationFilter, 0)
+        }
     }
 }

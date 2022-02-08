@@ -22,6 +22,7 @@ import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.App
 import com.lifesensegroup.carin.view.PairNewSensor
 import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert
+import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import io.realm.DynamicRealm
 import org.joda.time.DateTime
 import org.json.JSONException
@@ -52,6 +53,8 @@ object Utils {
     const val MILLIS_IN_A_HOUR: Long = 1000 * 60 * 60
     const val MILLIS_IN_A_DAY: Long = 1000 * 60 * 60 * 24
     const val MILLIS_IN_A_YEAR: Long = 1000L * 60 * 60 * 24 * 365
+
+    private var qualityOfLifeFragment: QualityOfLifeFragment? = null
 
     fun askForAccessFineLocationPermission(activity: Activity) {
         if (ContextCompat.checkSelfPermission(activity.baseContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)

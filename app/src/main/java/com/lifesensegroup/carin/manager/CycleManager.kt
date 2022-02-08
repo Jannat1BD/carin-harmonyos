@@ -54,6 +54,52 @@ class CycleManager {
         }
     }
 
+    fun finishCyclesCarinMiniAndPro(){
+        val cycles = DBManager.instance.getCycles(Sort.DESCENDING)
+        val now = Date()
+        for (cycle in cycles){
+            if (  !cycle.isFinished){
+                finishCycle(cycle)
+                DBManager.instance.createDBEntry(DBEntryType.MeasuringDayFinished, cycle.number!!, cycle.getEndDate()!!, "")
+                DBManager.instance.createDBEntry(DBEntryType.Progress, cycle.getProgress(), cycle.getEndDate()!!, "After Day ${cycle.number}")
+            }
+        }
+     }
+
+//    fun finishLeaksIfNeeded() {
+//        DBManager.instance.getCycles(Sort.ASCENDING).map { cycle ->
+//            val leaks = DBManager.instance.getLeaksForCycle(cycle)
+//            DBManager.instance.getLeaksForCycle(cycle).mapIndexed {index, leak -> {
+//                leak.takeIf { it.endDate == null }?.let {
+//                    if (index == leaks.count()-1) { // if it's last leak of cycle
+//                        it.endDate = cycle.getEndDate()
+//                        it.save()
+//                    } else { // if it's not the last leak of cycle
+//                        val nextLeak = leaks[index+1]
+//                        it.endDate = nextLeak.startDate
+//                        it.save()
+//                    }
+//                }
+//            }}
+//        }
+//    }
+
+//    private fun finishLeaksIfNeededForCycle(cycle: Cycle) {
+//        val leaks = DBManager.instance.getLeaksForCycle(cycle)
+//        leaks.mapIndexed {index, leak -> {
+//            leak.takeIf { it.endDate == null }?.let {
+//                if (index == leaks.count()-1) { // if it's last leak of cycle
+//                    it.endDate = cycle.getEndDate()
+//                    it.save()
+//                } else { // if it's not the last leak of cycle
+//                    val nextLeak = leaks[index+1]
+//                    it.endDate = nextLeak.startDate
+//                    it.save()
+//                }
+//            }
+//        }}
+//    }
+
     private fun finishCycle(cycle: Cycle) {
         cycle.isFinished = true
         cycle.save()

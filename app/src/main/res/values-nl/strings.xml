@@ -89,7 +89,7 @@
     <string name="none">Geen</string>
     <string name="got_it">Ik begrijp het</string>
     <string name="get_started">Beginnen</string>
-    <string name="welcome_to_carin">Welkom bij Carin!</string>
+    <string name="welcome_to_carin">Hoi, welkom bij Carin</string>
     <string name="birthday">Verjaardag</string>
     <string name="weight">Gewicht</string>
     <string name="you_have_leak_while">Je druppelt tijdens&#8230;</string>
@@ -164,5 +164,25 @@
     <string name="daily_notifications_channel">Dagelijkse meldingen</string>
     <string name="error_update_interrupted">Fout: Update afgebroken</string>
     <string name="initialising_the_update">Bezig met updating...</string>
+    <string name="hello_welkom_to_carin">Hallo! Welkom bij Carin</string>
+    <string name="rate_condition_question_start">Door incontinentie is mijn kwaliteit van leven....</string>
+    <string name="unlock_code">Unlock code nodig</string>
+    <string name="wrong_code">Verkeerde code, probeer opnieuw!</string>
+    <string name="make_a_choice">Maak een keuze</string>
+    <string name="sentiment_3_description">Ik heb een keer per week last van urineverlies.</string>
+    <string name="sentiment_2_description">Ik heb enkele keren per week last van urineverlies.</string>
+    <string name="sentiment_4_description">Ik heb zelden last van urineverlies.</string>
+    <string name="sentiment_1_description">Ik heb meerdere keren per dag last van urineverlies.</string>
+    <string name="sentiment_5_description">"Ik heb nooit last van urineverlies. "</string>
+    <string name="sentiment_2">&#8230;slecht!</string>
+    <string name="sentiment_5">&#8230;uitstekend!</string>
+    <string name="sentiment_4">&#8230;goed!</string>
+    <string name="sentiment_3">&#8230;gemiddeld!</string>
+    <string name="sentiment_1">&#8230;zeer slecht!</string>
+    <string name="start_carin_challenge">Start Carin Challenge ?</string>
+    <string name="start_carin_challenge_question">"Voor de Carin Challenge heb je nodig&#10; - Een Carin Mini-sensor, stickers en extra ondergoed. &#10; Voordat je de challenge start, bevestig je de sensor aan het ondergoed zoals omschreven in de handleiding. &#10; Start de challenge en tel hoeveel sprongen je lekvrij kunt maken. &#10; Zodra er een lekkage optreedt, pauzeer en noteer het aantal sprongen, verwissel het ondergoed en ga verder met de squats. &#10; Hou de tijd in de gaten totdat een lekkage optreedt. &#10; Verwijder Carin Mini van het ondergoed en reinig deze.  \t&#10; &#13;  Ja! Ik ben klaar om de challenge aan te gaan en verder te gaan naar het volgende niveau. "</string>
+    <string name="welcome_text_carin_mini">"Deze app helpt je via een trainingsprogramma van 6-8 weken om je bekkenbodem te herkennen, trainen en versterken.&#10; Elke week komen er video’s bij op basis van jouw persoonlijke programma.&#10; Voor sommige oefeningen heb je een bal of stoel nodig.&#10; "</string>
+    <string name="Welcome_to_carin_continue">Elke week eindigt met een Carin Challenge om je voortgang te volgen.</string>
+    <string name="start_training_challenge_question">" Start de challenge en tel hoeveel sprongen je lekvrij kunt maken. &#10; Zodra er een lekkage optreedt, pauzeer en noteer het aantal sprongen, verwissel het ondergoed en ga verder met de squats. &#10; Hou de tijd in de gaten totdat een lekkage optreedt.  &#10; &#13;  Ja! Ik ben klaar om de challenge aan te gaan en verder te gaan naar het volgende niveau. "</string>
 
 </resources>
