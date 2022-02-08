@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.view
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -66,21 +67,44 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
     private var qualityOfLifeFragment: QualityOfLifeFragment? = null
 
-    class JSBridge( opr: () -> Int ){
+   // class JSBridge( opr: () -> Int ){
+   //     @JavascriptInterface
+   //     fun processMessageInNative(message:String){
+   //         //Received message from webview in native, process data
+   //         if (message == "challengeButton")
+   //         {
+   //           //  startChallenge()
+   //         }
+
+   //     }
+   // }
+
+   // internal class JavaScriptInterface {
+   //     val someString: String
+   //         get() = "string"
+   // }
+
+    /** Instantiate the interface  */
+    class WebAppInterface(private val exercisesClass: ExercisesActivity) {
+
+        /** get a value from the website  */
         @JavascriptInterface
-        fun processMessageInNative(message:String){
-            //Received message from webview in native, process data
-            if (message == "challengeButton")
+      //  fun setVal(str: String) {
+      //      var a = str;
+
+      //  }
+        fun setAction(txt: String)
+        {
+            val obj = JSONObject(txt)
+            val action = obj.getString("text")
+            System.out.println("Action : $action");
+
+
+            if (action=="button_pressed")
             {
-              //  startChallenge()
+                exercisesClass.startChallenge();
             }
-
         }
-    }
-
-    internal class JavaScriptInterface {
-        val someString: String
-            get() = "string"
     }
 
 
@@ -219,7 +243,11 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             val progress: Int = getProgress();
             jsonObject.put("activateButton", "false")  // make type:action  text:connection
 
-            WebSocketSend(jsonObject.toString())
+            wv1!!.evaluateJavascript("disableChallengeButton()",
+                ValueCallback<String?> { s ->
+                    Log.d("LogName", s!!) // Log is written, but s is always null
+                })
+            //WebSocketSend(jsonObject.toString())
         }
 
     }
@@ -423,7 +451,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             wv1!!.getSettings().loadsImagesAutomatically = true
             wv1!!.getSettings().javaScriptEnabled = true
             wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
-  //              wv1!!.addJavascriptInterface(JavaScriptInterface(), "jsinterface");
+               // wv1!!.addJavascriptInterface(JavaScriptInterface(), "jsinterface");
+                wv1!!.addJavascriptInterface(WebAppInterface(this),"Android");
             wv1!!.loadUrl(url)
           //  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
           //      wv1!!.setWebContentsDebuggingEnabled(true);
@@ -516,7 +545,12 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         val progress: Int = getProgress();
         jsonObject.put("progress", progress.toString())  // make type:action  text:connection
 
-        WebSocketSend(jsonObject.toString())
+       // WebSocketSend(jsonObject.toString())
+
+        wv1!!.evaluateJavascript("setProgress(" + progress.toString() + ")",
+            ValueCallback<String?> { s ->
+                Log.d("LogName", s!!) // Log is written, but s is always null
+            })
     }
 
     private fun removedubbelsAndCount(str: String): Int{
