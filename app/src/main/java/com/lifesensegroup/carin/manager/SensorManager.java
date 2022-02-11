@@ -666,6 +666,7 @@ public class SensorManager {
     private void updateSensorInfoIfNeeded(String sensorName, String sensorAddress) {
         String savedSensorName = SettingsManager.getInstance().get(Setting.StringType.SensorName);
         if (!sensorName.isEmpty()) {
+            // check if this lenght check can be removed
             if ((!savedSensorName.startsWith("LSG1") || savedSensorName.length() != 17) && (sensorName.startsWith("LSG1") && sensorName.length() == 17)) {
                 SettingsManager.getInstance().set(Setting.StringType.SensorName, sensorName);
                 SettingsManager.getInstance().set(Setting.StringType.SensorAddress, sensorAddress);
