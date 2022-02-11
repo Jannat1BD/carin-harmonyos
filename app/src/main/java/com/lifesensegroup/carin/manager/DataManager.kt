@@ -7,13 +7,18 @@
 
 package com.lifesensegroup.carin.manager
 
+import android.app.Activity
+import android.content.Intent
 import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
+import io.realm.Realm
 import okhttp3.*
+import org.bson.Document
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
 import org.json.JSONArray
@@ -24,6 +29,9 @@ import java.util.*
 class DataManager {
 
     private val apiUrl = "https://dashboard.carinwear.com/api/v1/logs"
+    private val userBsonObject = Document()
+    private val lisLogsBsonObjects: MutableList<Document> = ArrayList()
+    private var isInitRealm = false
 
     companion object {
         @JvmStatic
@@ -34,24 +42,43 @@ class DataManager {
         instance = this
     }
 
-    fun shouldSendLogsToDB(){
-        SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
-            // I try to send the log to DB every @minimumDays
-            if (Utils.elapsedDaysBetweenDate(1, it, Date())){
-                sendJson()
-            }
-        } ?: sendJson() // I've never sent the logs -> Send them without checking the date difference
+    fun shouldSendLogsToDB(activity: Activity){
+
+        sendJson(activity);
+
+        //SettingsManager.instance.get(Setting.DateType.LastTimeDidSendLogs)?.let {
+        //    // I try to send the log to DB every @minimumDays
+        //    if (Utils.elapsedDaysBetweenDate(1, it, Date())){
+        //        sendJson(activity)
+        //    }
+       // } ?: sendJson(activity) // I've never sent the logs -> Send them without checking the date difference
     }
 
-    private fun sendJson(){
+    private fun sendJson(activity: Activity){
+
+        userBsonObject.clear()               // delete mongodb data objects always they are filled again in the get... methods
+        lisLogsBsonObjects.clear()
+
         val jsonObject = JSONObject()
         try {
             with(jsonObject){
                 put("userId", getUUID())
+                userBsonObject.put("user_code", getUUID())
                 put("person", getUserData())
                 put("system", getSystemData())
                 put("logs", getLogsData())
             }
+
+            Log.d("user_code", getUUID())
+
+         //   val mongo = mongoDBcalls();
+
+        //    if (mongo.callfunction(userBsonObject, lisLogsBsonObjects))
+        //    {
+        //        // no direct actions needed function will be finished mush later
+        //    }
+
+            // TODO: use userBsonObject.putall to put the complete JSON at once!
             callDatabase(apiUrl, jsonObject.toString())
         } catch (e: JSONException){
             e.printStackTrace()
@@ -67,17 +94,29 @@ class DataManager {
         try {
             with(jsonObject) {
                 put("email", SettingsManager.instance.get(Setting.StringType.Email))
+                userBsonObject.put("email", SettingsManager.instance.get(Setting.StringType.Email))
                 put("name", null)
+                userBsonObject.put("name", null);
                 put("surname", null)
+                userBsonObject.put("surname", null);
                 put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country))
+                userBsonObject.put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country));
                 put("age", ProfileManager.instance.get(ProfileInfo.IntType.Age))
+                userBsonObject.put("age",ProfileManager.instance.get(ProfileInfo.IntType.Age))
                 put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight))
+                userBsonObject.put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight))
                 put("length", null)
+                userBsonObject.put("length", null)
                 put("children", null)
+                userBsonObject.put("children", null)
                 put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
                     ProfileManager.UrineLossPeriod(it).toString() })
+                userBsonObject.put("urine_loss_period", ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
+                    ProfileManager.UrineLossPeriod(it).toString() })
                 put("life_impact", null)
+                userBsonObject.put("life_impact", null)
                 put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers))
+                userBsonObject.put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers))
             }
         } catch (e: JSONException){
             e.printStackTrace()
@@ -90,9 +129,13 @@ class DataManager {
         try {
             with(jsonObject){
                 put("app_version_code", BuildConfig.VERSION_CODE)
+                userBsonObject.put("app_version_code", BuildConfig.VERSION_CODE)
                 put("app_version_name", BuildConfig.VERSION_NAME)
+                userBsonObject.put("app_version_name", BuildConfig.VERSION_NAME)
                 put("sensor_fw_version", 0)
+                userBsonObject.put("sensor_fw_version", 0)
                 put("sensor_mac_address", SettingsManager.instance.get(Setting.StringType.SensorAddress))
+                userBsonObject.put("sensor_mac_address", SettingsManager.instance.get(Setting.StringType.SensorAddress))
             }
         } catch (e: JSONException){
             e.printStackTrace()
@@ -112,6 +155,11 @@ class DataManager {
                     put("extra_info", entry.extraInfo)
                 }
                 jsonArray.put(jsonObject)
+                val logsBsonObject = Document()
+                logsBsonObject.putAll( Document.parse(jsonObject.toString()));
+                logsBsonObject.put("user_id","") // create this field here, but will be filled in the realm/stitch remote function
+                lisLogsBsonObjects.add(logsBsonObject);
+
             } catch (e: JSONException){
                 e.printStackTrace()
             }

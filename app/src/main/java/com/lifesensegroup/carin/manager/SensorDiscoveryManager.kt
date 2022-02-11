@@ -17,7 +17,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.Utils
 import no.nordicsemi.android.support.v18.scanner.BluetoothLeScannerCompat
@@ -47,7 +47,7 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
     private var isScanning = false
 
     fun shouldStartDiscovery() {
-        if (App.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+        if (Appl.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
             activity?.let { activity ->
                 activity.registerReceiver(broadcastReceiver, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED))
 

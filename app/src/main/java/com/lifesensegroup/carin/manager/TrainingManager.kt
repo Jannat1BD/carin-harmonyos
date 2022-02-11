@@ -137,7 +137,7 @@ object TrainingManager {
         val videos = mutableListOf<VideoExercise>()
         val weeklyVideoCodes = getStandardWeeklyVideoCodesFor(weeks)
 
-        val videosString = App.context().assets.open(App.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = Appl.context().assets.open(Appl.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray: JSONArray = try {
@@ -204,7 +204,7 @@ object TrainingManager {
         val videos = mutableListOf<VideoExercise>()
         val weeklyVideoCodes = getPersonalisedWeeklyVideoCodesFor(weeks)
 
-        val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = Appl.context().assets.open(Appl.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray = try {

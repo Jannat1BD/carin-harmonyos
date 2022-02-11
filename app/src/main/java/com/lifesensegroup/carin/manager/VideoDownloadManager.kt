@@ -16,7 +16,7 @@ import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvicto
 import com.google.android.exoplayer2.upstream.cache.SimpleCache
 import com.google.android.exoplayer2.util.Util
 import com.lifesensegroup.carin.BuildConfig
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import java.io.File
 
 class VideoDownloadManager {
@@ -28,7 +28,7 @@ class VideoDownloadManager {
 
     private val MAX_CACHE_SIZE: Long = 1024 * 1024 * 60
 
-    private val cacheDir = File(App.context().cacheDir, "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
+    private val cacheDir = File(Appl.context().cacheDir, "/Android/data/" + BuildConfig.APPLICATION_ID + "/cache")
 
     companion object {
         @JvmStatic
@@ -38,10 +38,10 @@ class VideoDownloadManager {
     init {
         instance = this
 
-        userAgent = Util.getUserAgent(App.context(), "@string/app_short_name")
+        userAgent = Util.getUserAgent(Appl.context(), "@string/app_short_name")
         cacheDirectory = getCacheDirectory()
         downloadCache = SimpleCache(cacheDirectory, LeastRecentlyUsedCacheEvictor(MAX_CACHE_SIZE))
-        upstreamDataSourceFactory = DefaultDataSourceFactory(App.context(), userAgent)
+        upstreamDataSourceFactory = DefaultDataSourceFactory(Appl.context(), userAgent)
     }
 
     private fun getCacheDirectory() : File {
@@ -61,7 +61,7 @@ class VideoDownloadManager {
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
             extractorMediaSourceFactory = ExtractorMediaSource.Factory(getCacheDataSourceFactory())
         } else {
-            val defaultDataSourceFactory = DefaultDataSourceFactory(App.context(), userAgent)
+            val defaultDataSourceFactory = DefaultDataSourceFactory(Appl.context(), userAgent)
             extractorMediaSourceFactory = ExtractorMediaSource.Factory(defaultDataSourceFactory)
         }
         return extractorMediaSourceFactory.createMediaSource(videoUri)

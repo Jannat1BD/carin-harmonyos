@@ -17,7 +17,7 @@ import com.lifesensegroup.carin.view.QuestionDelegate
 import android.text.Editable
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.WeightUnit
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import kotlinx.android.synthetic.main.fragment_weight_question.view.*
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 
@@ -70,7 +70,7 @@ class WeightQuestionFragment : Fragment(), QuestionDelegate {
 
         setNextButton()
 
-        val arrayAdapter = ArrayAdapter.createFromResource(App.context(),
+        val arrayAdapter = ArrayAdapter.createFromResource(Appl.context(),
                 R.array.weight_units, android.R.layout.simple_spinner_item)
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerWeightUnit.adapter = arrayAdapter

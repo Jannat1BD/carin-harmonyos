@@ -2,7 +2,7 @@ package com.lifesensegroup.carin.enumeration
 
 import androidx.annotation.ColorRes
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 
 enum class DrinkType(@ColorRes val colour: Int) { // Valentin, 22.02.2021: Changed colour from private part on this line
     Water(R.color.water),
@@ -14,7 +14,7 @@ enum class DrinkType(@ColorRes val colour: Int) { // Valentin, 22.02.2021: Chang
 
 
     fun getColor() : Int {
-        return App.context().resources.getColor(colour)
+        return Appl.context().resources.getColor(colour)
     }
 
     companion object {

@@ -8,7 +8,7 @@ import android.util.Log
 import com.lifesensegroup.carin.enumeration.SensorCommand
 import com.lifesensegroup.carin.interfaces.SensorBlinkerDelegate
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.loop
 import org.jetbrains.anko.doAsync
@@ -42,7 +42,7 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
     private val CONNECTION_TIMEOUT: Long = 40000
 
     private val bluetoothAdapter: BluetoothAdapter? by lazy(LazyThreadSafetyMode.NONE) {
-        val bluetoothManager = App.context().getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
+        val bluetoothManager = Appl.context().getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
         bluetoothManager.adapter
     }
 

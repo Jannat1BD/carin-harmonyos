@@ -10,7 +10,7 @@ package com.lifesensegroup.carin.manager
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import android.util.Log
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
@@ -31,7 +31,7 @@ class SettingsManager {
 
     init {
         instance = this
-        prefs = PreferenceManager.getDefaultSharedPreferences(App.context())
+        prefs = PreferenceManager.getDefaultSharedPreferences(Appl.context())
         editor = prefs.edit()
         editor.apply()
     }

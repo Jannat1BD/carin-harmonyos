@@ -1,7 +1,7 @@
 package com.lifesensegroup.carin.manager
 
 import android.content.SharedPreferences
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.Question
@@ -32,7 +32,7 @@ class ProfileManager {
     }
 
     fun initPrefs() {
-        prefs = App.context().getSharedPreferences(USER_INFO_PREFS, 0)
+        prefs = Appl.context().getSharedPreferences(USER_INFO_PREFS, 0)
         editor = prefs.edit()
         editor.apply()
     }

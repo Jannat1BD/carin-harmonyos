@@ -17,7 +17,7 @@ import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.NotificationsChannel;
 import com.lifesensegroup.carin.enumeration.ProfileInfo;
 import com.lifesensegroup.carin.enumeration.Setting;
-import com.lifesensegroup.carin.model.App;
+import com.lifesensegroup.carin.model.Appl;
 import com.lifesensegroup.carin.util.Utils;
 import com.lifesensegroup.carin.view.ExercisesActivity;
 import com.lifesensegroup.carin.view.Home;
@@ -71,7 +71,7 @@ public class NotificationsManager extends BroadcastReceiver {
         time.set(Calendar.MINUTE, 0);
         String week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
         try {
-            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getResources().getString(R.string.daily_notifications_json_uri));
+            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getResources().getString(R.string.daily_notifications_json_uri));
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
@@ -89,7 +89,7 @@ public class NotificationsManager extends BroadcastReceiver {
         Calendar time = Calendar.getInstance();
         String day = "day" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
         try {
-            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getResources().getString(R.string.measure_day_notifications_json_uri));
+            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getResources().getString(R.string.measure_day_notifications_json_uri));
             JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
             for(int i=0; i<array.length(); i++){
                 JSONObject notif = array.getJSONObject(i);
@@ -124,9 +124,9 @@ public class NotificationsManager extends BroadcastReceiver {
 
     private void launchNotification(int id, int notificationType, Context context) {
         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            measuringDayNotificationsChannel = new NotificationChannel(NotificationsChannel.MEASURING_DAY_NOTIFICATIONS_CHANNEL.name(), App.context().getResources().getString(R.string.measuring_day_notifications_channel), NotificationManager.IMPORTANCE_DEFAULT);
+            measuringDayNotificationsChannel = new NotificationChannel(NotificationsChannel.MEASURING_DAY_NOTIFICATIONS_CHANNEL.name(), Appl.context().getResources().getString(R.string.measuring_day_notifications_channel), NotificationManager.IMPORTANCE_DEFAULT);
             measuringDayNotificationsChannel.canShowBadge();
-            dailyNotificationsChannel = new NotificationChannel(NotificationsChannel.DAILY_NOTIFICATIONS_CHANNEL.name(), App.context().getResources().getString(R.string.daily_notifications_channel), NotificationManager.IMPORTANCE_DEFAULT);
+            dailyNotificationsChannel = new NotificationChannel(NotificationsChannel.DAILY_NOTIFICATIONS_CHANNEL.name(), Appl.context().getResources().getString(R.string.daily_notifications_channel), NotificationManager.IMPORTANCE_DEFAULT);
             dailyNotificationsChannel.canShowBadge();
         }
 
@@ -194,11 +194,11 @@ public class NotificationsManager extends BroadcastReceiver {
 
         switch(type){
             case 1:
-                jsonUri = App.context().getString(R.string.measure_day_notifications_json_uri);
+                jsonUri = Appl.context().getString(R.string.measure_day_notifications_json_uri);
                 arrayType = "day";
                 break;
             case 2:
-                jsonUri = App.context().getString(R.string.daily_notifications_json_uri);
+                jsonUri = Appl.context().getString(R.string.daily_notifications_json_uri);
                 arrayType = "week";
                 break;
             default: Log.d("Error", "Notification type unknown");
@@ -232,7 +232,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllDailyNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getString(R.string.daily_notifications_json_uri));
+            JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getString(R.string.daily_notifications_json_uri));
             int objLength = dailyNotifsJsonObj.length();
             for(int i=1; i<=objLength; i++) {
                 JSONArray array = dailyNotifsJsonObj.getJSONArray("week"+i);
@@ -250,7 +250,7 @@ public class NotificationsManager extends BroadcastReceiver {
     public void cancelAllMeasureDaysNotifsAlarms(Context context){
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         try {
-            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(App.context().getString(R.string.measure_day_notifications_json_uri));
+            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getString(R.string.measure_day_notifications_json_uri));
             int objLength = measureDayNotifsJsonObj.length();
             for(int i=1; i<=objLength; i++) {
                 JSONArray array = measureDayNotifsJsonObj.getJSONArray("day"+i);

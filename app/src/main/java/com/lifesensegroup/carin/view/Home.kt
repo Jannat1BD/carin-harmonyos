@@ -13,7 +13,7 @@ import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
@@ -35,7 +35,7 @@ class Home : AppCompatActivity() {
 
         Utils.askForAccessFineLocationPermission(this)
 
-        NotificationsManager.getInstance().init(App.context())
+        NotificationsManager.getInstance().init(Appl.context())
 
         setButtonsListeners()
 
@@ -43,6 +43,9 @@ class Home : AppCompatActivity() {
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             fabStartMeasuring.setTypeface(font)
         }
+
+
+
     }
 
     override fun onStart() {
@@ -58,7 +61,7 @@ class Home : AppCompatActivity() {
         setSensorCycleStatus()
 
         if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
-            DataManager.instance.shouldSendLogsToDB()
+            DataManager.instance.shouldSendLogsToDB(this)
         }
     }
 

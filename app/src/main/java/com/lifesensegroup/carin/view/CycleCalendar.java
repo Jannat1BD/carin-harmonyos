@@ -15,7 +15,7 @@ import android.text.style.LineBackgroundSpan;
 import android.util.Log;
 import android.view.View;
 
-import com.lifesensegroup.carin.model.App;
+import com.lifesensegroup.carin.model.Appl;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
@@ -64,7 +64,7 @@ public class CycleCalendar extends AppCompatActivity {
             cal.setMinimumDate(date);
             date.add(Calendar.DAY_OF_MONTH, 200);
             cal.setMaximumDate(date);
-            createDecorators(cal, App.context());
+            createDecorators(cal, Appl.context());
         }
     }
 
@@ -88,7 +88,7 @@ public class CycleCalendar extends AppCompatActivity {
                 if (day == middleCycleDay){
                     ArrayList<CalendarDay> labelDay = new ArrayList<>();
                     labelDay.add(new CalendarDay(cycleDate));
-                    cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle.getNumber(), density, App.context()));
+                    cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle.getNumber(), density, Appl.context()));
                 }
                 if (isPast){
                     int dayCycle = cycleDate.get(Calendar.DAY_OF_MONTH);

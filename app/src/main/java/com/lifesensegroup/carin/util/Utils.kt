@@ -19,7 +19,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.*
 
 import com.lifesensegroup.carin.manager.*
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.view.PairNewSensor
 import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
@@ -61,7 +61,7 @@ object Utils {
         {
             val dialog = AlertDialog.Builder(activity)
                     .setMessage(activity.resources.getText(R.string.access_fine_location_permission_reason))
-                    .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _ , _ ->
+                    .setPositiveButton(Appl.context().resources.getText(R.string.got_it)) { _ , _ ->
                         ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), RequestCode.REQUEST_FINE_LOCATION_PERMISSIONS.value)
                     }.show()
             dialog.customized()
@@ -73,7 +73,7 @@ object Utils {
         {
             val dialog = AlertDialog.Builder(activity)
                     .setMessage(activity.resources.getText(R.string.write_external_storage_permission_reason))
-                    .setPositiveButton(App.context().resources.getText(R.string.got_it)) { _,_ ->
+                    .setPositiveButton(Appl.context().resources.getText(R.string.got_it)) { _,_ ->
                         ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), RequestCode.REQUEST_WRITE_EXTERNAL_STORAGE_PERMISSIONS.value)
                     }
                     .show()
@@ -139,7 +139,7 @@ object Utils {
     }
 
     fun hideKeyboard(view: View){
-        val inputMethodManager = App.context().getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+        val inputMethodManager = Appl.context().getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
         inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
     }
 
@@ -152,7 +152,7 @@ object Utils {
     fun loadJSONFromAsset(uri: String): String? {
         val json: String
         try {
-            val inputStream = App.context().assets.open(uri)
+            val inputStream = Appl.context().assets.open(uri)
             val size = inputStream.available()
             val buffer = ByteArray(size)
             inputStream.read(buffer)
@@ -210,7 +210,7 @@ object Utils {
     }
 
     fun sharedPreferencesFileDoesExist() : Boolean {
-        val file = File(App.context().applicationInfo.dataDir + "/shared_prefs/" + App.context().packageName + "_preferences.xml")
+        val file = File(Appl.context().applicationInfo.dataDir + "/shared_prefs/" + Appl.context().packageName + "_preferences.xml")
         return file.exists()
     }
 
@@ -233,7 +233,7 @@ object Utils {
     }
 
     fun isConnectedToInternet() : Boolean {
-        val cm = App.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val cm = Appl.context().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val netInfo = cm.activeNetworkInfo
         return (netInfo != null && netInfo.isConnected)
     }
