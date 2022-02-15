@@ -7,31 +7,35 @@
 
 package com.lifesensegroup.carin.manager
 
+
+//import com.mongodb.stitch.android.core.Stitch
+//import com.mongodb.stitch.android.core.StitchAppClient
+
+//import jdk.internal.jline.internal.ShutdownHooks.Task
+
 import android.app.Activity
-import android.content.Intent
 import android.util.Log
+import androidx.annotation.NonNull
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.model.Appl
-import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
-import io.realm.Realm
+import com.mongodb.stitch.android.core.Stitch
+import com.mongodb.stitch.android.core.StitchAppClient
+import com.mongodb.stitch.core.auth.providers.anonymous.AnonymousCredential
 import okhttp3.*
+import org.bson.BsonValue
 import org.bson.Document
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.uiThread
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.util.*
+
 
 class DataManager {
 
     private val apiUrl = "https://dashboard.carinwear.com/api/v1/logs"
     private val userBsonObject = Document()
     private val lisLogsBsonObjects: MutableList<Document> = ArrayList()
-    private var isInitRealm = false
 
     companion object {
         @JvmStatic
@@ -79,7 +83,7 @@ class DataManager {
         //    }
 
             // TODO: use userBsonObject.putall to put the complete JSON at once!
-            callDatabase(apiUrl, jsonObject.toString())
+            callDatabase(apiUrl, jsonObject.toString(),activity)
         } catch (e: JSONException){
             e.printStackTrace()
         }
@@ -167,39 +171,102 @@ class DataManager {
         return jsonArray
     }
 
-    private fun callDatabase(url: String, json: String){
+    private fun callDatabase(url: String, json: String, activity: Activity){
         var response: Response
         var result: String
-        val client = OkHttpClient()
+      //  val client = OkHttpClient()
         val mediaType = MediaType.parse("application/json; charset=utf-8")
         val requestBody = RequestBody.create(mediaType, json)
-        doAsync {
-            try {
-                val request = Request.Builder()
-                    .url(url)
-                    .addHeader("Accept", "application/json")
-                    .addHeader("Content-type", "application/json")
-                    .addHeader("Authorization", "Basic YXBpQGxpZmVzZW5zZS1ncm91cC5jb206Y0ByaW5Jc09uVGhlQ2xvdWQk")
-                    .post(requestBody)
-                    .build()
-                response = client.newCall(request).execute()
-                result = response.body().toString()
 
-                if (response.message() != "OK"){
-                    Log.d("Server response", result)
-                    println("Error sending json")
-                    return@doAsync
-                }
-            } catch (e: Exception){
-                e.printStackTrace()
-                return@doAsync
+
+     //   Stitch.initializeDefaultAppClient(
+     //       "carinrealmdb-taqpu"
+     //   )
+
+        val stitchAppClient:StitchAppClient = Stitch.getDefaultAppClient()
+        stitchAppClient.auth.loginWithCredential(AnonymousCredential())
+            .addOnSuccessListener {
+                // More code here
+                val emp1 = Document()
+
+                emp1.put("user_code", "BBF67A2E-7B89-46BB-8824-3814CC272E77")
+                emp1.put("email", SettingsManager.instance.get(Setting.StringType.Email))
+                emp1.put("name", "marc")
+                emp1.put("surname", null)
+                emp1.put("country", ProfileManager.instance.get(ProfileInfo.StringType.Country))
+                emp1.put("age", ProfileManager.instance.get(ProfileInfo.IntType.Age))
+                emp1.put("weight", ProfileManager.instance.get(ProfileInfo.IntType.Weight))
+                emp1.put("length", null)
+                emp1.put("children", null)
+
+                emp1.put("life_impact", null)
+                emp1.put("targetFibers", ProfileManager.instance.get(ProfileInfo.StringType.TargetFibers))
+
+                val log = Document()
+                log.put("test", "ok")
+                stitchAppClient.callFunction("AddData", Arrays.asList( lisLogsBsonObjects, userBsonObject), BsonValue::class.java)
+
+
             }
-            uiThread {
-                Log.d("Server response", result)
-                println("Json sent successfully")
-                SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
-                DBManager.instance.deleteAllLogs()
-            }
-        }
+    //    val mongoClient = stitchAppClient.getServiceClient(
+    //        RemoteMongoClient.factory,
+    //        "mongodb-atlas"
+    //    )
+
+
+
+  //      val  client = Stitch.getDefaultAppClient();
+  //      client.getAuth().loginWithCredential(AnonymousCredential()).addOnCompleteListener(OnCompleteListener<StitchUser>() {
+  //          @Override
+  //          public void onComplete(@NonNull Task<StitchUser> task)
+  //          {
+  //              if (!task.isSuccessful()) {
+  //                  Log.e("stitch", "Failed to log in!", task.getException());
+  //                  return;
+  //              }
+
+
+                  //  .addOnCompleteListener(object : OnCompleteListener<BsonValue?>() {
+                  //      fun onComplete(task: jdk.internal.jline.internal.ShutdownHooks.Task<BsonValue?>) {
+                  //          if (task.isSuccessful()) {
+                  //              Log.d(
+                  //                  "stitch",
+                  //                  java.lang.String.format("%s", task.getResult())
+                  //              ) // Output: 7
+                  //          } else {
+                  //              Log.e("stitch", "Error calling function:", task.getException())
+                  //          }
+                  //      }
+                  //  })
+
+
+   //     doAsync {
+   //         try {
+   //             val request = Request.Builder()
+   //                 .url(url)
+   //                 .addHeader("Accept", "application/json")
+   //                 .addHeader("Content-type", "application/json")
+   //                 .addHeader("Authorization", "Basic YXBpQGxpZmVzZW5zZS1ncm91cC5jb206Y0ByaW5Jc09uVGhlQ2xvdWQk")
+   //                 .post(requestBody)
+   //                 .build()
+   //             response = client.newCall(request).execute()
+   //             result = response.body().toString()
+
+    //            if (response.message() != "OK"){
+    //                Log.d("Server response", result)
+    //                println("Error sending json")
+    //                return@doAsync
+    //            }
+    //        } catch (e: Exception){
+    //            e.printStackTrace()
+    //            return@doAsync
+    //        }
+    //        uiThread {
+    //            Log.d("Server response", result)
+    //            println("Json sent successfully")
+    //            SettingsManager.instance.set(Setting.DateType.LastTimeDidSendLogs, Date())
+    //            DBManager.instance.deleteAllLogs()
+    //        }
+    //    }
     }
 }

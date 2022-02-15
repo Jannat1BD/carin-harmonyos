@@ -5,6 +5,7 @@
     <string name="video_source" translatable="false">http://lifesense-group.com/wp-content/uploads/video_source_english.txt</string>
     <string name="carin_wear_website" translatable="false"><a href="https://carinwear.com/">carinwear.com</a></string>
     <string name="lifesense_group_website" translatable="false"><a href="https://lifesense-group.com/">lifesense-group.com</a></string>
+	<string name="stitch_client_app_id">carinrealmapp-dpocn</string>
     <string name="email_attachment_name" translatable="false">carin_data_</string>
     <!-- ASSETS -->
     <string name="daily_notifications_json_uri">en_daily_notifications.json</string>

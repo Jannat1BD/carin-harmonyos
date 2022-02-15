@@ -18,6 +18,7 @@ import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
 
+
 class Appl : Application() {
 
     init {
