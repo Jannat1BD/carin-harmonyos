@@ -34,28 +34,15 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import kotlinx.android.synthetic.main.activity_exercises.*
 import kotlinx.android.synthetic.main.activity_exercises.view.*
-import org.java_websocket.WebSocketImpl
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
 import org.json.JSONObject
 
 
-var s: WSserver? = null
-
-private var sMessage: String? = null
-
-//interface CallBack {                   //declare an interface with the callback methods, so you can use on more than one class and just refer to the interface
-//    String methodToCallBack();
-//}
-interface OnGeekEventListener {
-    // this can be any type of method
-    fun onGeekEvent(txt: String)
-}
 
 
-
-class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
+class ExercisesActivity : AppCompatActivity()  {
 
     private var videos = listOf<VideoExercise>()
 
@@ -192,27 +179,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         return 1;
     }
 
-     override fun onGeekEvent(txt: String) {
-        System.out.println("Performing callback after synchronous Task : $txt");
 
-         try {
-             val obj = JSONObject(txt)
-             val action = obj.getString("text")
-             System.out.println("Action : $action");
-
-
-             if (action=="button_pressed")
-             {
-                 startChallenge();
-             }
-             if (action=="connection")
-             {
-                 SendProgress()
-             }
-         }catch (e: Exception) {
-             System.out.println("parsing exception  ");
-         }
-    }
 
     fun canDoChallenge(){
         var list = TrainingManager.getVideoExercises(VideosGettingOption.Current);
@@ -230,7 +197,6 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
             val progress: Int = getProgress();
             jsonObject.put("activateButton", "true")  // make type:action  text:connection
 
-            WebSocketSend(jsonObject.toString())
 
             wv1!!.evaluateJavascript("enableChallengeButton()",
                 ValueCallback<String?> { s ->
@@ -276,11 +242,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
                     //  challengeDone = false;
                     CycleManager.instance.finishCyclesCarinMiniAndPro()
-                  //  SensorManager.getInstance().startMeasureCarinMini();
 
                     startActivity<GeneralWebActivity>() // will takeover WS callback handler
-                } else {
-                    s!!.registerOnGeekEventListener(::onGeekEvent); // recover the WS callback handler
                 }
                 canDoChallenge()
 
@@ -290,10 +253,8 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
                 }
                 SendProgress()
 
-                //      val layout = findViewById<ConstraintLayout>(R.id.content)   // do not show carin challenge for the pro version
-                layout.invalidate()
+                 layout.invalidate()
                 layout.requestLayout()
-             //   canDoChallenge()
 
             }, 1000); // Millisecond 1000 = 1 sec
         }
@@ -420,7 +381,7 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
 
 
         if (sensorStr != "PRO") {
-            startWebSocket();
+            //startWebSocket();
 
             Handler(Looper.getMainLooper()).postDelayed({
 
@@ -517,35 +478,14 @@ class ExercisesActivity : AppCompatActivity() , OnGeekEventListener {
         return list
     }
 
-    private fun startWebSocket() {
-        WebSocketImpl.DEBUG = true
-        val port = 8080 // 843 flash policy port
-        try {
-            if (s == null) {
-                s = WSserver(port, this)
-                s!!.registerOnGeekEventListener(::onGeekEvent);
-                s!!.setReuseAddr( true );
-                s!!.start()
-                println("WSserver started on port: " + s!!.getPort())
-             //   s!!.broadcast("Running")
-            }
-
-        } catch (e: Exception) {
-        }
-    }
 
 
 
-    private fun WebSocketSend(txt: String) {
-        s?.broadcast(txt)
-    }
 
     private fun SendProgress() {
         val jsonObject = JSONObject()
         val progress: Int = getProgress();
         jsonObject.put("progress", progress.toString())  // make type:action  text:connection
-
-       // WebSocketSend(jsonObject.toString())
 
         wv1!!.evaluateJavascript("setProgress(" + progress.toString() + ")",
             ValueCallback<String?> { s ->

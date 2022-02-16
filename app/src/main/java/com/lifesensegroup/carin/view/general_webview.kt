@@ -132,33 +132,6 @@ class GeneralWebActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
             WebView.setWebContentsDebuggingEnabled(true);
         }
-
-
-
-
-
-   /*     webView.settings.javaScriptEnabled = true
-        webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                var  intermediate:String = ""
-                if (url != null) {
-                    intermediate = url
-                }
-                view?.loadUrl(intermediate)
-                return true
-            }
-        }
-        val b = intent.extras
-        var value = -1 // or other values
-
-        if (b != null) value = b.getInt("key")
-        if (value == 1)
-            webView.loadUrl("https://www.carinwear.com/pages/carin-app-help-page")
-        else
-            webView.loadUrl("file:///android_asset/trainingScreen.html")
-
-    */
-      //  s!!.registerOnGeekEventListener(::onGeekEvent);
         Handler(Looper.getMainLooper()).postDelayed({SendWeekNr()}, 1000)
 
     }
@@ -170,11 +143,6 @@ class GeneralWebActivity : AppCompatActivity() {
 
     }
 
-    private fun WebSocketSend(txt: String) {
-        s?.broadcast(txt)
-    }
-
-
     private fun SendWeekNr() {
         val txt = TrainingManager.getTrainingWeek()
 
@@ -182,7 +150,6 @@ class GeneralWebActivity : AppCompatActivity() {
 
         jsonObject.put("weeknrTxt", txt)  // make type:action  text:connection
 
-       // WebSocketSend(jsonObject.toString())
         webView.evaluateJavascript("setWeekNr(" + txt + ")",
             ValueCallback<String?> { s ->
                 Log.d("LogName", s!!) // Log is written, but s is always null
@@ -197,7 +164,7 @@ class GeneralWebActivity : AppCompatActivity() {
 
         jsonObject.put("activity", txt)  // make type:action  text:connection
 
-        WebSocketSend(jsonObject.toString())
+
     }
 
 
