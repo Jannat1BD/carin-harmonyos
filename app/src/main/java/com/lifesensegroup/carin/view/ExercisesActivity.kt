@@ -16,6 +16,7 @@ import android.webkit.*
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatImageButton
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -347,6 +348,9 @@ class ExercisesActivity : AppCompatActivity()  {
         }
         else
         {
+            val layoutBC = findViewById<AppCompatImageButton>(R.id.btnClose)
+            layoutBC.visibility = View.GONE
+
             if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
                 DataManager.instance.shouldSendLogsToDB(this)
             }
