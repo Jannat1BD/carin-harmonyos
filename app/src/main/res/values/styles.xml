@@ -87,10 +87,7 @@
         <item name="rippleColor">@color/grey</item>
         <item name="strokeColor">@color/grey</item>
     </style>
-	 <style name="Theme.Transparent" parent="android:Theme.NoTitleBar">  
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@drawable/theme_transparent</item>
-    </style>
+
 	
 	<style name="CustomDialog" parent="android:Theme.Dialog">
       

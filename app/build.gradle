@@ -6,7 +6,7 @@ apply plugin: 'realm-android'
 
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 31
     //buildToolsVersion '29.0.3' //Eliminated by Valentin 03.06.2021
     defaultConfig {
         applicationId "com.lifesensegroup.carin"
