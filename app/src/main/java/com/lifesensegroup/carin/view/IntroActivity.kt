@@ -5,27 +5,26 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.CompoundButton
-import org.jetbrains.anko.startActivity
-
+import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.NotificationsManager
 import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.model.Appl.Companion.context
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.isEmail
 import kotlinx.android.synthetic.main.activity_intro.*
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
-
-import java.util.Timer
-import java.util.TimerTask
+import org.jetbrains.anko.startActivity
+import java.util.*
 
 /**
  * Use only for debug
@@ -151,7 +150,10 @@ class IntroActivity : AppCompatActivity() {
         }
         else
         {
-            SettingsManager.instance.set(Setting.IntType.NotificationFilter, 0)
+            SettingsManager.instance.set(Setting.IntType.NotificationFilter, 2)
+
+
+            NotificationsManager.getInstance().scheduleDailyNotifications(context())
         }
     }
 }

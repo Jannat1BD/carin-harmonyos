@@ -67,9 +67,18 @@ public class NotificationsManager extends BroadcastReceiver {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Calendar time = Calendar.getInstance();
         // FRA: Here I set the hour when I want the daily notification to appear
-        time.set(Calendar.HOUR_OF_DAY, 18);
-        time.set(Calendar.MINUTE, 0);
-        String week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
+        time.set(Calendar.HOUR_OF_DAY, 11);
+        time.set(Calendar.MINUTE, 40);
+        String week;
+
+        String sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr == "PRO")
+
+
+          week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
+        else
+            week = "week" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber)+1);
+
         try {
             JSONObject dailyNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getResources().getString(R.string.daily_notifications_json_uri));
             JSONArray array = dailyNotifsJsonObj.getJSONArray(week);
@@ -85,20 +94,26 @@ public class NotificationsManager extends BroadcastReceiver {
     }
 
     public void scheduleMeasureDayNotifications(Context context){
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        Calendar time = Calendar.getInstance();
-        String day = "day" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
-        try {
-            JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getResources().getString(R.string.measure_day_notifications_json_uri));
-            JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
-            for(int i=0; i<array.length(); i++){
-                JSONObject notif = array.getJSONObject(i);
-                int requestCode = notif.getInt("request_code");
-                int subNumber = String.valueOf(requestCode).charAt(2)-48;
-                setMeasureDayAlarm(requestCode, subNumber-1, time, alarmManager, context);
+
+        String sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr == "PRO") {
+
+
+            AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+            Calendar time = Calendar.getInstance();
+            String day = "day" + String.valueOf(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber));
+            try {
+                JSONObject measureDayNotifsJsonObj = Utils.INSTANCE.getJsonObjectByAssetUri(Appl.context().getResources().getString(R.string.measure_day_notifications_json_uri));
+                JSONArray array = measureDayNotifsJsonObj.getJSONArray(day);
+                for (int i = 0; i < array.length(); i++) {
+                    JSONObject notif = array.getJSONObject(i);
+                    int requestCode = notif.getInt("request_code");
+                    int subNumber = String.valueOf(requestCode).charAt(2) - 48;
+                    setMeasureDayAlarm(requestCode, subNumber - 1, time, alarmManager, context);
+                }
+            } catch (JSONException e) {
+                e.printStackTrace();
             }
-        } catch (JSONException e){
-            e.printStackTrace();
         }
     }
 
@@ -109,6 +124,7 @@ public class NotificationsManager extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_UPDATE_CURRENT);
         Calendar newAlarm = (Calendar) time.clone();
         newAlarm.add(Calendar.DAY_OF_MONTH, daysToAdd);
+
         alarmManager.set(AlarmManager.RTC_WAKEUP, newAlarm.getTimeInMillis(), pi);
     }
 

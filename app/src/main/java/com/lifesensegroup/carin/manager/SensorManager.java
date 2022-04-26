@@ -618,8 +618,8 @@ public class SensorManager {
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
 
-        NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
-        NotificationsManager.getInstance().scheduleDailyNotifications(Appl.context());
+    //    NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
+        NotificationsManager.getInstance().scheduleDailyNotifications(Appl.context()); // can be called many times according documentation so do not worry if you call this on more places
 
         SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
 

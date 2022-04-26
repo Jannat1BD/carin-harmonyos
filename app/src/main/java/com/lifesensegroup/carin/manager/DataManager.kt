@@ -126,8 +126,9 @@ class DataManager {
             .addOnSuccessListener {
                 // More code here
 
-                stitchAppClient.callFunction("AddData", Arrays.asList( lisLogsBsonObjects, userBsonObject), BsonValue::class.java)
-
+                val a = stitchAppClient.callFunction("AddData", Arrays.asList( lisLogsBsonObjects, userBsonObject), BsonValue::class.java)
+                // TODO: add check if value was 1 and successfull
+                DBManager.instance.deleteAllLogs()
             }
 
     }
