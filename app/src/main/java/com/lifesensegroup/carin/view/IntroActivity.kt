@@ -1,9 +1,13 @@
 package com.lifesensegroup.carin.view
 
+//import android.Manifest
+//import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+//import android.content.pm.PackageManager
+//import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -11,6 +15,8 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.CompoundButton
 import androidx.appcompat.app.AppCompatActivity
+//import androidx.core.app.ActivityCompat
+//import androidx.core.content.ContextCompat
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
 import com.lifesensegroup.carin.enumeration.ProfileInfo
@@ -37,6 +43,7 @@ class IntroActivity : AppCompatActivity() {
     companion object {
         const val INTENT_FINISH_INTRO = "finish_intro"
     }
+  //  private val activity = delegate as? Activity
 
     internal var introSwipeAdapter: IntroSwipeAdapter? = null
     private var counter = 0
@@ -46,6 +53,30 @@ class IntroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_intro)
+
+//        if (Build.VERSION.SDK_INT >= 23) {
+//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+//
+//            } else {
+//
+//                //check android12+
+//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+//                    //  requestMultiplePermissions.launch(arrayOf(
+//                    //      Manifest.permission.BLUETOOTH_SCAN,
+//                    //      Manifest.permission.BLUETOOTH_CONNECT))
+//                    ActivityCompat.requestPermissions(
+//                        this,
+//                        arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN),
+//                        1
+//                    )
+//
+//                }
+//                else {
+//                    Utils.askForAccessFineLocationPermission(this)
+//                }
+//            }
+//        }
+
 
         introSwipeAdapter = IntroSwipeAdapter(supportFragmentManager, this)
         introViewPager.adapter = introSwipeAdapter

@@ -70,7 +70,7 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
                           //      Manifest.permission.BLUETOOTH_CONNECT))
                             ActivityCompat.requestPermissions(
                                 activity,
-                                arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN),
+                                arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADMIN),
                                 1
                             )
                         }
@@ -122,7 +122,7 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
         val settings = ScanSettings.Builder()
                 .setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES)
                 .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
-                .setUseHardwareBatchingIfSupported(true)
+                .setUseHardwareBatchingIfSupported(false)
                 .build()
 
         fun startScanning() {
