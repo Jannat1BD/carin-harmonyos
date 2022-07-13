@@ -74,7 +74,7 @@
     <string name="about">Over</string>
     <string name="bluetooth_not_supported">Bluetooth niet ondersteund.</string>
     <string name="app_uses_libraries">Deze app gebruikt de volgende open-source libraries:</string>
-    <string name="close">Sluiten</string>
+    <string name="close">Verder</string>
     <string name="email_subject">Carin - Data Export</string>
     <string name="progress_not_available">De vooruitgang is beschikbaar\nna de tweede meetdag</string>
     <string name="no_sensor_found">Geen sensor gevonden</string>
@@ -92,7 +92,7 @@
     <string name="welcome_to_carin">Hoi, welkom bij Carin</string>
     <string name="birthday">Verjaardag</string>
     <string name="weight">Gewicht</string>
-    <string name="you_have_leak_while">Je druppelt tijdens&#8230;</string>
+    <string name="you_have_leak_while">Je druppelt tijdens &#8230;</string>
     <string name="multiple_choices">(Er zijn meerdere opties)</string>
     <string name="answer_questions_message">Om onze produkten te verbeteren, vragen we wat informatie.</string>
     <string name="answer_more_questions_message">Om onze produkten te verbeteren, vragen we wat meer informatie.</string>
@@ -120,8 +120,9 @@
     <string name="seconds">seconden</string>
     <string name="country">Land</string>
     <string name="sensor_type_question">Welke sensor heb je?</string>
+	<string name="sensor_type_training">Geen sensor</string>
     <string name="access_fine_location_permission_reason">Carin heeft de <b>lokatie permissie nodig</b> om Bluetooth te gebruiken.\nLaat  Carin connecten naar de  sensor.</string>
-    <string name="write_external_storage_permission_reason">Carin heeft toegang nodig tot <b>het interne geheugen</b> van je smart device om de samenvatting en de videos op te slaan.</string>
+    <string name="write_external_storage_permission_reason">Carin heeft toegang tot het<b>interne geheugen van je </b> smart device nodig om jouw persoonlijke voortgang op te slaan.</string>
     <string name="history">Geschiedenis</string>
     <string name="exercises">Oefeningen</string>
     <string name="pair">Koppelen</string>
@@ -167,6 +168,7 @@
     <string name="hello_welkom_to_carin">Hallo! Welkom bij Carin</string>
     <string name="rate_condition_question_start">Door incontinentie is mijn kwaliteit van leven....</string>
     <string name="unlock_code">Unlock code nodig</string>
+	<string name="type_number">Voer je code in :</string>
     <string name="wrong_code">Verkeerde code, probeer opnieuw!</string>
     <string name="make_a_choice">Maak een keuze</string>
     <string name="sentiment_3_description">Ik heb een keer per week last van urineverlies.</string>
@@ -181,8 +183,8 @@
     <string name="sentiment_1">&#8230;zeer slecht!</string>
     <string name="start_carin_challenge">Start Carin Challenge ?</string>
     <string name="start_carin_challenge_question">"Voor de Carin Challenge heb je nodig&#10; - Een Carin Mini-sensor, stickers en extra ondergoed. &#10; Voordat je de challenge start, bevestig je de sensor aan het ondergoed zoals omschreven in de handleiding. &#10; Start de challenge en tel hoeveel sprongen je lekvrij kunt maken. &#10; Zodra er een lekkage optreedt, pauzeer en noteer het aantal sprongen, verwissel het ondergoed en ga verder met de squats. &#10; Hou de tijd in de gaten totdat een lekkage optreedt. &#10; Verwijder Carin Mini van het ondergoed en reinig deze.  \t&#10; &#13;  Ja! Ik ben klaar om de challenge aan te gaan en verder te gaan naar het volgende niveau. "</string>
-    <string name="welcome_text_carin_mini">"Deze app helpt je via een trainingsprogramma van 6-8 weken om je bekkenbodem te herkennen, trainen en versterken.&#10; Elke week komen er video’s bij op basis van jouw persoonlijke programma.&#10; Voor sommige oefeningen heb je een bal of stoel nodig.&#10; "</string>
+    <string name="welcome_text_carin_mini">"Deze app helpt je, via een trainingsprogramma van 6-8 weken, jouw bekkenbodem te herkennen, trainen en versterken.&#10; Met elke week nieuwe video’s gebaseerd op jouw persoonlijke behoefte.&#10; Let op, voor sommige oefeningen heb je een fitnessbal of stoel nodig.&#10; "</string>
     <string name="Welcome_to_carin_continue">Elke week eindigt met een Carin Challenge om je voortgang te volgen.</string>
-    <string name="start_training_challenge_question">" Start de challenge en tel hoeveel sprongen je lekvrij kunt maken. &#10; Zodra er een lekkage optreedt, pauzeer en noteer het aantal sprongen, verwissel het ondergoed en ga verder met de squats. &#10; Hou de tijd in de gaten totdat een lekkage optreedt.  &#10; &#13;  Ja! Ik ben klaar om de challenge aan te gaan en verder te gaan naar het volgende niveau. "</string>
+    <string name="start_training_challenge_question">" Start de challenge en tel hoeveel sprongen je kunt maken zonder urine te verliezen. &#10; Zodra je wat druppels verliest, pauzeer je en noteer je het aantal sprongen. Ga verder met de squats, &#10; tel hier het aantal seconden voordat je urine verliest  &#10; &#13;  Ja! Ik ben klaar om de challenge aan te gaan en verder te gaan naar het volgende niveau. "</string>
 
 </resources>

@@ -113,7 +113,7 @@ class GeneralWebActivity : AppCompatActivity() {
         if (b != null) value = b.getInt("key")
         if (value == 1) {
            val cur=  Locale.getDefault().getDisplayLanguage()
-           var t = "nl"
+           var t = "Nederlands"
             var l = "NL"
 
            if ((cur == t.toString()) || (cur == l.toString()))

@@ -141,8 +141,8 @@ class ExercisesActivity : AppCompatActivity()  {
 
                 alert.setPositiveButton(getString(R.string.ok), DialogInterface.OnClickListener { dialog, whichButton ->
                     value = input.text.toString()
-                    if (value == "8763243") {
-                        SettingsManager.instance.set(Setting.StringType.SensorName, "MINI")
+                    if ((value == "8763243") || (value == "“Zomeractie22") || (value == "Vriendin22")){
+                        SettingsManager.instance.set(Setting.StringType.SensorName, value)
                         Log.d("", "Pin Value : $value")
                         return@OnClickListener
                     }
