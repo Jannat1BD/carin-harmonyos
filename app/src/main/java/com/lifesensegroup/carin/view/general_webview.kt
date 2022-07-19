@@ -61,12 +61,6 @@ class GeneralWebActivity : AppCompatActivity() {
             }
         }
 
-     //   webView.loadUrl("https://appassets.androidplatform.net/assets/my-file.html");
-
-
-
-
-
         val webViewSettings = webView.settings
         // Setting this off for security. Off by default for SDK versions >= 16.
         // Setting this off for security. Off by default for SDK versions >= 16.
@@ -126,11 +120,11 @@ class GeneralWebActivity : AppCompatActivity() {
             }
            }
             else {
-            webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            WebView.setWebContentsDebuggingEnabled(true);
+            WebView.setWebContentsDebuggingEnabled(false);
         }
         Handler(Looper.getMainLooper()).postDelayed({SendWeekNr()}, 1000)
 
@@ -164,9 +158,7 @@ class GeneralWebActivity : AppCompatActivity() {
 
         jsonObject.put("activity", txt)  // make type:action  text:connection
 
-
     }
-
 
 
      fun setterFromWebview(txt: String) {

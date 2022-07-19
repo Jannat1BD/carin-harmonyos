@@ -141,11 +141,12 @@ class ExercisesActivity : AppCompatActivity()  {
 
                 alert.setPositiveButton(getString(R.string.ok), DialogInterface.OnClickListener { dialog, whichButton ->
                     value = input.text.toString()
-                    if ((value == "8763243") || (value == "“Zomeractie22") || (value == "Vriendin22")){
-                        SettingsManager.instance.set(Setting.StringType.SensorName, value)
-                        Log.d("", "Pin Value : $value")
-                        return@OnClickListener
-                    }
+                    value = value.uppercase()
+                    if ((value == "8763243") || (value == "ZOMERDEAL22") || (value == "VRIENDIN22")) {
+                            SettingsManager.instance.set(Setting.StringType.SensorName, value)
+                            Log.d("", "Pin Value : $value")
+                            return@OnClickListener
+                        }
                     else
                     {
                         Toast.makeText(this, getString(R.string.wrong_code), Toast.LENGTH_SHORT).show();
@@ -218,6 +219,7 @@ class ExercisesActivity : AppCompatActivity()  {
         }
 
     }
+
     override fun onResume() {
         super.onResume()
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);

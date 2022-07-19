@@ -193,8 +193,11 @@ public class NotificationsManager extends BroadcastReceiver {
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            mNotifyMgr.createNotificationChannel(measuringDayNotificationsChannel);
-            mNotifyMgr.createNotificationChannel(dailyNotificationsChannel);
+            if (notificationType == 1) {
+                mNotifyMgr.createNotificationChannel(measuringDayNotificationsChannel);
+            } else if (notificationType == 2) {
+                mNotifyMgr.createNotificationChannel(dailyNotificationsChannel);
+            }
         }
 
         // Builds the notification and issues it.
