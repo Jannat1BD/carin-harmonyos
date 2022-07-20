@@ -129,6 +129,8 @@ class Home : AppCompatActivity() {
     }
 
     private fun setButtonsListeners(){
+        btnSync.setOnClickListener { startActivity<PairNewSensor>()}
+        btnSync.background = null;
         btnSettings.setOnClickListener { startActivity<SettingsActivity>() }
         btnTutorial.setOnClickListener { startActivity<VideoTutorials>() }
         btnAddDrink.setOnClickListener {
