@@ -56,8 +56,8 @@ class Home : AppCompatActivity() {
 
         setUISensorConnected()
         CycleManager.instance.finishCyclesIfNeeded()
-        SensorManager.getInstance().setSensorCommunication()
-        setUISyncStatus()
+        SensorManager.getInstance().setSensorCommunication(false)
+        setUISyncStatus("")
         setSensorCycleStatus()
 
         if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
@@ -129,7 +129,7 @@ class Home : AppCompatActivity() {
     }
 
     private fun setButtonsListeners(){
-        btnSync.setOnClickListener { startActivity<PairNewSensor>()}
+        btnSync.setOnClickListener {  Utils.showStartSyncDialog(this@Home) }
         btnSync.background = null;
         btnSettings.setOnClickListener { startActivity<SettingsActivity>() }
         btnTutorial.setOnClickListener { startActivity<VideoTutorials>() }
@@ -226,7 +226,12 @@ class Home : AppCompatActivity() {
     private fun setSyncStatusBroadcastReceiver() {
         syncStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
-                setUISyncStatus()
+                var  txt = ""
+                txt = intent?.getStringExtra("eventInfo").toString();
+
+
+
+                setUISyncStatus(txt)
             }
         }
         val intentFilter = IntentFilter()
@@ -234,11 +239,18 @@ class Home : AppCompatActivity() {
         LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
     }
 
-    private fun setUISyncStatus() {
+    private fun showReadoutEvent(evennr : Number)
+    {
+        tvSyncStatus.text = "Event readout : " + evennr.toString() + " of " + "XX"
+        intent.putExtra("data", "Nothing to see here, move along.");
+    }
+
+    private fun setUISyncStatus(txt : String) {
         if (SensorManager.getInstance().isReadingOutEvent) {
              tvSyncStatus.visibility = View.VISIBLE
              val blinkAnimation = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)
              tvSyncStatus.startAnimation(blinkAnimation)
+             tvSyncStatus.text =  txt
         } else {
              tvSyncStatus.clearAnimation()
              tvSyncStatus.visibility = View.INVISIBLE

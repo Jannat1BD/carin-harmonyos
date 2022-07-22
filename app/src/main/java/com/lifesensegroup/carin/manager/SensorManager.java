@@ -105,6 +105,10 @@ public class SensorManager {
 
     private UpdateAlert alertForSensorFirmwareUpdateProgress = null;
 
+    private  int currentEventFromSensor = 0;
+    private  boolean onlySyncNoMeasurering = false;
+
+
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
         expectingFirmwareVersion = 1;
@@ -366,6 +370,7 @@ public class SensorManager {
             }
     	}
         else {
+            Log.d(TAG,"BLE input : " + input);
             JSONObject obj = parseJson(input);
 
             if (obj.has(SensorData.CUR_EVT.name())) {
@@ -378,13 +383,14 @@ public class SensorManager {
                 }
                 // clear event
                 sensorEvent = null;      // delete object
-                sendSyncingStatusBroadcast(false);
+                sendSyncingStatusBroadcast(false,0);
                 readingOutEvent = false;
 
-                int currentEventFromSensor = 0;
+
                 // Event nr < current event nr -> start readout event
                 try {
                     currentEventFromSensor = obj.getInt(SensorData.CUR_EVT.name());
+                    Log.d(TAG, "sensor events : " + String.valueOf(currentEventFromSensor));
                 }
                 catch (Exception i) {
                     return;
@@ -394,10 +400,16 @@ public class SensorManager {
                     sensorEvent = new SensorEvent();                                                    // create object
                     requestExpectedEvent();
                     delay = 5;
-                    sendSyncingStatusBroadcast(true);
+                    sendSyncingStatusBroadcast(true, currentEventFromSensor);
                     readingOutEvent = true;
                 } else {
-                    delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
+                    // everything is readout, send commands if in pipeline
+                    if ((onlySyncNoMeasurering) && (currentEventFromSensor > 0))
+                    {
+                        sendClearFlash();  // everything read out by sync so clear flash
+                        onlySyncNoMeasurering = false;
+                    }
+                    delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command and exec send commands
                 }
 
             } else {
@@ -481,10 +493,15 @@ public class SensorManager {
         }
     }
 
-    public void setSensorCommunication(){
+    public void setSensorCommunication(Boolean skipMeasureringCheck){
+        if (skipMeasureringCheck)
+            onlySyncNoMeasurering = true;
+        else
+            onlySyncNoMeasurering = false;
+
         if(!SettingsManager.getInstance().get(Setting.StringType.SensorName).equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
-            if(CycleManager.instance.isMeasuring()){
+            if(CycleManager.instance.isMeasuring() || skipMeasureringCheck == true){
                 if(!isConnected()){
                     if (bluetoothAdapter != null) {
                         connectToMySensor();
@@ -502,7 +519,7 @@ public class SensorManager {
         expectingFirmwareVersion = 1;
     }
     private void sendClearFlashNow() {
-        if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+        if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0, cmd supported if FW > 20
         {
             writeValue(SensorCommand.CLEAR_FLASH.getValue(), "send clear flash command");
         }
@@ -557,13 +574,14 @@ public class SensorManager {
     }
 
     private void clearAllOutstandingCommands() {
+        currentEventFromSensor = 0;
         sendStart = 0;
         sendStop  = 0;
         sendTimer = 0;
         sendClearFlash = 0;
  		sendCheckFirmware = 0;
         expectingFirmwareVersion = 0;
-        sendSyncingStatusBroadcast(false);
+        sendSyncingStatusBroadcast(false,0);
         readingOutEvent = false;
 		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0) {
             sendCheckFirmware = 1;
@@ -583,11 +601,16 @@ public class SensorManager {
         }
     }
 
-    private void sendSyncingStatusBroadcast(boolean newStatus) {
+    private void sendSyncingStatusBroadcast(boolean newStatus, int nrOfEvents) {
         if (readingOutEvent != newStatus) {
             readingOutEvent = newStatus;
             Intent i = new Intent();
             i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+            int currentNr = SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
+            String cur=String.valueOf(currentNr);
+            String Total = String.valueOf(nrOfEvents);
+            String txt =  "Processing " + cur + " / " + Total;
+            i.putExtra("eventInfo", txt);
             LocalBroadcastManager.getInstance(context).sendBroadcast(i);
         }
     }
@@ -625,6 +648,22 @@ public class SensorManager {
 
     }
 
+    public void startSync() {
+        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+
+        SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
+
+
+        SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
+
+        clearAllOutstandingCommands();
+        setSensorCommunication(true);
+
+    //    long epoch = new Date().getTime() / 1000;
+    //    sendTimerValue(epoch);
+    //    sendStartCycle(measuringDayNumber);
+    }
+
     public void startMeasure() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
@@ -638,7 +677,7 @@ public class SensorManager {
         SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
 
         clearAllOutstandingCommands();
-        setSensorCommunication();
+        setSensorCommunication(false);
         long epoch = new Date().getTime() / 1000;
         sendTimerValue(epoch);
         sendStartCycle(measuringDayNumber);
