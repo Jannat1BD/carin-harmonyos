@@ -415,6 +415,8 @@ class ExercisesActivity : AppCompatActivity()  {
 
             val url = "file:///android_asset/index.html"
             //val url = "file:///android_asset/www/progress/index.html"
+                wv1!!.getSettings().setMinimumFontSize(1);
+                wv1!!.getSettings().setMinimumLogicalFontSize(1);
             wv1!!.getSettings().loadsImagesAutomatically = true
             wv1!!.getSettings().javaScriptEnabled = true
             wv1!!.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY)
