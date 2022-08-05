@@ -151,7 +151,7 @@
     <string name="seconds">seconds</string>
     <string name="country">Country</string>
     <string name="sensor_type_question">Which sensor do you have?</string>
-	<string name="sensor_type_training">Carin Training (no sensor)</string>
+	<string name="sensor_type_training">Carin Training\n(no sensor)</string>
     <string name="access_fine_location_permission_reason">Carin needs the <b>location permission</b> to use the Bluetooth.\nAllow Carin to connect to your sensor.</string>
     <string name="write_external_storage_permission_reason">Carin needs access to the <b>internal memory</b> of your device to save your summary and the videos.</string>
     <string name="measuring_day_notifications_channel">Measuring Day Notifications</string>
