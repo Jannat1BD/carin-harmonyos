@@ -531,6 +531,11 @@ class ExercisesActivity : AppCompatActivity()  {
         if (progress > 100)
             progress = 100
 
+
+        var wk = TrainingManager.getTrainingWeek();
+        if (wk > 8)
+            progress = 100; // end of training program so always 100%
+
         return progress;
     }
 
