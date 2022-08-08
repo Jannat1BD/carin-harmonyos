@@ -23,6 +23,7 @@ class MeasureActivity : AppCompatActivity() {
         setContentView(R.layout.activity_measure)
 
         btnClose.onClick { finish() }
+
     }
 
     override fun onResume() {

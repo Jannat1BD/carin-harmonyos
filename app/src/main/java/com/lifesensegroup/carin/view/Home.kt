@@ -2,12 +2,13 @@ package com.lifesensegroup.carin.view
 
 import android.content.*
 import android.os.Bundle
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import android.view.View
-import android.widget.Toast
 import androidx.core.content.res.ResourcesCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
@@ -21,6 +22,7 @@ import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import kotlinx.android.synthetic.main.activity_home.*
 import org.jetbrains.anko.*
 import java.util.*
+
 
 class Home : AppCompatActivity() {
 
@@ -63,12 +65,33 @@ class Home : AppCompatActivity() {
         if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
             DataManager.instance.shouldSendLogsToDB(this)
         }
+
+        if (CycleManager.instance.isMeasuring())
+        {
+            val layoutQM = findViewById<ImageButton>(R.id.btnSync)   // do not show sync button when measuring
+            btnSync.visibility = View.INVISIBLE
+        }
+        else
+        {
+            val layoutQM = findViewById<ImageButton>(R.id.btnSync)   // enable sync button again
+            btnSync.visibility = View.VISIBLE
+        }
     }
 
     override fun onResume() {
         super.onResume()
 
         showQualityOfLifeDialogIfNeeded()
+        if (CycleManager.instance.isMeasuring())
+        {
+            val layoutQM = findViewById<ImageButton>(R.id.btnSync)   // do not show sync button when measuring
+            btnSync.visibility = View.INVISIBLE
+        }
+        else
+        {
+            val layoutQM = findViewById<ImageButton>(R.id.btnSync)   // enable sync button again
+            btnSync.visibility = View.VISIBLE
+        }
     }
 
     fun showQualityOfLifeDialogIfNeeded() {
@@ -124,12 +147,18 @@ class Home : AppCompatActivity() {
 
     private fun setSensorCycleStatus() {
         if (!CycleManager.instance.isMeasuring()) {
+
             CycleManager.instance.stopCycleForSensor()
         }
     }
 
     private fun setButtonsListeners(){
-        btnSync.setOnClickListener {  Utils.showStartSyncDialog(this@Home) }
+        btnSync.setOnClickListener {
+            if (!CycleManager.instance.isMeasuring())
+            {
+                Utils.showStartSyncDialog(this@Home)
+            }
+        }
         btnSync.background = null;
         btnSettings.setOnClickListener { startActivity<SettingsActivity>() }
         btnTutorial.setOnClickListener { startActivity<VideoTutorials>() }
@@ -145,7 +174,10 @@ class Home : AppCompatActivity() {
                         .customized()
             }
         }
-        btnMeasure.setOnClickListener { startActivity<MeasureActivity>() }
+        btnMeasure.setOnClickListener {
+            startActivity<MeasureActivity>()
+
+        }
         btnCalendar.setOnClickListener { startActivity<CycleCalendar>() }
         btnExercise.setOnClickListener {
             if (Utils.isConnectedToInternet()){
@@ -155,9 +187,21 @@ class Home : AppCompatActivity() {
             }
         }
         fabStartMeasuring.setOnClickListener {
+            btnSync.setVisibility(View.GONE);
+            btnSync.visibility = View.INVISIBLE
+           
+
             Utils.showStartMeasuringDialog(this@Home)
+        //    val a = this.findViewById(appBar.id).getRootView()
+         //   this.getWindow().getDecorView().findViewById(@+id/appBar)
+
+
+
+
         }
     }
+
+
 
     private fun setProgressChartDefault() {
         progressDonut.progress = 0

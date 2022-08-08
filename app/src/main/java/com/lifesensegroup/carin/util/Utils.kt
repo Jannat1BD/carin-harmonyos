@@ -260,6 +260,8 @@ object Utils {
 
 
     fun showStartMeasuringDialog(activity: Activity) {
+
+
         if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             AlertDialog.Builder(activity)
                     .setTitle(R.string.start_measuring)
@@ -282,6 +284,7 @@ object Utils {
                     .show()
                     .customized()
         }
+
     }
 
     fun showShouldNotMeasureDialog(activity: Activity) {

@@ -358,6 +358,7 @@ class ExercisesActivity : AppCompatActivity()  {
             }
         }
 
+
         var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)
 
         if (sensorStr != "PRO") {
