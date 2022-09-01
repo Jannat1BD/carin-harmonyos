@@ -81,12 +81,10 @@
             android:id="@+id/btnSync"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="9dp"
-            android:layout_marginBottom="4dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/btnSettings"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_sync_black_24dp" />
+            app:srcCompat="@drawable/ic_sync_svgrepo_com" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

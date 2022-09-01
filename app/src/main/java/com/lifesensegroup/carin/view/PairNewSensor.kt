@@ -222,6 +222,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         btnClose.text = resources.getString(R.string.later)
         btnClose.onClick {
             startActivity(intentFor<Home>().clearTop())
+            finish();
         }
     }
 

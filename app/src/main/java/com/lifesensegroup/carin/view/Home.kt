@@ -192,13 +192,7 @@ class Home : AppCompatActivity() {
            
 
             Utils.showStartMeasuringDialog(this@Home)
-        //    val a = this.findViewById(appBar.id).getRootView()
-         //   this.getWindow().getDecorView().findViewById(@+id/appBar)
-
-
-
-
-        }
+          }
     }
 
 
