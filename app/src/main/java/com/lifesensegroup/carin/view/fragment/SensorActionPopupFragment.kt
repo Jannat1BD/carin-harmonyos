@@ -11,7 +11,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.SensorAction
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import kotlinx.android.synthetic.main.fragment_sensor_action_popup.*
 import kotlinx.android.synthetic.main.fragment_sensor_action_popup.view.*
 
@@ -47,8 +47,8 @@ class SensorActionPopupFragment(private val action: SensorAction, private val ac
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
         when (action) {
-            SensorAction.BLINK -> LocalBroadcastManager.getInstance(App.context()).sendBroadcast(Intent(Broadcast.BLINKING_ABORTED.name))
-            SensorAction.PAIR -> LocalBroadcastManager.getInstance(App.context()).sendBroadcast(Intent(Broadcast.PAIRING_ABORTED.name))
+            SensorAction.BLINK -> LocalBroadcastManager.getInstance(Appl.context()).sendBroadcast(Intent(Broadcast.BLINKING_ABORTED.name))
+            SensorAction.PAIR -> LocalBroadcastManager.getInstance(Appl.context()).sendBroadcast(Intent(Broadcast.PAIRING_ABORTED.name))
         }
     }
 }

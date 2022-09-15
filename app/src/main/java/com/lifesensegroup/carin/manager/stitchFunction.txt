@@ -1,0 +1,94 @@
+exports = async function(log,user){
+  /*
+    Accessing application's values:
+    var x = context.values.get("value_name");
+
+    Accessing a mongodb service:
+    var collection = context.services.get("mongodb-atlas").db("dbname").collection("coll_name");
+    var doc = collection.findOne({owner_id: context.user.id});
+
+    To call other named functions:
+    var result = context.functions.execute("function_name", arg1, arg2);
+
+    Try running in the console below.
+  */
+ 
+   var success = 1;  // do not use a boolean because maybe clients do not support it
+  try {
+    
+    // USERS PART
+    const atlas = context.services.get('mongodb-atlas');
+    var retVal = "empty";
+    var res = null;
+    var users = atlas.db("carinDB").collection("users");
+    
+    if (Array.isArray(user)) // needed for IOS
+    {
+       user = user[0];
+    }
+    res =  await atlas.db('carinDB').collection('users').find({  user_code:  user.user_code}).limit(10).toArray();
+
+    console.log(res)
+    if (res.length > 1)
+    {
+      res[0] = res[res.length-1]; // see if we can remove this replace one will probably replace the first one anyway 
+      //errorstr = "user has more then 1 user entrys, using the last one"
+    }
+    var updated_at = Date();
+    var created_at = null;
+    
+    if (res.length==0)
+    {
+      created_at = Date();
+    }
+    else
+    {
+      created_at = res[0].created_at;
+    }
+  
+    user.created_at = created_at;
+    user.update_at = updated_at;
+    
+    var createdUserData = await users.replaceOne({user_code: user.user_code},user,{upsert: true}); // replace if already existed else create new one
+    
+    // createdUserData does not return the created data so ask for it because we need the id of the record.
+    // upsertedId should be available according documentation but I could not make it work
+    // res[0] should always exist by now
+    res =  await atlas.db('carinDB').collection('users').find({  user_code:  user.user_code}).limit(1).toArray(); // just ask the latest 
+    
+    // CARIN LOGS PART
+    created_at = Date();  // created data is always new for the carin_logs there are no updates of a record only new ones
+    var logs =  atlas.db('carinDB').collection('carin_logs');
+    if (Array.isArray(log))
+    {
+       var i = 0;
+       for (i=0; i< log.length ; i++)
+       {
+          log[i].user_id = res[0]._id; 
+          log[i].creation_at = created_at;
+          log[i].update_at = updated_at;
+          await logs.insertOne(log[i]);
+       }
+    }
+    else
+    {
+      log.user_id = res[0]._id;  // link user_id of this log with the _id of the user in the users-collection
+      log.creation_at = created_at;
+      log.update_at = updated_at;
+      await logs.insertOne(log);
+    }
+    res = await logs.find({ user_id: res[0]._id }).limit(100).toArray();
+ 
+    if (Array.isArray(res))
+      retVal = res;
+  }catch(error)
+  {
+    success = 0;
+  }
+   
+  return success;
+  
+  //return {retVal, errorstr};
+
+}
+  

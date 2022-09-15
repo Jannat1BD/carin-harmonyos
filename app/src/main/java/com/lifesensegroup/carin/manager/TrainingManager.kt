@@ -34,6 +34,8 @@ object TrainingManager {
     private fun calculateTargetFibersFor(cycle: Int) : ProfileManager.TargetFibersValues {
         var lowActivityDuration: Long = 0
         var mediumHighActivityDuration: Long = 0
+        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+        if (sensorStr == "PRO") {
         DBManager.instance.getCycle(cycle)?.takeIf { it.isFinished && didDetectLeaksFor(it.number!!) }?.run {
             for (leak in this.getLeaks()) {
                 leak.getDuration()?.let { wetTime ->
@@ -53,7 +55,20 @@ object TrainingManager {
             return calculateTargetFibersFromAnswers()
         }
     }
+        else
+        {
+            return calculateTargetFibersFromAnswers() // only check the answer from customer
+        }
+    }
+    fun slowOrFastFibers() : String
+    {
 
+        if (calculateTargetFibersFromAnswers() == ProfileManager.TargetFibersValues.Slow)
+            return "slow"
+        else
+            return "fast"
+
+    }
     private fun calculateTargetFibersFromAnswers(): ProfileManager.TargetFibersValues {
         // FRA: I set "Slow" as default. Is it ok? Maybe ask Valer
         var targetFibers = ProfileManager.TargetFibersValues.Slow
@@ -122,7 +137,7 @@ object TrainingManager {
         val videos = mutableListOf<VideoExercise>()
         val weeklyVideoCodes = getStandardWeeklyVideoCodesFor(weeks)
 
-        val videosString = App.context().assets.open(App.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = Appl.context().assets.open(Appl.context().resources.getString(R.string.standard_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray: JSONArray = try {
@@ -189,7 +204,7 @@ object TrainingManager {
         val videos = mutableListOf<VideoExercise>()
         val weeklyVideoCodes = getPersonalisedWeeklyVideoCodesFor(weeks)
 
-        val videosString = App.context().assets.open(App.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
+        val videosString = Appl.context().assets.open(Appl.context().resources.getString(R.string.personalised_exercises_json_uri)).bufferedReader(Charsets.UTF_8).use {
             it.readText()
         }
         val videosArray = try {

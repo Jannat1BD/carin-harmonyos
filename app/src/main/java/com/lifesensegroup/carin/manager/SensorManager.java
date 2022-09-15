@@ -23,7 +23,7 @@ import com.lifesensegroup.carin.enumeration.SensorData;
 import com.lifesensegroup.carin.enumeration.Broadcast;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.interfaces.UpdateAlert;
-import com.lifesensegroup.carin.model.App;
+import com.lifesensegroup.carin.model.Appl;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.util.SensorEvent;
 
@@ -55,8 +55,8 @@ public class SensorManager {
     public synchronized static void createInstance() {
         if (instance == null) {
             instance = new SensorManager();
-            instance.context = App.context();
-            instance.bluetoothManager = (BluetoothManager) App.context().getSystemService(Context.BLUETOOTH_SERVICE);
+            instance.context = Appl.context();
+            instance.bluetoothManager = (BluetoothManager) Appl.context().getSystemService(Context.BLUETOOTH_SERVICE);
             instance.bluetoothAdapter = instance.bluetoothManager.getAdapter();
         }
     }
@@ -611,6 +611,20 @@ public class SensorManager {
         }
     }
 
+    public void startMeasureCarinMini() {
+        SettingsManager.getInstance().increaseLastCycleNumber();
+        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+        DBManager.instance.createCycle(measuringDayNumber, new Date());
+        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
+        SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
+
+    //    NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
+        NotificationsManager.getInstance().scheduleDailyNotifications(Appl.context()); // can be called many times according documentation so do not worry if you call this on more places
+
+        SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
+
+    }
+
     public void startMeasure() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
@@ -618,8 +632,8 @@ public class SensorManager {
         DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
 
-        NotificationsManager.getInstance().scheduleMeasureDayNotifications(App.context());
-        NotificationsManager.getInstance().scheduleDailyNotifications(App.context());
+        NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
+        NotificationsManager.getInstance().scheduleDailyNotifications(Appl.context());
 
         SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
 
@@ -652,6 +666,7 @@ public class SensorManager {
     private void updateSensorInfoIfNeeded(String sensorName, String sensorAddress) {
         String savedSensorName = SettingsManager.getInstance().get(Setting.StringType.SensorName);
         if (!sensorName.isEmpty()) {
+            // check if this lenght check can be removed
             if ((!savedSensorName.startsWith("LSG1") || savedSensorName.length() != 17) && (sensorName.startsWith("LSG1") && sensorName.length() == 17)) {
                 SettingsManager.getInstance().set(Setting.StringType.SensorName, sensorName);
                 SettingsManager.getInstance().set(Setting.StringType.SensorAddress, sensorAddress);

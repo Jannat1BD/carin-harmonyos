@@ -20,7 +20,7 @@ import com.google.android.material.tabs.TabLayout
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
 import com.lifesensegroup.carin.enumeration.WeightUnit
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.model.DateComponent
 import org.joda.time.*
 import java.lang.Math.round
@@ -45,14 +45,14 @@ fun String.isEmail() : Boolean {
 }
 
 fun AlertDialog.customized() {
-    this.findViewById<TextView>(R.id.alertTitle)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
+    this.findViewById<TextView>(R.id.alertTitle)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
     this.findViewById<TextView>(android.R.id.message)?.let {
-        it.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_medium)
+        it.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_medium)
         it.setLineSpacing(0f, 1.4f)
     }
-    this.getButton(AlertDialog.BUTTON_POSITIVE)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
-    this.getButton(AlertDialog.BUTTON_NEGATIVE)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
-    this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface = ResourcesCompat.getFont(App.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_POSITIVE)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_NEGATIVE)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
 }
 
 fun <E> MutableList<E>.addAllIfNotExist(elements: Collection<E>) {
@@ -73,25 +73,25 @@ fun MaterialButton.containedFalseDisabled() {
 
 fun Date.offsetFrom(date: Date) : DateComponent? {
     Years.yearsBetween(LocalDateTime(date), LocalDateTime(this)).years.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.years))
+        return DateComponent(it, Appl.context().resources.getString(R.string.years))
     }
     Months.monthsBetween(LocalDateTime(date), LocalDateTime(this)).months.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.months))
+        return DateComponent(it, Appl.context().resources.getString(R.string.months))
     }
     Weeks.weeksBetween(LocalDateTime(date), LocalDateTime(this)).weeks.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.weeks))
+        return DateComponent(it, Appl.context().resources.getString(R.string.weeks))
     }
     Days.daysBetween(LocalDateTime(date), LocalDateTime(this)).days.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.days))
+        return DateComponent(it, Appl.context().resources.getString(R.string.days))
     }
     Hours.hoursBetween(LocalDateTime(date), LocalDateTime(this)).hours.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.hours))
+        return DateComponent(it, Appl.context().resources.getString(R.string.hours))
     }
     Minutes.minutesBetween(LocalDateTime(date), LocalDateTime(this)).minutes.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.minutes))
+        return DateComponent(it, Appl.context().resources.getString(R.string.minutes))
     }
     Seconds.secondsBetween(LocalDateTime(date), LocalDateTime(this)).seconds.takeIf { it > 0 }?.let {
-        return DateComponent(it, App.context().resources.getString(R.string.seconds))
+        return DateComponent(it, Appl.context().resources.getString(R.string.seconds))
     }
     return null
 }

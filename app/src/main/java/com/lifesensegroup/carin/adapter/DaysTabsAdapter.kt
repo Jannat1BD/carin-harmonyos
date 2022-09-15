@@ -4,7 +4,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentStatePagerAdapter
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
 
 class DaysTabsAdapter(fragmentManager: FragmentManager, private val fragments: List<MeasuringDayFragment>) : FragmentStatePagerAdapter(fragmentManager) {
@@ -18,7 +18,7 @@ class DaysTabsAdapter(fragmentManager: FragmentManager, private val fragments: L
     }
 
     override fun getPageTitle(position: Int): CharSequence? {
-        return String.format(App.context().resources.getString(R.string.day), fragments[position].dayNumber)
+        return String.format(Appl.context().resources.getString(R.string.day), fragments[position].dayNumber)
     }
 
 }

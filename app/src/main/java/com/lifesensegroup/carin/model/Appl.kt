@@ -18,14 +18,15 @@ import com.lifesensegroup.carin.util.Utils
 import io.realm.Realm
 import io.realm.RealmConfiguration
 
-class App : Application() {
+
+class Appl : Application() {
 
     init {
         instance = this
     }
 
     companion object {
-        private lateinit var instance: App
+        private lateinit var instance: Appl
 
         @JvmStatic
         fun context() : Context {
@@ -39,9 +40,12 @@ class App : Application() {
         Realm.init(this)
         val realmConfiguration = RealmConfiguration.Builder()
                 .schemaVersion(DBManager.schemaVersion)
+                .allowWritesOnUiThread(true) //  needit for now else it crashes TODO: there might be a reason it is default off..
                 .migration(MyRealmMigration())
                 .build()
         Realm.setDefaultConfiguration(realmConfiguration)
+
+
 
         //// Initializations
         SettingsManager()

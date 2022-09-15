@@ -6,7 +6,7 @@ import com.lifesensegroup.carin.dfu.DfuService
 import com.lifesensegroup.carin.dfu.MyDfuProgressListenerAdapter
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.interfaces.UpdateAlert
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import no.nordicsemi.android.dfu.DfuBaseService
 import no.nordicsemi.android.dfu.DfuServiceController
 import no.nordicsemi.android.dfu.DfuServiceInitiator
@@ -24,8 +24,8 @@ object SensorFirmwareUpdateManager {
 
     @Throws(Resources.NotFoundException::class)
     private fun copyFirmwareFileFromAssetToCache() {
-        val inputStream = App.context().resources.openRawResource(R.raw.ble_app_v272)
-        val tempFile = File(App.context().cacheDir, fwFileName)
+        val inputStream = Appl.context().resources.openRawResource(R.raw.ble_app_v272)
+        val tempFile = File(Appl.context().cacheDir, fwFileName)
         tempFilePath = tempFile.absolutePath
         val outputStream = FileOutputStream(tempFile)
         inputStream.copyTo(outputStream)
@@ -44,8 +44,8 @@ object SensorFirmwareUpdateManager {
                         .setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true)
                         .setBinOrHex(DfuBaseService.TYPE_APPLICATION, null, tempFilePath)
                         .setInitFile(null, null)
-                        .start(App.context(), DfuService::class.java)
-                DfuServiceListenerHelper.registerProgressListener(App.context(), MyDfuProgressListenerAdapter(alert))
+                        .start(Appl.context(), DfuService::class.java)
+                DfuServiceListenerHelper.registerProgressListener(Appl.context(), MyDfuProgressListenerAdapter(alert))
             }
         }
     }

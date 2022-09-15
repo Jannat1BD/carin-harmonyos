@@ -3,7 +3,7 @@ package com.lifesensegroup.carin.enumeration
 import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 
 enum class Sentiment(val score: Int, @StringRes private val string: Int, @StringRes private val description: Int, @ColorRes private val colour: Int) {
     VeryDissatisfied(1, R.string.sentiment_1, R.string.sentiment_1_description, R.color.rating_sentiment_1),
@@ -13,15 +13,15 @@ enum class Sentiment(val score: Int, @StringRes private val string: Int, @String
     VerySatisfied(5, R.string.sentiment_5, R.string.sentiment_5_description, R.color.rating_sentiment_5);
 
     fun getString() : String {
-        return App.context().resources.getString(this.string)
+        return Appl.context().resources.getString(this.string)
     }
 
     fun getDescription() : String {
-        return App.context().resources.getString(this.description)
+        return Appl.context().resources.getString(this.description)
     }
 
     fun getColour() : Int {
-        return App.context().resources.getColor(this.colour)
+        return Appl.context().resources.getColor(this.colour)
     }
 
     companion object {

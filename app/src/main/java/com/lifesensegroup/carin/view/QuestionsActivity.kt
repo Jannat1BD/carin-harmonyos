@@ -11,11 +11,12 @@ import android.view.MotionEvent
 import android.view.View
 
 import com.lifesensegroup.carin.R
-
+import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.util.disableTouch
@@ -117,14 +118,21 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
             setAnsweredQuestions()
 
+            var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+
             val i: Intent
+            if (sensorStr == "PRO") {
             if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
                 i = Intent(this, PairNewSensor::class.java)
                 i.putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
             } else {
                 i = Intent(this, Home::class.java)
             }
-
+            }
+            else  // for carin training and carin
+            {
+                 i = Intent(this, ExercisesActivity::class.java)
+            }
             /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
             val finishIntroIntent = Intent(IntroActivity.INTENT_FINISH_INTRO)
             sendBroadcast(finishIntroIntent)

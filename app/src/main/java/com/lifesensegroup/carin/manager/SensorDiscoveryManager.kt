@@ -14,10 +14,11 @@ import android.os.Handler
 import android.os.ParcelUuid
 import android.util.Log
 import android.widget.Toast
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
-import com.lifesensegroup.carin.model.App
+import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.Utils
 import no.nordicsemi.android.support.v18.scanner.BluetoothLeScannerCompat
@@ -46,8 +47,14 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
     private var scanner = BluetoothLeScannerCompat.getScanner()
     private var isScanning = false
 
+   // private val requestMultiplePermissions =
+   //     registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
+   //         permissions.entries.forEach {
+   //             Log.d("test006", "${it.key} = ${it.value}")
+   //         }
+   //     }
     fun shouldStartDiscovery() {
-        if (App.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+        if (Appl.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
             activity?.let { activity ->
                 activity.registerReceiver(broadcastReceiver, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED))
 
@@ -55,7 +62,21 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
                     if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                         scanBleDevices(true)
                     } else {
-                        Utils.askForAccessFineLocationPermission(activity)
+
+                        //check android12+
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                          //  requestMultiplePermissions.launch(arrayOf(
+                          //      Manifest.permission.BLUETOOTH_SCAN,
+                          //      Manifest.permission.BLUETOOTH_CONNECT))
+                            ActivityCompat.requestPermissions(
+                                activity,
+                                arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADMIN),
+                                1
+                            )
+                        }
+                        else {
+                            Utils.askForAccessFineLocationPermission(activity)
+                        }
                     }
                 } else {
                     scanBleDevices(true)
@@ -101,7 +122,7 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
         val settings = ScanSettings.Builder()
                 .setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES)
                 .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
-                .setUseHardwareBatchingIfSupported(true)
+                .setUseHardwareBatchingIfSupported(false)
                 .build()
 
         fun startScanning() {

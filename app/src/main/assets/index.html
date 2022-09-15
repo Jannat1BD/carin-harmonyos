@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <style>
+  
+html, body {margin: 0; height: 100%; overflow: hidden}
+  
+progress[value] {
+  /* Reset the default appearance */
+  -webkit-appearance: none;
+   appearance: none;
+
+  width: 80vw;
+  height: 10vh;
+}
+progress[value]::-webkit-progress-bar {
+  background-color: #eee;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25) inset;
+}
+
+progress[value]::-webkit-progress-value {
+  
+   background-image:
+
+	   -webkit-linear-gradient(left, #15B4B0, #40E4E0);
+	   
+    border-radius: 8px; 
+
+}
+.customfont{
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+h2{
+  color: #696969;
+  text-align:center;
+  margin-left: 8px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  
+}
+
+.rcorners{
+  border-radius: 25px;
+   background: #73AD21;
+    padding: 20px; 
+  width: 30%;
+  height: 30%;  
+}
+
+
+
+// flex box for the row with video picture, text and info button
+
+* {box-sizing: border-box;}
+
+    
+.wrapper > div {
+    border-radius: 5px;
+    background-color:white;
+    
+   // padding: 1em;
+	
+   //the background color was  rgb(207,232,220) before
+	
+}
+.wrapper {
+  display: flex;
+  align-items: center;
+  height: 10vh;
+
+  margin-left: 6.5vw;
+  margin-right: 2vw;
+
+}
+
+.flexGrow{
+  flex: 1;
+}
+
+
+
+button {
+  margin-top: 10vh;
+  margin-left: 1vw;
+  margin-right: 1vw;
+  margin-bottom: 10vh;
+  
+  background-color: #15B4B0;
+   border-radius: 3vw;
+   border-color: #15B4B0;
+   box-shadow: 0.2vw 0.4vw #888888;
+
+
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-size: 10vh;
+  width : 96vw;
+  height: 30vh;
+}
+button:focus { outline-style: none; }
+
+.txt{
+  top-margin: 4vh;
+  font-size: 10vh;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin-left: 15px;
+  color: grey;
+  
+ 
+}
+
+.horizontalLine {
+  height: 2vh;
+  width: 100%
+}
+
+</style>
+<body>
+  
+<hr class = "horizontalLine">
+
+<button  class = "customfont" onclick="startChallenge()" id="start" type="button">Start Carin Challenge</button>
+  
+<h2 class = "txt" > Progress   </h2>
+  
+ 
+</div>  
+
+ <div width="90%" class = "wrapper">
+  <div>
+    <progress id="progressbar"  max="100" value="20"></progress>
+  </div>
+
+    <h3 id = "percTxt"> 50% </h3>
+
+ </div>
+
+<script src="nativeInterface.js"></script>
+
+</body>
+
+</html>
+
