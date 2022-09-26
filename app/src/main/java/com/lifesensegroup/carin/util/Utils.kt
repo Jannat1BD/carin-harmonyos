@@ -238,6 +238,34 @@ object Utils {
         return (netInfo != null && netInfo.isConnected)
     }
 
+    fun showStartSyncDialog(activity: Activity) {
+        if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
+            AlertDialog.Builder(activity)
+                .setTitle("start sync")
+                .setMessage("get all the events from the sensor hardware")
+                .setPositiveButton(R.string.start) { _,_ -> SensorManager.getInstance().startSync() }
+                .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+                .show()
+                .customized()
+        } else {
+            AlertDialog.Builder(activity)
+                .setTitle("start sync")
+
+                .setMessage(R.string.start_measuring_no_sensor_details)
+                .setPositiveButton(R.string.pair_and_start) { _,_ ->
+                    val i = Intent(activity, PairNewSensor::class.java)
+                    i.putExtra(PairNewSensor.EXTRA_SHOULD_CONNECT_AFTER_CLOSING, true)
+                    activity.startActivity(i)
+                }
+                .setNeutralButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+                .setMessage(R.string.start_measuring_no_sensor_details)
+
+                .show()
+                .customized()
+        }
+    }
+
+
     fun showStartMeasuringDialog(activity: Activity) {
         if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             AlertDialog.Builder(activity)
