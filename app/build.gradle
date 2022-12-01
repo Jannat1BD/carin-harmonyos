@@ -12,8 +12,8 @@ android {
         applicationId "com.lifesensegroup.carin"
         minSdkVersion 21  // needs to change back to 21 (26 is Android 8 and above), but does not compile because of testing framework
         targetSdkVersion 30
-        versionCode 163
-        versionName "2.5.39"
+        versionCode 164
+        versionName "2.5.40"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary true
         testInstrumentationRunnerArguments clearPackageData: 'true'

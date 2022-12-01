@@ -341,6 +341,7 @@ class ExercisesActivity : AppCompatActivity()  {
         setWeekTitle()
         btnClose.setOnClickListener {finish()}
 
+
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr == "PRO") {
             val layoutWV = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version

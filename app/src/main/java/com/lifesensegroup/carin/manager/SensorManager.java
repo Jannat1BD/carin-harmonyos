@@ -17,6 +17,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
 
+import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.SensorCommand;
 import com.lifesensegroup.carin.enumeration.SensorData;
@@ -118,6 +119,9 @@ public class SensorManager {
     }
 
     private void scanForSensors(){
+
+        sendSyncingStatusBroadcastTxt("looking for sensors");
+
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -125,6 +129,7 @@ public class SensorManager {
                 if(BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)){
                     final int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
                     switch(state) {
+
                         case BluetoothAdapter.STATE_OFF:
                             Log.d("Bluetooth", "OFF");
                             break;
@@ -150,6 +155,7 @@ public class SensorManager {
                                 if(deviceName.equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                                     autoReconnect = false;
                                     bluetoothAdapter.cancelDiscovery();
+                                    sendSyncingStatusBroadcastTxt("synchronizing_with_the_sensor");
                                     startCommunication(device);
                                 }
                             }
@@ -192,6 +198,7 @@ public class SensorManager {
                     case STATE_DISCONNECTED:
                         Log.d("Gatt", "Disconnected");
                         sendConnectionStatusBroadcast(false);
+                        sendSyncingStatusBroadcastTxt("");  // clear sync text
                         break;
                 }
             }
@@ -348,6 +355,7 @@ public class SensorManager {
 
  		if (!input.contains("{")) // no json format so no event
         {
+        //    sendSyncingStatusBroadcastTxt("");
             if (expectingFirmwareVersion == 1) {
                 expectingFirmwareVersion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
                 String str2 = chopOffBadCharacters(input);
@@ -388,21 +396,21 @@ public class SensorManager {
                         currentEventFromSensor = 0; // should not happen
                     }
 
-                    if (SensorManagerExternals.INSTANCE.getExpectedEvent() > currentEventFromSensor) // we are in sync
-                    {
-                      //  Timer timer = new Timer();
-                      //  timer.schedule(sendSyncingStatusBroadcast(false,0), 0,500);
-
-                        Intent i = new Intent();
-                        i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
-
-                        String txt =  "sensor in sync ";
-                        i.putExtra("eventInfo", txt);
-                        LocalBroadcastManager.getInstance(context).sendBroadcast(i);
-
-                        Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
-                        worker.schedule(task, 3, TimeUnit.SECONDS);
-
+                    if (SensorManagerExternals.INSTANCE.getExpectedEvent() > currentEventFromSensor) // we are in sync TODO: make function because is used also a few lines from here
+                   {
+  //                    //  Timer timer = new Timer();
+  //                    //  timer.schedule(sendSyncingStatusBroadcast(false,0), 0,500);
+//
+  //                      Intent i = new Intent();
+  //                      i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+//
+  //                      String txt =  "sensor in sync ";
+  //                      i.putExtra("eventInfo", txt);
+  //                      LocalBroadcastManager.getInstance(context).sendBroadcast(i);
+//
+  //                      Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
+   //                     worker.schedule(task, 3, TimeUnit.SECONDS);
+                        sendSyncingStatusBroadcastTxt("lasttimesynced");
                     }
                 }
                 // clear event
@@ -428,20 +436,19 @@ public class SensorManager {
                     readingOutEvent = true;
                 } else {
                     // everything is readout, send commands if in pipeline
+                    if (!onlySyncNoMeasurering)
+                        sendSyncingStatusBroadcastTxt("");
+                    if ((onlySyncNoMeasurering) && (currentEventFromSensor == 0))
+                        sendSyncingStatusBroadcastTxt("lasttimesynced");
                     if ((onlySyncNoMeasurering) && (currentEventFromSensor > 0))
                     {
                         sendClearFlash();  // everything read out by sync so clear flash
                         onlySyncNoMeasurering = false;
+                        sendSyncingStatusBroadcastTxt("lasttimesynced");
+                     //   Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
+                     //   worker.schedule(task, 30, TimeUnit.SECONDS);
                     }
-                    Intent i = new Intent();
-                    i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
 
-                    String txt =  "sensor in sync ";
-                    i.putExtra("eventInfo", txt);
-                    LocalBroadcastManager.getInstance(context).sendBroadcast(i);
-
-                    Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
-                    worker.schedule(task, 3, TimeUnit.SECONDS);
                     delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command and exec send commands
                 }
 
@@ -516,6 +523,7 @@ public class SensorManager {
                if(device.getName().equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                    found = true;
                    startCommunication(device);
+                   sendSyncingStatusBroadcastTxt("looking for sensors");
                    break;
                }
            }
@@ -634,8 +642,16 @@ public class SensorManager {
         }
     }
 
+    private void sendSyncingStatusBroadcastTxt(String txt)
+    {
+        Intent i = new Intent();
+        i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+        i.putExtra("eventInfo", txt);
+        LocalBroadcastManager.getInstance(context).sendBroadcast(i);
+    }
+
     private void sendSyncingStatusBroadcast(boolean newStatus, int nrOfEvents) {
-        if (readingOutEvent != newStatus) {
+        if ((readingOutEvent != newStatus) && (nrOfEvents > 0)) {
             readingOutEvent = newStatus;
             Intent i = new Intent();
             i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());

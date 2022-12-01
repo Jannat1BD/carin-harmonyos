@@ -1,13 +1,15 @@
 package com.lifesensegroup.carin.view
 
-import android.content.*
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import android.view.View
-import android.widget.Toast
 import androidx.core.content.res.ResourcesCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
@@ -17,10 +19,13 @@ import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
+import com.lifesensegroup.carin.util.offsetFrom
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import kotlinx.android.synthetic.main.activity_home.*
-import org.jetbrains.anko.*
+import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.toast
 import java.util.*
+
 
 class Home : AppCompatActivity() {
 
@@ -57,7 +62,7 @@ class Home : AppCompatActivity() {
         setUISensorConnected()
         CycleManager.instance.finishCyclesIfNeeded()
         SensorManager.getInstance().setSensorCommunication(false)
-        setUISyncStatus("")
+        setUISyncStatus("",false)
         setSensorCycleStatus()
 
         if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
@@ -255,12 +260,33 @@ class Home : AppCompatActivity() {
     private fun setSyncStatusBroadcastReceiver() {
         syncStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
+
+                var blink = true;
                 var  txt = ""
                 txt = intent?.getStringExtra("eventInfo").toString();
 
+                if (txt == "looking for sensors")
+                  txt = getString(R.string.looking_for_sensors)  // quick fix ... R.string is only working in the GUI
+                if (txt == "synchronizing_with_the_sensor")
+                    txt = getString(R.string.synchronizing_with_the_sensor);
+                if (txt == "lasttimesynced") {
+                    blink = false;
+
+                    SettingsManager.instance.set(Setting.DateType.LastTimeDidSensorSync, Date())
+
+                    var date = Date()
+                    txt =
+                        String.format(resources.getString(R.string.last_time_synced), 1, "sec")
 
 
-                setUISyncStatus(txt)
+                //    txt = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
+                //        Date().offsetFrom(date)?.let { dateComponent ->
+                //            String.format(resources.getString(R.string.last_time_synced), dateComponent.value, dateComponent.timeUnit)
+                //        }
+                //    } ?: resources.getString(R.string.never_linked)
+
+                }
+                setUISyncStatus(txt, blink)
             }
         }
         val intentFilter = IntentFilter()
@@ -274,15 +300,24 @@ class Home : AppCompatActivity() {
         intent.putExtra("data", "Nothing to see here, move along.");
     }
 
-    private fun setUISyncStatus(txt : String) {
-        if (SensorManager.getInstance().isReadingOutEvent) {
+    private fun setUISyncStatus(txt : String, blink: Boolean) {
+   //     if (SensorManager.getInstance().isReadingOutEvent) {
              tvSyncStatus.visibility = View.VISIBLE
-             val blinkAnimation = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)
-             tvSyncStatus.startAnimation(blinkAnimation)
+
+            if (blink == true) {
+                val blinkAnimation =
+                    android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)
+                tvSyncStatus.startAnimation(blinkAnimation)
+            }
+            else
+            {
+                tvSyncStatus.clearAnimation()
+            }
+
              tvSyncStatus.text =  txt
-        } else {
-             tvSyncStatus.clearAnimation()
-             tvSyncStatus.visibility = View.INVISIBLE
-        }
+   //     } else {
+   //          tvSyncStatus.clearAnimation()
+   //          tvSyncStatus.visibility = View.INVISIBLE
+   //     }
     }
 }
