@@ -182,5 +182,11 @@
     <string name="start_carin_challenge_question">カリンチャレンジを行って次のサイクルに進みますか？</string>
     <string name="wrong_code">暗証番号が間違っています。もう一度入力してください。</string>
     <string name="rate_condition_question_end">カリントレーニングの後で漏れの回数はどうなりましたか？</string>
+    <string name="daily_notifications_channel">毎日の通知</string>
+    <string name="looking_for_sensors">センサーを探す</string>
+    <string name="unlock_code">暗証番号入力</string>
+    <string name="type_number">番号入力</string>
+    <string name="Welcome_to_carin_continue">毎週末のカリンチャレンジで改善度をチェックしましょう</string>
+    <string name="start_training_challenge_question">尿漏れせずに何回ジャンプできますか？尿漏れするまでジャンプを続けその回数を記録しましょう。その後、下着を換えてスクワットを始めましょう。尿漏れがおきるまで何秒間骨盤底筋を引締めていられるか記録します。”</string>
 
 </resources>
