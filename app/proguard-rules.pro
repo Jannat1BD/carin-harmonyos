@@ -8,6 +8,7 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+-keep class androidx.core.app.CoreComponentFactory { *; } 
 
 # If your project uses WebView with JS, uncomment the following
 # and specify the fully qualified class tvName to the JavaScript interface

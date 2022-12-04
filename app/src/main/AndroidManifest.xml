@@ -60,7 +60,8 @@
                 android:resource="@xml/file_provider_path" />
         </provider>
 
-        <receiver android:name=".manager.NotificationsManager">
+        <receiver android:name=".manager.NotificationsManager"
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="com.lsg.carin.model.NotificationsManager" />
@@ -71,6 +72,7 @@
 
         <activity
             android:name=".view.SplashActivity"
+            android:exported="false"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait">
             <intent-filter>
