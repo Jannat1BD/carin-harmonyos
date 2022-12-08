@@ -39,8 +39,8 @@ import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
 import org.json.JSONObject
-
-
+import java.util.*
+import kotlin.collections.ArrayList
 
 
 class ExercisesActivity : AppCompatActivity()  {
@@ -287,7 +287,15 @@ class ExercisesActivity : AppCompatActivity()  {
             if (resultCode == Activity.RESULT_OK) {
 
                 //SensorManager.getInstance().startMeasureCarinMini();
+                // carin challenge link
+
+                var language = Locale.getDefault().getLanguage()
                 var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+
+                if (language == "en")
+                {
+                    link = "https://player.vimeo.com/progressive_redirect/playback/778761349/rendition/360p/file.mp4?loc=external&signature=dbebdf0dce6177ec7e4d42108c65f48edf1c4048e194a2214bdc4955a8f1ed40"
+                }
 
 
                 //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"

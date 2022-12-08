@@ -61,7 +61,7 @@
         </provider>
 
         <receiver android:name=".manager.NotificationsManager"
-            android:exported="false">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="com.lsg.carin.model.NotificationsManager" />
@@ -72,7 +72,7 @@
 
         <activity
             android:name=".view.SplashActivity"
-            android:exported="false"
+            android:exported="true"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait">
             <intent-filter>
