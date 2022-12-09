@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.RequestCode
+import com.lifesensegroup.carin.util.Utils.askForAccessFineLocationPermission
 import java.util.*
 
 object BluetoothUtils {
@@ -21,7 +22,7 @@ object BluetoothUtils {
 
     fun askToTurnOnBluetoothIfNeeded(activity: Activity) {
 
-
+        askForAccessFineLocationPermission(activity);
         val btManager = activity.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager?
         btManager?.adapter?.let {
             if (!it.isEnabled) {

@@ -114,8 +114,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             val i: Intent
             if (sensorStr == "PRO") {
 
-                askToTurnOnBluetoothIfNeeded(this);
-
+               // askToTurnOnBluetoothIfNeeded(this);
             }
         }
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
@@ -123,6 +122,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             ((viewPager.adapter as QuestionsPagerAdapter).getItem(targetPage) as QuestionDelegate).setNextButton()
             setBackArrowButton()
         }
+
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
@@ -134,7 +134,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             val i: Intent
             if (sensorStr == "PRO") {
 
-             //   askToTurnOnBluetoothIfNeeded(this);
+
 
                 if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
                     i = Intent(this, PairNewSensor::class.java)

@@ -28,6 +28,7 @@ import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.interfaces.SensorBlinkerDelegate
 import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
 import com.lifesensegroup.carin.manager.*
+import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.SensorActionPopup
 import com.lifesensegroup.carin.view.fragment.SensorActionPopupFragment
@@ -61,6 +62,9 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pair_new_sensor)
+
+
+        BluetoothUtils.askToTurnOnBluetoothIfNeeded(this);
 
         comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
         shouldConnectAfterClosing = intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)

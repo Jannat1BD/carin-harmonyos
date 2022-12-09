@@ -116,7 +116,13 @@ class GeneralWebActivity : AppCompatActivity() {
             }
             else
             {
-                webView.loadUrl("https://appassets.androidplatform.net/assets/Carin App - Help Page - Carin - Pelvic Floor Train_EN.html")
+                if (cur=="JP")
+                {
+                    webView.loadUrl("https://appassets.androidplatform.net/assets/Carin App - Help Page - Carin - Pelvic Floor Train_JP.html")
+                }
+                else {
+                    webView.loadUrl("https://appassets.androidplatform.net/assets/Carin App - Help Page - Carin - Pelvic Floor Train_EN.html")
+                }
             }
            }
             else {
