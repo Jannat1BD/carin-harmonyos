@@ -106,7 +106,7 @@ class GeneralWebActivity : AppCompatActivity() {
 
         if (b != null) value = b.getInt("key")
         if (value == 1) {
-           val cur=  Locale.getDefault().getDisplayLanguage()
+           val cur=  Locale.getDefault().getDisplayLanguage()  // should give a (long) readable string iso getLanguage() which should give 2 letters
            var t = "Nederlands"
             var l = "NL"
 
@@ -116,7 +116,7 @@ class GeneralWebActivity : AppCompatActivity() {
             }
             else
             {
-                if (cur=="JP")
+                if ((cur=="JP") || (cur == "日本語") || (cur == "ja"))
                 {
                     webView.loadUrl("https://appassets.androidplatform.net/assets/Carin App - Help Page - Carin - Pelvic Floor Train_JP.html")
                 }

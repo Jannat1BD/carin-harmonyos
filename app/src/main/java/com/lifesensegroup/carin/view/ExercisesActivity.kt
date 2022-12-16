@@ -292,7 +292,7 @@ class ExercisesActivity : AppCompatActivity()  {
                 var language = Locale.getDefault().getLanguage()
                 var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
 
-                if ((language == "jp" ) || (language == "JP"))
+                if ((language == "jp" ) || (language == "JP") || (language == "日本語") || (language == "ja"))
                 {
                     link = "https://player.vimeo.com/progressive_redirect/playback/778761349/rendition/360p/file.mp4?loc=external&signature=dbebdf0dce6177ec7e4d42108c65f48edf1c4048e194a2214bdc4955a8f1ed40"
                 }
@@ -423,7 +423,7 @@ class ExercisesActivity : AppCompatActivity()  {
             var language = Locale.getDefault().getLanguage();
 
             var url = "file:///android_asset/index.html"
-            if ((language == "jp" ) || (language == "JP"))
+            if ((language == "jp" ) || (language == "JP") ||  (language ==  "日本語") || (language == "ja")) // incase the specs are changing ;)
             {
                  url = "file:///android_asset/index_JP.html"
 
