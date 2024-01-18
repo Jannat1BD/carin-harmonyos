@@ -39,8 +39,8 @@ import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.uiThread
 import org.json.JSONObject
-
-
+import java.util.*
+import kotlin.collections.ArrayList
 
 
 class ExercisesActivity : AppCompatActivity()  {
@@ -287,7 +287,15 @@ class ExercisesActivity : AppCompatActivity()  {
             if (resultCode == Activity.RESULT_OK) {
 
                 //SensorManager.getInstance().startMeasureCarinMini();
+                // carin challenge link
+
+                var language = Locale.getDefault().getLanguage()
                 var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+
+                if ((language == "jp" ) || (language == "JP") || (language == "日本語") || (language == "ja"))
+                {
+                    link = "https://player.vimeo.com/progressive_redirect/playback/778761349/rendition/360p/file.mp4?loc=external&signature=dbebdf0dce6177ec7e4d42108c65f48edf1c4048e194a2214bdc4955a8f1ed40"
+                }
 
 
                 //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
@@ -340,6 +348,7 @@ class ExercisesActivity : AppCompatActivity()  {
 
         setWeekTitle()
         btnClose.setOnClickListener {finish()}
+
 
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         if (sensorStr == "PRO") {
@@ -411,10 +420,15 @@ class ExercisesActivity : AppCompatActivity()  {
             wv1!!.getSettings().setDomStorageEnabled(true);
   //          wv1!!.addJavascriptInterface(JSBridge { this.startChallenge() },"JSBridge")
             wv1!!.setWebViewClient(MyBrowser())
+            var language = Locale.getDefault().getLanguage();
 
+            var url = "file:///android_asset/index.html"
+            if ((language == "jp" ) || (language == "JP") ||  (language ==  "日本語") || (language == "ja")) // incase the specs are changing ;)
+            {
+                 url = "file:///android_asset/index_JP.html"
 
-            val url = "file:///android_asset/index.html"
-            //val url = "file:///android_asset/www/progress/index.html"
+            }
+           //val url = "file:///android_asset/www/progress/index.html"
                 wv1!!.getSettings().setMinimumFontSize(1);
                 wv1!!.getSettings().setMinimumLogicalFontSize(1);
             wv1!!.getSettings().loadsImagesAutomatically = true
@@ -485,9 +499,6 @@ class ExercisesActivity : AppCompatActivity()  {
         if (TrainingManager.getTrainingWeek() > 1) list.add(ButtonEntity())
         return list
     }
-
-
-
 
 
     private fun SendProgress() {

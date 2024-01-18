@@ -121,7 +121,17 @@ public class NotificationsManager extends BroadcastReceiver {
         Intent i = new Intent(context, NotificationsManager.class);
         i.putExtra("requestCode", requestCode);
         i.putExtra("lifesense", true);
-        PendingIntent pi = PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        PendingIntent pi;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            pi =  PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }else {
+            pi = PendingIntent.getBroadcast(context, requestCode, i,  PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }
+
+
         Calendar newAlarm = (Calendar) time.clone();
         newAlarm.add(Calendar.DAY_OF_MONTH, daysToAdd);
 
@@ -132,7 +142,16 @@ public class NotificationsManager extends BroadcastReceiver {
         Intent i = new Intent(context, NotificationsManager.class);
         i.putExtra("requestCode", requestCode);
         i.putExtra("lifesense", true);
-        PendingIntent pi = PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        PendingIntent pi;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            pi =  PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }else {
+            pi = PendingIntent.getBroadcast(context, requestCode, i,  PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }
+
         Calendar newAlarm = (Calendar) time.clone();
         newAlarm.add(Calendar.DAY_OF_MONTH, daysToAdd);
         alarmManager.set(AlarmManager.RTC_WAKEUP, newAlarm.getTimeInMillis(), pi);
@@ -163,7 +182,15 @@ public class NotificationsManager extends BroadcastReceiver {
         stackBuilder.addNextIntent(resultIntent);
         }
 
-        PendingIntent contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent contentIntent;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+              contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }else {
+            contentIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }
+
 
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setColor(context.getResources().getColor(R.color.lifesense_light_purple))
@@ -239,7 +266,16 @@ public class NotificationsManager extends BroadcastReceiver {
 
     public void cancelAlarm(int requestCode, AlarmManager alarmManager, Context context) {
         Intent i = new Intent(context, NotificationsManager.class);
-        PendingIntent pi = PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pi;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            pi = PendingIntent.getBroadcast(context, requestCode, i,PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }else {
+            pi = PendingIntent.getBroadcast(context, requestCode, i, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        }
+
+
         alarmManager.cancel(pi);
     }
 

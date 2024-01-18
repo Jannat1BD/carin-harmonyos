@@ -1,0 +1,227 @@
+ /* some defines tobe used in different classes so we always have the same values */
+ :root {
+  /* here we use vh as unit wich is perc of the screen height so it scales with the screen size height */
+ --custom-height_number_input: 9vh; /* the size of the number input*/
+}
+
+/* css settings for the jump and squad images */
+div.images {
+ background-position: center center;
+ background-repeat: no-repeat;
+ background-size: contain;
+ height: 14vh;
+ width: 25vh;
+}
+/* images are included via URL in the stylesheet
+*/
+div.img1 {
+
+ border-radius: 10px;
+ border: 2px solid grey;
+ }
+
+div.img2 {
+
+ border-radius: 10px;
+ border: 2px solid grey;
+}
+
+/* activity selection images */ 
+img{
+  display: block;
+  height: 14vh;
+  width: 18vh;
+
+}
+
+
+/*  when scrolling is not needed anymore  enable next line 
+html, body {margin: 0; height: 100%; overflow: hidden} */
+
+/* center is used to center the text and other block elements */
+.center {
+ display: block;
+ margin-left: auto;
+ margin-right: auto;
+ margin-top: 1%;
+ width: 50%;
+}
+
+.extraWide {
+
+ width: 80%;
+}
+
+.txt{
+ text-align: center;
+ font-size: 2vh;
+ color:
+#7e6779;
+ 
+ 
+}
+
+.txtBig{
+ text-align: center;
+ font-size: 3vh;
+ font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+ color:
+#7e6779;
+ 
+}
+
+/* settings for the continue button */
+
+
+/* to display the activity images next to eachother we use a flexbox            */
+/* see: https://www.quackit.com/css/flexbox/tutorial/  for more details how to  */ 
+/* use a flexbox                                                                */
+
+.row {
+ display: flex;
+ justify-content: space-between;
+}
+
+.columnImage {
+ flex-grow: 0; 
+ flex-shrink: 0; 
+ flex-basis: 45%;
+ border-radius: 10px;
+ border: 2px solid grey;
+}
+
+/* number input settings */
+
+/* we use a normal number input but wit the apearance of a textfield */
+input[type="number"] {
+ -webkit-appearance: textfield;
+ -moz-appearance: textfield;
+ appearance: textfield;
+ color:
+#7e6779;
+ 
+}
+
+/* disable the normal spinner of the web browser (we are going to make customs) */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+ -webkit-appearance: none;
+ color:
+#7e6779;
+ 
+}
+
+.number-input {
+ border: 2px solid #ddd;
+ display: inline-flex;
+ border-radius: 25px;
+ color:
+#7e6779;
+ 
+ 
+}
+
+.number-input,
+.number-input * {
+ box-sizing: border-box;
+ color:
+#7e6779;
+ 
+}
+
+.number-input button {
+ outline:none;
+ -webkit-appearance: none;
+ background-color: transparent;
+ border: none;
+ align-items: center;
+ justify-content: center;
+ width: 3rem;
+ height: var(--custom-height_number_input);
+ cursor: pointer;
+ margin: 0;
+ position: relative;
+ color:
+#7e6779;
+ 
+}
+
+/* make the custom part before and after the input box */
+.number-input button:before,
+.number-input button:after {
+ display: inline-block;
+ position: absolute;
+ content: '';
+ width: 1rem;
+ height: 2px;   /* the thickness of the + and - sign */
+ background-color: #212121;
+ transform: translate(-50%, -50%);
+ color:
+#7e6779;
+ 
+}
+.number-input button.plus:after {
+ transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.number-input input[type=number] {
+ font-family: sans-serif;
+ max-width: 5rem;
+ padding: .5rem;
+ border: solid #ddd;
+ border-width: 0 2px;
+ font-size: 2rem;  /* font size of the number */
+ height: var(--custom-height_number_input);
+ font-weight: bold;
+ text-align: center;
+ color:
+#7e6779;
+ 
+}
+
+/* to make the custom number input centered */
+.centeredInput {
+ height:var(--custom-height_number_input); 
+ /* absolute means it will still scroll with the screen but it does not 
+     take any space for its own, so it is ignored by all other elements 
+     see:  https://www.w3schools.com/css/css_positioning.asp  */
+ position: absolute;
+ left: 50%;  /* base position is in the middle */
+ /* transform to make it always in the middle 
+    left 50% means that the element (for example picture) begins at 50% so if it is a wide element 
+    it will never be exaclty in the middle but always shifted to the right.
+    Transform translate will put it 50% of the element size up and 50% to the left. 
+    see : https://developer.mozilla.org/en-US/docs/Web/CSS/transform
+ */
+ transform: translate(-50%, -50%);   
+}
+
+button {
+   margin: auto;
+
+ background-color: #7e6779; 
+ border: none;
+ color: white;
+ text-align: center;
+ text-decoration: none;
+ display: block;
+ font-size: 4vh;
+ width : 50vw;
+ height: 10vh;
+ border-radius: 9px;
+}
+
+
+body {
+   background-color: #f2f2f2;
+}
+
+/* because the input does not take up any space anymore we have to add space in
+  the HTML, we use a normal block div with the height of the number input */
+.takeupSpaceForNumberInput{
+ display:block;
+ height: var(--custom-height_number_input);
+ color:
+#7e6779;
+ 
+}

@@ -17,6 +17,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
 
+import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.DBEntryType;
 import com.lifesensegroup.carin.enumeration.SensorCommand;
 import com.lifesensegroup.carin.enumeration.SensorData;
@@ -27,11 +28,13 @@ import com.lifesensegroup.carin.model.Appl;
 import com.lifesensegroup.carin.model.Leak;
 import com.lifesensegroup.carin.util.SensorEvent;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.Timer;
 import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -105,6 +108,10 @@ public class SensorManager {
 
     private UpdateAlert alertForSensorFirmwareUpdateProgress = null;
 
+    private  int currentEventFromSensor = 0;
+    private  boolean onlySyncNoMeasurering = false;
+
+
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
         expectingFirmwareVersion = 1;
@@ -112,6 +119,9 @@ public class SensorManager {
     }
 
     private void scanForSensors(){
+
+        sendSyncingStatusBroadcastTxt("looking for sensors");
+
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -119,6 +129,7 @@ public class SensorManager {
                 if(BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)){
                     final int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
                     switch(state) {
+
                         case BluetoothAdapter.STATE_OFF:
                             Log.d("Bluetooth", "OFF");
                             break;
@@ -144,6 +155,7 @@ public class SensorManager {
                                 if(deviceName.equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                                     autoReconnect = false;
                                     bluetoothAdapter.cancelDiscovery();
+                                    sendSyncingStatusBroadcastTxt("synchronizing_with_the_sensor");
                                     startCommunication(device);
                                 }
                             }
@@ -186,6 +198,7 @@ public class SensorManager {
                     case STATE_DISCONNECTED:
                         Log.d("Gatt", "Disconnected");
                         sendConnectionStatusBroadcast(false);
+                        sendSyncingStatusBroadcastTxt("");  // clear sync text
                         break;
                 }
             }
@@ -342,6 +355,7 @@ public class SensorManager {
 
  		if (!input.contains("{")) // no json format so no event
         {
+        //    sendSyncingStatusBroadcastTxt("");
             if (expectingFirmwareVersion == 1) {
                 expectingFirmwareVersion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
                 String str2 = chopOffBadCharacters(input);
@@ -366,6 +380,7 @@ public class SensorManager {
             }
     	}
         else {
+            Log.d(TAG,"BLE input : " + input);
             JSONObject obj = parseJson(input);
 
             if (obj.has(SensorData.CUR_EVT.name())) {
@@ -375,16 +390,39 @@ public class SensorManager {
                         saveSensorEvent();  // only leak and dry events are supported for now, TODO: change
                     }
                     SensorManagerExternals.INSTANCE.increaseExpectedEvent();
+                    try {
+                        currentEventFromSensor = obj.getInt(SensorData.CUR_EVT.name());
+                    } catch (JSONException e) {
+                        currentEventFromSensor = 0; // should not happen
+                    }
+
+                    if (SensorManagerExternals.INSTANCE.getExpectedEvent() > currentEventFromSensor) // we are in sync TODO: make function because is used also a few lines from here
+                   {
+  //                    //  Timer timer = new Timer();
+  //                    //  timer.schedule(sendSyncingStatusBroadcast(false,0), 0,500);
+//
+  //                      Intent i = new Intent();
+  //                      i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+//
+  //                      String txt =  "sensor in sync ";
+  //                      i.putExtra("eventInfo", txt);
+  //                      LocalBroadcastManager.getInstance(context).sendBroadcast(i);
+//
+  //                      Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
+   //                     worker.schedule(task, 3, TimeUnit.SECONDS);
+                        sendSyncingStatusBroadcastTxt("lasttimesynced");
+                    }
                 }
                 // clear event
                 sensorEvent = null;      // delete object
-                sendSyncingStatusBroadcast(false);
+                sendSyncingStatusBroadcast(false,0);
                 readingOutEvent = false;
 
-                int currentEventFromSensor = 0;
+
                 // Event nr < current event nr -> start readout event
                 try {
                     currentEventFromSensor = obj.getInt(SensorData.CUR_EVT.name());
+                    Log.d(TAG, "sensor events : " + String.valueOf(currentEventFromSensor));
                 }
                 catch (Exception i) {
                     return;
@@ -394,10 +432,24 @@ public class SensorManager {
                     sensorEvent = new SensorEvent();                                                    // create object
                     requestExpectedEvent();
                     delay = 5;
-                    sendSyncingStatusBroadcast(true);
+                    sendSyncingStatusBroadcast(true, currentEventFromSensor);
                     readingOutEvent = true;
                 } else {
-                    delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command
+                    // everything is readout, send commands if in pipeline
+                    if (!onlySyncNoMeasurering)
+                        sendSyncingStatusBroadcastTxt("");
+                    if ((onlySyncNoMeasurering) && (currentEventFromSensor == 0))
+                        sendSyncingStatusBroadcastTxt("lasttimesynced");
+                    if ((onlySyncNoMeasurering) && (currentEventFromSensor > 0))
+                    {
+                        sendClearFlash();  // everything read out by sync so clear flash
+                        onlySyncNoMeasurering = false;
+                        sendSyncingStatusBroadcastTxt("lasttimesynced");
+                     //   Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
+                     //   worker.schedule(task, 30, TimeUnit.SECONDS);
+                    }
+
+                    delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command and exec send commands
                 }
 
             } else {
@@ -471,6 +523,7 @@ public class SensorManager {
                if(device.getName().equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
                    found = true;
                    startCommunication(device);
+                   sendSyncingStatusBroadcastTxt("looking for sensors");
                    break;
                }
            }
@@ -481,10 +534,15 @@ public class SensorManager {
         }
     }
 
-    public void setSensorCommunication(){
+    public void setSensorCommunication(Boolean skipMeasureringCheck){
+        if (skipMeasureringCheck)
+            onlySyncNoMeasurering = true;
+        else
+            onlySyncNoMeasurering = false;
+
         if(!SettingsManager.getInstance().get(Setting.StringType.SensorName).equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
-            if(CycleManager.instance.isMeasuring()){
+            if(CycleManager.instance.isMeasuring() || skipMeasureringCheck == true){
                 if(!isConnected()){
                     if (bluetoothAdapter != null) {
                         connectToMySensor();
@@ -502,7 +560,7 @@ public class SensorManager {
         expectingFirmwareVersion = 1;
     }
     private void sendClearFlashNow() {
-        if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+        if ((SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0, cmd supported if FW > 20
         {
             writeValue(SensorCommand.CLEAR_FLASH.getValue(), "send clear flash command");
         }
@@ -557,13 +615,14 @@ public class SensorManager {
     }
 
     private void clearAllOutstandingCommands() {
+        currentEventFromSensor = 0;
         sendStart = 0;
         sendStop  = 0;
         sendTimer = 0;
         sendClearFlash = 0;
  		sendCheckFirmware = 0;
         expectingFirmwareVersion = 0;
-        sendSyncingStatusBroadcast(false);
+        sendSyncingStatusBroadcast(false,0);
         readingOutEvent = false;
 		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0) {
             sendCheckFirmware = 1;
@@ -583,11 +642,24 @@ public class SensorManager {
         }
     }
 
-    private void sendSyncingStatusBroadcast(boolean newStatus) {
-        if (readingOutEvent != newStatus) {
+    private void sendSyncingStatusBroadcastTxt(String txt)
+    {
+        Intent i = new Intent();
+        i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+        i.putExtra("eventInfo", txt);
+        LocalBroadcastManager.getInstance(context).sendBroadcast(i);
+    }
+
+    private void sendSyncingStatusBroadcast(boolean newStatus, int nrOfEvents) {
+        if ((readingOutEvent != newStatus) && (nrOfEvents > 0)) {
             readingOutEvent = newStatus;
             Intent i = new Intent();
             i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+            int currentNr = SettingsManager.getInstance().get(Setting.IntType.ExpectedEvent);
+            String cur=String.valueOf(currentNr);
+            String Total = String.valueOf(nrOfEvents);
+            String txt =  "Processing " + cur + " / " + Total;
+            i.putExtra("eventInfo", txt);
             LocalBroadcastManager.getInstance(context).sendBroadcast(i);
         }
     }
@@ -625,6 +697,22 @@ public class SensorManager {
 
     }
 
+    public void startSync() {
+        int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
+
+        SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
+
+
+        SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
+
+        clearAllOutstandingCommands();
+        setSensorCommunication(true);
+
+    //    long epoch = new Date().getTime() / 1000;
+    //    sendTimerValue(epoch);
+    //    sendStartCycle(measuringDayNumber);
+    }
+
     public void startMeasure() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
@@ -638,7 +726,7 @@ public class SensorManager {
         SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
 
         clearAllOutstandingCommands();
-        setSensorCommunication();
+        setSensorCommunication(false);
         long epoch = new Date().getTime() / 1000;
         sendTimerValue(epoch);
         sendStartCycle(measuringDayNumber);

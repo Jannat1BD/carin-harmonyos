@@ -17,6 +17,7 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.util.BluetoothUtils.askToTurnOnBluetoothIfNeeded
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.util.disableTouch
@@ -107,11 +108,21 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     private fun changePage(direction: Direction) {
         val currentPage = viewPager.currentItem
         val targetPage = currentPage + direction.value
+        if (targetPage > 0) {
+            var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+
+            val i: Intent
+            if (sensorStr == "PRO") {
+
+               // askToTurnOnBluetoothIfNeeded(this);
+            }
+        }
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
             viewPager.currentItem = targetPage
             ((viewPager.adapter as QuestionsPagerAdapter).getItem(targetPage) as QuestionDelegate).setNextButton()
             setBackArrowButton()
         }
+
         if (targetPage >= viewPager.adapter!!.count){
             SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
@@ -122,12 +133,15 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
 
             val i: Intent
             if (sensorStr == "PRO") {
-            if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
-                i = Intent(this, PairNewSensor::class.java)
-                i.putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
-            } else {
-                i = Intent(this, Home::class.java)
-            }
+
+
+
+                if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
+                    i = Intent(this, PairNewSensor::class.java)
+                    i.putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
+                } else {
+                    i = Intent(this, Home::class.java)
+                }
             }
             else  // for carin training and carin
             {
@@ -141,7 +155,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(i)
             finish()
-        }
+      }
     }
 
     override fun setNextButtonStatus(enabled: Boolean) {

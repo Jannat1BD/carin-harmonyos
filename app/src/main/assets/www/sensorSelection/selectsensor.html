@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+  <meta name="viewport" content="width=device-width/2, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+
+  <style>
+  
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+  
+}
+
+div.images {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+
+}
+
+  body{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+    
+     
+  }
+
+  
+  .button {
+  border: none;
+  color: white;
+  padding:0px;
+  text-align: center;
+  text-decoration: none;
+  margin: 4px 2px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+  height: 85.26px;
+  width: 85.26px; 
+  background: none;
+
+  }
+
+  .button2 {
+  border: none;
+  color: white;
+  padding: 0px;
+  text-align: center;
+  text-decoration: none;
+  margin: 4px 2px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+  height: 65.2px;
+  width:  65.2px; 
+  background: none;
+  }
+
+
+
+
+  .button3 {
+  border: none;
+  color: white;
+  padding: 0px;
+  text-align: center;
+  text-decoration: none;
+  margin: 4px 2px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+  height: 50.15px;
+  width: 85.26px; 
+  background: none;
+  }
+
+
+  .button1 {
+    background-image: url('app_carin_pro.svg');
+  }
+
+  .button2 {
+    background-image: url('app_carin_mini.svg');
+  }
+
+  .button3 {
+    background-image: url('app_carin_training.svg');
+  }
+  
+
+  .button1:hover {
+    background-image: url('app_carin_pro_selected.svg');
+
+}
+
+   .button2:hover {
+    background-image: url('app_carin_mini_selected.svg');
+
+}
+   .button3:hover {
+    background-image: url('app_carin_training_selected.svg');
+
+}
+
+h3 {
+    color: #7e6779;
+    font-size: 19px;
+    margin-top: 5%;
+    
+}
+
+p {
+    color: #7e6779;
+
+ 
+}
+
+.group{
+    display: flex;
+    align-items: center;
+    margin: 7px;
+    padding: 7px;
+}
+</style>
+
+
+
+
+<h3>Which sensor do you have?</h3>
+
+<div class=group>
+<button onclick="setPro()" class="button button1" ></button>
+<p>Carin Pro</p>
+
+</div>
+
+<div class=group>
+<button onclick="setMini()" class="button button2" ></button>
+<p>Carin mini</p>
+</div>
+
+<div class=group>
+<button onclick="setTraining()" class="button button3" ></button>
+<p style="width: 20vh; text-align: center;">
+     Proceed without a sensor</p>
+
+</div>
+
+</body>
+
+<script>
+
+</script>
+
+
+
+
+
