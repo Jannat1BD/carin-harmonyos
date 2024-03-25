@@ -12,7 +12,7 @@ enum class Question(val settingsValue: String) {
 
     fun getFragment() : Fragment {
         return when (this){
-            SensorType -> SensorTypeQuestionFragment()
+           SensorType -> SensorTypeQuestionFragment()
             Birthday -> BirthdayQuestionFragment()
             Country -> CountryQuestionFragment()
             Weight -> WeightQuestionFragment()

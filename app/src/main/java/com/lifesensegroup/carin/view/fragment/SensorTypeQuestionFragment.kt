@@ -21,43 +21,38 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
 
     private var sensorSelected = false
     private var sensorType: SensorVersion? = null
-    private lateinit var buttonsList: List<AppCompatImageButton>
+    private lateinit var carinMiniButton: AppCompatImageButton // Only one button for Carin Mini
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_sensor_type_question, container, false)
 
-        buttonsList = listOf(view.btnSensor_training, view.btnSensor_mini, view.btnSensor_pro)
+        carinMiniButton = view.btnSensor_mini // Reference to the Carin Mini button
 
-        view.btnSensor_mini.tag = SensorVersion.MINI.name
-        view.btnSensor_pro.tag = SensorVersion.PRO.name
-        view.btnSensor_training.tag = SensorVersion.TRAINING.name
+        carinMiniButton.tag = SensorVersion.MINI.name
 
         ProfileManager.instance.get(ProfileInfo.StringType.SensorType).takeIf { it.isNotBlank() }?.let { sensorTypeString ->
-            setButtonsImages(buttonsList.single { button ->
-                button.tag == sensorTypeString
-            })
-            sensorSelected = true
+            if (sensorTypeString == SensorVersion.MINI.name) {
+                setButtonsImages(carinMiniButton)
+                sensorSelected = true
+            }
         }
 
-        val buttonListener = View.OnClickListener {button ->
+        val buttonListener = View.OnClickListener { button ->
             sensorSelected = true
             setNextButton()
             sensorType = SensorVersion.valueOf(button.tag.toString())
             setButtonsImages(button as AppCompatImageButton)
         }
 
-        for (button in buttonsList){ button.setOnClickListener(buttonListener) }
+        carinMiniButton.setOnClickListener(buttonListener)
 
         setNextButton()
 
         return view
     }
 
-    private fun setButtonsImages(selectedButton: AppCompatImageButton){
-        for (button in buttonsList){
-            button.setImageResource(SensorVersion.valueOf(button.tag.toString()).defaultIconRes)
-        }
+    private fun setButtonsImages(selectedButton: AppCompatImageButton) {
         selectedButton.setImageResource(SensorVersion.valueOf(selectedButton.tag.toString()).filledIconRes)
     }
 
@@ -65,8 +60,6 @@ class SensorTypeQuestionFragment : Fragment(), QuestionDelegate {
         sensorType?.let {
             ProfileManager.instance.set(ProfileInfo.StringType.SensorType, it.name)
         }
-
-
     }
 
     override fun setNextButton() {

@@ -200,11 +200,11 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     private fun showConnectionGuide() {
         val message = SensorVersion.values().find { it.name == ProfileManager.instance.get(ProfileInfo.StringType.SensorType) }?.let { sensorVersion ->
             when (sensorVersion) {
-                SensorVersion.PRO -> resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
-                SensorVersion.MINI -> "No connenction needed"
+               SensorVersion.PRO -> resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
+               SensorVersion.MINI -> "No connenction needed"
                 SensorVersion.TRAINING -> "No connenction needed"
-            }
-        } ?: resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
+           }
+        }   ?: resources.getString(R.string.sensor_pairing_guide_sensor_v2_1)
 
         AlertDialog.Builder(this)
                 .setMessage(message)
