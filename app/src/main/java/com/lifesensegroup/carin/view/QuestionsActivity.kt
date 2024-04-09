@@ -31,7 +31,8 @@ interface QuestionDelegate {
 }
 
 interface NextButtonDelegate {
-    fun setNextButtonStatus(enabled: Boolean)
+   fun setNextButtonStatus(enabled: Boolean)
+  //fun setNextButtonStatus()
 }
 
 class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
