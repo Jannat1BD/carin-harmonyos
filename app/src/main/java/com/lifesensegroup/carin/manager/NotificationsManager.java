@@ -151,7 +151,8 @@ public class NotificationsManager extends BroadcastReceiver {
         String sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         TaskStackBuilder stackBuilder;
         if (sensorStr != "PRO") {
-            Intent resultIntent = new Intent(context, ExercisesActivity.class);
+           // Intent resultIntent = new Intent(context, ExercisesActivity.class);
+            Intent resultIntent = new Intent(context, Home.class);
              stackBuilder = TaskStackBuilder.create(context);
             stackBuilder.addParentStack(ExercisesActivity.class);
             stackBuilder.addNextIntent(resultIntent);

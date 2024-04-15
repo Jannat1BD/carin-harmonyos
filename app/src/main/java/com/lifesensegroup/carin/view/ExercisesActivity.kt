@@ -129,9 +129,9 @@ class ExercisesActivity : AppCompatActivity()  {
             if (SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {  // is blank also works with Mini, sensor MAC will be filled in as "MINI"
                 var value: String
                 val alert = AlertDialog.Builder(this)
-                alert.setTitle(getString(R.string.unlock_code))
-                alert.setMessage(R.string.type_number)
-                alert.setCancelable(false)
+              //  alert.setTitle(getString(R.string.unlock_code))
+              //  alert.setMessage(R.string.type_number)
+            //    alert.setCancelable(false)
 
 
                 // Set an EditText view to get user input
@@ -168,10 +168,10 @@ class ExercisesActivity : AppCompatActivity()  {
 
         intent.putExtra("popuptitle", getString(R.string.start_carin_challenge))
         var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
-        if (sensorStr == "MINI")
-            intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
-        else
-            intent.putExtra("popuptext", getString(R.string.start_training_challenge_question))
+      //  if (sensorStr == "MINI")
+       //     intent.putExtra("popuptext", getString(R.string.start_carin_challenge_question))
+        //     else
+          //  intent.putExtra("popuptext", getString(R.string.start_training_challenge_question))
      //   intent.putExtra("popuptext",getString(R.string.Welcome_to_carin_continue)
         intent.putExtra("popupbtnCancel", getString(R.string.later))
         intent.putExtra("popupbtn", getString(R.string.ok))
@@ -287,17 +287,17 @@ class ExercisesActivity : AppCompatActivity()  {
             if (resultCode == Activity.RESULT_OK) {
 
                 //SensorManager.getInstance().startMeasureCarinMini();
-                var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
+            //    var link = "https://player.vimeo.com/external/456482798.hd.mp4?s=5e2a0ba6abbc1a7c04251c582d29dc97d5427d14&profile_id=174"
 
 
                 //   var link = "https://player.vimeo.com/external/148888205.hd.mp4?s=69cb11bca9cf203454826ef5e84aa8ff15e96b65&profile_id=119"
                 if (Utils.isConnectedToInternet()){
-                    SensorManager.getInstance().startMeasureCarinMini();
+                  //  SensorManager.getInstance().startMeasureCarinMini();
                     this@ExercisesActivity.startActivity<VideoPlayer>(
-                            "uri" to link,
-                            "exercise" to true,
-                            "code" to "1234",
-                            "title" to "Carin Challenge"
+                       //     "uri" to link,
+                           // "exercise" to true,
+                          //  "code" to "1234",
+                          //  "title" to "Carin Challenge"
                     )
                     challengeDone = true;
                 } else {
@@ -341,22 +341,23 @@ class ExercisesActivity : AppCompatActivity()  {
         setWeekTitle()
         btnClose.setOnClickListener {finish()}
 
-        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
-        if (sensorStr == "PRO") {
-            val layoutWV = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
-            layoutWV.visibility = View.GONE
-            val layoutQM = findViewById<ImageButton>(R.id.helpQuestionMark)   // do not show carin challenge for the pro version
-            layoutQM.visibility = View.GONE
-        }
-        else
-        {
-            val layoutBC = findViewById<AppCompatImageButton>(R.id.btnClose)
-            layoutBC.visibility = View.GONE
+       // var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
 
-            if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
-                DataManager.instance.shouldSendLogsToDB(this)
-            }
+        // Assuming sensorStr is always "PRO"
+        val sensorStr = "PRO"
+
+        val layoutWV = findViewById<WebView>(R.id.webView)   // do not show carin challenge for the pro version
+        layoutWV.visibility = View.GONE
+        val layoutQM = findViewById<ImageButton>(R.id.helpQuestionMark)   // do not show carin challenge for the pro version
+        layoutQM.visibility = View.GONE
+
+        val layoutBC = findViewById<AppCompatImageButton>(R.id.btnClose)
+        layoutBC.visibility = View.GONE
+
+        if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
+            DataManager.instance.shouldSendLogsToDB(this)
         }
+
 
 
         var watchedVideosStringNumbers:String = SettingsManager.instance.get(Setting.StringType.VideosWatched)

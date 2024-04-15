@@ -3,7 +3,7 @@ package com.lifesensegroup.carin.enumeration
 import com.lifesensegroup.carin.R
 
 enum class SensorVersion(val defaultIconRes: Int, val filledIconRes: Int) {
-    MINI(R.drawable.ic_app_carin_mini, R.drawable.ic_app_carin_mini_selected),
+  //  MINI(R.drawable.ic_app_carin_mini, R.drawable.ic_app_carin_mini_selected),
     PRO(R.drawable.ic_app_carin_pro, R.drawable.ic_app_carin_pro_selected),
-	TRAINING(R.drawable.ic_app_carin_training, R.drawable.ic_app_carin_training_selected),
+	//TRAINING(R.drawable.ic_app_carin_training, R.drawable.ic_app_carin_training_selected),
 }

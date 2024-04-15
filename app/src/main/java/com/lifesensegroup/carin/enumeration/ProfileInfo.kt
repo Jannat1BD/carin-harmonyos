@@ -11,7 +11,8 @@ object ProfileInfo {
 
     enum class StringType(val value: String, val default: String){
         Country("country", ""),
-        SensorType("sensorType", ""),
+       // SensorType("sensorType", " "),
+       SensorType("sensorType", "PRO"),
         TargetFibers("targetFibers", ""),
         Birthday("birthday", "")
     }

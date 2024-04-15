@@ -104,7 +104,8 @@ fun TabLayout.disableTouch() {
     val tabStrip = (this.getChildAt(0) as LinearLayout)
     for (i in 0 until tabStrip.childCount) {
         val child = tabStrip.getChildAt(i)
-        child.setOnTouchListener { _,_ ->  true}
+        child.
+        setOnTouchListener { _,_ ->  true}
     }
 }
 
