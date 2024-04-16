@@ -123,14 +123,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.3" />
+            app:layout_constraintGuide_percent="0.38" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glVer4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.71" />
+            app:layout_constraintGuide_percent="0.62" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glHor1"
@@ -157,17 +157,20 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/imgCarinLogo"
-            android:layout_width="174dp"
-            android:layout_height="248dp"
-            android:tint="@color/violet"
-            app:layout_constraintBottom_toTopOf="@+id/tvProgress"
-            app:layout_constraintHeight_max="300dp"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintLeft_toRightOf="@+id/glVer3"
-            app:layout_constraintRight_toLeftOf="@+id/glVer4"
-            app:layout_constraintTop_toTopOf="@+id/progressDonut"
-            app:srcCompat="@drawable/ic_carin_logo_black" />
+    android:id="@+id/imgCarinLogo"
+    android:layout_width="0dp"
+    android:layout_height="100dp"
+    android:tint="@color/violet"
+    app:layout_constraintHeight_max="300dp"
+    app:layout_constraintDimensionRatio="1:1"
+    app:layout_constraintLeft_toRightOf="@+id/glVer3"
+    app:layout_constraintRight_toLeftOf="@+id/glVer4"
+    app:layout_constraintTop_toTopOf="@+id/progressDonut"
+    app:layout_constraintBottom_toTopOf="@+id/tvProgress"
+    app:layout_constraintVertical_bias="0.286"
+    app:layout_constraintHorizontal_bias="0.5"
+    app:srcCompat="@drawable/ic_carin_logo_black" />
+
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvProgress"

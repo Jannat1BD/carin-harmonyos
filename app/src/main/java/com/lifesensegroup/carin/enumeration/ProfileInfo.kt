@@ -11,8 +11,8 @@ object ProfileInfo {
 
     enum class StringType(val value: String, val default: String){
         Country("country", ""),
-       // SensorType("sensorType", " "),
-       SensorType("sensorType", "PRO"),
+       // SensorType("sensorType", " "),  //If we use sensor list, then there will be no specific default
+       SensorType("sensorType", "PRO"), // Valer said, now we have to keep only 1 sensor (PRO)
         TargetFibers("targetFibers", ""),
         Birthday("birthday", "")
     }
