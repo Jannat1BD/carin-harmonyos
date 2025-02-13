@@ -7,13 +7,14 @@
 
 package com.lifesensegroup.carin.util
 
-import io.realm.DynamicRealm
-import io.realm.RealmMigration
+//import io.realm.DynamicRealm
+//import io.realm.RealmMigration
 import java.util.*
 
 /**
  * The modifications to the Realm DB are progressive
- */
+*****
+ *
 
 class MyRealmMigration : RealmMigration {
 
@@ -294,4 +295,4 @@ class MyRealmMigration : RealmMigration {
             }
         }
     }
-}
+} */

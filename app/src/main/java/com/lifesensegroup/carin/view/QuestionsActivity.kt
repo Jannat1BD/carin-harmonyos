@@ -7,9 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.View
-
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.adapter.QuestionsPagerAdapter
@@ -17,13 +15,10 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Question
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.util.BluetoothUtils.askToTurnOnBluetoothIfNeeded
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.util.disableTouch
 import kotlinx.android.synthetic.main.activity_questions.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
-import org.jetbrains.anko.sdk25.coroutines.onTouch
 
 interface QuestionDelegate {
     var nextButtonDelegate: NextButtonDelegate?
@@ -51,7 +46,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         questions = Utils.getUnansweredQuestions()
         questionsFragments = Utils.getUnansweredQuestionsFragments()
 
-        for (questionFragment in questionsFragments){
+        for (questionFragment in questionsFragments) {
             (questionFragment as QuestionDelegate).nextButtonDelegate = this@QuestionsActivity
         }
 
@@ -67,22 +62,20 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         btnBack.setOnClickListener {
             val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
             (currentQuestion as QuestionDelegate).saveSetting()
-
             changePage(Direction.Back)
         }
 
         btnNext.setOnClickListener {
             val currentQuestion = questionsPagerAdapter.getItem(viewPager.currentItem)
             (currentQuestion as QuestionDelegate).saveSetting()
-
             changePage(Direction.Next)
         }
 
-        viewPager.setOnTouchListener { _ , _ ->
+        viewPager.setOnTouchListener { _, _ ->
             return@setOnTouchListener true
         }
 
-        viewPager.addOnPageChangeListener(object: ViewPager.OnPageChangeListener {
+        viewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrollStateChanged(state: Int) {}
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
             override fun onPageSelected(position: Int) {
@@ -93,69 +86,71 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         showInfoDialog()
 
         dotsTabLayout.disableTouch()
-        /*
-        dotsTabLayout.setOnTouchListener(object: View.OnTouchListener {
-            override fun onTouch(v: View?, event: MotionEvent?): Boolean {
-                return true
-            }
-        })*/
     }
 
-    private fun setBackArrowButton(){
+    private fun setBackArrowButton() {
         btnBack.visibility = if (viewPager.currentItem != 0) View.VISIBLE else View.INVISIBLE
     }
 
     private fun changePage(direction: Direction) {
         val currentPage = viewPager.currentItem
         val targetPage = currentPage + direction.value
+
         if (targetPage > 0) {
-            var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+            val sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
 
-            val i: Intent
+            // Ensure `i` is always initialized
+            var i: Intent = Intent(this, Home::class.java) // Default initialization
+
             if (sensorStr == "PRO") {
-
-               // askToTurnOnBluetoothIfNeeded(this);
+                if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
+                    i = Intent(this, PairNewSensor::class.java).apply {
+                        putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
+                    }
+                } else {
+                    i = Intent(this, Home::class.java)
+                }
             }
+
+            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(i)
+            finish()
         }
+
         if (targetPage >= 0 && targetPage < viewPager.adapter!!.count) {
             viewPager.currentItem = targetPage
             ((viewPager.adapter as QuestionsPagerAdapter).getItem(targetPage) as QuestionDelegate).setNextButton()
             setBackArrowButton()
         }
 
-        if (targetPage >= viewPager.adapter!!.count){
+        if (targetPage >= viewPager.adapter!!.count) {
             SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
             SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
 
             setAnsweredQuestions()
 
-            var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+            val sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
 
-            val i: Intent
+            // Ensure `i` is always initialized
+            var i: Intent = Intent(this, Home::class.java) // Default initialization
+
             if (sensorStr == "PRO") {
-
-
-
-                if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
-                    i = Intent(this, PairNewSensor::class.java)
-                    i.putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
+                i = if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
+                    Intent(this, PairNewSensor::class.java).apply {
+                        putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
+                    }
                 } else {
-                    i = Intent(this, Home::class.java)
+                    Intent(this, Home::class.java)
                 }
             }
-            else  // for carin training and carin
-            {
-                 i = Intent(this, ExercisesActivity::class.java)
-            }
-            /// I tell IntroActivity to kill herself, so if I press the soft back key I will put the app in background instead of going back to the Intro
+
             val finishIntroIntent = Intent(IntroActivity.INTENT_FINISH_INTRO)
             sendBroadcast(finishIntroIntent)
-            ///
-            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            i.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(i)
             finish()
-      }
+        }
     }
 
     override fun setNextButtonStatus(enabled: Boolean) {
@@ -164,7 +159,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (keyCode == KeyEvent.KEYCODE_BACK && event?.repeatCount == 0){
+        if (keyCode == KeyEvent.KEYCODE_BACK && event?.repeatCount == 0) {
             onBackPressed()
             return true
         }
@@ -179,13 +174,13 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         }
     }
 
-    private fun setAnsweredQuestions(){
-        for (questionAnswered in questions){
+    private fun setAnsweredQuestions() {
+        for (questionAnswered in questions) {
             SettingsManager.instance.set(questionAnswered, true)
         }
     }
 
-    private fun showInfoDialog(){
+    private fun showInfoDialog() {
         val message = if (!SettingsManager.instance.get(Setting.BooleanType.HasDoneFirstConfiguration)) {
             resources.getString(R.string.answer_questions_message)
         } else {
@@ -193,11 +188,11 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         }
 
         AlertDialog.Builder(this)
-                .setMessage(message)
-                .setPositiveButton(R.string.got_it, ({ dialog, _ ->
-                    dialog?.dismiss()
-                }))
-                .show()
-                .customized()
+            .setMessage(message)
+            .setPositiveButton(R.string.got_it) { dialog, _ ->
+                dialog?.dismiss()
+            }
+            .show()
+            .customized()
     }
 }

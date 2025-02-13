@@ -12,7 +12,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.manager.DBManager
+//import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.TrainingManager
 import org.json.JSONObject
@@ -189,7 +189,7 @@ class GeneralWebActivity : AppCompatActivity() {
             {
                 var date = Date()
                 var str = nrJumps + " , " + holdTime;
-                DBManager.instance.createDBEntry(DBEntryType.ChallengeResult, 0, date, str)
+                //DBManager.instance.createDBEntry(DBEntryType.ChallengeResult, 0, date, str)
                 finish()
             }
             if (action == "activity")

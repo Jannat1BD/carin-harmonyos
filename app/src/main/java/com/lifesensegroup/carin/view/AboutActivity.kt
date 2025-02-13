@@ -28,11 +28,8 @@ import com.lifesensegroup.carin.manager.SensorFirmwareUpdateManager
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.model.Library
 import kotlinx.android.synthetic.main.activity_about.*
+import kotlinx.coroutines.*
 import no.nordicsemi.android.dfu.DfuServiceInitiator
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.toast
-import org.jetbrains.anko.uiThread
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -52,6 +49,7 @@ class AboutActivity : AppCompatActivity() {
         tvMITLicense.paintFlags += Paint.UNDERLINE_TEXT_FLAG
         tvAppVersion.text = BuildConfig.VERSION_NAME
 
+        // Load libraries with coroutines
         loadLibraries {
             rvLibraries.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
             rvLibraries.adapter = LibrariesAdapter(this, librariesList)
@@ -68,7 +66,6 @@ class AboutActivity : AppCompatActivity() {
             DfuServiceInitiator.createDfuNotificationChannel(applicationContext)
         }
     }
-
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
@@ -95,57 +92,67 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadLibraries(onDidComplete: ()-> Unit) {
-        doAsync {
+    private fun loadLibraries(onDidComplete: () -> Unit) {
+        // Launch a coroutine to handle background tasks
+        CoroutineScope(Dispatchers.IO).launch {
             val librariesTextFile = assets.open("libraries.json").bufferedReader().use {
                 it.readText()
             }
 
             val jsonArray = try {
                 JSONArray(librariesTextFile)
-            } catch (e: JSONException){
+            } catch (e: JSONException) {
                 e.printStackTrace()
-                return@doAsync
+                return@launch
             }
 
-            for (i in 0 until jsonArray.length()){
+            val libraryList = mutableListOf<Library>()
+            for (i in 0 until jsonArray.length()) {
                 val libraryJson = jsonArray[i] as JSONObject
                 val library = Library(
-                        libraryJson.getString("name"),
-                        libraryJson.getString("link"),
-                        libraryJson.getString("copyright"),
-                        try { License.valueOf(libraryJson.getString("license")).getText() } catch (e: IllegalArgumentException){""})
-                librariesList.add(library)
+                    libraryJson.getString("name"),
+                    libraryJson.getString("link"),
+                    libraryJson.getString("copyright"),
+                    try { License.valueOf(libraryJson.getString("license")).getText() } catch (e: IllegalArgumentException) { "" }
+                )
+                libraryList.add(library)
             }
 
-            uiThread {
+            // Switch to the main thread to update the UI
+            withContext(Dispatchers.Main) {
+                librariesList.clear()
+                librariesList.addAll(libraryList)
                 onDidComplete()
             }
         }
     }
 
-    private fun setButtonsListeners(){
+    private fun setButtonsListeners() {
         btnClose.setOnClickListener { finish() }
         btnPairNewSensorElevatedFilled.setOnClickListener { shouldStartPairNewSensor() }
         btnPairNewSensorOutlined.setOnClickListener { shouldStartPairNewSensor() }
 
-        tvTermsAndConditions.setOnClickListener { startActivity<TermsAndConditions>() }
-        tvPrivacyPolicy.setOnClickListener { startActivity<PrivacyPolicy>() }
+        tvTermsAndConditions.setOnClickListener {
+            startActivity(Intent(this, TermsAndConditions::class.java))
+        }
+        tvPrivacyPolicy.setOnClickListener {
+            startActivity(Intent(this, PrivacyPolicy::class.java))
+        }
         tvApacheLicense.setOnClickListener {
-            startActivity<LicensePopupActivity>(
-                    "title" to resources.getString(R.string.apache_license),
-                    "text" to resources.getString(R.string.apache_license_text)
-            )
+            startActivity(Intent(this, LicensePopupActivity::class.java).apply {
+                putExtra("title", resources.getString(R.string.apache_license))
+                putExtra("text", resources.getString(R.string.apache_license_text))
+            })
         }
         tvMITLicense.setOnClickListener {
-            startActivity<LicensePopupActivity>(
-                    "title" to resources.getString(R.string.mit_license),
-                    "text" to resources.getString(R.string.mit_license_text)
-            )
+            startActivity(Intent(this, LicensePopupActivity::class.java).apply {
+                putExtra("title", resources.getString(R.string.mit_license))
+                putExtra("text", resources.getString(R.string.mit_license_text))
+            })
         }
     }
 
-    private fun setSensorInfo(){
+    private fun setSensorInfo() {
         val sensorAddress = SettingsManager().get(Setting.StringType.SensorAddress)
         if (sensorAddress != "") {
             imgCarinSensorBig.setImageResource(R.drawable.ic_carin_sensor_only_border_thick2)
@@ -168,30 +175,30 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
-    private fun shouldStartPairNewSensor(){
+    private fun shouldStartPairNewSensor() {
         BluetoothAdapter.getDefaultAdapter()?.let {
-            if (it.isEnabled){
+            if (it.isEnabled) {
                 startActivity(Intent(this, PairNewSensor::class.java))
             } else {
                 startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), RequestCode.ENABLE_BLUETOOTH.value)
             }
         } ?: (
                 AlertDialog.Builder(this@AboutActivity)
-                .setMessage(R.string.bluetooth_not_supported)
-                .setPositiveButton(R.string.got_it, null)
-                .setIcon(android.R.drawable.ic_dialog_alert)
-                .show()
+                    .setMessage(R.string.bluetooth_not_supported)
+                    .setPositiveButton(R.string.got_it, null)
+                    .setIcon(android.R.drawable.ic_dialog_alert)
+                    .show()
                 )
     }
 
     private fun setUpdateFirmwareButton() {
-        if (SensorFirmwareUpdateManager.sensorUpdateAvailable()){
+        if (SensorFirmwareUpdateManager.sensorUpdateAvailable()) {
             btnUpdateSensorFirmware.visibility = View.VISIBLE
             btnUpdateSensorFirmware.setOnClickListener {
                 if (SensorManager.getInstance().isConnected) {
                     SensorManager.getInstance().tryToUpdateSensorFirmware(SensorFirmwareUpdateAlert(this@AboutActivity, SensorFirmwareUpdateManager.sensorUpdateVersions()))
                 } else {
-                    toast(R.string.sensor_needs_to_be_connected)
+                    Toast.makeText(this, R.string.sensor_needs_to_be_connected, Toast.LENGTH_SHORT).show()
                 }
             }
         } else {
@@ -201,7 +208,7 @@ class AboutActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        when (requestCode){
+        when (requestCode) {
             RequestCode.ENABLE_BLUETOOTH.value -> {
                 if (resultCode == Activity.RESULT_OK) {
                     shouldStartPairNewSensor()

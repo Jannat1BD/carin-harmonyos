@@ -5,14 +5,12 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
-import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.model.Cycle
-import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.model.MeasuringDayChart
+import com.lifesensegroup.carin.model.DrinkChartComponent
+import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
-import com.vicpin.krealmextensions.querySorted
-import io.realm.Sort
 import kotlinx.android.synthetic.main.activity_measure.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
+import java.util.*
 
 class MeasureActivity : AppCompatActivity() {
 
@@ -21,13 +19,10 @@ class MeasureActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_measure)
-
-        btnClose.onClick { finish() }
     }
 
     override fun onResume() {
         super.onResume()
-
         setContent()
     }
 
@@ -39,10 +34,10 @@ class MeasureActivity : AppCompatActivity() {
     }
 
     private fun setContent() {
-        if (DBManager.instance.getCycles(Sort.ASCENDING).isEmpty()) {
-            setNoDataScreen()
-        } else {
+        if (shouldShowData()) {
             setData()
+        } else {
+            setNoDataScreen()
         }
     }
 
@@ -60,7 +55,7 @@ class MeasureActivity : AppCompatActivity() {
         daysViewPager.adapter = viewPagerAdapter
 
         daysTabLayout.postOnAnimation {
-            daysTabLayout.getTabAt(fragments.size-1)?.select()
+            daysTabLayout.getTabAt(fragments.size - 1)?.select()
             daysViewPager.currentItem = daysTabLayout.selectedTabPosition
         }
     }
@@ -68,16 +63,36 @@ class MeasureActivity : AppCompatActivity() {
     private fun setNoDataScreen() {
         daysViewPager.visibility = View.GONE
         linLayoutNoData.visibility = View.VISIBLE
-        fab.onClick { Utils.showStartMeasuringDialog(this@MeasureActivity) }
     }
 
-    private fun buildFragments() : List<MeasuringDayFragment> {
-        val fragments = mutableListOf<MeasuringDayFragment>()
-        for (cycle in Cycle().querySorted("number", Sort.ASCENDING)) {
-            cycle.number?.let { number ->
-                fragments.add(MeasuringDayFragment(number))
-            }
+    private fun buildFragments(): List<MeasuringDayFragment> {
+        // Create dummy data or fetch real data here
+        val measuringDay1 = MeasuringDayChart().apply {
+            startDate = Date()  // Set the startDate after creation
+            drinks = mutableListOf(
+                DrinkChartComponent(DrinkType.Water, 300, Date()),
+                DrinkChartComponent(DrinkType.Coffee, 200, Date())
+            )
+            numberOfLeaks = 1  // ✅ Use numberOfLeaks instead of leaks
         }
-        return fragments
+
+        val measuringDay2 = MeasuringDayChart().apply {
+            startDate = Date()  // Set the startDate after creation
+            drinks = mutableListOf(
+                DrinkChartComponent(DrinkType.Tea, 100, Date()),
+                DrinkChartComponent(DrinkType.Carbonated, 150, Date())
+            )
+            numberOfLeaks = 2  // ✅ Use numberOfLeaks instead of leaks
+        }
+
+        // Return a list of fragments with valid MeasuringDay objects
+        return listOf(
+            MeasuringDayFragment(1, measuringDay1),
+            MeasuringDayFragment(2, measuringDay2)
+        )
+    }
+
+    private fun shouldShowData(): Boolean {
+        return true // Or some condition based on your app's needs
     }
 }

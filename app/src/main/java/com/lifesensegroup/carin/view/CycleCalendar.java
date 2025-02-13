@@ -25,7 +25,7 @@ import com.prolificinteractive.materialcalendarview.format.TitleFormatter;
 import com.prolificinteractive.materialcalendarview.spans.DotSpan;
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.manager.CycleManager;
-import com.lifesensegroup.carin.manager.DBManager;
+//import com.lifesensegroup.carin.manager.DBManager;
 import com.lifesensegroup.carin.manager.SettingsManager;
 import com.lifesensegroup.carin.model.Cycle;
 import android.text.style.StyleSpan;
@@ -37,7 +37,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 
-import io.realm.Sort;
+//import io.realm.Sort;
 
 public class CycleCalendar extends AppCompatActivity {
 
@@ -58,9 +58,9 @@ public class CycleCalendar extends AppCompatActivity {
         cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
         if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) > 0) {
-            Cycle cycle = DBManager.instance.getCycle(1);
+           // Cycle cycle = DBManager.instance.getCycle(1);
             Calendar date = Calendar.getInstance();
-            date.setTime(cycle.getStartDate());
+           // date.setTime(cycle.getStartDate());
             cal.setMinimumDate(date);
             date.add(Calendar.DAY_OF_MONTH, 200);
             cal.setMaximumDate(date);
@@ -77,36 +77,36 @@ public class CycleCalendar extends AppCompatActivity {
         float density = this.getResources().getDisplayMetrics().density;
         boolean isPast = true;
 
-        List<Cycle> cycles = DBManager.instance.getCycles(Sort.ASCENDING);
+      //  List<Cycle> cycles = DBManager.instance.getCycles(Sort.ASCENDING);
         int middleCycleDay = CycleManager.DAYS_PER_CYCLE / 2;
 
         Calendar cycleDate = Calendar.getInstance();
 
-        for (Cycle cycle : cycles){
-            cycleDate.setTime(cycle.getStartDate());
-            for (int day = 0; day <= CycleManager.DAYS_PER_CYCLE; day++){
-                if (day == middleCycleDay){
-                    ArrayList<CalendarDay> labelDay = new ArrayList<>();
-                    labelDay.add(new CalendarDay(cycleDate));
-                    cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle.getNumber(), density, Appl.context()));
-                }
-                if (isPast){
-                    int dayCycle = cycleDate.get(Calendar.DAY_OF_MONTH);
-                    int dayNow = now.get(Calendar.DAY_OF_MONTH);
-                    if(dayCycle == dayNow){
-                        int monthCycle = cycleDate.get(Calendar.MONTH);
-                        int monthNow = now.get(Calendar.MONTH);
-                        if(monthCycle == monthNow)
-                            present.add(new CalendarDay(cycleDate));
-                        isPast = false;
-                    } else
-                        past.add(new CalendarDay(cycleDate));
-                } else {
-                    future.add(new CalendarDay(cycleDate));
-                }
+      //  for (Cycle cycle : cycles){
+         //   cycleDate.setTime(cycle.getStartDate());
+          //  for (int day = 0; day <= CycleManager.DAYS_PER_CYCLE; day++){
+           //     if (day == middleCycleDay){
+            //       ArrayList<CalendarDay> labelDay = new ArrayList<>();
+             //       labelDay.add(new CalendarDay(cycleDate));
+             //       cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle.getNumber(), density, Appl.context()));
+              //  }
+              //  if (isPast){
+                 //   int dayCycle = cycleDate.get(Calendar.DAY_OF_MONTH);
+                 //   int dayNow = now.get(Calendar.DAY_OF_MONTH);
+                 //   if(dayCycle == dayNow){
+                   //     int monthCycle = cycleDate.get(Calendar.MONTH);
+                    //    int monthNow = now.get(Calendar.MONTH);
+                    //    if(monthCycle == monthNow)
+                      //      present.add(new CalendarDay(cycleDate));
+                     //   isPast = false;
+                  //  } else
+                    //    past.add(new CalendarDay(cycleDate));
+              //  } else {
+               //     future.add(new CalendarDay(cycleDate));
+              //  }
                 //cycleDate.add(Calendar.DAY_OF_MONTH, 1);
-            }
-        }
+          //  }
+      //  }
 
         ArrayList<CycleDayDecorator> decorators = new ArrayList<>();
         decorators.add(new CycleDayDecorator(CycleDayDecorator.PAST, past, density, applicationContext));

@@ -241,24 +241,24 @@ public class SensorManager {
             return;
         }
 
-        if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
-            Leak lastLeak = DBManager.instance.getLastLeak();
-            if (lastLeak != null) {
-                if (lastLeak.getEndDate() == null) {
-                    SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), false);
-                }
-            }
-            SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
-        }
+        //if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
+        //   Leak lastLeak = DBManager.instance.getLastLeak();
+         //   if (lastLeak != null) {
+         //       if (lastLeak.getEndDate() == null) {
+           //         SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), false);
+           //     }
+          // }
+          //  SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
+      //  }
 
-        if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
-            Leak lastLeak = DBManager.instance.getLastLeak();
-            if (lastLeak != null) {
-                if (lastLeak.getEndDate() == null) {
-                    SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), true);
-                }
-            }
-        }
+        //if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
+         //   Leak lastLeak = DBManager.instance.getLastLeak();
+         //   if (lastLeak != null) {
+         //       if (lastLeak.getEndDate() == null) {
+         //           SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), true);
+        //        }
+       //     }
+       // }
     }
 
     private int sendCommandsIfNeeded() {
@@ -686,8 +686,8 @@ public class SensorManager {
     public void startMeasureCarinMini() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-        DBManager.instance.createCycle(measuringDayNumber, new Date());
-        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
+        //DBManager.instance.createCycle(measuringDayNumber, new Date());
+        //DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
 
     //    NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
@@ -716,8 +716,8 @@ public class SensorManager {
     public void startMeasure() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-        DBManager.instance.createCycle(measuringDayNumber, new Date());
-        DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
+       // DBManager.instance.createCycle(measuringDayNumber, new Date());
+     //   DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());

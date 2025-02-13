@@ -1,57 +1,25 @@
-/*
- * Created by Francesco Narese on 11/06/18 14:21
- * Copyright (c) 2018 LifeSense Group. All rights reserved.
- *
- * Last modified on 11/06/18 14:21
- */
-
 package com.lifesensegroup.carin.model
 
-import com.lifesensegroup.carin.manager.DBManager
-import com.vicpin.krealmextensions.AutoIncrementPK
-import io.realm.RealmObject
-import io.realm.annotations.PrimaryKey
-import io.realm.annotations.RealmClass
 import java.util.*
 
-@RealmClass
-@AutoIncrementPK
-open class Leak  (
-        var activity: Int? = null,
-        var cycleNumber: Int? = null,
-        var startDate: Date? = null,
-        var endDate: Date? = null
-) : RealmObject() {
-    @PrimaryKey var id: Long? = null
-
+data class Leak(
+    var id: Long? = null,
+    var activity: Int? = null,
+    var cycleNumber: Int? = null,
+    var startDate: Date? = null,
+    var endDate: Date? = null
+) {
+    // Calculate duration without DB access
     fun getDuration(): Long? {
-        var duration: Long? = null
-        startDate?.let { start ->
-            endDate?.let { end ->
-                duration = end.time - start.time
-            } ?: run {
-                DBManager.instance.getCycle(cycleNumber!!)?.let { cycle ->
-                    if (cycle.isFinished) {
-                        val leaks = DBManager.instance.getLeaksForCycle(cycle)
-                        val index = leaks.indexOfFirst { it.id == this.id }
-                        duration = if (index == leaks.count()-1) { // if it's last leak of cycle
-                            val endDate = cycle.getEndDate()
-                            endDate!!.time - start.time
-                        } else { // if it's not the last leak of cycle
-                            val nextLeak = leaks[index+1]
-                            val endDate = nextLeak.startDate
-                            endDate!!.time - start.time
-                        }
-                    }
-                }
-            }
+        return if (startDate != null && endDate != null) {
+            endDate!!.time - startDate!!.time
+        } else {
+            null // No duration if dates are missing
         }
-        return duration
     }
 
+    // Remove database dependency
     fun getCycle(): Cycle? {
-        return cycleNumber?.let {
-            DBManager.instance.getCycle(it)
-        }
+        return null // Returning null since we are not using a database
     }
 }

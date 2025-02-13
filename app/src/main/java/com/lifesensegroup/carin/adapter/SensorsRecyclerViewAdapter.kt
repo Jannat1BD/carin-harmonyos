@@ -15,7 +15,7 @@ import com.lifesensegroup.carin.model.SensorItem
 import com.lifesensegroup.carin.view.PairNewSensor
 import kotlinx.android.synthetic.main.sensor_item.view.*
 import kotlinx.android.synthetic.main.sensor_item.view.tvSensorMacAddress
-import org.jetbrains.anko.sdk25.coroutines.onClick
+//import org.jetbrains.anko.sdk25.coroutines.onClick
 
 class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<SensorsRecyclerViewAdapter.SensorItemViewHolder>() {
 
@@ -40,19 +40,19 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
             holder.btnBlink.visibility = View.GONE
         }
 
-        holder.btnBlink.onClick {
-            (context as? SensorBlinkerDelegate)?.let {
-                SensorBlinkingManager.getInstance(it).blink(device)
-            }
-        }
+       // holder.btnBlink.onClick {
+         //   (context as? SensorBlinkerDelegate)?.let {
+           //     SensorBlinkingManager.getInstance(it).blink(device)
+            //}
+        //}
 
-        holder.itemView.onClick {
-            resetSelection()
-            sensorItem.isSelected = true
-            notifyDataSetChanged()
+      //  holder.itemView.onClick {
+           // resetSelection()
+           // sensorItem.isSelected = true
+           // notifyDataSetChanged()
 
-            (context as? PairNewSensor)?.enableConnectButton()
-        }
+          //  (context as? PairNewSensor)?.enableConnectButton()
+       // }
     }
 
     override fun getItemCount(): Int {

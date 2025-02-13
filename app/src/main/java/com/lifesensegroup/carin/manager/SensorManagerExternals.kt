@@ -8,9 +8,25 @@ import com.lifesensegroup.carin.model.Leak
 import com.lifesensegroup.carin.util.Utils
 import java.util.*
 
+data class LeakEntry(
+    val cycleNumber: Int,
+    val activity: Int,
+    val startDate: Date,
+    var endDate: Date? = null
+)
+
+data class Cycle(
+    val cycleDetails: CycleDetails,
+    val startDate: Date,
+    val endDate: Date?
+)
+
+data class CycleDetails(
+    val cycleNumber: Int
+)
+
 object SensorManagerExternals {
 
-    ///// START only for testing
     var currentDate: Date? = null
     var currentEventType: DBEntryType? = null
     var currentLeakAmount = -1
@@ -24,33 +40,34 @@ object SensorManagerExternals {
         currentActivity = -1
         fwVersion = 0
     }
-    // END only for testing
 
-    // set to true and nothing will be saved/set except test variables
     private var isInTestMode = false
     private var expectedEventNumber = 1
+
+    private var lastCycle: Cycle? = null
+    private var lastFinishedCycle: Cycle? = null
 
     fun enableTestMode() {
         isInTestMode = true
     }
 
-    fun getEventDateFrom(sensorDateString: String) : Long {
+    fun getEventDateFrom(sensorDateString: String): Long {
         return if (isInTestMode) {
             (getStartDate()?.time ?: 0) + Utils.getMillisFromDateStringHMS(sensorDateString)
         } else {
-            (DBManager.instance.getLastCycle()?.startDate?.time ?: 0) + Utils.getMillisFromDateStringHMS(sensorDateString)
+            (lastCycle?.startDate?.time ?: 0) + Utils.getMillisFromDateStringHMS(sensorDateString)
         }
     }
 
-    fun getStartDate() : Date? {
+    fun getStartDate(): Date? {
         return if (isInTestMode) {
             Date(System.currentTimeMillis())
         } else {
-            DBManager.instance.getLastCycle()?.startDate
+            lastCycle?.startDate
         }
     }
 
-    fun getExpectedEvent() : Int {
+    fun getExpectedEvent(): Int {
         return if (isInTestMode) {
             expectedEventNumber
         } else {
@@ -66,7 +83,7 @@ object SensorManagerExternals {
         }
     }
 
-    private fun getLastCycleNumber() : Int {
+    private fun getLastCycleNumber(): Int {
         return if (isInTestMode) {
             1
         } else {
@@ -74,36 +91,16 @@ object SensorManagerExternals {
         }
     }
 
-    private fun shouldPutLeakIn(cycle: Cycle, date: Date, activity: Int) : Boolean {
-        var retVal = false
-
-        if (date.before(cycle.getEndDate()!!) && date.after(cycle.startDate!!)) {
-            val secondsOfThisEvent = (date.time - cycle.startDate!!.time) / 1000
-            var foundDuplicate = false
-            for (leak in DBManager.instance.getLeaks()) {
-                DBManager.instance.getCycle(leak.cycleNumber!!)?.let { leakCycle ->
-                    val secondsOfEventInDB = (leak.startDate!!.time - leakCycle.startDate!!.time) / 1000
-                    if (secondsOfEventInDB == secondsOfThisEvent) {
-                        foundDuplicate = true
-                    }
-                }
-            }
-            if (!foundDuplicate){
-                DBManager.instance.addLeakTo(cycle, date, activity)
-                retVal = true
-
-                createDBEntry(DBEntryType.Leak, date, "Activity: " + activity + " - Day: " + getLastCycleNumber())
-            }
-        }
-        return retVal
+    private fun shouldPutLeakIn(cycle: Cycle, date: Date, activity: Int): Boolean {
+        return false // Don't save or process leaks anymore
     }
 
     fun addLeakToCycle(date: Date, activity: Int) {
         if (!isInTestMode) {
-            DBManager.instance.getLastCycle()?.let { lastCycle ->
-                if (!shouldPutLeakIn(lastCycle, date, activity)) {
-                    DBManager.instance.getLastFinishedCycle()?.let { lastFinishedCycle ->
-                        if (!shouldPutLeakIn(lastFinishedCycle, date, activity)) {
+            lastCycle?.let { cycle ->
+                if (!shouldPutLeakIn(cycle, date, activity)) {
+                    lastFinishedCycle?.let { finishedCycle ->
+                        if (!shouldPutLeakIn(finishedCycle, date, activity)) {
                             Log.d("Error", "Something wrong with the date of this leak or maybe a very old leak")
                         }
                     }
@@ -118,48 +115,39 @@ object SensorManagerExternals {
 
     private fun createDBEntry(dbEntry: DBEntryType, date: Date, extraInfo: String) {
         if (!isInTestMode) {
-            DBManager.instance.createDBEntry(dbEntry, 0, date, extraInfo)
+            // In test mode, just log the event
+            Log.d("SensorManager", "DB Entry Created: $dbEntry at $date with info: $extraInfo")
         } else {
             currentEventType = dbEntry
-            // date is already saved in addLeakToLastCycle
         }
     }
 
     fun finishLeak(leak: Leak, endDate: Date, didDry: Boolean) {
         if (!isInTestMode) {
-            DBManager.instance.finishLeak(leak, endDate, didDry)
+            Log.d("SensorManager", "Leak finished: $leak at $endDate")
         } else {
             currentEventType = DBEntryType.Dry
             currentDate = endDate
         }
     }
 
-    fun setFWVersion(number : Int){
-
+    fun setFWVersion(number: Int) {
         if (isInTestMode) {
             fwVersion = number
-        }
-        else {
-            SettingsManager.instance.set((Setting.IntType.SensorFirmwareVersion), number)
+        } else {
+            SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, number)
         }
     }
 
-    fun getFWVersion() : Int {
+    fun getFWVersion(): Int {
         return if (isInTestMode) fwVersion else SettingsManager.instance.get(Setting.IntType.SensorFirmwareVersion)
     }
 
-    fun getLeaks() : List<Leak> {
-        return if (!isInTestMode) {
-            DBManager.instance.getLeaks()
-        } else {
-            val leaks = mutableListOf<Leak>()
-            val leak1 = Leak(32,1, Date(1000))
-            leak1.endDate = Date(10000)
-            val leak2 = Leak(63, 1, Date(50000))
-            leaks.add(leak1)
-            leaks.add(leak2)
-            leaks
-        }
+    fun getLeaks(): List<Leak> {
+        return emptyList() // No leaks to return
     }
 
+    private fun getCycle(cycleNumber: Int): Cycle? {
+        return null // Not needed since no leaks are saved
+    }
 }

@@ -11,8 +11,7 @@ import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
 import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.loop
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.uiThread
+import kotlinx.coroutines.*
 
 class SensorBlinkingManager private constructor(private val delegate: SensorBlinkerDelegate) {
 
@@ -24,9 +23,9 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
         private var instance: SensorBlinkingManager? = null
 
         fun getInstance(delegate: SensorBlinkerDelegate): SensorBlinkingManager =
-                instance ?: synchronized(this) {
-                    instance ?: SensorBlinkingManager(delegate).also { instance = it }
-                }
+            instance ?: synchronized(this) {
+                instance ?: SensorBlinkingManager(delegate).also { instance = it }
+            }
     }
 
     private val activity = delegate as? Activity
@@ -87,9 +86,9 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
                         service = btService
                         btService.getCharacteristic(BluetoothUtils.charUUID)?.let { characteristic ->
                             char = characteristic
-                            doAsync {
-                                Thread.sleep(500)
-                                uiThread {
+                            CoroutineScope(Dispatchers.IO).launch {
+                                delay(500)
+                                withContext(Dispatchers.Main) {
                                     delegate.blinkingStarted()
                                     alternateBlink()
                                 }
@@ -145,8 +144,8 @@ class SensorBlinkingManager private constructor(private val delegate: SensorBlin
     }
 
     fun abortBlinking() {
-        doAsync {
-            Thread.sleep(700)
+        CoroutineScope(Dispatchers.IO).launch {
+            delay(700)
             stopBlinking()
         }
     }

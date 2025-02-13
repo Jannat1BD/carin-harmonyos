@@ -11,12 +11,12 @@ import android.app.Application
 import android.content.Context
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
-import com.lifesensegroup.carin.util.MyRealmMigration
+//import com.lifesensegroup.carin.util.MyRealmMigration
 import com.lifesensegroup.carin.util.OtherMigrationsManager
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
-import io.realm.Realm
-import io.realm.RealmConfiguration
+//import io.realm.Realm
+//import io.realm.RealmConfiguration
 
 
 class Appl : Application() {
@@ -37,13 +37,13 @@ class Appl : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        Realm.init(this)
-        val realmConfiguration = RealmConfiguration.Builder()
-                .schemaVersion(DBManager.schemaVersion)
-                .allowWritesOnUiThread(true) //  needit for now else it crashes TODO: there might be a reason it is default off..
-                .migration(MyRealmMigration())
-                .build()
-        Realm.setDefaultConfiguration(realmConfiguration)
+     //   Realm.init(this)
+      //  val realmConfiguration = RealmConfiguration.Builder()
+       //         .schemaVersion(DBManager.schemaVersion)
+        //        .allowWritesOnUiThread(true) //  needit for now else it crashes TODO: there might be a reason it is default off..
+        //        .migration(MyRealmMigration())
+        //        .build()
+        //Realm.setDefaultConfiguration(realmConfiguration)
 
 
 
@@ -59,9 +59,9 @@ class Appl : Application() {
         ProfileManager()
         ProfileManager.instance.initPrefs()
         ProfileManager.instance.migrate()
-        DBManager()
+        //DBManager()
         CycleManager()
-        DataManager()
+        //DataManager()
         VideoDownloadManager()
         ProgressManager()
         OtherMigrationsManager()
@@ -79,6 +79,6 @@ class Appl : Application() {
 
     override fun onTerminate() {
         super.onTerminate()
-        Realm.getDefaultInstance().close()
+      //  Realm.getDefaultInstance().close()
     }
 }

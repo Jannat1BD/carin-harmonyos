@@ -7,15 +7,12 @@ import android.util.Log
 import android.view.View
 import android.widget.*
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
 import kotlinx.android.synthetic.main.activity_add_drink.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
 import java.lang.Exception
 import java.lang.NumberFormatException
 import java.util.*
@@ -42,18 +39,18 @@ class AddDrink : AppCompatActivity() {
             }
         }
 
-        btnClose.onClick { finish() }
-        btnEnter.onClick { enterTapped() }
+        btnClose.setOnClickListener { finish() }
+        btnEnter.setOnClickListener { enterTapped() }
     }
 
     private fun setDrinkComponents() {
         drinkComponents = listOf(
-                DrinkComponent(DrinkType.Alcohol, btnAlcohol, alcoholLayout),
-                DrinkComponent(DrinkType.Carbonated, btnCarbonated, carbonatedLayout),
-                DrinkComponent(DrinkType.Coffee, btnCoffee, coffeeLayout),
-                DrinkComponent(DrinkType.NonCarbonated, btnNonCarbonated, nonCarbonatedLayout),
-                DrinkComponent(DrinkType.Tea, btnTea, teaLayout),
-                DrinkComponent(DrinkType.Water, btnWater, waterLayout)
+            DrinkComponent(DrinkType.Alcohol, btnAlcohol, alcoholLayout),
+            DrinkComponent(DrinkType.Carbonated, btnCarbonated, carbonatedLayout),
+            DrinkComponent(DrinkType.Coffee, btnCoffee, coffeeLayout),
+            DrinkComponent(DrinkType.NonCarbonated, btnNonCarbonated, nonCarbonatedLayout),
+            DrinkComponent(DrinkType.Tea, btnTea, teaLayout),
+            DrinkComponent(DrinkType.Water, btnWater, waterLayout)
         )
     }
 
@@ -82,7 +79,6 @@ class AddDrink : AppCompatActivity() {
     private fun enterTapped() {
         var message = ""
         val input = txtDrinkQuantity.text.toString()
-        val cycle = DBManager.instance.getLastCycle()?.let {it} ?: return
 
         val quantity = try {
             input.toInt().takeIf { it > 0 }?.run {
@@ -104,24 +100,14 @@ class AddDrink : AppCompatActivity() {
         if (message.isNotBlank()) {
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
             return
-        } else { // No warning message
+        } else {
             quantity?.let { quantityEntered ->
                 drinkTapped?.let { drinkTypeEntered ->
                     var quantity = quantityEntered
-                    var drinkType = drinkTypeEntered
                     if (spinnerVolumeUnit.selectedItemPosition != LiquidVolumeUnit.Ml.ordinal) {
                         LiquidVolumeUnit.values().find { it.ordinal == spinnerVolumeUnit.selectedItemPosition }?.let { liquidVolumeUnit ->
                             quantity = Utils.convert(quantity, liquidVolumeUnit, LiquidVolumeUnit.Ml)
                         }
-                    }
-                    val date = Calendar.getInstance()
-                    date.set(Calendar.HOUR_OF_DAY, pickerDrinkDate.currentHour)
-                    date.set(Calendar.MINUTE, pickerDrinkDate.currentMinute)
-                    val dateTime = date.time
-                    Log.e("CheckingDateStuff", "Date initialised")
-                    if (dateTime.after(cycle.startDate) && dateTime.before(cycle.getEndDate())) {
-                        DBManager.instance.addDrinkTo(cycle, drinkType, quantity, dateTime)
-                        DBManager.instance.createDBEntry(DBEntryType.Drink, quantity, dateTime, "Type: ${drinkType.name} - Day: ${cycle.number}")
                     }
                     SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.selectedItemPosition)
                 }

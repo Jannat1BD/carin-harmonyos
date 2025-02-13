@@ -23,7 +23,7 @@ import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.view.PairNewSensor
 import com.lifesensegroup.carin.view.SensorFirmwareUpdateAlert
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
-import io.realm.DynamicRealm
+//import io.realm.DynamicRealm
 import org.joda.time.DateTime
 import org.json.JSONException
 import org.json.JSONObject
@@ -113,24 +113,28 @@ object Utils {
         return (dateDifference >= minimumTimeDifference)
     }
 
-    fun checkIfAppFirstTimeInstalled() : Boolean {
+    fun checkIfAppFirstTimeInstalled(): Boolean {
         val appFirstTimeInstalled = !(SettingsManager.instance.get(Setting.BooleanType.DidSendAppInstalledDBEntry))
-        if(appFirstTimeInstalled){
+        if (appFirstTimeInstalled) {
             SettingsManager.instance.set(Setting.IntType.LastSavedAppBuild, BuildConfig.VERSION_CODE)
-            DBManager.instance.createDBEntry(DBEntryType.AppInstalled, SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild), Date(), "android_" + BuildConfig.VERSION_NAME)
+            // Remove DBManager reference
+            // DBManager.instance.createDBEntry(DBEntryType.AppInstalled, SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild), Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.instance.set(Setting.BooleanType.DidSendAppInstalledDBEntry, true)
         }
         return appFirstTimeInstalled
     }
 
-    fun checkIfAppUpdated(){
+
+    fun checkIfAppUpdated() {
         val lastSavedAppBuild = SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild)
         val currentAppBuild = BuildConfig.VERSION_CODE
-        if(currentAppBuild > lastSavedAppBuild){
-            DBManager.instance.createDBEntry(DBEntryType.AppUpdated, currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
+        if (currentAppBuild > lastSavedAppBuild) {
+            // Remove DBManager reference
+            // DBManager.instance.createDBEntry(DBEntryType.AppUpdated, currentAppBuild, Date(), "android_" + BuildConfig.VERSION_NAME)
             SettingsManager.instance.set(Setting.IntType.LastSavedAppBuild, currentAppBuild)
         }
     }
+
 
     fun getYearsBetween(dateBefore: Date, dateAfter: Date) : Int {
         val timeDifference: Long = dateAfter.time - dateBefore.time
@@ -166,10 +170,10 @@ object Utils {
         return json
     }
 
-    fun getNextIdFor(className: String, realm: DynamicRealm) : Long {
-        val realmObjects = realm.where(className).isNotNull("id").findAll()
-        return (realmObjects.count() + 1).toLong()
-    }
+   // fun getNextIdFor(className: String, realm: DynamicRealm) : Long {
+     //   val realmObjects = realm.where(className).isNotNull("id").findAll()
+     //   return (realmObjects.count() + 1).toLong()
+   // }
 
     fun getCycleEndDate(startDate: Date) : Date {
         return Date(startDate.time + Utils.MILLIS_IN_A_DAY* CycleManager.DAYS_PER_CYCLE)

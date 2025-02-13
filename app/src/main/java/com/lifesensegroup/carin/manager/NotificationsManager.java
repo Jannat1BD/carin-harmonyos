@@ -19,7 +19,7 @@ import com.lifesensegroup.carin.enumeration.ProfileInfo;
 import com.lifesensegroup.carin.enumeration.Setting;
 import com.lifesensegroup.carin.model.Appl;
 import com.lifesensegroup.carin.util.Utils;
-import com.lifesensegroup.carin.view.ExercisesActivity;
+//import com.lifesensegroup.carin.view.ExercisesActivity;
 import com.lifesensegroup.carin.view.Home;
 
 import org.json.JSONArray;
@@ -170,10 +170,10 @@ public class NotificationsManager extends BroadcastReceiver {
         String sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
         TaskStackBuilder stackBuilder;
         if (sensorStr != "PRO") {
-            Intent resultIntent = new Intent(context, ExercisesActivity.class);
+          //  Intent resultIntent = new Intent(context, ExercisesActivity.class);
              stackBuilder = TaskStackBuilder.create(context);
-            stackBuilder.addParentStack(ExercisesActivity.class);
-            stackBuilder.addNextIntent(resultIntent);
+          //  stackBuilder.addParentStack(ExercisesActivity.class);
+           // stackBuilder.addNextIntent(resultIntent);
         }
         else {
         Intent resultIntent = new Intent(context, Home.class);

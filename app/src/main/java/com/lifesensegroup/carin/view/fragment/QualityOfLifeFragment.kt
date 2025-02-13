@@ -12,7 +12,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.Sentiment
 import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.DBManager
+//import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import kotlinx.android.synthetic.main.fragment_quality_of_life.view.*
 import java.util.*
@@ -74,10 +74,10 @@ class QualityOfLifeFragment(private val atTheStartOfTheProgram: Boolean) : Dialo
     private fun saveAnswer() {
         if (atTheStartOfTheProgram) {
             SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogStart, true)
-            DBManager.instance.createDBEntry(DBEntryType.SentimentStart, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
+            //DBManager.instance.createDBEntry(DBEntryType.SentimentStart, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
         } else {
             SettingsManager.instance.set(Setting.BooleanType.DidShowQualityOfLifeDialogEnd, true)
-            DBManager.instance.createDBEntry(DBEntryType.SentimentEnd, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
+         //   DBManager.instance.createDBEntry(DBEntryType.SentimentEnd, sentimentScore, Date(), Sentiment.from(sentimentScore)?.getString() ?: "")
         }
     }
 

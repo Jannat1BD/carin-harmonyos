@@ -9,7 +9,7 @@ import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.SensorVersion
 import com.lifesensegroup.carin.manager.ProfileManager
 import kotlinx.android.synthetic.main.activity_sensor_connection_guide_popup.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
+//import org.jetbrains.anko.sdk25.coroutines.onClick
 
 class SensorConnectionGuidePopup : AppCompatActivity() {
 
@@ -17,7 +17,7 @@ class SensorConnectionGuidePopup : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sensor_connection_guide_popup)
 
-        btnClose.onClick { finish() }
+      //  btnClose.onClick { finish() }
 
         setGuideText()
         setWindowSize()

@@ -12,12 +12,20 @@ import android.util.Log
 import com.lifesensegroup.carin.BuildConfig
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
-import com.mongodb.stitch.android.core.Stitch
-import com.mongodb.stitch.android.core.StitchAppClient
-import com.mongodb.stitch.core.auth.providers.anonymous.AnonymousCredential
-import org.bson.BsonValue
-import org.bson.Document
-import org.json.JSONArray
+//import com.mongodb.stitch.android.core.Stitch
+//import com.mongodb.stitch.android.core.StitchAppClient
+//import com.mongodb.stitch.core.auth.providers.anonymous.AnonymousCredential
+
+// jannat 15/1/2025 4pm
+//import io.realm.mongodb.App
+//import io.realm.mongodb.AppConfiguration
+//import io.realm.mongodb.User
+//import io.realm.mongodb.Credentials
+//
+
+//import org.bson.BsonValue
+//import org.bson.Document
+/* import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.util.*
@@ -132,4 +140,4 @@ class DataManager {
             }
 
     }
-}
+}  */

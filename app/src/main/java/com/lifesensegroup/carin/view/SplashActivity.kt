@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.view
 
+import android.content.Intent  // Import Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
@@ -8,9 +9,9 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.util.Utils
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.uiThread
+import kotlinx.coroutines.*
+
+
 
 class SplashActivity : AppCompatActivity() {
 
@@ -18,33 +19,32 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
 
-        doAsync {
+        // Start a coroutine for background work
+        CoroutineScope(Dispatchers.IO).launch {
             // I create DBEntry for app_installed or app_updated, if necessary
-            if (!Utils.checkIfAppFirstTimeInstalled()){
+            if (!Utils.checkIfAppFirstTimeInstalled()) {
                 Utils.checkIfAppUpdated()
             }
-            Thread.sleep(2000)
+            delay(2000) // Using delay instead of Thread.sleep
 
-            uiThread {
-                if (SettingsManager.instance.get(Setting.BooleanType.HasDoneLogin)){
-                    if (Utils.getUnansweredQuestions().isNotEmpty()){
-                        startActivity<QuestionsActivity>()
+            // Switching to main thread for UI operations
+            withContext(Dispatchers.Main) {
+                if (SettingsManager.instance.get(Setting.BooleanType.HasDoneLogin)) {
+                    if (Utils.getUnansweredQuestions().isNotEmpty()) {
+                        startActivity(Intent(this@SplashActivity, QuestionsActivity::class.java))
                     } else {
-                        var sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType);
+                        val sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
                         if (sensorStr == "PRO")
-                        startActivity<Home>()
+                            startActivity(Intent(this@SplashActivity, Home::class.java))
                         else
-                            startActivity<ExercisesActivity>()
+                          //  startActivity(Intent(this@SplashActivity, ExercisesActivity::class.java))
+                            startActivity(Intent(this@SplashActivity, Home::class.java))
                     }
                 } else {
-                    startActivity<IntroActivity>()
+                    startActivity(Intent(this@SplashActivity, IntroActivity::class.java))
                 }
+                finish()  // Close the SplashActivity
             }
         }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        finish()
     }
 }

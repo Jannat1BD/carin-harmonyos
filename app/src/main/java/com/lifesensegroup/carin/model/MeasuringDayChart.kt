@@ -6,8 +6,7 @@ import com.lifesensegroup.carin.enumeration.DrinkType
 import java.util.*
 
 class MeasuringDayChart {
-
-    //var cycleNumber: Int? = null
+    var startDate: Date? = null
     var numberOfLeaks: Int = 0
 
     var drinksData: BarData? = null
@@ -19,13 +18,11 @@ class MeasuringDayChart {
     }
 
     var drinks = mutableListOf(
-            DrinkChartComponent(DrinkType.Alcohol, 0, null),
-            DrinkChartComponent(DrinkType.Carbonated, 0, null),
-            DrinkChartComponent(DrinkType.Coffee, 0, null),
-            DrinkChartComponent(DrinkType.NonCarbonated, 0, null),
-            DrinkChartComponent(DrinkType.Tea, 0, null),
-            DrinkChartComponent(DrinkType.Water, 0, null)
+        DrinkChartComponent(DrinkType.Alcohol, 0, null),
+        DrinkChartComponent(DrinkType.Carbonated, 0, null),
+        DrinkChartComponent(DrinkType.Coffee, 0, null),
+        DrinkChartComponent(DrinkType.NonCarbonated, 0, null),
+        DrinkChartComponent(DrinkType.Tea, 0, null),
+        DrinkChartComponent(DrinkType.Water, 0, null)
     )
-
-
 }

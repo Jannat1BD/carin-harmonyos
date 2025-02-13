@@ -7,13 +7,13 @@
 
 package com.lifesensegroup.carin.manager
 
-import com.lifesensegroup.carin.model.*
+/* import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.enumeration.DrinkType
-import com.vicpin.krealmextensions.*
-import io.realm.Sort
+//import com.vicpin.krealmextensions.*
+//import io.realm.Sort
 import java.util.*
 
 class  DBManager {
@@ -221,4 +221,4 @@ class  DBManager {
     fun getLeaksForCycle(cycle: Cycle): List<Leak> {
         return Leak().querySorted("startDate", Sort.ASCENDING) { equalTo("cycleNumber", cycle.number) }
     }
-}
+}  */

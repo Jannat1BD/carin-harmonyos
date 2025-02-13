@@ -19,19 +19,14 @@ import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
-import com.lifesensegroup.carin.util.offsetFrom
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import kotlinx.android.synthetic.main.activity_home.*
-import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.toast
-import java.util.*
-
+import kotlinx.coroutines.*
 
 class Home : AppCompatActivity() {
 
     private var connectionStatusBroadcastReceiver: BroadcastReceiver? = null
     private var syncStatusBroadcastReceiver: BroadcastReceiver? = null
-
     private var qualityOfLifeFragment: QualityOfLifeFragment? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,7 +34,6 @@ class Home : AppCompatActivity() {
         setContentView(R.layout.activity_home)
 
         Utils.askForAccessFineLocationPermission(this)
-
         NotificationsManager.getInstance().init(Appl.context())
 
         setButtonsListeners()
@@ -48,9 +42,6 @@ class Home : AppCompatActivity() {
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             fabStartMeasuring.setTypeface(font)
         }
-
-
-
     }
 
     override fun onStart() {
@@ -58,71 +49,47 @@ class Home : AppCompatActivity() {
 
         setConnectionStatusBroadcastReceiver()
         setSyncStatusBroadcastReceiver()
-
         setUISensorConnected()
         CycleManager.instance.finishCyclesIfNeeded()
         SensorManager.getInstance().setSensorCommunication(false)
-        setUISyncStatus("",false)
+        setUISyncStatus("", false)
         setSensorCycleStatus()
 
-        if (!Testing.AVOID_SENDING_LOGS_TO_DB) {
-            DataManager.instance.shouldSendLogsToDB(this)
-        }
-
-        if (CycleManager.instance.isMeasuring())
-        {
-              btnSync.visibility = View.INVISIBLE
-        }
-        else
-        {
+        if (CycleManager.instance.isMeasuring()) {
+            btnSync.visibility = View.INVISIBLE
+        } else {
             btnSync.visibility = View.VISIBLE
         }
     }
 
     override fun onResume() {
         super.onResume()
-
         showQualityOfLifeDialogIfNeeded()
-        if (CycleManager.instance.isMeasuring())
-        {
-              btnSync.visibility = View.INVISIBLE
-        }
-        else
-        {
-            btnSync.visibility = View.VISIBLE
+
+        btnSync.visibility = if (CycleManager.instance.isMeasuring()) {
+            View.INVISIBLE
+        } else {
+            View.VISIBLE
         }
     }
 
-    fun showQualityOfLifeDialogIfNeeded() {
+    private fun showQualityOfLifeDialogIfNeeded() {
         qualityOfLifeFragment?.let {
-            if (it.isVisible) {
-                return
-            }
+            if (it.isVisible) return
         }
 
-        var startOfProgram : Boolean? = null
+        val startOfProgram = true // Always assume it's the start since we're not storing data
 
-        DBManager.instance.getLastCycle()?.let { cycle ->
-            if (cycle.number!! == 0) {
-                startOfProgram = true
-            } else if (cycle.number!! >= 8) {
-                startOfProgram = false
-            }
-        } ?: run {
-            startOfProgram = true
-        }
-
-        startOfProgram?.let { start ->
-            if ((start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) || (!start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))) {
-                qualityOfLifeFragment = QualityOfLifeFragment(start)
-                qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
-            }
+        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
+            (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
+        ) {
+            qualityOfLifeFragment = QualityOfLifeFragment(startOfProgram)
+            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
         }
     }
 
     override fun onStop() {
         super.onStop()
-
         connectionStatusBroadcastReceiver?.let {
             LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
         }
@@ -135,12 +102,7 @@ class Home : AppCompatActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setFABState()
-            // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
-            if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
-                setProgressChartDefault()
-            } else {
-                setProgress()
-            }
+            setProgressChartDefault()
         }
     }
 
@@ -150,45 +112,42 @@ class Home : AppCompatActivity() {
         }
     }
 
-    private fun setButtonsListeners(){
+    private fun setButtonsListeners() {
         btnSync.setOnClickListener {
-            if (!CycleManager.instance.isMeasuring())
-            {
+            if (!CycleManager.instance.isMeasuring()) {
                 Utils.showStartSyncDialog(this@Home)
             }
         }
-        btnSync.background = null;
-        btnSettings.setOnClickListener { startActivity<SettingsActivity>() }
-        btnTutorial.setOnClickListener { startActivity<VideoTutorials>() }
+        btnSync.background = null
+        btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
         btnAddDrink.setOnClickListener {
-            if (CycleManager.instance.isMeasuring()){
-                startActivity<AddDrink>()
+            if (CycleManager.instance.isMeasuring()) {
+                startActivity(Intent(this, AddDrink::class.java))
             } else {
                 AlertDialog.Builder(this)
-                        .setTitle(R.string.not_now)
-                        .setMessage(R.string.log_drinks_while_measuring)
-                        .setPositiveButton(R.string.got_it){ dialog,_ -> dialog.dismiss() }
-                        .show()
-                        .customized()
+                    .setTitle(R.string.not_now)
+                    .setMessage(R.string.log_drinks_while_measuring)
+                    .setPositiveButton(R.string.got_it) { dialog, _ -> dialog.dismiss() }
+                    .show()
+                    .customized()
             }
         }
         btnMeasure.setOnClickListener {
-            startActivity<MeasureActivity>()
-
+            startActivity(Intent(this, MeasureActivity::class.java))
         }
-        btnCalendar.setOnClickListener { startActivity<CycleCalendar>() }
+        btnCalendar.setOnClickListener {
+            startActivity(Intent(this, CycleCalendar::class.java))
+        }
         btnExercise.setOnClickListener {
-            if (Utils.isConnectedToInternet()){
-                startActivity<ExercisesActivity>()
+            if (Utils.isConnectedToInternet()) {
+           //     startActivity(Intent(this, ExercisesActivity::class.java))
             } else {
-                toast(R.string.internet_connection_required)
+             //   Utils.showToast(this, getString(R.string.internet_connection_required))
             }
         }
         fabStartMeasuring.setOnClickListener {
-            btnSync.setVisibility(View.GONE);
             btnSync.visibility = View.INVISIBLE
-           
-
             Utils.showStartMeasuringDialog(this@Home)
         }
     }
@@ -196,24 +155,6 @@ class Home : AppCompatActivity() {
     private fun setProgressChartDefault() {
         progressDonut.progress = 0
         tvProgress.text = ""
-    }
-
-    private fun setProgressWillBeAvailableState() {
-        progressDonut.progress = 0
-        tvProgress.text = getString(R.string.progress_not_available)
-    }
-
-    private fun setProgress() {
-        DBManager.instance.getLastCycle()?.let {
-            ProgressManager.instance.getProgressToShow()?.let { progress ->
-                progressDonut.progress = progress
-                tvProgress.text = String.format(getString(R.string.progress), progress)
-            } ?: run {
-                setProgressWillBeAvailableState()
-            }
-        } ?: run {
-            setProgressChartDefault()
-        }
     }
 
     private fun setFABState() {
@@ -244,80 +185,37 @@ class Home : AppCompatActivity() {
                 setUISensorConnected()
             }
         }
-        val intentFilter = IntentFilter()
-        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(connectionStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
+        val intentFilter = IntentFilter(Broadcast.CONNECTION_STATUS_CHANGED.name)
+        LocalBroadcastManager.getInstance(this).registerReceiver(connectionStatusBroadcastReceiver!!, intentFilter)
     }
 
     private fun setUISensorConnected() {
-        if (SensorManager.getInstance().isConnected) {
-            imgConnected.visibility = View.VISIBLE
-        } else {
-            imgConnected.visibility = View.INVISIBLE
-        }
+        imgConnected.visibility = if (SensorManager.getInstance().isConnected) View.VISIBLE else View.INVISIBLE
     }
 
     private fun setSyncStatusBroadcastReceiver() {
         syncStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
-
-                var blink = true;
-                var  txt = ""
-                txt = intent?.getStringExtra("eventInfo").toString();
-
-                if (txt == "looking for sensors")
-                  txt = getString(R.string.looking_for_sensors)  // quick fix ... R.string is only working in the GUI
-                if (txt == "synchronizing_with_the_sensor")
-                    txt = getString(R.string.synchronizing_with_the_sensor);
-                if (txt == "lasttimesynced") {
-                    blink = false;
-
-                    SettingsManager.instance.set(Setting.DateType.LastTimeDidSensorSync, Date())
-
-                    var date = Date()
-                    txt =
-                        String.format(resources.getString(R.string.last_time_synced), 1, "sec")
-
-
-                //    txt = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
-                //        Date().offsetFrom(date)?.let { dateComponent ->
-                //            String.format(resources.getString(R.string.last_time_synced), dateComponent.value, dateComponent.timeUnit)
-                //        }
-                //    } ?: resources.getString(R.string.never_linked)
-
+                val eventInfo = intent?.getStringExtra("eventInfo").toString()
+                val txt = when (eventInfo) {
+                    "looking for sensors" -> getString(R.string.looking_for_sensors)
+                    "synchronizing_with_the_sensor" -> getString(R.string.synchronizing_with_the_sensor)
+                    else -> eventInfo
                 }
-                setUISyncStatus(txt, blink)
+                setUISyncStatus(txt, eventInfo != "lasttimesynced")
             }
         }
-        val intentFilter = IntentFilter()
-        intentFilter.addAction(Broadcast.SYNCING_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
+        val intentFilter = IntentFilter(Broadcast.SYNCING_STATUS_CHANGED.name)
+        LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver!!, intentFilter)
     }
 
-    private fun showReadoutEvent(evennr : Number)
-    {
-        tvSyncStatus.text = "Event readout : " + evennr.toString() + " of " + "XX"
-        intent.putExtra("data", "Nothing to see here, move along.");
-    }
-
-    private fun setUISyncStatus(txt : String, blink: Boolean) {
-   //     if (SensorManager.getInstance().isReadingOutEvent) {
-             tvSyncStatus.visibility = View.VISIBLE
-
-            if (blink == true) {
-                val blinkAnimation =
-                    android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)
-                tvSyncStatus.startAnimation(blinkAnimation)
-            }
-            else
-            {
-                tvSyncStatus.clearAnimation()
-            }
-
-             tvSyncStatus.text =  txt
-   //     } else {
-   //          tvSyncStatus.clearAnimation()
-   //          tvSyncStatus.visibility = View.INVISIBLE
-   //     }
+    private fun setUISyncStatus(txt: String, blink: Boolean) {
+        tvSyncStatus.visibility = View.VISIBLE
+        if (blink) {
+            tvSyncStatus.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink))
+        } else {
+            tvSyncStatus.clearAnimation()
+        }
+        tvSyncStatus.text = txt
     }
 }

@@ -13,8 +13,10 @@ import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.HeaderEntity
 import kotlinx.android.synthetic.main.activity_exercises_history.*
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.uiThread
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ExercisesHistoryActivity : AppCompatActivity() {
 
@@ -35,9 +37,9 @@ class ExercisesHistoryActivity : AppCompatActivity() {
 
     private fun calculateExercises(didFinish: () -> Unit) {
         showLoading(true)
-        doAsync {
+        GlobalScope.launch(Dispatchers.IO) {
             videos = TrainingManager.getVideoExercises(VideosGettingOption.Past)
-            uiThread {
+            withContext(Dispatchers.Main) {
                 showLoading(false)
                 didFinish()
             }
@@ -46,9 +48,9 @@ class ExercisesHistoryActivity : AppCompatActivity() {
 
     private fun populateVideosLists(){
         showLoading(true)
-        doAsync {
+        GlobalScope.launch(Dispatchers.IO) {
             val entitiesList = createEntitiesListFrom(videos)
-            uiThread {
+            withContext(Dispatchers.Main) {
                 showLoading(false)
                 rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, RecyclerView.VERTICAL, false)
                 rvVideos.adapter = VideoExercisesAdapter(true,this@ExercisesHistoryActivity, entitiesList)

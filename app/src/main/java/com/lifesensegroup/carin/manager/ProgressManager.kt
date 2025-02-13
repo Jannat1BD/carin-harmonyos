@@ -1,7 +1,6 @@
 package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
-import com.lifesensegroup.carin.util.sumByLong
 
 class ProgressManager {
 
@@ -14,17 +13,27 @@ class ProgressManager {
         lateinit var instance: ProgressManager
     }
 
+    private val cycles = mutableListOf<Cycle>() // In-memory list to manage cycles
+
+    fun addCycle(cycle: Cycle) {
+        cycles.add(cycle)
+    }
+
     fun calculateProgressFor(cycle: Cycle): Int {
-        // TODO: Try this one, but maybe you should Mock it
-        // TODO: You can even split the responsiblities here to improve readability and testing capabilities
         val wetTime = cycle.getWetTime()
-        val previousCycles = DBManager.instance.getCyclesPreviousTo(cycle)
+
+        // Filter out cycles that were completed before the given cycle
+        val previousCycles = cycles.filter { it.number != null && it.number!! < cycle.number!! }
+
         if (previousCycles.isEmpty()) return 0
-        var totalWetTime = previousCycles.sumByLong { it.getWetTime() }
-        totalWetTime /= previousCycles.size
-        if(totalWetTime == 0L){
+
+        var totalWetTime = previousCycles.sumOf { it.getWetTime() }
+
+        // Avoid division by zero
+        if (totalWetTime == 0L) {
             totalWetTime = 1
         }
+
         var progressPercentage = (100 - (wetTime * 100 / totalWetTime))
         if (progressPercentage < 0) {
             progressPercentage = 0
@@ -36,10 +45,14 @@ class ProgressManager {
     }
 
     fun getProgressToShow(): Int? {
-        val cycle = DBManager.instance.getLastFinishedCycle() ?: return null
-        return when (cycle.number) {
+        val lastFinishedCycle = cycles.filter { it.isFinished && it.number != null }
+            .maxByOrNull { it.number!! }
+            ?: return null
+
+        return when (lastFinishedCycle.number) {
             1 -> null
-            else -> cycle.getProgress()
+            else -> lastFinishedCycle.getProgress()
         }
     }
 }
+

@@ -12,7 +12,7 @@ import android.view.ViewGroup
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.Library
 import kotlinx.android.synthetic.main.cell_library.view.*
-import org.jetbrains.anko.sdk25.coroutines.onClick
+//import org.jetbrains.anko.sdk25.coroutines.onClick
 
 class LibrariesAdapter(val context: Context, private val librariesList: List<Library>) : RecyclerView.Adapter<LibrariesAdapter.MyViewHolder>() {
 
@@ -29,10 +29,9 @@ class LibrariesAdapter(val context: Context, private val librariesList: List<Lib
         val library = librariesList[position]
 
         holder.tvName.text = library.name
-        holder.btnLink.onClick {
-            val uri = Uri.parse(library.link)
-            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-        }
+        //holder.btnLink.onClick {
+            //val uri = Uri.parse(library.link)
+            //context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
         holder.tvCopyright.text = library.copyright
         holder.tvLicense.text = library.license
     }
