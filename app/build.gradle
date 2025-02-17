@@ -68,8 +68,10 @@ dependencies {
 
 
    // implementation "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
-  // implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
-  // implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
+    //implementation "org.jetbrains.anko:anko-appcompat-v7-coroutines:$anko_version"
+    //implementation "org.jetbrains.anko:anko-appcompat-v7-commons:$anko_version"
+
+
     implementation 'com.squareup.okhttp3:okhttp:3.12.1'
     implementation 'com.squareup.picasso:picasso:2.71828'
     implementation 'com.google.android.exoplayer:exoplayer:2.19.1'
@@ -85,8 +87,10 @@ dependencies {
   //  implementation 'no.nordicsemi.android:ble:2.9.0'
     implementation 'no.nordicsemi.android:ble:2.4.1'
 
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'        // added on February 2025
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2'
+
+
 
 
 

@@ -25,16 +25,30 @@ class LibrariesAdapter(val context: Context, private val librariesList: List<Lib
         return MyViewHolder(view)
     }
 
+   // override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+     //  val library = librariesList[position]
+
+     //  holder.tvName.text = library.name
+    //    //holder.btnLink.onClick {
+      //      //val uri = Uri.parse(library.link)
+       //     //context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+     //  holder.tvCopyright.text = library.copyright
+      //  holder.tvLicense.text = library.license
+  //  }
+
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val library = librariesList[position]
 
         holder.tvName.text = library.name
-        //holder.btnLink.onClick {
-            //val uri = Uri.parse(library.link)
-            //context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
         holder.tvCopyright.text = library.copyright
         holder.tvLicense.text = library.license
+
+        holder.btnLink.setOnClickListener {
+            val uri = Uri.parse(library.link)
+            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+        }
     }
+
 
     class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvName: AppCompatTextView = view.tvName

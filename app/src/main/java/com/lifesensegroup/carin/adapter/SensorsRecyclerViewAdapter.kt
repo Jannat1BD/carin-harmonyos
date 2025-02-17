@@ -53,6 +53,22 @@ class SensorsRecyclerViewAdapter(val context: Context) : RecyclerView.Adapter<Se
 
           //  (context as? PairNewSensor)?.enableConnectButton()
        // }
+
+         holder.btnBlink.setOnClickListener {
+          (context as? SensorBlinkerDelegate)?.let {
+             SensorBlinkingManager.getInstance(it).blink(device)
+        }
+        }
+
+          holder.itemView.setOnClickListener {
+         resetSelection()
+         sensorItem.isSelected = true
+         notifyDataSetChanged()
+
+          (context as? PairNewSensor)?.enableConnectButton()
+         }
+
+
     }
 
     override fun getItemCount(): Int {
