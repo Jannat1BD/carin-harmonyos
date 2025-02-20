@@ -40,13 +40,12 @@ class LibrariesAdapter(val context: Context, private val librariesList: List<Lib
         val library = librariesList[position]
 
         holder.tvName.text = library.name
-        holder.tvCopyright.text = library.copyright
-        holder.tvLicense.text = library.license
-
         holder.btnLink.setOnClickListener {
             val uri = Uri.parse(library.link)
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         }
+        holder.tvCopyright.text = library.copyright
+        holder.tvLicense.text = library.license
     }
 
 
