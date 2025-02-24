@@ -22,6 +22,13 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.activity_exercises.view.*
+import kotlinx.android.synthetic.main.cell_exercise_video.view.*
+import kotlinx.android.synthetic.main.cell_exercise_video.view.btnPlay
+import kotlinx.android.synthetic.main.cell_exercise_video.view.tvTitle
+import kotlinx.android.synthetic.main.cell_history_button.view.*
+import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
+import kotlinx.android.synthetic.main.cell_week_header.view.*
 
 class VideoExercisesAdapter(
     private val isHistory: Boolean,
