@@ -1,9 +1,3 @@
-/*
- * Created by Francesco Narese on 27/06/18 09:42
- * Copyright (c) 2018 LifeSense Group. All rights reserved.
- *
- * Last modified on 27/06/18 09:42
- */
 
 package com.lifesensegroup.carin.util
 
@@ -12,9 +6,9 @@ import android.content.res.ColorStateList
 import android.os.Handler
 import android.util.Log
 import android.widget.LinearLayout
-import androidx.core.content.res.ResourcesCompat
-import androidx.appcompat.app.AlertDialog
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.res.ResourcesCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayout
 import com.lifesensegroup.carin.R
@@ -28,36 +22,47 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.regex.Pattern
 
-fun Date.convertToStringWith(dateFormat : SimpleDateFormat) : String {
+fun Date.convertToStringWith(dateFormat: SimpleDateFormat): String {
     dateFormat.timeZone = TimeZone.getDefault()
     return dateFormat.format(this)
 }
 
-fun String.isEmail() : Boolean {
+fun String.isEmail(): Boolean {
     return Pattern.compile(
-            "^(([\\w-]+\\.)+[\\w-]+|([a-zA-Z]|[\\w-]{2,}))@"
-                    + "((([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\.([0-1]?"
-                    + "[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\."
-                    + "([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\.([0-1]?"
-                    + "[0-9]{1,2}|25[0-5]|2[0-4][0-9]))|"
-                    + "([a-zA-Z]+[\\w-]+\\.)+[a-zA-Z]{2,4})$"
+        "^(([\\w-]+\\.)+[\\w-]+|([a-zA-Z]|[\\w-]{2,}))@"
+                + "((([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\."
+                + "([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\."
+                + "([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\."
+                + "([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9]))|"
+                + "([a-zA-Z]+[\\w-]+\\.)+[a-zA-Z]{2,4})$"
     ).matcher(this).matches()
 }
 
 fun AlertDialog.customized() {
-    this.findViewById<TextView>(R.id.alertTitle)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+    // Safe way to find title TextView
+    val titleTextView = this.findViewById<TextView>(
+        this.context.resources.getIdentifier("alertTitle", "id", this.context.packageName)
+    )
+    titleTextView?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+
+    // Message TextView
     this.findViewById<TextView>(android.R.id.message)?.let {
         it.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_medium)
         it.setLineSpacing(0f, 1.4f)
     }
-    this.getButton(AlertDialog.BUTTON_POSITIVE)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
-    this.getButton(AlertDialog.BUTTON_NEGATIVE)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
-    this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface = ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+
+    // Buttons
+    this.getButton(AlertDialog.BUTTON_POSITIVE)?.typeface =
+        ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_NEGATIVE)?.typeface =
+        ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
+    this.getButton(AlertDialog.BUTTON_NEUTRAL)?.typeface =
+        ResourcesCompat.getFont(Appl.context(), R.font.futura_std_heavy)
 }
 
 fun <E> MutableList<E>.addAllIfNotExist(elements: Collection<E>) {
-    for (element in elements){
-        if (!this.contains(element)){
+    for (element in elements) {
+        if (!this.contains(element)) {
             this.add(element)
         }
     }
@@ -71,7 +76,7 @@ fun MaterialButton.containedFalseDisabled() {
     rippleColor = ColorStateList.valueOf(resources.getColor(R.color.containedButtonDisabledBackground))
 }
 
-fun Date.offsetFrom(date: Date) : DateComponent? {
+fun Date.offsetFrom(date: Date): DateComponent? {
     Years.yearsBetween(LocalDateTime(date), LocalDateTime(this)).years.takeIf { it > 0 }?.let {
         return DateComponent(it, Appl.context().resources.getString(R.string.years))
     }
@@ -96,15 +101,15 @@ fun Date.offsetFrom(date: Date) : DateComponent? {
     return null
 }
 
-fun Int?.roundUpToNearestTen() : Int {
+fun Int?.roundUpToNearestTen(): Int {
     return (round(((this ?: 0) + 5) / 10.0) * 10).toInt()
 }
 
 fun TabLayout.disableTouch() {
-    val tabStrip = (this.getChildAt(0) as LinearLayout)
+    val tabStrip = this.getChildAt(0) as LinearLayout
     for (i in 0 until tabStrip.childCount) {
         val child = tabStrip.getChildAt(i)
-        child.setOnTouchListener { _,_ ->  true}
+        child.setOnTouchListener { _, _ -> true }
     }
 }
 
@@ -116,7 +121,7 @@ inline fun <T> Iterable<T>.sumByLong(selector: (T) -> Long): Long {
     return sum
 }
 
-fun Handler.loop(block: () -> Unit, finalBlock: (() -> Unit)?, interval: Long, times: Int) {
+fun Handler.loop(block: () -> Unit, finalBlock: (() -> Unit)? = null, interval: Long, times: Int) {
     var counter = 0
     val innerBlock: () -> Unit = {
         block()
@@ -125,13 +130,13 @@ fun Handler.loop(block: () -> Unit, finalBlock: (() -> Unit)?, interval: Long, t
 
     innerBlock()
     this.apply {
-        val runnable = object: Runnable {
+        val runnable = object : Runnable {
             override fun run() {
                 if (counter < times) {
                     innerBlock()
                     postDelayed(this, interval)
                 } else if (counter == times) {
-                    finalBlock?.let { it() }
+                    finalBlock?.invoke()
                     counter = 0
                 }
             }

@@ -66,7 +66,7 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.model.VideoTutorial
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.VideoPlayer
-import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
+//import kotlinx.android.synthetic.main.cell_tutorial_video.view.*
 
 class VideoTutorialsAdapter(
     private val context: Context,

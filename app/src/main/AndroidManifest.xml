@@ -4,43 +4,38 @@
     package="com.lifesensegroup.carin"
     android:installLocation="auto">
 
+    <!-- Network -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!--BLUETOOTH PERMISSION-->
-    <!-- Request legacy Bluetooth permissions on older devices. -->
+
+    <!-- Bluetooth -->
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-    <!-- Needed only if your app looks for Bluetooth devices.
-             If your app doesn't use Bluetooth scan results to derive physical
-             location information, you can strongly assert that your app
-             doesn't derive physical location. -->
-    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="s" />
-    <!-- Needed only if your app makes the device discoverable to Bluetooth
-      devices. -->
     <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
-    <!-- Needed only if your app communicates with already-paired Bluetooth
-           devices. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <!--bibo01 : hardware option-->
-    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+
+    <!-- Location (needed for BLE scanning) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 
+    <!-- Media access (Scoped Storage replacement for WRITE_EXTERNAL_STORAGE) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
 
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
-
+    <!-- Other permissions -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
-   <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-
-    <uses-feature
-        android:name="android.hardware.bluetooth_le"
-        android:required="true" />
+    <!-- Hardware features -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
 
     <application
         android:name=".model.Appl"
@@ -51,6 +46,7 @@
         android:theme="@style/AppTheme"
         tools:replace="android:label">
 
+        <!-- FileProvider -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -61,7 +57,9 @@
                 android:resource="@xml/file_provider_path" />
         </provider>
 
-        <receiver android:name=".manager.NotificationsManager"
+        <!-- Boot Receiver -->
+        <receiver
+            android:name=".manager.NotificationsManager"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -69,8 +67,13 @@
             </intent-filter>
         </receiver>
 
-        <service android:name=".dfu.DfuService" />
+        <!-- Foreground Service (Bluetooth DFU) -->
+        <service
+            android:name=".dfu.DfuService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|dataSync" />
 
+        <!-- Activities -->
         <activity
             android:name=".view.SplashActivity"
             android:exported="true"
@@ -78,10 +81,10 @@
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".view.IntroActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -167,5 +170,4 @@
         <activity android:name="com.lifesensegroup.carin.view.PopupActivity" />
         <activity android:name="com.lifesensegroup.carin.view.PopupActivityIntro" />
     </application>
-
 </manifest>
