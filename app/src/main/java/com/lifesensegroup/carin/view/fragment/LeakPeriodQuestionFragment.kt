@@ -2,43 +2,43 @@ package com.lifesensegroup.carin.view.fragment
 
 import android.graphics.Color
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.FragmentLeakPeriodQuestionBinding
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.LeakDuring
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
-import kotlinx.android.synthetic.main.fragment_leak_period_question.view.*
 
 class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
 
     override var nextButtonDelegate: NextButtonDelegate? = null
 
-    var choiceMade = false
+    private var choiceMade = false
+    private lateinit var leakDuring: HashMap<LeakDuring, Boolean>
+    private lateinit var answersViews: Array<View>
 
-    private lateinit var leakDuring : HashMap<LeakDuring, Boolean>
-    private lateinit var answersViews : Array<View>
+    private var _binding: FragmentLeakPeriodQuestionBinding? = null
+    private val binding get() = _binding!!
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentLeakPeriodQuestionBinding.inflate(inflater, container, false)
 
-        val view = inflater.inflate(R.layout.fragment_leak_period_question, container, false)
-
-        answersViews = arrayOf(view.layoutSleeping, view.layoutSneezing, view.layoutExercising, view.layoutStayingStill)
-        setTags(view)
-
+        answersViews = arrayOf(binding.layoutSleeping, binding.layoutSneezing, binding.layoutExercising, binding.layoutStayingStill)
+        setTags()
         setLeakDuring()
-        setButtonsAction(view)
+        setButtonsAction()
         setNextButton()
 
-        return view
+        return binding.root
     }
 
-    private fun setTags(view: View){
-        with(view){
+    private fun setTags() {
+        with(binding) {
             btnSleeping.tag = LeakDuring.Sleeping.action
             btnSneezing.tag = LeakDuring.Sneezing.action
             btnExercising.tag = LeakDuring.Exercising.action
@@ -50,7 +50,7 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
         }
     }
 
-    private fun setLeakDuring(){
+    private fun setLeakDuring() {
         ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
             leakDuring = it
             setImagesColors()
@@ -60,20 +60,21 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
                 LeakDuring.Sneezing to false,
                 LeakDuring.Exercising to false,
                 LeakDuring.StayingStill to false
-        )}
+            )
+        }
         checkIfChoiceMade()
     }
 
-    private fun setImagesColors(){
-        for (item in leakDuring){
+    private fun setImagesColors() {
+        for (item in leakDuring) {
             setStatusColorFor(item.key.action, item.value)
         }
     }
 
-    private fun setButtonsAction(view: View){
-        val onChoicePressedListener = View.OnClickListener{button ->
+    private fun setButtonsAction() {
+        val onChoicePressedListener = View.OnClickListener { button ->
             button.tag?.let { tag ->
-                (tag as? String?)?.let {tagString ->
+                (tag as? String?)?.let { tagString ->
                     leakDuring[LeakDuring.values().single { it.action == tagString }]?.let { currentStatus ->
                         leakDuring[LeakDuring.values().single { it.action == tagString }] = !currentStatus
                     }
@@ -84,7 +85,7 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
             setNextButton()
         }
 
-        with(view){
+        with(binding) {
             btnSleeping.setOnClickListener(onChoicePressedListener)
             btnSneezing.setOnClickListener(onChoicePressedListener)
             btnExercising.setOnClickListener(onChoicePressedListener)
@@ -92,21 +93,13 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
         }
     }
 
-    private fun setStatusColorFor(tag: String, status: Boolean){
+    private fun setStatusColorFor(tag: String, status: Boolean) {
         val newColor = if (status) resources.getColor(R.color.lifesense_light_purple_alpha0_3) else Color.TRANSPARENT
-        answersViews.single {
-            it.tag == tag
-        }.setBackgroundColor(newColor)
+        answersViews.single { it.tag == tag }.setBackgroundColor(newColor)
     }
 
-    private fun checkIfChoiceMade(){
-        for (item in leakDuring){
-            if (item.value){
-                choiceMade = true
-                return
-            }
-            choiceMade = false
-        }
+    private fun checkIfChoiceMade() {
+        choiceMade = leakDuring.values.any { it }
     }
 
     override fun setNextButton() {
@@ -115,5 +108,10 @@ class LeakPeriodQuestionFragment : Fragment(), QuestionDelegate {
 
     override fun saveSetting() {
         ProfileManager.instance.set(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod, leakDuring)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

@@ -1,25 +1,21 @@
 package com.lifesensegroup.carin.view
-import com.google.android.exoplayer2.PlaybackException
 
 import android.net.Uri
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import android.view.WindowManager
-import com.google.android.exoplayer2.C
-import com.google.android.exoplayer2.ExoPlayer
-import com.google.android.exoplayer2.Player
-import com.google.android.exoplayer2.SimpleExoPlayer
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.exoplayer2.*
 import com.google.android.exoplayer2.source.MediaSource
 import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
 import com.google.android.exoplayer2.trackselection.TrackSelectionParameters
 import com.google.android.exoplayer2.util.Util
-import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.ActivityVideoPlayerBinding
 import com.lifesensegroup.carin.manager.VideoDownloadManager
-import kotlinx.android.synthetic.main.activity_video_player.*
-import kotlinx.android.synthetic.main.exo_playback_control_view.*
 import java.util.*
 
 class VideoPlayer : AppCompatActivity() {
+
+    private lateinit var binding: ActivityVideoPlayerBinding
 
     private val KEY_TRACK_SELECTOR_PARAMETERS = "track_selector_parameters"
     private val KEY_POSITION = "position"
@@ -38,7 +34,8 @@ class VideoPlayer : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_video_player)
+        binding = ActivityVideoPlayerBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         if (intent.getBooleanExtra("exercise", false)) {
             openedVideoDate = Date()
@@ -46,7 +43,7 @@ class VideoPlayer : AppCompatActivity() {
 
         videoUri = Uri.parse(intent.getStringExtra("uri"))
 
-        exo_close.setOnClickListener { finish() }
+       // binding.exoClose.setOnClickListener { finish() }
 
         savedInstanceState?.let {
             it.getBundle(KEY_TRACK_SELECTOR_PARAMETERS)?.let { bundle ->
@@ -63,8 +60,8 @@ class VideoPlayer : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        updateTrackSelectorParameters() // ✅ Fix: Added this function
-        updateStartPosition() // ✅ Fix: Added this function
+        updateTrackSelectorParameters()
+        updateStartPosition()
         outState.putBundle(KEY_TRACK_SELECTOR_PARAMETERS, trackSelectorParameters?.toBundle())
         outState.putLong(KEY_POSITION, startPosition)
     }
@@ -73,7 +70,7 @@ class VideoPlayer : AppCompatActivity() {
         super.onStart()
         if (Util.SDK_INT > 23) {
             initializePlayer()
-            playerView.onResume()
+            binding.playerView.onResume()
             player?.seekTo(startPosition)
         }
     }
@@ -84,7 +81,7 @@ class VideoPlayer : AppCompatActivity() {
 
         if (Util.SDK_INT <= 23 || player == null) {
             initializePlayer()
-            playerView.onResume()
+            binding.playerView.onResume()
             player?.seekTo(startPosition)
         }
     }
@@ -97,7 +94,7 @@ class VideoPlayer : AppCompatActivity() {
         totalWatchedTime += partialWatchedTime
 
         if (Util.SDK_INT <= 23) {
-            playerView.onPause()
+            binding.playerView.onPause()
             releasePlayer()
         }
     }
@@ -105,7 +102,7 @@ class VideoPlayer : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         if (Util.SDK_INT > 23) {
-            playerView.onPause()
+            binding.playerView.onPause()
             releasePlayer()
         }
     }
@@ -122,13 +119,13 @@ class VideoPlayer : AppCompatActivity() {
             trackSelector = VideoDownloadManager.instance.getTrackSelector().also {
                 player = SimpleExoPlayer.Builder(this).setTrackSelector(it).build()
             }
-            trackSelector?.setParameters(trackSelectorParameters!!) // ✅ Fix: Use `setParameters`
+            trackSelector?.setParameters(trackSelectorParameters!!)
         }
 
         player?.apply {
             playWhenReady = true
             addListener(PlayerEventListener())
-            playerView.player = this
+            binding.playerView.player = this
             videoSource?.let { prepare(it) }
         }
     }
@@ -155,32 +152,18 @@ class VideoPlayer : AppCompatActivity() {
         trackSelector = null
     }
 
-
     private inner class PlayerEventListener : Player.Listener {
         override fun onPlaybackStateChanged(state: Int) {
             when (state) {
-                Player.STATE_IDLE -> {
-                    // Player is in idle state
-                }
-                Player.STATE_BUFFERING -> {
-                    // Player is buffering
-                }
-                Player.STATE_READY -> {
-                    // Player is ready to play
-                }
-                Player.STATE_ENDED -> {
-                    // Playback has ended
-                }
+                Player.STATE_IDLE -> { }
+                Player.STATE_BUFFERING -> { }
+                Player.STATE_READY -> { }
+                Player.STATE_ENDED -> { }
             }
         }
 
         override fun onPlayerError(error: PlaybackException) {
-            // Handle ExoPlayer errors here
             error.printStackTrace()
         }
     }
-
-
-
-
 }

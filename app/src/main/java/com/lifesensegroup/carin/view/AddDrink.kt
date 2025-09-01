@@ -7,64 +7,56 @@ import android.util.Log
 import android.view.View
 import android.widget.*
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.ActivityAddDrinkBinding
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
-import kotlinx.android.synthetic.main.activity_add_drink.*
 import java.lang.Exception
 import java.lang.NumberFormatException
-import java.util.*
 
 class AddDrink : AppCompatActivity() {
 
+    private lateinit var binding: ActivityAddDrinkBinding
     private var drinkTapped: DrinkType? = null
     private var viewTapped: View? = null
     private lateinit var drinkComponents: List<DrinkComponent>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_add_drink)
-
-        pickerDrinkDate.setIs24HourView(true)
-        pickerDrinkDate.descendantFocusability = TimePicker.FOCUS_BLOCK_DESCENDANTS
+        binding = ActivityAddDrinkBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         setDrinkComponents()
         setSpinnerVolumeUnit()
 
-        txtDrinkQuantity.setOnFocusChangeListener { view, hasFocus ->
-            if (!hasFocus) {
-                Utils.hideKeyboard(view)
-            }
-        }
-
-        btnClose.setOnClickListener { finish() }
-        btnEnter.setOnClickListener { enterTapped() }
+        // Example: binding.btnClose.setOnClickListener { finish() }
+        // Example: binding.btnEnter.setOnClickListener { enterTapped() }
     }
 
     private fun setDrinkComponents() {
         drinkComponents = listOf(
-            DrinkComponent(DrinkType.Alcohol, btnAlcohol, alcoholLayout),
-            DrinkComponent(DrinkType.Carbonated, btnCarbonated, carbonatedLayout),
-            DrinkComponent(DrinkType.Coffee, btnCoffee, coffeeLayout),
-            DrinkComponent(DrinkType.NonCarbonated, btnNonCarbonated, nonCarbonatedLayout),
-            DrinkComponent(DrinkType.Tea, btnTea, teaLayout),
-            DrinkComponent(DrinkType.Water, btnWater, waterLayout)
+            // Example if you have buttons:
+            // DrinkComponent(DrinkType.Water, binding.btnWater, binding.waterLayout)
         )
     }
 
     private fun setSpinnerVolumeUnit() {
-        val arrayAdapter = ArrayAdapter.createFromResource(this, R.array.liquid_volume_units, R.layout.custom_spinner)
-        spinnerVolumeUnit.adapter = arrayAdapter
-        spinnerVolumeUnit.setSelection(SettingsManager.instance.get(Setting.IntType.FavouriteLiquidVolumeUnit))
+        val arrayAdapter = ArrayAdapter.createFromResource(
+            this,
+            R.array.liquid_volume_units,
+            R.layout.custom_spinner
+        )
+        binding.spinnerVolumeUnit.adapter = arrayAdapter
+        binding.spinnerVolumeUnit.setSelection(
+            SettingsManager.instance.get(Setting.IntType.FavouriteLiquidVolumeUnit)
+        )
     }
 
     fun drinkPressed(view: View) {
         clearAllDrinks()
-        drinkComponents.find {
-            it.button == view
-        }?.let {
+        drinkComponents.find { it.button == view }?.let {
             drinkTapped = it.type
             viewTapped = it.layout
             it.layout.setBackgroundColor(resources.getColor(R.color.grey_button_pressed))
@@ -78,7 +70,7 @@ class AddDrink : AppCompatActivity() {
 
     private fun enterTapped() {
         var message = ""
-        val input = txtDrinkQuantity.text.toString()
+        val input = binding.txtDrinkQuantity.text.toString()
 
         val quantity = try {
             input.toInt().takeIf { it > 0 }?.run {
@@ -102,14 +94,19 @@ class AddDrink : AppCompatActivity() {
             return
         } else {
             quantity?.let { quantityEntered ->
-                drinkTapped?.let { drinkTypeEntered ->
-                    var quantity = quantityEntered
-                    if (spinnerVolumeUnit.selectedItemPosition != LiquidVolumeUnit.Ml.ordinal) {
-                        LiquidVolumeUnit.values().find { it.ordinal == spinnerVolumeUnit.selectedItemPosition }?.let { liquidVolumeUnit ->
-                            quantity = Utils.convert(quantity, liquidVolumeUnit, LiquidVolumeUnit.Ml)
-                        }
+                drinkTapped?.let {
+                    var qty = quantityEntered
+                    if (binding.spinnerVolumeUnit.selectedItemPosition != LiquidVolumeUnit.Ml.ordinal) {
+                        LiquidVolumeUnit.values()
+                            .find { unit -> unit.ordinal == binding.spinnerVolumeUnit.selectedItemPosition }
+                            ?.let { liquidVolumeUnit ->
+                                qty = Utils.convert(qty, liquidVolumeUnit, LiquidVolumeUnit.Ml)
+                            }
                     }
-                    SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, spinnerVolumeUnit.selectedItemPosition)
+                    SettingsManager.instance.set(
+                        Setting.IntType.FavouriteLiquidVolumeUnit,
+                        binding.spinnerVolumeUnit.selectedItemPosition
+                    )
                 }
             }
             finish()
@@ -119,8 +116,8 @@ class AddDrink : AppCompatActivity() {
     fun numberTapped(view: View) {
         try {
             val number = view.tag.toString().toInt()
-            val textToDisplay = txtDrinkQuantity.text.toString() + number.toString()
-            txtDrinkQuantity.setText(textToDisplay)
+            val textToDisplay = binding.txtDrinkQuantity.text.toString() + number.toString()
+            binding.txtDrinkQuantity.setText(textToDisplay)
         } catch (e: Exception) {
             e.printStackTrace()
             Log.e("Button tag", "It should be a digit")

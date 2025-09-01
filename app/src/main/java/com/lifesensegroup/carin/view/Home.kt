@@ -11,42 +11,42 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.ActivityHomeBinding
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Appl
-import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
-import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.coroutines.*
 
 class Home : AppCompatActivity() {
 
+    private lateinit var binding: ActivityHomeBinding
     private var connectionStatusBroadcastReceiver: BroadcastReceiver? = null
     private var syncStatusBroadcastReceiver: BroadcastReceiver? = null
     private var qualityOfLifeFragment: QualityOfLifeFragment? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_home)
+        binding = ActivityHomeBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         Utils.askForAccessFineLocationPermission(this)
         NotificationsManager.getInstance().init(Appl.context())
 
         setButtonsListeners()
 
-        fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).toUpperCase())
+        binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).toUpperCase())
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
-            fabStartMeasuring.setTypeface(font)
+            binding.fabStartMeasuring.setTypeface(font)
         }
     }
 
     override fun onStart() {
         super.onStart()
-
         setConnectionStatusBroadcastReceiver()
         setSyncStatusBroadcastReceiver()
         setUISensorConnected()
@@ -55,37 +55,13 @@ class Home : AppCompatActivity() {
         setUISyncStatus("", false)
         setSensorCycleStatus()
 
-        if (CycleManager.instance.isMeasuring()) {
-            btnSync.visibility = View.INVISIBLE
-        } else {
-            btnSync.visibility = View.VISIBLE
-        }
+        binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
     }
 
     override fun onResume() {
         super.onResume()
         showQualityOfLifeDialogIfNeeded()
-
-        btnSync.visibility = if (CycleManager.instance.isMeasuring()) {
-            View.INVISIBLE
-        } else {
-            View.VISIBLE
-        }
-    }
-
-    private fun showQualityOfLifeDialogIfNeeded() {
-        qualityOfLifeFragment?.let {
-            if (it.isVisible) return
-        }
-
-        val startOfProgram = true // Always assume it's the start since we're not storing data
-
-        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
-            (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
-        ) {
-            qualityOfLifeFragment = QualityOfLifeFragment(startOfProgram)
-            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
-        }
+        binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
     }
 
     override fun onStop() {
@@ -106,22 +82,16 @@ class Home : AppCompatActivity() {
         }
     }
 
-    private fun setSensorCycleStatus() {
-        if (!CycleManager.instance.isMeasuring()) {
-            CycleManager.instance.stopCycleForSensor()
-        }
-    }
-
     private fun setButtonsListeners() {
-        btnSync.setOnClickListener {
+        binding.btnSync.setOnClickListener {
             if (!CycleManager.instance.isMeasuring()) {
                 Utils.showStartSyncDialog(this@Home)
             }
         }
-        btnSync.background = null
-        btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
-        btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
-        btnAddDrink.setOnClickListener {
+        binding.btnSync.background = null
+        binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
+        binding.btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()) {
                 startActivity(Intent(this, AddDrink::class.java))
             } else {
@@ -133,34 +103,19 @@ class Home : AppCompatActivity() {
                     .customized()
             }
         }
-        btnMeasure.setOnClickListener {
-            startActivity(Intent(this, MeasureActivity::class.java))
-        }
-        btnCalendar.setOnClickListener {
-            startActivity(Intent(this, CycleCalendar::class.java))
-        }
-        btnExercise.setOnClickListener {
-            if (Utils.isConnectedToInternet()) {
-           //     startActivity(Intent(this, ExercisesActivity::class.java))
-            } else {
-             //   Utils.showToast(this, getString(R.string.internet_connection_required))
-            }
-        }
-        fabStartMeasuring.setOnClickListener {
-            btnSync.visibility = View.INVISIBLE
+        binding.btnMeasure.setOnClickListener { startActivity(Intent(this, MeasureActivity::class.java)) }
+        binding.btnCalendar.setOnClickListener { startActivity(Intent(this, CycleCalendar::class.java)) }
+
+        binding.fabStartMeasuring.setOnClickListener {
+            binding.btnSync.visibility = View.INVISIBLE
             Utils.showStartMeasuringDialog(this@Home)
         }
-    }
-
-    private fun setProgressChartDefault() {
-        progressDonut.progress = 0
-        tvProgress.text = ""
     }
 
     private fun setFABState() {
         when (CycleManager.instance.getMeasuringState()) {
             MeasuringState.ShouldMeasure -> {
-                with(fabStartMeasuring) {
+                with(binding.fabStartMeasuring) {
                     visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
@@ -168,14 +123,25 @@ class Home : AppCompatActivity() {
                 }
             }
             MeasuringState.ShouldNotMeasure -> {
-                with(fabStartMeasuring) {
+                with(binding.fabStartMeasuring) {
                     visibility = View.VISIBLE
                     elevation = 0f
                     setBackgroundButtonColor(resources.getColor(R.color.grey226))
                     setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
                 }
             }
-            MeasuringState.Measuring -> fabStartMeasuring.visibility = View.GONE
+            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
+        }
+    }
+
+    private fun setProgressChartDefault() {
+        binding.progressDonut.progress = 0
+        binding.tvProgress.text = ""
+    }
+
+    private fun setSensorCycleStatus() {
+        if (!CycleManager.instance.isMeasuring()) {
+            CycleManager.instance.stopCycleForSensor()
         }
     }
 
@@ -190,7 +156,7 @@ class Home : AppCompatActivity() {
     }
 
     private fun setUISensorConnected() {
-        imgConnected.visibility = if (SensorManager.getInstance().isConnected) View.VISIBLE else View.INVISIBLE
+        binding.imgConnected.visibility = if (SensorManager.getInstance().isConnected) View.VISIBLE else View.INVISIBLE
     }
 
     private fun setSyncStatusBroadcastReceiver() {
@@ -210,12 +176,24 @@ class Home : AppCompatActivity() {
     }
 
     private fun setUISyncStatus(txt: String, blink: Boolean) {
-        tvSyncStatus.visibility = View.VISIBLE
+        binding.tvSyncStatus.visibility = View.VISIBLE
         if (blink) {
-            tvSyncStatus.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink))
+            binding.tvSyncStatus.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink))
         } else {
-            tvSyncStatus.clearAnimation()
+            binding.tvSyncStatus.clearAnimation()
         }
-        tvSyncStatus.text = txt
+        binding.tvSyncStatus.text = txt
+    }
+
+    private fun showQualityOfLifeDialogIfNeeded() {
+        qualityOfLifeFragment?.let { if (it.isVisible) return }
+
+        val startOfProgram = true // Assuming always start
+        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
+            (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
+        ) {
+            qualityOfLifeFragment = QualityOfLifeFragment(startOfProgram)
+            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
+        }
     }
 }

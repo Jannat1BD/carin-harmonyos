@@ -88,7 +88,7 @@ class VideoTutorialsAdapter(
         holder.tvNumber.text = "${video.number}."
         holder.tvTitle.text = video.title
         holder.btnPlay.setOnClickListener {
-            if (Utils.isConnectedToInternet()) {
+            if (Utils.isConnectedToInternet(context)) {
                 // Create an Intent to start the VideoPlayer activity
                 val intent = Intent(context, VideoPlayer::class.java)
                 intent.putExtra("uri", video.link)

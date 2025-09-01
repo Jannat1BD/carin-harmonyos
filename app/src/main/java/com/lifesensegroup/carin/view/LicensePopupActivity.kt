@@ -3,17 +3,20 @@ package com.lifesensegroup.carin.view
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.ActivityLicensePopupBinding
 import com.lifesensegroup.carin.util.Utils
-import kotlinx.android.synthetic.main.activity_license_popup.*
 
 class LicensePopupActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityLicensePopupBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_license_popup)
+        binding = ActivityLicensePopupBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        tvLicenseTitle.text = intent.getStringExtra("title")
-        tvLicenseText.text = intent.getStringExtra("text")
+        binding.tvLicenseTitle.text = intent.getStringExtra("title")
+        binding.tvLicenseText.text = intent.getStringExtra("text")
 
         Utils.setPopupDimensions(this)
     }

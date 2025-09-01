@@ -1,20 +1,33 @@
 package com.lifesensegroup.carin.view.fragment
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.lifesensegroup.carin.R
-import kotlinx.android.synthetic.main.fragment_intro_page.view.*
+import androidx.fragment.app.Fragment
+import com.lifesensegroup.carin.databinding.FragmentIntroPageBinding
 
 class FragmentIntroPage : Fragment() {
 
-    var title = ""
+    var title: String = ""
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_intro_page, container, false)
-        view.tvTitle.text = title
-        return view
+    private var _binding: FragmentIntroPageBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentIntroPageBinding.inflate(inflater, container, false)
+
+        // Set the title
+        binding.tvTitle.text = title
+
+        return binding.root
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

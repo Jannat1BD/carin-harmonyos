@@ -3,70 +3,75 @@ package com.lifesensegroup.carin.view
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoTutorialsAdapter
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.ProfileManager
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.VideoTutorial
 import com.lifesensegroup.carin.util.Utils
-import kotlinx.android.synthetic.main.activity_video_tutorials.*
+import com.lifesensegroup.carin.databinding.ActivityVideoTutorialsBinding
 import org.json.JSONArray
 import org.json.JSONException
-import org.json.JSONObject
 
 class VideoTutorials : AppCompatActivity() {
 
-    private var videoTutorialsList = emptyList<VideoTutorial>().toMutableList()
+    private lateinit var binding: ActivityVideoTutorialsBinding
+    private val videoTutorialsList = mutableListOf<VideoTutorial>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_video_tutorials)
+        binding = ActivityVideoTutorialsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         readVideoTutorialsJson()
 
-        rvVideoTutorials.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-        rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
+        // Setup RecyclerView
+        binding.rvVideoTutorials.layoutManager = LinearLayoutManager(this)
+        binding.rvVideoTutorials.adapter = VideoTutorialsAdapter(this, videoTutorialsList)
 
-        btnClose.setOnClickListener { finish() }
+        // Close button
+        binding.btnClose.setOnClickListener { finish() }
 
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED && Build.VERSION.SDK_INT >= 23) {
+        // Request permission if needed
+        if (Build.VERSION.SDK_INT >= 23 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+        ) {
             Utils.askForWriteExternalStoragePermission(this)
         }
     }
 
-    private fun readVideoTutorialsJson(){
-        val videoTutorialsTextFile = assets.open(resources.getString(R.string.video_tutorials_json_uri)).bufferedReader().use {
-            it.readText()
-        }
+    private fun readVideoTutorialsJson() {
+        val jsonText = assets.open(getString(R.string.video_tutorials_json_uri))
+            .bufferedReader()
+            .use { it.readText() }
 
         val jsonArray = try {
-            JSONArray(videoTutorialsTextFile)
-        } catch (e: JSONException){
+            JSONArray(jsonText)
+        } catch (e: JSONException) {
             e.printStackTrace()
             return
         }
 
-        for (i in 0 until jsonArray.length()){
-            val videoJson = jsonArray[i] as JSONObject
+        for (i in 0 until jsonArray.length()) {
+            val videoJson = jsonArray.getJSONObject(i)
 
+            // Determine correct link key
             var linkKey = "link"
-            if (!videoJson.has(linkKey)){
-             //   linkKey += "_" + ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+            if (!videoJson.has(linkKey)) {
                 linkKey += "_V2_1"
-                if (!videoJson.has(linkKey)){
+                if (!videoJson.has(linkKey)) {
                     linkKey += "_android"
                 }
             }
 
-            val video = VideoTutorial(i+1, videoJson.getString("title"), videoJson.getString(linkKey))
+            // Create VideoTutorial object with correct parameters
+            val video = VideoTutorial(
+                number = i + 1, // ✅ matches your model class
+                title = videoJson.getString("title"),
+                link = videoJson.getString(linkKey)
+            )
 
             videoTutorialsList.add(video)
         }

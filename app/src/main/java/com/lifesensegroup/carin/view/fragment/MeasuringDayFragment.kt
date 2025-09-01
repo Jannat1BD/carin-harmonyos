@@ -5,25 +5,21 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.github.mikephil.charting.charts.ScatterChart
-import com.github.mikephil.charting.data.*
-import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.enumeration.DrinkType
+import com.lifesensegroup.carin.databinding.FragmentMeasuringDayBinding
 import com.lifesensegroup.carin.model.DrinkChartData
-import com.lifesensegroup.carin.model.MeasuringDayChart  // ✅ Use MeasuringDayChart
+import com.lifesensegroup.carin.model.MeasuringDayChart
 import com.lifesensegroup.carin.util.Utils
-import kotlinx.android.synthetic.main.fragment_measuring_day.view.*
 import org.joda.time.DateTime
 import java.util.*
 
 class MeasuringDayFragment(
     val dayNumber: Int,
-    private val measuringDay: MeasuringDayChart  // ✅ Use MeasuringDayChart instead of MeasuringDay
+    private val measuringDay: MeasuringDayChart
 ) : Fragment() {
 
+    private lateinit var binding: FragmentMeasuringDayBinding
     private val drinks = measuringDay.drinks
-    private val numberOfLeaks = measuringDay.numberOfLeaks  // ✅ Use numberOfLeaks instead of leaks
-    private lateinit var fragmentView: View
+    private val numberOfLeaks = measuringDay.numberOfLeaks
     private lateinit var drinkChartData: MutableList<DrinkChartData>
 
     private val chartStartingHourDate = measuringDay.startDate?.let { Utils.getDateApproximatedToHourFrom(it) } ?: Date()
@@ -32,21 +28,14 @@ class MeasuringDayFragment(
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View? {
-        fragmentView = inflater.inflate(R.layout.fragment_measuring_day, container, false)
+    ): View {
+        binding = FragmentMeasuringDayBinding.inflate(inflater, container, false)
 
-        fragmentView.tvDate.text = measuringDay.startDate?.let { Utils.getStringFromDate(it, Utils.dateFormatStandardDMY) } ?: ""
-        fragmentView.tvLeaksCount.text = numberOfLeaks.toString()  // ✅ Use numberOfLeaks
+        binding.tvDate.text = measuringDay.startDate?.let { Utils.getStringFromDate(it, Utils.dateFormatStandardDMY) } ?: ""
+        binding.tvLeaksCount.text = numberOfLeaks.toString()
 
-       // setDrinkChartData()
-     //   loadDrinksDetailedInfo()
-        //loadDrinksChart()
+        // TODO: Implement chart setup and drink data using binding, e.g. binding.tvAlcoholNumber etc.
 
-        return fragmentView
-    }}
-
-  //  private fun setDrinkChartData() {
-    //    drinkChartData = mutableListOf(
-          //  DrinkChartData(DrinkType.Alcohol, null, fragmentView.tvAlcoholNumber, fragmentView.tv
-
-//))}}
+        return binding.root
+    }
+}

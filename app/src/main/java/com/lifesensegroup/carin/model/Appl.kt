@@ -48,11 +48,11 @@ class Appl : Application() {
 
 
         //// Initializations
-        SettingsManager()
-        if (Utils.sharedPreferencesFileDoesExist()){
-            SettingsManager.instance.migrate()
+        val settings = SettingsManager.instance
+        if (Utils.sharedPreferencesFileDoesExist()) {
+            settings.migrate()
         } else {
-            SettingsManager.instance.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
+            settings.set(Setting.IntType.SETTINGS_VERSION, SettingsManager.VERSION)
         }
 
         // Init manager classes

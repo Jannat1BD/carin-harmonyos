@@ -1,9 +1,9 @@
 package com.lifesensegroup.carin.view
+import android.view.View
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
@@ -12,7 +12,7 @@ import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.HeaderEntity
-import kotlinx.android.synthetic.main.activity_exercises_history.*
+import com.lifesensegroup.carin.databinding.ActivityExercisesHistoryBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -20,13 +20,15 @@ import kotlinx.coroutines.withContext
 
 class ExercisesHistoryActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityExercisesHistoryBinding
     private var videos = listOf<VideoExercise>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_exercises_history)
+        binding = ActivityExercisesHistoryBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        btnBack.setOnClickListener {
+        binding.btnBack.setOnClickListener {
             finish()
         }
 
@@ -46,28 +48,30 @@ class ExercisesHistoryActivity : AppCompatActivity() {
         }
     }
 
-    private fun populateVideosLists(){
+    private fun populateVideosLists() {
         showLoading(true)
         GlobalScope.launch(Dispatchers.IO) {
             val entitiesList = createEntitiesListFrom(videos)
             withContext(Dispatchers.Main) {
                 showLoading(false)
-                rvVideos.layoutManager = LinearLayoutManager(this@ExercisesHistoryActivity, RecyclerView.VERTICAL, false)
-                rvVideos.adapter = VideoExercisesAdapter(true,this@ExercisesHistoryActivity, entitiesList)
+                binding.rvVideos.layoutManager =
+                    LinearLayoutManager(this@ExercisesHistoryActivity, RecyclerView.VERTICAL, false)
+                binding.rvVideos.adapter =
+                    VideoExercisesAdapter(true, this@ExercisesHistoryActivity, entitiesList)
             }
         }
     }
 
     private fun showLoading(show: Boolean) {
-        progressCircle.visibility = if (show) View.VISIBLE else View.GONE
+        binding.progressCircle.visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    private fun createEntitiesListFrom(videosList: List<VideoExercise>) : List<ListEntity> {
+    private fun createEntitiesListFrom(videosList: List<VideoExercise>): List<ListEntity> {
         val list = mutableListOf<ListEntity>()
-        for (lev in TrainingManager.getTrainingWeek()-1 downTo 1){
+        for (lev in TrainingManager.getTrainingWeek() - 1 downTo 1) {
             videosList.filter { it.week == lev }.takeIf { it.isNotEmpty() }?.run {
                 list.add(HeaderEntity(lev))
-                for (video in this){
+                for (video in this) {
                     list.add(video)
                 }
             }

@@ -4,25 +4,22 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
-import androidx.core.content.ContextCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.ActivitySettingsBinding
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.manager.*
-import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.offsetFrom
-import kotlinx.android.synthetic.main.activity_settings.*
 import java.util.*
 
 class SettingsActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivitySettingsBinding
     private var broadcastReceiver: BroadcastReceiver? = null
     private lateinit var currentNotificationsSettings: NotificationFilter
 
@@ -36,15 +33,16 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_settings)
+        binding = ActivitySettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         currentNotificationsSettings =
             NotificationFilter.from(SettingsManager.instance.get(Setting.IntType.NotificationFilter))
 
         notificationsSettingsComponents = listOf(
-            NotificationsSettingComponent(NotificationFilter.ALL, btnSendAllNotifs, imgAllNotificationsCheck),
-            NotificationsSettingComponent(NotificationFilter.MEASURING_DAY, btnSendMeasureDayNotifs, imgMeasuringDayNotificationsCheck),
-            NotificationsSettingComponent(NotificationFilter.NONE, btnKeepItQuiet, imgKeepItQuietCheck)
+            NotificationsSettingComponent(NotificationFilter.ALL, binding.btnSendAllNotifs, binding.imgAllNotificationsCheck),
+            NotificationsSettingComponent(NotificationFilter.MEASURING_DAY, binding.btnSendMeasureDayNotifs, binding.imgMeasuringDayNotificationsCheck),
+            NotificationsSettingComponent(NotificationFilter.NONE, binding.btnKeepItQuiet, binding.imgKeepItQuietCheck)
         )
 
         setNotificationsFilterStatus()
@@ -66,11 +64,11 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun setButtonsListeners() {
-        btnClose.setOnClickListener { finish() }
-        btnAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
-        btnSendAllNotifs.setOnClickListener { setNotificationsFilter(NotificationFilter.ALL) }
-        btnSendMeasureDayNotifs.setOnClickListener { setNotificationsFilter(NotificationFilter.MEASURING_DAY) }
-        btnKeepItQuiet.setOnClickListener { setNotificationsFilter(NotificationFilter.NONE) }
+        binding.btnClose.setOnClickListener { finish() }
+        binding.btnAbout.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
+        binding.btnSendAllNotifs.setOnClickListener { setNotificationsFilter(NotificationFilter.ALL) }
+        binding.btnSendMeasureDayNotifs.setOnClickListener { setNotificationsFilter(NotificationFilter.MEASURING_DAY) }
+        binding.btnKeepItQuiet.setOnClickListener { setNotificationsFilter(NotificationFilter.NONE) }
     }
 
     private fun setNotificationsFilterStatus() {
@@ -81,9 +79,9 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun clearCheckBoxes() {
-        imgAllNotificationsCheck.visibility = View.INVISIBLE
-        imgMeasuringDayNotificationsCheck.visibility = View.INVISIBLE
-        imgKeepItQuietCheck.visibility = View.INVISIBLE
+        binding.imgAllNotificationsCheck.visibility = View.INVISIBLE
+        binding.imgMeasuringDayNotificationsCheck.visibility = View.INVISIBLE
+        binding.imgKeepItQuietCheck.visibility = View.INVISIBLE
     }
 
     private fun setNotificationsFilter(newNotificationFilter: NotificationFilter) {
@@ -106,7 +104,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun checkSensorConnectivity() {
-        tvConnectionStatus.text = if (SensorManager.getInstance().isConnected) {
+        binding.tvConnectionStatus.text = if (SensorManager.getInstance().isConnected) {
             getString(R.string.connected)
         } else {
             getString(R.string.not_connected)
@@ -115,7 +113,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun setSensorDidSyncTime() {
-        tvLastTimeSynced.text = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
+        binding.tvLastTimeSynced.text = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
             Date().offsetFrom(date)?.let { dateComponent ->
                 String.format(getString(R.string.last_time_synced), dateComponent.value, dateComponent.timeUnit)
             }

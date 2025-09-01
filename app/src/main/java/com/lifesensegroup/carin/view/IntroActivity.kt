@@ -13,6 +13,7 @@ import android.widget.CompoundButton
 import androidx.appcompat.app.AppCompatActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.IntroSwipeAdapter
+import com.lifesensegroup.carin.databinding.ActivityIntroBinding
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.NotificationsManager
@@ -20,7 +21,6 @@ import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.isEmail
-import kotlinx.android.synthetic.main.activity_intro.*
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 import java.util.*
 
@@ -32,30 +32,32 @@ class IntroActivity : AppCompatActivity() {
         const val INTENT_FINISH_INTRO = "finish_intro"
     }
 
+    private lateinit var binding: ActivityIntroBinding
     internal var introSwipeAdapter: IntroSwipeAdapter? = null
     private var counter = 0
     private var broadcastReceiver: BroadcastReceiver? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_intro)
+        binding = ActivityIntroBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         introSwipeAdapter = IntroSwipeAdapter(supportFragmentManager, this)
-        introViewPager.adapter = introSwipeAdapter
+        binding.introViewPager.adapter = introSwipeAdapter
 
         SettingsManager.instance.get(Setting.StringType.Email).takeIf { it.isNotBlank() }?.let { email ->
-            txtEmail.setText(email)
+            binding.txtEmail.setText(email)
         }
-        txtEmail.imeOptions = EditorInfo.IME_ACTION_DONE
-        txtEmail.onFocusChangeListener = View.OnFocusChangeListener { v, hasFocus ->
+        binding.txtEmail.imeOptions = EditorInfo.IME_ACTION_DONE
+        binding.txtEmail.onFocusChangeListener = View.OnFocusChangeListener { v, hasFocus ->
             if (!hasFocus) {
                 Utils.hideKeyboard(v)
                 cleanEmailFromSpaces()
-                txtEmail.clearFocus()
+                binding.txtEmail.clearFocus()
             }
         }
 
-        txtEmail.addTextChangedListener(object : TextWatcher {
+        binding.txtEmail.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 setStartButtonStatus()
@@ -66,14 +68,14 @@ class IntroActivity : AppCompatActivity() {
         KeyboardVisibilityEvent.setEventListener(this) { isOpen ->
             if (!isOpen) {
                 cleanEmailFromSpaces()
-                txtEmail.clearFocus()
+                binding.txtEmail.clearFocus()
             }
         }
 
         setStartButtonStatus()
 
-        btnStart.setOnClickListener {
-            SettingsManager.instance.set(Setting.StringType.Email, txtEmail.text.toString())
+        binding.btnStart.setOnClickListener {
+            SettingsManager.instance.set(Setting.StringType.Email, binding.txtEmail.text.toString())
 
             if (!SKIP_QUESTIONS) {
                 if (Utils.getUnansweredQuestions().isEmpty()) {
@@ -86,18 +88,18 @@ class IntroActivity : AppCompatActivity() {
             }
         }
 
-        tvTermsAndConditions.setOnClickListener {
+        binding.tvTermsAndConditions.setOnClickListener {
             startActivity(Intent(this, TermsAndConditions::class.java))
         }
-        tvPrivacyPolicy.setOnClickListener {
+        binding.tvPrivacyPolicy.setOnClickListener {
             startActivity(Intent(this, PrivacyPolicy::class.java))
         }
 
         val onCheckedChangeListener = CompoundButton.OnCheckedChangeListener { _, _ ->
             setStartButtonStatus()
         }
-        switchTerms.setOnCheckedChangeListener(onCheckedChangeListener)
-        switchPrivacyPolicy.setOnCheckedChangeListener(onCheckedChangeListener)
+        binding.switchTerms.setOnCheckedChangeListener(onCheckedChangeListener)
+        binding.switchPrivacyPolicy.setOnCheckedChangeListener(onCheckedChangeListener)
 
         val timer = Timer()
         timer.scheduleAtFixedRate(ScrollTimerTask(), 2200, 2200)
@@ -115,20 +117,21 @@ class IntroActivity : AppCompatActivity() {
             this@IntroActivity.runOnUiThread {
                 if (introSwipeAdapter != null) {
                     val pageToShow = ++counter % introSwipeAdapter!!.count
-                    introViewPager.currentItem = pageToShow
+                    binding.introViewPager.currentItem = pageToShow
                 }
             }
         }
     }
 
     private fun setStartButtonStatus() {
-        val enabled = txtEmail.text.toString().isEmail() && switchTerms.isChecked && switchPrivacyPolicy.isChecked
-        btnStart.isEnabled = enabled
-        btnStart.alpha = if (enabled) 1f else 0.3f
+        val enabled =
+            binding.txtEmail.text.toString().isEmail() && binding.switchTerms.isChecked && binding.switchPrivacyPolicy.isChecked
+        binding.btnStart.isEnabled = enabled
+        binding.btnStart.alpha = if (enabled) 1f else 0.3f
     }
 
     private fun cleanEmailFromSpaces() {
-        txtEmail.setText(txtEmail.text?.toString()?.replace(" ", "") ?: "")
+        binding.txtEmail.setText(binding.txtEmail.text?.toString()?.replace(" ", "") ?: "")
     }
 
     override fun onDestroy() {

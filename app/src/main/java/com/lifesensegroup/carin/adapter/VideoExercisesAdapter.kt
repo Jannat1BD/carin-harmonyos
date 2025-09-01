@@ -1,5 +1,5 @@
-//package com.lifesensegroup.carin.adapter
-package com.lifesensegroup.carin.util
+package com.lifesensegroup.carin.adapter
+//package com.lifesensegroup.carin.util
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -11,7 +11,8 @@ import com.lifesensegroup.carin.databinding.CellExerciseVideoBinding
 import com.lifesensegroup.carin.databinding.CellHistoryButtonBinding
 import com.lifesensegroup.carin.databinding.CellWeekHeaderBinding
 import com.lifesensegroup.carin.model.*
-import com.lifesensegroup.carin.util.AppUtils
+//import com.lifesensegroup.carin.util.AppUtils
+import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
@@ -90,7 +91,8 @@ class VideoExercisesAdapter(
 
                 // Play button
                 b.btnPlay.setOnClickListener {
-                    if (AppUtils.isConnectedToInternet(context)) {
+                   // if (AppUtils.isConnectedToInternet(context)) {
+                    if (Utils.isConnectedToInternet(context)) {
                         val intent = Intent(context, VideoPlayer::class.java)
                         intent.putExtra("uri", video.link)
                         intent.putExtra("exercise", true)

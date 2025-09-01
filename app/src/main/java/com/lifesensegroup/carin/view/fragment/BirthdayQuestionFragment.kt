@@ -6,13 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.DatePicker
-import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.databinding.FragmentBirthdayQuestionBinding
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.enumeration.ProfileInfo
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.NextButtonDelegate
 import com.lifesensegroup.carin.view.QuestionDelegate
-import kotlinx.android.synthetic.main.fragment_birthday_question.view.*
 import java.util.*
 import java.util.Calendar.*
 
@@ -21,10 +20,16 @@ class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
     override var nextButtonDelegate: NextButtonDelegate? = null
     private var age = 0
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        super.onCreateView(inflater, container, savedInstanceState)
+    // ✅ Use ViewBinding instead of synthetic accessors
+    private var _binding: FragmentBirthdayQuestionBinding? = null
+    private val binding get() = _binding!!
 
-        val view = inflater.inflate(R.layout.fragment_birthday_question, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentBirthdayQuestionBinding.inflate(inflater, container, false)
+        val view = binding.root
 
         val dateChangedListener = DatePicker.OnDateChangedListener { _, year, monthOfYear, dayOfMonth ->
             val selectedDate = Calendar.getInstance(Locale.getDefault())
@@ -34,17 +39,24 @@ class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
             setNextButton()
         }
 
-        fun setCurrentDate(){
+        fun setCurrentDate() {
             val now = Calendar.getInstance(Locale.getDefault())
-            view.datePicker.init(now.get(YEAR), now.get(MONTH), now.get(DAY_OF_MONTH), dateChangedListener)
+            binding.datePicker.init(now.get(YEAR), now.get(MONTH), now.get(DAY_OF_MONTH), dateChangedListener)
         }
 
-        ProfileManager.instance.get(ProfileInfo.StringType.Birthday).takeIf { it.isNotBlank() }?.let { birthdayString ->
-            Utils.getCalendarFromString(birthdayString, Utils.dateFormatYMD)?.let { cal ->
-                view.datePicker.init(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH)+1, cal.get(Calendar.DAY_OF_MONTH), dateChangedListener)
-                age = Utils.getYearsBetween(cal.time, Date())
+        ProfileManager.instance.get(ProfileInfo.StringType.Birthday)
+            .takeIf { it.isNotBlank() }
+            ?.let { birthdayString ->
+                Utils.getCalendarFromString(birthdayString, Utils.dateFormatYMD)?.let { cal ->
+                    binding.datePicker.init(
+                        cal.get(Calendar.YEAR),
+                        cal.get(Calendar.MONTH),
+                        cal.get(Calendar.DAY_OF_MONTH),
+                        dateChangedListener
+                    )
+                    age = Utils.getYearsBetween(cal.time, Date())
+                } ?: setCurrentDate()
             } ?: setCurrentDate()
-        } ?: setCurrentDate()
 
         setNextButton()
 
@@ -55,11 +67,18 @@ class BirthdayQuestionFragment : Fragment(), QuestionDelegate {
         nextButtonDelegate?.setNextButtonStatus(age >= 13)
     }
 
-    override fun saveSetting(){
-        view?.let {
-            ProfileManager.instance.set(ProfileInfo.StringType.Birthday, "${it.datePicker.year}-${it.datePicker.month}-${it.datePicker.dayOfMonth}")
+    override fun saveSetting() {
+        binding.let {
+            ProfileManager.instance.set(
+                ProfileInfo.StringType.Birthday,
+                "${it.datePicker.year}-${it.datePicker.month + 1}-${it.datePicker.dayOfMonth}"
+            )
         }
         ProfileManager.instance.set(ProfileInfo.IntType.Age, age)
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
