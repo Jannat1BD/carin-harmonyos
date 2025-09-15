@@ -17,6 +17,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
+import androidx.fragment.app.DialogFragment
+import androidx.core.content.ContextCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
@@ -36,6 +38,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     companion object {
         const val EXTRA_COMING_FROM_QUESTIONS = "coming_from_questions"
         const val EXTRA_SHOULD_CONNECT_AFTER_CLOSING = "should_connect_after_closing"
+        private const val PERMISSION_REQUEST_CODE = 1001
     }
 
     private lateinit var binding: ActivityPairNewSensorBinding
@@ -83,13 +86,15 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         shouldStartDiscovery()
     }
 
-    private fun hideScanningUI() {
+  //  private fun hideScanningUI() {
+        fun hideScanningUI() {
         binding.tvScanning.visibility = View.INVISIBLE
         binding.scanningProgressCircle.visibility = View.INVISIBLE
         binding.btnScan.visibility = View.INVISIBLE
     }
 
-    private fun setBroadcastReceiver() {
+   private fun setBroadcastReceiver() {
+       // private fun setBroadcastReceiver() {
         val filter = IntentFilter().apply {
             addAction(Broadcast.BLINKING_ABORTED.name)
             addAction(Broadcast.PAIRING_ABORTED.name)
@@ -110,31 +115,71 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     }
 
     private fun shouldStartDiscovery() {
-        BluetoothAdapter.getDefaultAdapter()?.let { adapter ->
-            if (packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
-                if (adapter.isEnabled) {
-                    SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
-                } else {
-                    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                        startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), RequestCode.ENABLE_BLUETOOTH.value)
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                            ActivityCompat.requestPermissions(
-                                this,
-                                arrayOf(
-                                    Manifest.permission.BLUETOOTH_CONNECT,
-                                    Manifest.permission.BLUETOOTH_SCAN,
-                                    Manifest.permission.BLUETOOTH_ADMIN
-                                ),
-                                1
-                            )
-                        }
-                        return
-                    }
-                }
+   //     private fun shouldStartDiscovery() {
+        bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+        if (bluetoothAdapter == null) {
+            Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        if (!bluetoothAdapter!!.isEnabled) {
+            startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), RequestCode.ENABLE_BLUETOOTH.value)
+        }
+
+        if (!checkAndRequestBluetoothPermissions()) return
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    Manifest.permission.BLUETOOTH_CONNECT,
+                    Manifest.permission.BLUETOOTH_SCAN,
+                    Manifest.permission.BLUETOOTH_ADMIN
+                ),
+                1
+            )
+        }
+        return
+
+
+        if (packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+            SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
+        } else {
+            Toast.makeText(this, R.string.bluetooth_le_not_supported, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun checkAndRequestBluetoothPermissions(): Boolean {
+        val permissions = mutableListOf<String>()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED)
+                permissions.add(Manifest.permission.BLUETOOTH_SCAN)
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED)
+                permissions.add(Manifest.permission.BLUETOOTH_CONNECT)
+        }
+
+        // For BLE scanning on older Android, check location
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+                permissions.add(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+
+        return if (permissions.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, permissions.toTypedArray(), PERMISSION_REQUEST_CODE)
+            false
+        } else true
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            if (grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+                shouldStartDiscovery()
             } else {
-                Toast.makeText(this, R.string.bluetooth_le_not_supported, Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Bluetooth permissions are required to scan devices", Toast.LENGTH_SHORT).show()
             }
-        } ?: Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun showConnectionGuide() {
