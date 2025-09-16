@@ -48,6 +48,7 @@ class IntroActivity : AppCompatActivity() {
         SettingsManager.instance.get(Setting.StringType.Email).takeIf { it.isNotBlank() }?.let { email ->
             binding.txtEmail.setText(email)
         }
+
         binding.txtEmail.imeOptions = EditorInfo.IME_ACTION_DONE
         binding.txtEmail.onFocusChangeListener = View.OnFocusChangeListener { v, hasFocus ->
             if (!hasFocus) {
@@ -104,12 +105,17 @@ class IntroActivity : AppCompatActivity() {
         val timer = Timer()
         timer.scheduleAtFixedRate(ScrollTimerTask(), 2200, 2200)
 
+        // --- Fixed BroadcastReceiver registration ---
         broadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 intent?.action?.takeIf { it == INTENT_FINISH_INTRO }?.run { finish() }
             }
         }
-        registerReceiver(broadcastReceiver, IntentFilter(INTENT_FINISH_INTRO))
+        registerReceiver(
+            broadcastReceiver,
+            IntentFilter(INTENT_FINISH_INTRO),
+            Context.RECEIVER_NOT_EXPORTED
+        )
     }
 
     private inner class ScrollTimerTask : TimerTask() {
@@ -125,7 +131,9 @@ class IntroActivity : AppCompatActivity() {
 
     private fun setStartButtonStatus() {
         val enabled =
-            binding.txtEmail.text.toString().isEmail() && binding.switchTerms.isChecked && binding.switchPrivacyPolicy.isChecked
+            binding.txtEmail.text.toString().isEmail() &&
+                    binding.switchTerms.isChecked &&
+                    binding.switchPrivacyPolicy.isChecked
         binding.btnStart.isEnabled = enabled
         binding.btnStart.alpha = if (enabled) 1f else 0.3f
     }

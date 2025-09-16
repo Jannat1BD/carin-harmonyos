@@ -17,7 +17,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
-import androidx.fragment.app.DialogFragment
 import androidx.core.content.ContextCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -30,7 +29,6 @@ import com.lifesensegroup.carin.interfaces.SensorDiscovererDelegate
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.util.BluetoothUtils
 import com.lifesensegroup.carin.util.customized
-import com.lifesensegroup.carin.view.fragment.SensorActionPopup
 import com.lifesensegroup.carin.view.fragment.SensorActionPopupFragment
 
 class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlinkerDelegate {
@@ -48,8 +46,8 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     private var shouldConnectAfterClosing = false
     private val pairingHandler = Handler()
     private var broadcastReceiver: BroadcastReceiver? = null
-    private var blinkingPopupFragment: SensorActionPopup? = null
-    private var pairingPopupFragment: SensorActionPopup? = null
+    private var blinkingPopupFragment: SensorActionPopupFragment? = null
+    private var pairingPopupFragment: SensorActionPopupFragment? = null
     private var shouldCompletePairing = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,11 +60,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
         shouldConnectAfterClosing = intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)
 
-        if (comingFromQuestions) {
-            setFirstUseProperties()
-        } else {
-            setLaterTimeUseProperties()
-        }
+        if (comingFromQuestions) setFirstUseProperties() else setLaterTimeUseProperties()
 
         sensorsRecyclerViewAdapter = SensorsRecyclerViewAdapter(this)
         binding.rvSensorsList.adapter = sensorsRecyclerViewAdapter
@@ -86,15 +80,13 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         shouldStartDiscovery()
     }
 
-  //  private fun hideScanningUI() {
-        fun hideScanningUI() {
+    private fun hideScanningUI() {
         binding.tvScanning.visibility = View.INVISIBLE
         binding.scanningProgressCircle.visibility = View.INVISIBLE
         binding.btnScan.visibility = View.INVISIBLE
     }
 
-   private fun setBroadcastReceiver() {
-       // private fun setBroadcastReceiver() {
+    private fun setBroadcastReceiver() {
         val filter = IntentFilter().apply {
             addAction(Broadcast.BLINKING_ABORTED.name)
             addAction(Broadcast.PAIRING_ABORTED.name)
@@ -109,13 +101,10 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
                 }
             }
         }
-        broadcastReceiver?.let {
-            LocalBroadcastManager.getInstance(this).registerReceiver(it, filter)
-        }
+        broadcastReceiver?.let { LocalBroadcastManager.getInstance(this).registerReceiver(it, filter) }
     }
 
     private fun shouldStartDiscovery() {
-   //     private fun shouldStartDiscovery() {
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
         if (bluetoothAdapter == null) {
             Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_LONG).show()
@@ -128,20 +117,6 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
 
         if (!checkAndRequestBluetoothPermissions()) return
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(
-                    Manifest.permission.BLUETOOTH_CONNECT,
-                    Manifest.permission.BLUETOOTH_SCAN,
-                    Manifest.permission.BLUETOOTH_ADMIN
-                ),
-                1
-            )
-        }
-        return
-
-
         if (packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
             SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
         } else {
@@ -151,15 +126,12 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
 
     private fun checkAndRequestBluetoothPermissions(): Boolean {
         val permissions = mutableListOf<String>()
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED)
                 permissions.add(Manifest.permission.BLUETOOTH_SCAN)
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED)
                 permissions.add(Manifest.permission.BLUETOOTH_CONNECT)
         }
-
-        // For BLE scanning on older Android, check location
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
                 permissions.add(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -223,7 +195,9 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     }
 
     private fun closePairingPopup() {
+        pairingPopupFragment?.let { if (it.isAdded) it.dismiss() }
         pairingPopupFragment = null
+
         if (comingFromQuestions) {
             val intent = Intent(this, Home::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -264,9 +238,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         bluetoothAdapter?.cancelDiscovery()
         SensorDiscoveryManager.getInstance(this).stopAndKillDiscovery()
         SensorBlinkingManager.getInstance(this).kill()
-        broadcastReceiver?.let {
-            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
-        }
+        broadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
     }
 
     // SensorDiscovererDelegate methods
@@ -298,7 +270,8 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     }
 
     override fun blinkingFinished() {
-        dismissBlinkingPopup()
+        blinkingPopupFragment?.let { if (it.isAdded) it.dismiss() }
+        blinkingPopupFragment = null
     }
 
     override fun blinkingAborted() {
@@ -306,12 +279,8 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     }
 
     override fun connectionFailed() {
-        dismissBlinkingPopup()
-        Toast.makeText(this, "Connection failed", Toast.LENGTH_SHORT).show()
-    }
-
-    private fun dismissBlinkingPopup() {
-        (blinkingPopupFragment as? androidx.fragment.app.DialogFragment)?.dismiss()
+        blinkingPopupFragment?.let { if (it.isAdded) it.dismiss() }
         blinkingPopupFragment = null
+        Toast.makeText(this, "Connection failed", Toast.LENGTH_SHORT).show()
     }
 }
