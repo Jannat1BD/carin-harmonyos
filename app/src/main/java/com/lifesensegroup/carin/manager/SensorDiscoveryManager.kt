@@ -36,9 +36,9 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
         private var instance: SensorDiscoveryManager? = null
 
         fun getInstance(delegate: SensorDiscovererDelegate) =
-                instance ?: synchronized(this) {
-                    instance ?: SensorDiscoveryManager(delegate).also { instance = it }
-                }
+            instance ?: synchronized(this) {
+                instance ?: SensorDiscoveryManager(delegate).also { instance = it }
+            }
     }
 
     private val activity = delegate as? Activity
@@ -47,12 +47,12 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
     private var scanner = BluetoothLeScannerCompat.getScanner()
     private var isScanning = false
 
-   // private val requestMultiplePermissions =
-   //     registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
-   //         permissions.entries.forEach {
-   //             Log.d("test006", "${it.key} = ${it.value}")
-   //         }
-   //     }
+    // private val requestMultiplePermissions =
+    //     registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
+    //         permissions.entries.forEach {
+    //             Log.d("test006", "${it.key} = ${it.value}")
+    //         }
+    //     }
     fun shouldStartDiscovery() {
         if (Appl.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
             activity?.let { activity ->
@@ -65,9 +65,9 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
 
                         //check android12+
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                          //  requestMultiplePermissions.launch(arrayOf(
-                          //      Manifest.permission.BLUETOOTH_SCAN,
-                          //      Manifest.permission.BLUETOOTH_CONNECT))
+                            //  requestMultiplePermissions.launch(arrayOf(
+                            //      Manifest.permission.BLUETOOTH_SCAN,
+                            //      Manifest.permission.BLUETOOTH_CONNECT))
                             ActivityCompat.requestPermissions(
                                 activity,
                                 arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADMIN),
@@ -116,14 +116,14 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
 
     private fun scanBleDevices(enable: Boolean) {
         val filter = ScanFilter.Builder()
-                .setServiceUuid(ParcelUuid(BluetoothUtils.serviceUUID))
-                .build()
+            .setServiceUuid(ParcelUuid(BluetoothUtils.serviceUUID))
+            .build()
 
         val settings = ScanSettings.Builder()
-                .setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES)
-                .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
-                .setUseHardwareBatchingIfSupported(false)
-                .build()
+            .setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES)
+            .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
+            .setUseHardwareBatchingIfSupported(false)
+            .build()
 
         fun startScanning() {
             delegate.discoveryStarted()
