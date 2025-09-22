@@ -47,6 +47,10 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     private var broadcastReceiver: BroadcastReceiver? = null
     private var blinkingPopupFragment: SensorActionPopupFragment? = null
     private var pairingPopupFragment: SensorActionPopupFragment? = null
+    // 22 Sep 2025
+ // private var blinkingPopupFragment: SensorActionPopup? = null
+   // private var pairingPopupFragment: SensorActionPopup? = null
+
     private var shouldCompletePairing = true
 
     private val requiredPermissions: Array<String> by lazy {
@@ -83,11 +87,16 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         binding.btnScan.setOnClickListener {
             disableConnectButton()
             checkAndRequestBluetoothPermissions()
+            // 22 Sep 2025
+            startDiscovery()
+
         }
 
         hideScanningUI()
         disableConnectButton()
         checkAndRequestBluetoothPermissions()
+        // 22 Sep 2025
+        startDiscovery()
     }
 
     private fun hideScanningUI() {
