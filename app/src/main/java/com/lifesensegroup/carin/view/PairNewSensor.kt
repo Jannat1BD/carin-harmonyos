@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.view
 
 import android.Manifest
+import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.content.BroadcastReceiver
@@ -47,10 +48,6 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     private var broadcastReceiver: BroadcastReceiver? = null
     private var blinkingPopupFragment: SensorActionPopupFragment? = null
     private var pairingPopupFragment: SensorActionPopupFragment? = null
-    // 22 Sep 2025
- // private var blinkingPopupFragment: SensorActionPopup? = null
-   // private var pairingPopupFragment: SensorActionPopup? = null
-
     private var shouldCompletePairing = true
 
     private val requiredPermissions: Array<String> by lazy {
@@ -72,13 +69,15 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         BluetoothUtils.askToTurnOnBluetoothIfNeeded(this)
 
         comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
-        shouldConnectAfterClosing = intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)
+        shouldConnectAfterClosing =
+            intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)
 
         if (comingFromQuestions) setFirstUseProperties() else setLaterTimeUseProperties()
 
         sensorsRecyclerViewAdapter = SensorsRecyclerViewAdapter(this)
         binding.rvSensorsList.adapter = sensorsRecyclerViewAdapter
-        binding.rvSensorsList.layoutManager = LinearLayoutManager(this)
+        binding.rvSensorsList.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
         setBroadcastReceiver()
 
@@ -87,16 +86,11 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         binding.btnScan.setOnClickListener {
             disableConnectButton()
             checkAndRequestBluetoothPermissions()
-            // 22 Sep 2025
-            startDiscovery()
-
         }
 
         hideScanningUI()
         disableConnectButton()
-        checkAndRequestBluetoothPermissions()
-        // 22 Sep 2025
-        startDiscovery()
+        startDiscovery() // consistent with old shouldStartDiscovery()
     }
 
     private fun hideScanningUI() {
@@ -120,10 +114,12 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
                 }
             }
         }
-        broadcastReceiver?.let { LocalBroadcastManager.getInstance(this).registerReceiver(it, filter) }
+        broadcastReceiver?.let {
+            LocalBroadcastManager.getInstance(this).registerReceiver(it, filter)
+        }
     }
 
-    /** ✅ Start discovery safely without checking isDiscoveryRunning */
+    /** Start discovery safely, consistent with old shouldStartDiscovery() */
     private fun startDiscovery() {
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
         if (bluetoothAdapter == null) {
@@ -132,11 +128,14 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         }
 
         if (!bluetoothAdapter!!.isEnabled) {
-            startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), RequestCode.ENABLE_BLUETOOTH.value)
+            startActivityForResult(
+                Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE),
+                RequestCode.ENABLE_BLUETOOTH.value
+            )
+            return
         }
 
         if (packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
-            // Stop any ongoing discovery before starting new one
             SensorDiscoveryManager.getInstance(this).stopDiscovery()
             SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
         } else {
@@ -144,7 +143,6 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         }
     }
 
-    /** ✅ Request permissions safely */
     private fun checkAndRequestBluetoothPermissions() {
         val missing = requiredPermissions.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
@@ -157,24 +155,34 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == PERMISSION_REQUEST_CODE) {
             if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
                 startDiscovery()
             } else {
-                Toast.makeText(this, "Bluetooth permissions are required to scan devices", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Bluetooth permissions are required to scan devices",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
 
     private fun showConnectionGuide() {
-        val message = SensorVersion.values().find { it.name == ProfileManager.instance.get(ProfileInfo.StringType.SensorType) }?.let { sensorVersion ->
-            when (sensorVersion) {
-                SensorVersion.PRO -> getString(R.string.sensor_pairing_guide_sensor_v2_1)
-                SensorVersion.MINI, SensorVersion.TRAINING -> "No connection needed"
-            }
-        } ?: getString(R.string.sensor_pairing_guide_sensor_v2_1)
+        val message = SensorVersion.values()
+            .find { it.name == ProfileManager.instance.get(ProfileInfo.StringType.SensorType) }
+            ?.let { sensorVersion ->
+                when (sensorVersion) {
+                    SensorVersion.PRO -> getString(R.string.sensor_pairing_guide_sensor_v2_1)
+                    SensorVersion.MINI, SensorVersion.TRAINING -> "No connection needed"
+                }
+            } ?: getString(R.string.sensor_pairing_guide_sensor_v2_1)
 
         AlertDialog.Builder(this)
             .setMessage(message)
@@ -192,10 +200,14 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
             if (shouldCompletePairing) {
                 sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }?.let { sensor ->
                     SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
-                    SettingsManager.instance.set(Setting.StringType.SensorAddress, sensor.device.address)
+                    SettingsManager.instance.set(
+                        Setting.StringType.SensorAddress,
+                        sensor.device.address
+                    )
                     SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
                 }
-                LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
+                LocalBroadcastManager.getInstance(this)
+                    .sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
                 closePairingPopup()
                 finish()
             }
@@ -217,7 +229,9 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             startActivity(intent)
         }
-        if (shouldConnectAfterClosing && SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank()) {
+        if (shouldConnectAfterClosing && SettingsManager.instance.get(Setting.StringType.SensorName)
+                .isNotBlank()
+        ) {
             SensorManager.getInstance().startMeasure()
         }
     }
