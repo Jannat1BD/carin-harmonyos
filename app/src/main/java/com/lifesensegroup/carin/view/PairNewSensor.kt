@@ -191,6 +191,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
             .customized()
     }
 
+    /**
     private fun pairNewSensor() {
         shouldCompletePairing = true
         SensorDiscoveryManager.getInstance(this).stopDiscovery()
@@ -213,6 +214,41 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
             }
         }, 2000)
     }
+*/
+
+
+
+    private fun pairNewSensor() {
+        shouldCompletePairing = true
+        SensorDiscoveryManager.getInstance(this).stopDiscovery()
+        showPairingPopup()
+
+        pairingHandler.postDelayed({
+            if (shouldCompletePairing) {
+                val selectedSensor = sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }
+
+                if (selectedSensor != null) {
+                    val deviceName = selectedSensor.device.name ?: "Unknown Sensor"
+                    val deviceAddress = selectedSensor.device.address ?: ""
+
+                    SettingsManager.instance.set(Setting.StringType.SensorName, deviceName)
+                    SettingsManager.instance.set(Setting.StringType.SensorAddress, deviceAddress)
+                    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
+
+                    LocalBroadcastManager.getInstance(this)
+                        .sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
+
+                    closePairingPopup()
+                    finish()
+                }
+                //else {
+                  //  Toast.makeText(this, "Please select a sensor first", Toast.LENGTH_SHORT).show()
+                   // closePairingPopup()
+              //  }
+            }
+        }, 2000)
+    }
+
 
     private fun showPairingPopup() {
         val dialog = SensorActionPopupFragment(SensorAction.PAIR, getString(R.string.pairing))
