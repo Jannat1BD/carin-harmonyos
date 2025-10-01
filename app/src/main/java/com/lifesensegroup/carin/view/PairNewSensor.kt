@@ -86,11 +86,12 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         binding.btnScan.setOnClickListener {
             disableConnectButton()
             checkAndRequestBluetoothPermissions()
+           // startDiscovery() //01 October 2025
         }
 
         hideScanningUI()
         disableConnectButton()
-        startDiscovery() // consistent with old shouldStartDiscovery()
+        shouldStartDiscovery() // consistent with old shouldStartDiscovery()
     }
 
     private fun hideScanningUI() {
@@ -120,7 +121,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     }
 
     /** Start discovery safely, consistent with old shouldStartDiscovery() */
-    private fun startDiscovery() {
+    private fun shouldStartDiscovery() {
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
         if (bluetoothAdapter == null) {
             Toast.makeText(this, R.string.bluetooth_not_supported, Toast.LENGTH_LONG).show()
@@ -146,12 +147,13 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
     private fun checkAndRequestBluetoothPermissions() {
         val missing = requiredPermissions.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+
         }
 
         if (missing.isNotEmpty()) {
             ActivityCompat.requestPermissions(this, missing.toTypedArray(), PERMISSION_REQUEST_CODE)
         } else {
-            startDiscovery()
+            shouldStartDiscovery()
         }
     }
 
@@ -163,7 +165,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == PERMISSION_REQUEST_CODE) {
             if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
-                startDiscovery()
+                shouldStartDiscovery()
             } else {
                 Toast.makeText(
                     this,
@@ -193,28 +195,28 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
 
     /**
     private fun pairNewSensor() {
-        shouldCompletePairing = true
-        SensorDiscoveryManager.getInstance(this).stopDiscovery()
-        showPairingPopup()
+    shouldCompletePairing = true
+    SensorDiscoveryManager.getInstance(this).stopDiscovery()
+    showPairingPopup()
 
-        pairingHandler.postDelayed({
-            if (shouldCompletePairing) {
-                sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }?.let { sensor ->
-                    SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
-                    SettingsManager.instance.set(
-                        Setting.StringType.SensorAddress,
-                        sensor.device.address
-                    )
-                    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
-                }
-                LocalBroadcastManager.getInstance(this)
-                    .sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
-                closePairingPopup()
-                finish()
-            }
-        }, 2000)
+    pairingHandler.postDelayed({
+    if (shouldCompletePairing) {
+    sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }?.let { sensor ->
+    SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
+    SettingsManager.instance.set(
+    Setting.StringType.SensorAddress,
+    sensor.device.address
+    )
+    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
     }
-*/
+    LocalBroadcastManager.getInstance(this)
+    .sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
+    closePairingPopup()
+    finish()
+    }
+    }, 2000)
+    }
+     */
 
 
 
@@ -242,9 +244,9 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
                     finish()
                 }
                 //else {
-                  //  Toast.makeText(this, "Please select a sensor first", Toast.LENGTH_SHORT).show()
-                   // closePairingPopup()
-              //  }
+                //  Toast.makeText(this, "Please select a sensor first", Toast.LENGTH_SHORT).show()
+                // closePairingPopup()
+                //  }
             }
         }, 2000)
     }

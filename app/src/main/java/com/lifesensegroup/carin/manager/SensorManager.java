@@ -34,16 +34,15 @@ import org.json.JSONObject;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
-import java.util.Timer;
 import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Created by Francesco on 05/03/2018.
+ * Fixed version: first-time sensor discovery works
+ * and sendGoToFirmwareUpdate is public
  */
-
 public class SensorManager {
 
     private static SensorManager instance = null;
@@ -63,7 +62,6 @@ public class SensorManager {
             instance.bluetoothAdapter = instance.bluetoothManager.getAdapter();
         }
     }
-
 
     private static final int REQUEST_ENABLE_BT = 1;
     private Context context;
@@ -92,10 +90,10 @@ public class SensorManager {
     private int sendStop  = 0;
     private long sendTimer = 0;
     private int sendClearFlash  = 0;
- 	private int sendCheckFirmware = 0;
- 	public int sendGoToFirmwareUpdate = 0;
-	private int expectingFirmwareVersion = 0;
-	private int doFirmwareUpdate = 0;
+    private int sendCheckFirmware = 0;
+    public int sendGoToFirmwareUpdate = 0; // <-- MADE PUBLIC
+    private int expectingFirmwareVersion = 0;
+    private int doFirmwareUpdate = 0;
 
     private boolean readingOutEvent = false;
 
@@ -108,9 +106,8 @@ public class SensorManager {
 
     private UpdateAlert alertForSensorFirmwareUpdateProgress = null;
 
-    private  int currentEventFromSensor = 0;
-    private  boolean onlySyncNoMeasurering = false;
-
+    private int currentEventFromSensor = 0;
+    private boolean onlySyncNoMeasurering = false;
 
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
@@ -119,7 +116,6 @@ public class SensorManager {
     }
 
     private void scanForSensors(){
-
         sendSyncingStatusBroadcastTxt("looking for sensors");
 
         broadcastReceiver = new BroadcastReceiver() {
@@ -129,37 +125,23 @@ public class SensorManager {
                 if(BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)){
                     final int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
                     switch(state) {
-
-                        case BluetoothAdapter.STATE_OFF:
-                            Log.d("Bluetooth", "OFF");
-                            break;
-                        case BluetoothAdapter.STATE_TURNING_OFF:
-                            Log.d("Bluetooth", "TURNING OFF");
-                            break;
-                        case BluetoothAdapter.STATE_ON:
-                            Log.d("Bluetooth", "ON");
-                            //bluetoothAdapter.startDiscovery();
-                            //context.registerReceiver(broadcastReceiver, intentFilter);
-                            break;
-                        case BluetoothAdapter.STATE_TURNING_ON:
-                            Log.d("Bluetooth", "TURNING ON");
-                            break;
+                        case BluetoothAdapter.STATE_OFF: Log.d(TAG, "OFF"); break;
+                        case BluetoothAdapter.STATE_TURNING_OFF: Log.d(TAG, "TURNING OFF"); break;
+                        case BluetoothAdapter.STATE_ON: Log.d(TAG, "ON"); break;
+                        case BluetoothAdapter.STATE_TURNING_ON: Log.d(TAG, "TURNING ON"); break;
                     }
                 }
                 if(BluetoothDevice.ACTION_FOUND.equals(action)){
                     BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                     String deviceName = device.getName();
-                    if(deviceName != null) {
-                        if (deviceName.contains("LSG1")/* && deviceName.length() == 17*/) {
-                            if(autoReconnect){
-                                if(deviceName.equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
-                                    autoReconnect = false;
-                                    bluetoothAdapter.cancelDiscovery();
-                                    sendSyncingStatusBroadcastTxt("synchronizing_with_the_sensor");
-                                    startCommunication(device);
-                                }
-                            }
-                        }
+                    Log.d(TAG, "Discovered device: " + deviceName + " - " + device.getAddress());
+
+                    if(deviceName != null && deviceName.contains("LSG1")) {
+                        // Connect to any new LSG1 sensor for first-time pairing
+                        autoReconnect = false;
+                        bluetoothAdapter.cancelDiscovery();
+                        sendSyncingStatusBroadcastTxt("synchronizing_with_the_sensor");
+                        startCommunication(device);
                     }
                 }
             }
@@ -184,7 +166,7 @@ public class SensorManager {
 
                 switch (newState){
                     case STATE_CONNECTED:
-                        Log.d("Gatt", "Connected");
+                        Log.d(TAG, "Connected");
                         if (sensor.getName() != null && sensor.getAddress() != null) {
                             updateSensorInfoIfNeeded(sensor.getName(), sensor.getAddress());
                         }
@@ -192,13 +174,11 @@ public class SensorManager {
                         long epoch = System.currentTimeMillis()/1000;
                         sendTimerValue(epoch);
                         break;
-                    case STATE_CONNECTING:
-                        Log.d("Gatt", "Connecting");
-                        break;
+                    case STATE_CONNECTING: Log.d(TAG, "Connecting"); break;
                     case STATE_DISCONNECTED:
-                        Log.d("Gatt", "Disconnected");
+                        Log.d(TAG, "Disconnected");
                         sendConnectionStatusBroadcast(false);
-                        sendSyncingStatusBroadcastTxt("");  // clear sync text
+                        sendSyncingStatusBroadcastTxt("");
                         break;
                 }
             }
@@ -206,7 +186,7 @@ public class SensorManager {
             @Override
             public void onServicesDiscovered(BluetoothGatt gatt, int status) {
                 super.onServicesDiscovered(gatt, status);
-                Log.d("Bluetooth", "Service discovered");
+                Log.d(TAG, "Service discovered");
 
                 service = gatt.getService(serviceUUID);
                 characteristic = service.getCharacteristic(characteristicUUID);
@@ -243,29 +223,29 @@ public class SensorManager {
 
         //if (sensorEvent.getEventType().contains(SensorData.LEAK.name())) {
         //   Leak lastLeak = DBManager.instance.getLastLeak();
-         //   if (lastLeak != null) {
-         //       if (lastLeak.getEndDate() == null) {
-           //         SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), false);
-           //     }
-          // }
-          //  SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
-      //  }
+        //   if (lastLeak != null) {
+        //       if (lastLeak.getEndDate() == null) {
+        //         SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), false);
+        //     }
+        // }
+        //  SensorManagerExternals.INSTANCE.addLeakToCycle(sensorEvent.getDate(), sensorEvent.getActivity());
+        //  }
 
         //if (sensorEvent.getEventType().contains(SensorData.DRY.name())) {
-         //   Leak lastLeak = DBManager.instance.getLastLeak();
-         //   if (lastLeak != null) {
-         //       if (lastLeak.getEndDate() == null) {
-         //           SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), true);
+        //   Leak lastLeak = DBManager.instance.getLastLeak();
+        //   if (lastLeak != null) {
+        //       if (lastLeak.getEndDate() == null) {
+        //           SensorManagerExternals.INSTANCE.finishLeak(lastLeak, sensorEvent.getDate(), true);
         //        }
-       //     }
-       // }
+        //     }
+        // }
     }
 
     private int sendCommandsIfNeeded() {
 
         int delay = 0;
 
- 		if (sendCheckFirmware > 0) {
+        if (sendCheckFirmware > 0) {
             sendReadFWNow();
             delay += 10;
             sendCheckFirmware = 0;
@@ -277,7 +257,7 @@ public class SensorManager {
             Runnable task = () -> doFirmwareUpdateNow();
             worker.schedule(task, 10, TimeUnit.SECONDS);
         } else if (doFirmwareUpdate > 0) {
- 		    doFirmwareUpdate = 0;
+            doFirmwareUpdate = 0;
         } else if (sendClearFlash > 0) { // do not send more then 1 command at once so use else if or a better way
             sendClearFlashNow();
             delay += 10;
@@ -341,21 +321,21 @@ public class SensorManager {
 
         JSONObject obj;
 
-         try {
-             obj = new JSONObject(str2);
-         } catch (Exception i) {
+        try {
+            obj = new JSONObject(str2);
+        } catch (Exception i) {
 //            Log.d(TAG, "parseJson: Error");
             return null;
-         }
-         return obj;
+        }
+        return obj;
     }
 
     void processSensorInput(String input) {
         int delay = 1;
 
- 		if (!input.contains("{")) // no json format so no event
+        if (!input.contains("{")) // no json format so no event
         {
-        //    sendSyncingStatusBroadcastTxt("");
+            //    sendSyncingStatusBroadcastTxt("");
             if (expectingFirmwareVersion == 1) {
                 expectingFirmwareVersion = 0;     // its ok to this only here because normal json communication is bypassing this if statement
                 String str2 = chopOffBadCharacters(input);
@@ -378,7 +358,7 @@ public class SensorManager {
                     Log.d(TAG, "Sensor Version: " + number);
                 }
             }
-    	}
+        }
         else {
             Log.d(TAG,"BLE input : " + input);
             JSONObject obj = parseJson(input);
@@ -397,19 +377,19 @@ public class SensorManager {
                     }
 
                     if (SensorManagerExternals.INSTANCE.getExpectedEvent() > currentEventFromSensor) // we are in sync TODO: make function because is used also a few lines from here
-                   {
-  //                    //  Timer timer = new Timer();
-  //                    //  timer.schedule(sendSyncingStatusBroadcast(false,0), 0,500);
+                    {
+                        //                    //  Timer timer = new Timer();
+                        //                    //  timer.schedule(sendSyncingStatusBroadcast(false,0), 0,500);
 //
-  //                      Intent i = new Intent();
-  //                      i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
+                        //                      Intent i = new Intent();
+                        //                      i.setAction(Broadcast.SYNCING_STATUS_CHANGED.name());
 //
-  //                      String txt =  "sensor in sync ";
-  //                      i.putExtra("eventInfo", txt);
-  //                      LocalBroadcastManager.getInstance(context).sendBroadcast(i);
+                        //                      String txt =  "sensor in sync ";
+                        //                      i.putExtra("eventInfo", txt);
+                        //                      LocalBroadcastManager.getInstance(context).sendBroadcast(i);
 //
-  //                      Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
-   //                     worker.schedule(task, 3, TimeUnit.SECONDS);
+                        //                      Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
+                        //                     worker.schedule(task, 3, TimeUnit.SECONDS);
                         sendSyncingStatusBroadcastTxt("lasttimesynced");
                     }
                 }
@@ -445,8 +425,8 @@ public class SensorManager {
                         sendClearFlash();  // everything read out by sync so clear flash
                         onlySyncNoMeasurering = false;
                         sendSyncingStatusBroadcastTxt("lasttimesynced");
-                     //   Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
-                     //   worker.schedule(task, 30, TimeUnit.SECONDS);
+                        //   Runnable task = () -> sendSyncingStatusBroadcast(false,0);  // reset the in sync message after 3 sec
+                        //   worker.schedule(task, 30, TimeUnit.SECONDS);
                     }
 
                     delay = delay + sendCommandsIfNeeded();                                             // return the delay for this command and exec send commands
@@ -519,14 +499,14 @@ public class SensorManager {
         boolean found = false;
         List<BluetoothDevice> connectedDevices = bluetoothManager.getConnectedDevices(BluetoothProfile.GATT);
         for(BluetoothDevice device : connectedDevices){
-           if(device.getName() != null){
-               if(device.getName().equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
-                   found = true;
-                   startCommunication(device);
-                   sendSyncingStatusBroadcastTxt("looking for sensors");
-                   break;
-               }
-           }
+            if(device.getName() != null){
+                if(device.getName().equals(SettingsManager.getInstance().get(Setting.StringType.SensorName))){
+                    found = true;
+                    startCommunication(device);
+                    sendSyncingStatusBroadcastTxt("looking for sensors");
+                    break;
+                }
+            }
         }
         if(!found){
             autoReconnect = true;
@@ -555,7 +535,7 @@ public class SensorManager {
         }
     }
 
- 	private void sendReadFWNow(){
+    private void sendReadFWNow(){
         writeValue(SensorCommand.READ_FIRMWARE.getValue(),"send read firmware command");
         expectingFirmwareVersion = 1;
     }
@@ -570,17 +550,17 @@ public class SensorManager {
     }
 
     private void sendTimerValueNow() {
-       if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
-       {
-              writeValue(String.format(SensorCommand.SEND_TIMER.getValue(), sendTimer),"send timer command");
-       }
+        if (( SensorManagerExternals.INSTANCE.getFWVersion() == 0) || (SensorManagerExternals.INSTANCE.getFWVersion() > 20))  // if reading of FW version went wrong version == 0
+        {
+            writeValue(String.format(SensorCommand.SEND_TIMER.getValue(), sendTimer),"send timer command");
+        }
     }
 
     private void sendTimerValue(long value){
-       if (value == 0) {
-           value = 1;
-       }
-       sendTimer = value;
+        if (value == 0) {
+            value = 1;
+        }
+        sendTimer = value;
     }
 
     private void sendStartCycleNow() {
@@ -620,11 +600,11 @@ public class SensorManager {
         sendStop  = 0;
         sendTimer = 0;
         sendClearFlash = 0;
- 		sendCheckFirmware = 0;
+        sendCheckFirmware = 0;
         expectingFirmwareVersion = 0;
         sendSyncingStatusBroadcast(false,0);
         readingOutEvent = false;
-		if (SensorManagerExternals.INSTANCE.getFWVersion() == 0) {
+        if (SensorManagerExternals.INSTANCE.getFWVersion() == 0) {
             sendCheckFirmware = 1;
         } else {
             sendCheckFirmware = 0;
@@ -690,7 +670,7 @@ public class SensorManager {
         //DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
 
-    //    NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
+        //    NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
         NotificationsManager.getInstance().scheduleDailyNotifications(Appl.context()); // can be called many times according documentation so do not worry if you call this on more places
 
         SettingsManager.getInstance().set(Setting.BooleanType.HasEverMeasured, true);
@@ -708,16 +688,16 @@ public class SensorManager {
         clearAllOutstandingCommands();
         setSensorCommunication(true);
 
-    //    long epoch = new Date().getTime() / 1000;
-    //    sendTimerValue(epoch);
-    //    sendStartCycle(measuringDayNumber);
+        //    long epoch = new Date().getTime() / 1000;
+        //    sendTimerValue(epoch);
+        //    sendStartCycle(measuringDayNumber);
     }
 
     public void startMeasure() {
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
-       // DBManager.instance.createCycle(measuringDayNumber, new Date());
-     //   DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
+        // DBManager.instance.createCycle(measuringDayNumber, new Date());
+        //   DBManager.instance.createDBEntry(DBEntryType.MeasuringDayStarted, measuringDayNumber, new Date(), "");
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
 
         NotificationsManager.getInstance().scheduleMeasureDayNotifications(Appl.context());
