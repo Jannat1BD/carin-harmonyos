@@ -64,6 +64,18 @@ class Home : AppCompatActivity() {
         binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
     }
 
+    private fun showQualityOfLifeDialogIfNeeded() {
+        qualityOfLifeFragment?.let { if (it.isVisible) return }
+
+        val startOfProgram = true // Assuming always start
+        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
+            (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
+        ) {
+            qualityOfLifeFragment = QualityOfLifeFragment(startOfProgram)
+            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
+        }
+    }
+
     override fun onStop() {
         super.onStop()
         connectionStatusBroadcastReceiver?.let {
@@ -78,7 +90,13 @@ class Home : AppCompatActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setFABState()
-            setProgressChartDefault()
+           setProgressChartDefault()   // 8 October 2025
+            // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
+          //  if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
+              //  setProgressChartDefault()
+          //  } else {
+             //   setProgress()
+            //}
         }
     }
 
@@ -185,15 +203,6 @@ class Home : AppCompatActivity() {
         binding.tvSyncStatus.text = txt
     }
 
-    private fun showQualityOfLifeDialogIfNeeded() {
-        qualityOfLifeFragment?.let { if (it.isVisible) return }
 
-        val startOfProgram = true // Assuming always start
-        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
-            (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
-        ) {
-            qualityOfLifeFragment = QualityOfLifeFragment(startOfProgram)
-            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
-        }
-    }
 }
+

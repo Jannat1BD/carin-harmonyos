@@ -69,6 +69,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         BluetoothUtils.askToTurnOnBluetoothIfNeeded(this)
 
         comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
+      //  comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, true)
         shouldConnectAfterClosing =
             intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)
 
@@ -157,7 +158,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         }
     }
 
-    override fun onRequestPermissionsResult(
+   /* override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
         grantResults: IntArray
@@ -172,9 +173,43 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
                     "Bluetooth permissions are required to scan devices",
                     Toast.LENGTH_SHORT
                 ).show()
+
+            }
+        }
+    } */
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+                // Permissions granted → start discovery
+                shouldStartDiscovery()
+            } else {
+                // Permissions denied → show toast
+                Toast.makeText(
+                    this,
+                    "Bluetooth permissions are required to scan devices",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+
+                if (comingFromQuestions) {
+                  //  startActivity(intentFor<Home>().clearTop())
+                    val intent = Intent(this, Home::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                } else {
+                    finish()
+                }
             }
         }
     }
+
 
     private fun showConnectionGuide() {
         val message = SensorVersion.values()
@@ -193,30 +228,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
             .customized()
     }
 
-    /**
-    private fun pairNewSensor() {
-    shouldCompletePairing = true
-    SensorDiscoveryManager.getInstance(this).stopDiscovery()
-    showPairingPopup()
 
-    pairingHandler.postDelayed({
-    if (shouldCompletePairing) {
-    sensorsRecyclerViewAdapter.getSensorsList().find { it.isSelected }?.let { sensor ->
-    SettingsManager.instance.set(Setting.StringType.SensorName, sensor.device.name)
-    SettingsManager.instance.set(
-    Setting.StringType.SensorAddress,
-    sensor.device.address
-    )
-    SettingsManager.instance.set(Setting.IntType.SensorFirmwareVersion, 0)
-    }
-    LocalBroadcastManager.getInstance(this)
-    .sendBroadcast(Intent(Broadcast.PAIRING_FINISHED.name))
-    closePairingPopup()
-    finish()
-    }
-    }, 2000)
-    }
-     */
 
 
 

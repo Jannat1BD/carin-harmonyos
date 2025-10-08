@@ -19,6 +19,8 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.util.disableTouch
+import com.carin.carintrainer.challenges.ExercisesActivity
+
 
 // -------------------------
 // Interfaces
@@ -99,7 +101,7 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
         binding.btnBack.visibility = if (binding.viewPager.currentItem != 0) View.VISIBLE else View.INVISIBLE
     }
 
-    private fun changePage(direction: Direction) {
+   /* private fun changePage(direction: Direction) {
         val pagerAdapter = binding.viewPager.adapter as QuestionsPagerAdapter
         val currentPage = binding.viewPager.currentItem
         val targetPage = currentPage + direction.value
@@ -109,14 +111,14 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             var intent = Intent(this, Home::class.java)
 
             if (sensorStr == "PRO") {
-                intent = if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
-                    Intent(this, PairNewSensor::class.java).apply {
+               intent = if (SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank()) {
+                   Intent(this, PairNewSensor::class.java).apply {
                         putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
-                    }
-                } else {
+                   }
+               } else {
                     Intent(this, Home::class.java)
                 }
-            }
+           }
 
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
@@ -156,7 +158,52 @@ class QuestionsActivity : AppCompatActivity(), NextButtonDelegate {
             startActivity(intent)
             finish()
         }
+    }*/
+
+
+    private fun changePage(direction: Direction) {
+        val pagerAdapter = binding.viewPager.adapter as QuestionsPagerAdapter
+        val currentPage = binding.viewPager.currentItem
+        val targetPage = currentPage + direction.value
+
+        // Only move to previous/next question if within bounds
+        if (targetPage in 0 until pagerAdapter.count) {
+            binding.viewPager.currentItem = targetPage
+            (pagerAdapter.getItem(targetPage) as QuestionDelegate).setNextButton()
+            setBackArrowButton()
+            return
+        }
+
+        // If all questions answered, handle navigation
+        if (targetPage >= pagerAdapter.count) {
+            SettingsManager.instance.set(Setting.BooleanType.HasDoneLogin, true)
+            SettingsManager.instance.set(Setting.BooleanType.HasDoneFirstConfiguration, true)
+
+            setAnsweredQuestions()
+
+            val sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+            val intent: Intent = when {
+                sensorStr == "PRO" && SettingsManager.instance.get(Setting.StringType.SensorAddress).isBlank() ->
+                    Intent(this, PairNewSensor::class.java).apply {
+                        putExtra(PairNewSensor.EXTRA_COMING_FROM_QUESTIONS, true)
+                    }
+
+                sensorStr == "PRO" ->
+                    Intent(this, Home::class.java)
+
+               else -> Intent(this, ExercisesActivity::class.java)
+            }
+
+            // Tell IntroActivity to finish
+            val finishIntroIntent = Intent(IntroActivity.INTENT_FINISH_INTRO)
+            sendBroadcast(finishIntroIntent)
+
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
+        }
     }
+
 
     override fun setNextButtonStatus(enabled: Boolean) {
         binding.btnNext.isEnabled = enabled
