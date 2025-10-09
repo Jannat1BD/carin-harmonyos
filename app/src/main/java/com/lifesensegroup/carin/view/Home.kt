@@ -20,7 +20,6 @@ import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
-import kotlinx.coroutines.*
 
 class Home : AppCompatActivity() {
 
@@ -39,6 +38,9 @@ class Home : AppCompatActivity() {
 
         setButtonsListeners()
 
+        // Hide the sync (arrow) button completely
+        binding.btnSync.visibility = View.GONE
+
         binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).toUpperCase())
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             binding.fabStartMeasuring.setTypeface(font)
@@ -54,14 +56,11 @@ class Home : AppCompatActivity() {
         SensorManager.getInstance().setSensorCommunication(false)
         setUISyncStatus("", false)
         setSensorCycleStatus()
-
-        binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
     }
 
     override fun onResume() {
         super.onResume()
         showQualityOfLifeDialogIfNeeded()
-        binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
     }
 
     private fun showQualityOfLifeDialogIfNeeded() {
@@ -90,23 +89,11 @@ class Home : AppCompatActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setFABState()
-           setProgressChartDefault()   // 8 October 2025
-            // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
-          //  if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)){
-              //  setProgressChartDefault()
-          //  } else {
-             //   setProgress()
-            //}
+            setProgressChartDefault()
         }
     }
 
     private fun setButtonsListeners() {
-        binding.btnSync.setOnClickListener {
-            if (!CycleManager.instance.isMeasuring()) {
-                Utils.showStartSyncDialog(this@Home)
-            }
-        }
-        binding.btnSync.background = null
         binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
         binding.btnAddDrink.setOnClickListener {
@@ -124,10 +111,19 @@ class Home : AppCompatActivity() {
         binding.btnMeasure.setOnClickListener { startActivity(Intent(this, MeasureActivity::class.java)) }
         binding.btnCalendar.setOnClickListener { startActivity(Intent(this, CycleCalendar::class.java)) }
 
+        // Start measuring workflow
         binding.fabStartMeasuring.setOnClickListener {
-            binding.btnSync.visibility = View.INVISIBLE
-            Utils.showStartMeasuringDialog(this@Home)
+            // Hide FAB during sync if needed (optional)
+            binding.fabStartMeasuring.visibility = View.GONE
+            startSensorSync()
         }
+    }
+
+    private fun startSensorSync() {
+        // Trigger sensor synchronization; automatically sends "looking for sensors" and "synchronizing with the sensor" broadcasts
+        SensorManager.getInstance().startSync()
+        // Optionally show start measuring dialog if required
+        Utils.showStartMeasuringDialog(this@Home)
     }
 
     private fun setFABState() {
@@ -137,7 +133,7 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
-                    setOnClickListener { Utils.showStartMeasuringDialog(this@Home) }
+                    setOnClickListener { startSensorSync() }
                 }
             }
             MeasuringState.ShouldNotMeasure -> {
@@ -202,7 +198,4 @@ class Home : AppCompatActivity() {
         }
         binding.tvSyncStatus.text = txt
     }
-
-
 }
-

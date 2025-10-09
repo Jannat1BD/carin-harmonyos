@@ -201,6 +201,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
                 if (comingFromQuestions) {
                   //  startActivity(intentFor<Home>().clearTop())
                     val intent = Intent(this, Home::class.java)
+
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(intent)
                 } else {
