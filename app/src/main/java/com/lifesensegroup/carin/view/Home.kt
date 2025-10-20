@@ -20,6 +20,7 @@ import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
+import java.util.*
 
 class Home : AppCompatActivity() {
 
@@ -38,10 +39,10 @@ class Home : AppCompatActivity() {
 
         setButtonsListeners()
 
-        // Hide the sync (arrow) button completely
+        // Hide the sync button completely
         binding.btnSync.visibility = View.GONE
 
-        binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).toUpperCase())
+        binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).uppercase())
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             binding.fabStartMeasuring.setTypeface(font)
         }
@@ -49,6 +50,7 @@ class Home : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+
         setConnectionStatusBroadcastReceiver()
         setSyncStatusBroadcastReceiver()
         setUISensorConnected()
@@ -56,6 +58,11 @@ class Home : AppCompatActivity() {
         SensorManager.getInstance().setSensorCommunication(false)
         setUISyncStatus("", false)
         setSensorCycleStatus()
+
+        // Hide START MEASURING if measuring is already started or sensor connected  ...   20 Oct 2025
+        if (CycleManager.instance.isMeasuring() || SensorManager.getInstance().isConnected) {
+            binding.fabStartMeasuring.visibility = View.GONE
+        }
     }
 
     override fun onResume() {
@@ -66,7 +73,7 @@ class Home : AppCompatActivity() {
     private fun showQualityOfLifeDialogIfNeeded() {
         qualityOfLifeFragment?.let { if (it.isVisible) return }
 
-        val startOfProgram = true // Assuming always start
+        val startOfProgram = true // assuming always start
         if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
             (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
         ) {
@@ -77,12 +84,8 @@ class Home : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
-        connectionStatusBroadcastReceiver?.let {
-            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
-        }
-        syncStatusBroadcastReceiver?.let {
-            LocalBroadcastManager.getInstance(this).unregisterReceiver(it)
-        }
+        connectionStatusBroadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
+        syncStatusBroadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -111,41 +114,21 @@ class Home : AppCompatActivity() {
         binding.btnMeasure.setOnClickListener { startActivity(Intent(this, MeasureActivity::class.java)) }
         binding.btnCalendar.setOnClickListener { startActivity(Intent(this, CycleCalendar::class.java)) }
 
-        // Start measuring workflow
+        // START MEASURING click
         binding.fabStartMeasuring.setOnClickListener {
-            // Hide FAB during sync if needed (optional)
+            // Hide permanently on click
             binding.fabStartMeasuring.visibility = View.GONE
-            startSensorSync()
+
+            // Trigger sensor sync automatically
+            SensorManager.getInstance().startSync()
+
+            // Show start measuring dialog (old behavior)
+            Utils.showStartMeasuringDialog(this@Home)
         }
     }
 
     private fun startSensorSync() {
-        // Trigger sensor synchronization; automatically sends "looking for sensors" and "synchronizing with the sensor" broadcasts
         SensorManager.getInstance().startSync()
-        // Optionally show start measuring dialog if required
-        Utils.showStartMeasuringDialog(this@Home)
-    }
-
-    private fun setFABState() {
-        when (CycleManager.instance.getMeasuringState()) {
-            MeasuringState.ShouldMeasure -> {
-                with(binding.fabStartMeasuring) {
-                    visibility = View.VISIBLE
-                    elevation = 2f
-                    setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
-                    setOnClickListener { startSensorSync() }
-                }
-            }
-            MeasuringState.ShouldNotMeasure -> {
-                with(binding.fabStartMeasuring) {
-                    visibility = View.VISIBLE
-                    elevation = 0f
-                    setBackgroundButtonColor(resources.getColor(R.color.grey226))
-                    setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
-                }
-            }
-            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
-        }
     }
 
     private fun setProgressChartDefault() {
@@ -197,5 +180,22 @@ class Home : AppCompatActivity() {
             binding.tvSyncStatus.clearAnimation()
         }
         binding.tvSyncStatus.text = txt
+    }
+
+    private fun setFABState() {
+        when (CycleManager.instance.getMeasuringState()) {
+            MeasuringState.ShouldMeasure -> {
+                // Only update FAB styling, don't force visible
+                binding.fabStartMeasuring.elevation = 2f
+                binding.fabStartMeasuring.setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
+            }
+            MeasuringState.ShouldNotMeasure -> {
+                binding.fabStartMeasuring.visibility = View.VISIBLE
+                binding.fabStartMeasuring.elevation = 0f
+                binding.fabStartMeasuring.setBackgroundButtonColor(resources.getColor(R.color.grey226))
+                binding.fabStartMeasuring.setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
+            }
+            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
+        }
     }
 }
