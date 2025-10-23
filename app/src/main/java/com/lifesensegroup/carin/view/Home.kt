@@ -1,4 +1,5 @@
 package com.lifesensegroup.carin.view
+import java.util.Date
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -6,10 +7,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.carin.carintrainer.challenges.ExercisesActivity
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.databinding.ActivityHomeBinding
 import com.lifesensegroup.carin.enumeration.Broadcast
@@ -17,10 +20,10 @@ import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Appl
+import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
-import java.util.*
 
 class Home : AppCompatActivity() {
 
@@ -39,7 +42,6 @@ class Home : AppCompatActivity() {
 
         setButtonsListeners()
 
-        // Hide the sync button completely
         binding.btnSync.visibility = View.GONE
 
         binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).uppercase())
@@ -53,16 +55,18 @@ class Home : AppCompatActivity() {
 
         setConnectionStatusBroadcastReceiver()
         setSyncStatusBroadcastReceiver()
+
         setUISensorConnected()
         CycleManager.instance.finishCyclesIfNeeded()
         SensorManager.getInstance().setSensorCommunication(false)
         setUISyncStatus("", false)
         setSensorCycleStatus()
 
-        // Hide START MEASURING if measuring is already started or sensor connected  ...   20 Oct 2025
         if (CycleManager.instance.isMeasuring() || SensorManager.getInstance().isConnected) {
             binding.fabStartMeasuring.visibility = View.GONE
         }
+
+        binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
     }
 
     override fun onResume() {
@@ -73,12 +77,20 @@ class Home : AppCompatActivity() {
     private fun showQualityOfLifeDialogIfNeeded() {
         qualityOfLifeFragment?.let { if (it.isVisible) return }
 
-        val startOfProgram = true // assuming always start
-        if ((startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
-            (!startOfProgram && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
-        ) {
-            qualityOfLifeFragment = QualityOfLifeFragment(startOfProgram)
-            qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
+        val lastCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber)
+        val startOfProgram = when {
+            lastCycleNumber == 0 -> true
+            lastCycleNumber >= 8 -> false
+            else -> null
+        }
+
+        startOfProgram?.let { start ->
+            if ((start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogStart)) ||
+                (!start && !SettingsManager.instance.get(Setting.BooleanType.DidShowQualityOfLifeDialogEnd))
+            ) {
+                qualityOfLifeFragment = QualityOfLifeFragment(start)
+                qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
+            }
         }
     }
 
@@ -92,13 +104,31 @@ class Home : AppCompatActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setFABState()
-            setProgressChartDefault()
+            if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
+                setProgressChartDefault()
+            } else {
+                setProgress()
+            }
+        }
+    }
+
+    private fun setSensorCycleStatus() {
+        if (!CycleManager.instance.isMeasuring()) {
+            CycleManager.instance.stopCycleForSensor()
         }
     }
 
     private fun setButtonsListeners() {
+        binding.btnSync.setOnClickListener {
+            if (!CycleManager.instance.isMeasuring()) {
+                Utils.showStartSyncDialog(this@Home)
+            }
+        }
+        binding.btnSync.background = null
+
         binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
+
         binding.btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()) {
                 startActivity(Intent(this, AddDrink::class.java))
@@ -111,24 +141,36 @@ class Home : AppCompatActivity() {
                     .customized()
             }
         }
+
         binding.btnMeasure.setOnClickListener { startActivity(Intent(this, MeasureActivity::class.java)) }
         binding.btnCalendar.setOnClickListener { startActivity(Intent(this, CycleCalendar::class.java)) }
+        binding.btnExercise.setOnClickListener {
+            if (Utils.isConnectedToInternet(this)) {
+                startActivity(Intent(this, ExercisesActivity::class.java))
+            } else {
+                Toast.makeText(this@Home, R.string.internet_connection_required, Toast.LENGTH_SHORT).show()
+            }
+        }
 
-        // START MEASURING click
         binding.fabStartMeasuring.setOnClickListener {
-            // Hide permanently on click
             binding.fabStartMeasuring.visibility = View.GONE
 
-            // Trigger sensor sync automatically
+            // Start syncing
             SensorManager.getInstance().startSync()
 
-            // Show start measuring dialog (old behavior)
+            // Start a new measuring cycle immediately
+            val newCycle = Cycle(
+                number = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1,
+                startDate = Date(),
+                isFinished = false
+            )
+            CycleManager.instance.addCycle(newCycle)
+
+            // Save that measuring has started
+            SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+
             Utils.showStartMeasuringDialog(this@Home)
         }
-    }
-
-    private fun startSensorSync() {
-        SensorManager.getInstance().startSync()
     }
 
     private fun setProgressChartDefault() {
@@ -136,9 +178,45 @@ class Home : AppCompatActivity() {
         binding.tvProgress.text = ""
     }
 
-    private fun setSensorCycleStatus() {
-        if (!CycleManager.instance.isMeasuring()) {
-            CycleManager.instance.stopCycleForSensor()
+    private fun setProgressWillBeAvailableState() {
+        binding.progressDonut.progress = 0
+        binding.tvProgress.text = getString(R.string.progress_not_available)
+    }
+
+    private fun setProgress() {
+        InMemoryStore.currentCycleProgress?.let { progress ->
+            binding.progressDonut.progress = progress
+            binding.tvProgress.text = String.format(getString(R.string.progress), progress)
+        } ?: setProgressWillBeAvailableState()
+    }
+
+    private fun setUISyncStatus(txt: String, blink: Boolean) {
+        binding.tvSyncStatus.visibility = View.VISIBLE
+        if (blink) {
+            binding.tvSyncStatus.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink))
+        } else {
+            binding.tvSyncStatus.clearAnimation()
+        }
+        binding.tvSyncStatus.text = txt
+    }
+
+    private fun setFABState() {
+        when (CycleManager.instance.getMeasuringState()) {
+            MeasuringState.ShouldMeasure -> {
+                binding.fabStartMeasuring.apply {
+                    elevation = 2f
+                    setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
+                }
+            }
+            MeasuringState.ShouldNotMeasure -> {
+                binding.fabStartMeasuring.apply {
+                    visibility = View.VISIBLE
+                    elevation = 0f
+                    setBackgroundButtonColor(resources.getColor(R.color.grey226))
+                    setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
+                }
+            }
+            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
         }
     }
 
@@ -172,30 +250,9 @@ class Home : AppCompatActivity() {
         LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver!!, intentFilter)
     }
 
-    private fun setUISyncStatus(txt: String, blink: Boolean) {
-        binding.tvSyncStatus.visibility = View.VISIBLE
-        if (blink) {
-            binding.tvSyncStatus.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink))
-        } else {
-            binding.tvSyncStatus.clearAnimation()
-        }
-        binding.tvSyncStatus.text = txt
-    }
-
-    private fun setFABState() {
-        when (CycleManager.instance.getMeasuringState()) {
-            MeasuringState.ShouldMeasure -> {
-                // Only update FAB styling, don't force visible
-                binding.fabStartMeasuring.elevation = 2f
-                binding.fabStartMeasuring.setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
-            }
-            MeasuringState.ShouldNotMeasure -> {
-                binding.fabStartMeasuring.visibility = View.VISIBLE
-                binding.fabStartMeasuring.elevation = 0f
-                binding.fabStartMeasuring.setBackgroundButtonColor(resources.getColor(R.color.grey226))
-                binding.fabStartMeasuring.setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
-            }
-            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
-        }
+    object InMemoryStore {
+        var currentCycleProgress: Int? = null
+        var hasEverMeasured: Boolean = false
+        var currentCycleNumber: Int? = null
     }
 }
