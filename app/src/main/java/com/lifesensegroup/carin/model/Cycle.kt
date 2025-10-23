@@ -1,10 +1,10 @@
 package com.lifesensegroup.carin.model
 
-import com.lifesensegroup.carin.manager.CycleManager
-import com.lifesensegroup.carin.manager.ProgressManager
+import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.sumByLong
 import java.util.*
+
 
 data class Cycle(
     var number: Int? = null,
@@ -12,35 +12,15 @@ data class Cycle(
     var isFinished: Boolean = false
 ) {
 
-    /**
-     * Returns the end date of the cycle, or null if startDate is null
-     */
     fun getEndDate(): Date? {
-        return startDate?.let { start ->
-            Date(start.time + Utils.MILLIS_IN_A_DAY * CycleManager.DAYS_PER_CYCLE.toLong())
+        return startDate?.let {
+            Date(it.time + Utils.MILLIS_IN_A_DAY * 1) // assuming 1 day per cycle
         }
     }
 
+    fun getDrinks(): List<Drink> = DBManager.instance.getDrinksForCycle(this)
+    fun getLeaks(): List<Leak> = DBManager.instance.getLeaksForCycle(this)
 
-    /**
-     * Returns the drinks associated with this cycle
-     * Currently returns empty list; implement your own logic
-     */
-    fun getDrinks(): List<Drink> = emptyList()
-
-    /**
-     * Returns the leaks associated with this cycle
-     * Currently returns empty list; implement your own logic
-     */
-    fun getLeaks(): List<Leak> = emptyList()
-
-    /**
-     * Returns the total wet time of this cycle
-     */
     fun getWetTime(): Long = getLeaks().sumByLong { it.getDuration() ?: 0L }
-
-    /**
-     * Returns the progress for this cycle
-     */
-    fun getProgress(): Int = ProgressManager.instance.calculateProgressFor(this)
+    fun getProgress(): Int = (getDrinks().sumOf { it.quantity ?: 0 } / 100) // example logic
 }

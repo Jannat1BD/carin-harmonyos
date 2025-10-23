@@ -30,6 +30,8 @@ import org.json.JSONException
 import java.io.IOException
 import java.nio.charset.Charset
 import org.json.JSONObject
+import java.util.concurrent.TimeUnit
+
 
 
 
@@ -176,6 +178,14 @@ object Utils {
     fun getCycleEndDate(startDate: Date): Date {
         return Date(startDate.time + MILLIS_IN_A_DAY * CycleManager.DAYS_PER_CYCLE)
     }
+    fun getTimeIntervalHMSfrom(seconds: Long) : String {
+        val hh = TimeUnit.SECONDS.toHours(seconds)
+        val mm = TimeUnit.SECONDS.toMinutes(seconds - TimeUnit.HOURS.toSeconds(hh))
+        val ss = TimeUnit.SECONDS.toSeconds(seconds - TimeUnit.HOURS.toSeconds(hh) - TimeUnit.MINUTES.toSeconds(mm))
+        return String.format("%02d:%02d:%02d", hh, mm, ss)
+    }
+
+
 
     fun getDateFromString(string: String, dateFormat: SimpleDateFormat): Date? {
         dateFormat.timeZone = TimeZone.getDefault()

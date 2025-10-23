@@ -19,6 +19,7 @@ import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
+import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Utils

@@ -10,10 +10,12 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.databinding.ActivityAddDrinkBinding
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.enumeration.LiquidVolumeUnit
-import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
-import java.lang.NumberFormatException
+import java.util.*
+import com.lifesensegroup.carin.enumeration.Setting
+
 
 class AddDrink : AppCompatActivity() {
 
@@ -21,6 +23,8 @@ class AddDrink : AppCompatActivity() {
     private var drinkTapped: DrinkType? = null
     private var viewTapped: View? = null
     private lateinit var drinkComponents: List<DrinkComponent>
+  //  val cycle = DBManager.instance.getLastCycle() ?: return
+  //  DBManager.instance.addDrinkTo(cycle, drinkTapped!!, quantity, Date())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,21 +78,19 @@ class AddDrink : AppCompatActivity() {
     private fun enterTapped() {
         val input = binding.txtDrinkQuantity.text.toString()
         var message = ""
+        val cycle = DBManager.instance.getLastCycle() ?: return
 
         val quantity = try {
             input.toInt().takeIf { it > 0 } ?: run {
                 message = getString(R.string.no_drink_quantity)
                 null
             }
-        } catch (e: NumberFormatException) {
+        } catch (e: Exception) {
             message = getString(R.string.no_drink_quantity)
             null
         }
 
-        if (drinkTapped == null) {
-            message = getString(R.string.no_drink_type)
-        }
-
+        if (drinkTapped == null) message = getString(R.string.no_drink_type)
         if (message.isNotBlank()) {
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
             return
@@ -101,15 +103,12 @@ class AddDrink : AppCompatActivity() {
                 finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
             }
 
-            // Save favorite volume unit
+            val cycle = DBManager.instance.getLastCycle() ?: return
+            DBManager.instance.addDrinkTo(cycle, drinkTapped!!, finalQty, Date())
             SettingsManager.instance.set(
                 Setting.IntType.FavouriteLiquidVolumeUnit,
                 binding.spinnerVolumeUnit.selectedItemPosition
             )
-
-            // Here you would save the Drink object or DBEntry if needed
-            // Example:
-            // val drink = Drink(type = drinkTapped.name, quantity = finalQty, date = Date())
         }
 
         finish()
@@ -118,22 +117,16 @@ class AddDrink : AppCompatActivity() {
     fun numberTapped(view: View) {
         try {
             val number = view.tag.toString().toInt()
-            val currentText = binding.txtDrinkQuantity.text.toString()
-            binding.txtDrinkQuantity.setText(currentText + number)
+            binding.txtDrinkQuantity.append(number.toString())
         } catch (e: Exception) {
-            e.printStackTrace()
             Log.e("AddDrink", "Button tag should be a digit")
         }
     }
 
     fun specialKeyTapped(view: View) {
         when (view.tag) {
-            "delete" -> {
-                val currentText = binding.txtDrinkQuantity.text.toString()
-                if (currentText.isNotEmpty()) {
-                    binding.txtDrinkQuantity.setText(currentText.dropLast(1))
-                }
-            }
+         //   "delete" -> binding.txtDrinkQuantity.text.clear()
+            "delete" -> binding.txtDrinkQuantity.text?.clear()
             "done" -> enterTapped()
         }
     }
