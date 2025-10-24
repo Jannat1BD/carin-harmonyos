@@ -29,7 +29,8 @@ class MeasureActivity : AppCompatActivity() {
 
         binding = ActivityMeasureBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+// Close button
+        binding.btnClose.setOnClickListener {finish() }
         val cycle = DBManager.instance.getLastCycle()
         val drinks = cycle?.let { DBManager.instance.getDrinksForCycle(it) } ?: emptyList()
     }
