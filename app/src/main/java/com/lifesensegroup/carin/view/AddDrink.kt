@@ -82,46 +82,24 @@ class AddDrink : AppCompatActivity() {
         val input = binding.txtDrinkQuantity.text.toString().trim()
         var message = ""
 
-        val quantity = try {
-            input.toInt().takeIf { it > 0 } ?: run {
-                message = getString(R.string.no_drink_quantity)
-                null
-            }
-        } catch (e: Exception) {
-            message = getString(R.string.no_drink_quantity)
-            null
-        }
+        val quantity = try { input.toInt().takeIf { it > 0 } ?: run { message = getString(R.string.no_drink_quantity); null } }
+        catch (e: Exception) { message = getString(R.string.no_drink_quantity); null }
 
         if (drinkTapped == null) message = getString(R.string.no_drink_type)
+        if (message.isNotBlank()) { Toast.makeText(this, message, Toast.LENGTH_SHORT).show(); return }
 
-        if (message.isNotBlank()) {
-            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        // ✅ If no cycle exists, create one automatically
         var cycle = DBManager.instance.getLastCycle()
-        if (cycle == null) {
-            val cycleNumber = 1
-            cycle = DBManager.instance.createCycle(cycleNumber, Date())
-        }
+        if (cycle == null) cycle = DBManager.instance.createCycle(1, Date())
 
         quantity?.let { qty ->
             var finalQty = qty
             val selectedUnit = LiquidVolumeUnit.values()[binding.spinnerVolumeUnit.selectedItemPosition]
-            if (selectedUnit != LiquidVolumeUnit.Ml) {
-                finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
-            }
-
-            SettingsManager.instance.set(
-                Setting.IntType.FavouriteLiquidVolumeUnit,
-                binding.spinnerVolumeUnit.selectedItemPosition
-            )
+            if (selectedUnit != LiquidVolumeUnit.Ml) finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
 
             DBManager.instance.addDrinkTo(cycle, drinkTapped!!, finalQty, Date())
         }
 
-        Toast.makeText(this, "Drink added successfully!", Toast.LENGTH_SHORT).show()
+        setResult(RESULT_OK) // <-- important
         finish()
     }
 
