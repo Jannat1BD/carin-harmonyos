@@ -1,46 +1,71 @@
-package com.carin.carintrainer.challenges
+package com.lifesensegroup.carin.view
 
-import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-//import com.carin.carintrainer.R
-//import com.carin.carintrainer.videoplayer.VideoPlayer
+import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
+import com.lifesensegroup.carin.databinding.ActivityExercisesBinding
+import com.lifesensegroup.carin.model.HeaderEntity
+import com.lifesensegroup.carin.model.ListEntity
+import com.lifesensegroup.carin.model.VideoExercise
 
 class ExercisesActivity : AppCompatActivity() {
 
-    private lateinit var recyclerView: RecyclerView
-    //private lateinit var exercisesAdapter: ExercisesAdapter
-   // private lateinit var viewModel: ExercisesViewModel
+    private lateinit var binding: ActivityExercisesBinding
+    private val items = mutableListOf<ListEntity>()
+    private lateinit var adapter: VideoExercisesAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-       // setContentView(R.layout.activity_exercises)
+        binding = ActivityExercisesBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-     //   recyclerView = findViewById(R.id.recyclerView)
-        recyclerView.layoutManager = LinearLayoutManager(this)
+        // Close button
+        binding.btnClose.setOnClickListener { finish() }
 
-        //exercisesAdapter = ExercisesAdapter { exercise ->
-         //   startChallenge(exercise.videoUrl)
-      //  }
-       // recyclerView.adapter = exercisesAdapter
+        // WebView setup
+        binding.webView.webViewClient = WebViewClient()
+        binding.webView.settings.javaScriptEnabled = true
+        binding.webView.loadUrl("https://www.carinwear.com/video-tutorials")
 
-     //   viewModel = ViewModelProvider(this).get(ExercisesViewModel::class.java)
-      //  viewModel.exercises.observe(this, Observer { exercises ->
-         //   exercisesAdapter.submitList(exercises)
+        // Load sample exercises
+        loadSampleExercises()
 
+        // RecyclerView setup
+        adapter = VideoExercisesAdapter(isHistory = false, context = this, entitiesList = items)
+        binding.rvVideos.layoutManager = LinearLayoutManager(this)
+        binding.rvVideos.adapter = adapter
+
+        // Hide progress
+        binding.progressCircle.visibility = View.GONE
     }
 
-    private fun startChallenge(link: String) {
-     //   val intent = Intent(this, VideoPlayer::class.java).apply {
-          //  putExtra("uri", link)
-           // putExtra("exercise", true)
-           // putExtra("code", "1234")
-          //  putExtra("title", "Carin Challenge")
-      //  }
-        startActivity(intent)
+    private fun loadSampleExercises() {
+        // Week header
+        items.add(HeaderEntity(week = 1))
+
+        // Sample video exercises
+        items.add(
+            VideoExercise(
+                code = "EX1",
+                title = "Pelvic Floor Exercise 1",
+                description = "Do this exercise slowly.",
+                link = "https://example.com/video1.mp4",
+                thumb = "", // optional thumbnail
+                week = 1
+            )
+        )
+        items.add(
+            VideoExercise(
+                code = "EX2",
+                title = "Pelvic Floor Exercise 2",
+                description = "Focus on contraction.",
+                link = "https://example.com/video2.mp4",
+                thumb = "",
+                week = 1
+            )
+        )
     }
 }

@@ -19,7 +19,9 @@ import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.util.disableTouch
-import com.carin.carintrainer.challenges.ExercisesActivity
+//import com.carin.carintrainer.challenges.ExercisesActivity
+import com.lifesensegroup.carin.view.ExercisesActivity
+
 
 
 // -------------------------

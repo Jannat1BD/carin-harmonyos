@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:background="@android:color/white"
-    tools:context=".view.ExercisesActivity">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
+    <!-- Top Bar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/appbar"
         android:layout_width="match_parent"
@@ -23,11 +22,10 @@
             android:scaleType="fitXY"
             android:tint="@color/lifesense_light_purple"
             app:srcCompat="@drawable/ic_round_close_24px"
-            app:layout_constraintDimensionRatio="h,1:1"
+            app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintVertical_bias="0.0" />
+            app:layout_constraintStart_toStartOf="parent" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvExercisesTitle"
@@ -35,82 +33,52 @@
             android:layout_height="wrap_content"
             android:text="@string/exercises"
             style="@style/SectionTitle"
-            android:layout_margin="6dp"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <FrameLayout
             android:id="@+id/appBarFrame"
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:background="@color/lifesense_light_purple"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
-		  <ProgressBar
+        <ProgressBar
             android:id="@+id/progressCircle"
-			android:layout_marginTop="100dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:visibility="gone"/>
 
         <ImageButton
             android:id="@+id/helpQuestionMark"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:padding="14dp"
             app:srcCompat="@drawable/ic_question_mark"
-			android:background="#00000000"
-			android:padding="14dp"
-            app:layout_constraintRight_toRightOf="parent" />
-
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <LinearLayout
-        android:id="@+id/content"
-		android:gravity="center"
-        android:orientation="vertical"
+    <!-- WebView -->
+    <WebView
+        android:id="@+id/webView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="320dp" />
 
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvVideos"
-            android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-		android:layout_weight="1"
-
-             android:layout_above="@+id/appBarFrame"
-            android:layout_below="@+id/webView"
-
-            android:scrollbarDefaultDelayBeforeFade="2000"
-            android:scrollbars="vertical"
-            app:layout_constraintBottom_toBottomOf="@+id/webView"
-            app:layout_constraintTop_toBottomOf="@+id/tvWeekTitle"
-            app:layout_constraintVertical_bias="0.0"
-            tools:layout_editor_absoluteX="0dp" />
-
-      
-
-
-        <WebView
- android:layout_width="fill_parent"
-        android:layout_height="320dp"
-		android:layout_weight="1"
-  
-
-			android:id="@+id/webView"/>
-        
-
-    </LinearLayout>
-	
-
-
-
-
+    <!-- RecyclerView for videos -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvVideos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="vertical"/>
 </LinearLayout>

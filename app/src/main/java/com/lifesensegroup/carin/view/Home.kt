@@ -12,7 +12,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.carin.carintrainer.challenges.ExercisesActivity
+//import com.carin.carintrainer.challenges.ExercisesActivity
+import com.lifesensegroup.carin.view.ExercisesActivity
+
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.databinding.ActivityHomeBinding
 import com.lifesensegroup.carin.enumeration.Broadcast
