@@ -55,7 +55,7 @@ class ExercisesActivity : AppCompatActivity() {
 
         try {
             // Load JSON from assets
-            val jsonString = assets.open("en_standard_exercises.json")
+            val jsonString = assets.open("en_standard_exercises1.json")
                 .bufferedReader()
                 .use { it.readText() }
 
