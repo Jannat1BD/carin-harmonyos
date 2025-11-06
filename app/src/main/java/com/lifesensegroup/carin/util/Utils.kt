@@ -394,4 +394,18 @@ object Utils {
         val popupWidth = minOf(windowWidth - 160, 1000)
         activity.window.setLayout(popupWidth, Constraints.LayoutParams.WRAP_CONTENT)
     }
+
+    fun getWatchedVideos(context: Context): String {
+        val prefs = context.getSharedPreferences("carin_prefs", Context.MODE_PRIVATE)
+        return prefs.getString("VideosWatched", "") ?: ""
+    }
+
+    fun markVideoWatched(context: Context, code: String) {
+        val prefs = context.getSharedPreferences("carin_prefs", Context.MODE_PRIVATE)
+        val watched = prefs.getString("VideosWatched", "") ?: ""
+        if (!watched.contains(",$code")) {
+            prefs.edit().putString("VideosWatched", "$watched,$code").apply()
+        }
+    }
+
 }

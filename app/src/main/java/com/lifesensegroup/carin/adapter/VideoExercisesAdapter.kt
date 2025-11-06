@@ -1,17 +1,18 @@
 package com.lifesensegroup.carin.adapter
-//package com.lifesensegroup.carin.util
+
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.databinding.CellExerciseVideoBinding
 import com.lifesensegroup.carin.databinding.CellHistoryButtonBinding
 import com.lifesensegroup.carin.databinding.CellWeekHeaderBinding
 import com.lifesensegroup.carin.model.*
-//import com.lifesensegroup.carin.util.AppUtils
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
@@ -26,6 +27,9 @@ class VideoExercisesAdapter(
     private val VIDEO = 0
     private val WEEK_HEADER = 1
     private val SEE_HISTORY_BUTTON = 2
+
+    private var currentElementIndex = -1
+    private var lastInfoClicked = ""
 
     inner class VideoExerciseViewHolder(val binding: CellExerciseVideoBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -73,60 +77,86 @@ class VideoExercisesAdapter(
         }
     }
 
+
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val entity = entitiesList[position]
 
-        when (holder) {
-            is VideoExerciseViewHolder -> {
-                val video = entity as VideoExercise
-                val b = holder.binding
+        if (holder is VideoExerciseViewHolder) {
+            val video = entity as VideoExercise
+            val b = holder.binding
 
-                b.tvTitle.text = video.title
+            b.tvTitle.text = video.title
 
-                // Load thumbnail if available
-                // if (!video.thumbnail.isNullOrEmpty()) {
-                //     Picasso.get().load(video.thumbnail).placeholder(R.drawable.placeholder)
-                //         .into(b.ivThumbnail)
-                // }
-
-                // Play button
-                b.btnPlay.setOnClickListener {
-                   // if (AppUtils.isConnectedToInternet(context)) {
-                    if (Utils.isConnectedToInternet(context)) {
-                        val intent = Intent(context, VideoPlayer::class.java)
-                        intent.putExtra("uri", video.link)
-                        intent.putExtra("exercise", true)
-                        intent.putExtra("code", video.code)
-                        intent.putExtra("title", video.title)
-                        context.startActivity(intent)
-                    } else {
-                        Toast.makeText(
-                            context,
-                            R.string.internet_connection_required,
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
+            // Play button
+            b.btnPlay.setOnClickListener {
+                if (Utils.isConnectedToInternet(context)) {
+                    val intent = Intent(context, VideoPlayer::class.java)
+                    intent.putExtra("uri", video.link)
+                    intent.putExtra("exercise", true)
+                    intent.putExtra("code", video.code)
+                    intent.putExtra("title", video.title)
+                    context.startActivity(intent)
+                } else {
+                    Toast.makeText(
+                        context,
+                        R.string.internet_connection_required,
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
+            }
 
-                // Info button
+            // Info button
+            if (video.description.isNullOrBlank()) {
+                b.btnInfo.visibility = View.INVISIBLE
+            } else {
+                b.btnInfo.visibility = View.VISIBLE
                 b.btnInfo.setOnClickListener {
-                    Toast.makeText(context, video.description ?: "", Toast.LENGTH_SHORT).show()
+                    AlertDialog.Builder(context)
+                        .setMessage(video.description)
+                        .setPositiveButton(R.string.got_it) { dialog, _ ->
+                            dialog.dismiss()
+                            notifyDataSetChanged()
+                        }.show()
                 }
-
-                // Show tick if video already watched
-                // b.vinkThumb.visibility = if (video.isWatched) android.view.View.VISIBLE else android.view.View.GONE
             }
 
-            is WeekHeaderViewHolder -> {
-                val header = entity as HeaderEntity
-                holder.binding.tvWeekHeader.text = context.getString(R.string.week, header.week)
+            // Handle watched videos
+         //   val watchedVideos = getWatchedVideos() //implement this based on your old SettingsManager logic
+            val watchedVideos = "" // no videos watched
+
+            if (watchedVideos.contains("," + video.code)) {
+                b.vinkThumb.visibility = View.VISIBLE
+                b.btnPlay.alpha = 1f
+                b.btnInfo.alpha = 1f
+                b.imgThumb.alpha = 1f
+                b.tvTitle.alpha = 1f
+            } else {
+                b.vinkThumb.visibility = View.INVISIBLE
+                if (!isHistory) {
+                    // disable other videos if not watched yet
+                    b.btnPlay.alpha = 0.5f
+                    b.btnInfo.alpha = 0.5f
+                    b.imgThumb.alpha = 0.5f
+                    b.tvTitle.alpha = 0.5f
+                }
             }
 
-            is SeeHistoryButtonViewHolder -> {
-                holder.binding.btnSeeHistory.setOnClickListener {
-                    context.startActivity(Intent(context, ExercisesHistoryActivity::class.java))
-                }
+            // Load thumbnail from assets
+            val imgPath = "file:///android_asset/images/${video.code}.jpg"
+            Picasso.get().load(imgPath).into(b.imgThumb)
+        }
+
+        if (holder is WeekHeaderViewHolder) {
+            val header = entity as HeaderEntity
+            holder.binding.tvWeekHeader.text = context.getString(R.string.week, header.week)
+        }
+
+        if (holder is SeeHistoryButtonViewHolder) {
+            holder.binding.btnSeeHistory.setOnClickListener {
+                context.startActivity(Intent(context, ExercisesHistoryActivity::class.java))
             }
         }
     }
+
+
 }
