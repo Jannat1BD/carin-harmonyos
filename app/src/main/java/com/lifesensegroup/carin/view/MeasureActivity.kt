@@ -3,14 +3,19 @@ package com.lifesensegroup.carin.view
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
 import com.lifesensegroup.carin.databinding.ActivityMeasureBinding
-import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.model.MeasuringDayChart
+import com.lifesensegroup.carin.enumeration.DrinkType
+import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.DrinkChartComponent
-import com.lifesensegroup.carin.enumeration.DrinkType
+import com.lifesensegroup.carin.model.MeasuringDayChart
+import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
+import java.util.Date
+import com.lifesensegroup.carin.enumeration.Setting
+
 
 class MeasureActivity : AppCompatActivity() {
 
@@ -19,13 +24,17 @@ class MeasureActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        DBManager.initialize() // Ensure DB is ready
+        DBManager.initialize()
 
         binding = ActivityMeasureBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Close button
         binding.btnClose.setOnClickListener { finish() }
+
+        // FAB acts as "Start Measuring"
+        binding.fab.setOnClickListener {
+            startMeasuringProcess()
+        }
     }
 
     override fun onResume() {
@@ -60,7 +69,6 @@ class MeasureActivity : AppCompatActivity() {
         binding.daysTabLayout.setupWithViewPager(binding.daysViewPager)
         binding.daysViewPager.adapter = viewPagerAdapter
 
-        // Select last tab
         binding.daysTabLayout.post {
             if (fragments.isNotEmpty()) {
                 binding.daysTabLayout.getTabAt(fragments.size - 1)?.select()
@@ -80,7 +88,6 @@ class MeasureActivity : AppCompatActivity() {
                 startDate = cycle.startDate
                 numberOfLeaks = cycle.getLeaks().size
 
-                // Convert Drink → DrinkChartComponent
                 drinks = cycle.getDrinks().map { drink ->
                     DrinkChartComponent(
                         drinkType = DrinkType.from(drink.type ?: DrinkType.Water.name),
@@ -89,9 +96,29 @@ class MeasureActivity : AppCompatActivity() {
                     )
                 }.toMutableList()
             }
-
             MeasuringDayFragment(cycle.number ?: 0, measuringDayChart)
         }
     }
 
+    private fun startMeasuringProcess() {
+        binding.fab.visibility = View.GONE
+
+        // Start syncing with sensor
+        SensorManager.getInstance().startSync()
+
+        // Create a new cycle
+        val newCycle = Cycle(
+            number = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1,
+            startDate = Date(),
+            isFinished = false
+        )
+        CycleManager.instance.addCycle(newCycle)
+
+        SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+
+        Utils.showStartMeasuringDialog(this@MeasureActivity)
+
+        // Re-enable FAB after short delay
+        binding.fab.postDelayed({ binding.fab.visibility = View.VISIBLE }, 2000)
+    }
 }
