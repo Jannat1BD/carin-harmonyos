@@ -15,6 +15,8 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
 import java.util.Date
 import com.lifesensegroup.carin.enumeration.Setting
+import android.content.Intent
+
 
 
 class MeasureActivity : AppCompatActivity() {
@@ -103,10 +105,10 @@ class MeasureActivity : AppCompatActivity() {
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE
 
-        // Start syncing with sensor
+        // 1️⃣ Start syncing with sensor
         SensorManager.getInstance().startSync()
 
-        // Create a new cycle
+        // 2️⃣ Create a new cycle
         val newCycle = Cycle(
             number = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1,
             startDate = Date(),
@@ -114,11 +116,17 @@ class MeasureActivity : AppCompatActivity() {
         )
         CycleManager.instance.addCycle(newCycle)
 
+        // 3️⃣ Save that measuring has started
         SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
 
+        // 4️⃣ Optional: show dialog before redirecting
         Utils.showStartMeasuringDialog(this@MeasureActivity)
 
-        // Re-enable FAB after short delay
-        binding.fab.postDelayed({ binding.fab.visibility = View.VISIBLE }, 2000)
+        // 5️⃣ Go to Home screen
+        val intent = Intent(this, Home::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        startActivity(intent)
+        finish() // close MeasureActivity
     }
+
 }
