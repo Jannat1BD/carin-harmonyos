@@ -1,5 +1,4 @@
 package com.lifesensegroup.carin.view
-import java.util.Date
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -12,21 +11,19 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-//import com.carin.carintrainer.challenges.ExercisesActivity
-import com.lifesensegroup.carin.view.ExercisesActivity
-
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.databinding.ActivityHomeBinding
 import com.lifesensegroup.carin.enumeration.Broadcast
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
-import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
+import java.util.Date
+
 
 class Home : AppCompatActivity() {
 
@@ -161,18 +158,26 @@ class Home : AppCompatActivity() {
             // Start syncing
             SensorManager.getInstance().startSync()
 
-            // Start a new measuring cycle immediately
+            // Create new cycle
+            val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
             val newCycle = Cycle(
-                number = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1,
+                number = newCycleNumber,
                 startDate = Date(),
                 isFinished = false
             )
+
+            // Add to BOTH managers
             CycleManager.instance.addCycle(newCycle)
+            DBManager.instance.addCycle(newCycle)  // Important!
 
-            // Save that measuring has started
+            // Update SettingsManager flags
             SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+            SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
 
+            // Show start measuring dialog
             Utils.showStartMeasuringDialog(this@Home)
+
+            // STAY on Home – do NOT navigate to MeasureActivity
         }
     }
 

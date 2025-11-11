@@ -7,15 +7,17 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
 import com.lifesensegroup.carin.databinding.ActivityMeasureBinding
 import com.lifesensegroup.carin.enumeration.DrinkType
-import com.lifesensegroup.carin.manager.*
+import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.CycleManager
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.DrinkChartComponent
 import com.lifesensegroup.carin.model.MeasuringDayChart
-import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
-import java.util.Date
+import com.lifesensegroup.carin.util.Utils
+import java.util.*
 import com.lifesensegroup.carin.enumeration.Setting
-import android.content.Intent
+import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.manager.SettingsManager
 
 
 
@@ -33,20 +35,16 @@ class MeasureActivity : AppCompatActivity() {
 
         binding.btnClose.setOnClickListener { finish() }
 
-        // FAB acts as "Start Measuring"
-        binding.fab.setOnClickListener {
-            startMeasuringProcess()
-        }
+        // FAB acts as "Start Measuring" – optional
+        binding.fab.setOnClickListener { startMeasuringProcess() }
+
+        // Show current cycles if any
+        setContent()
     }
 
     override fun onResume() {
         super.onResume()
-        setContent()
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) setContent()
+        setContent() // Refresh every time user opens Measure
     }
 
     private fun setContent() {
@@ -73,8 +71,8 @@ class MeasureActivity : AppCompatActivity() {
 
         binding.daysTabLayout.post {
             if (fragments.isNotEmpty()) {
-                binding.daysTabLayout.getTabAt(fragments.size - 1)?.select()
-                binding.daysViewPager.currentItem = binding.daysTabLayout.selectedTabPosition
+                binding.daysTabLayout.getTabAt(0)?.select()
+                binding.daysViewPager.currentItem = 0
             }
         }
     }
@@ -88,9 +86,8 @@ class MeasureActivity : AppCompatActivity() {
         return cycles.map { cycle ->
             val measuringDayChart = MeasuringDayChart().apply {
                 startDate = cycle.startDate
-                numberOfLeaks = cycle.getLeaks().size
-
-                drinks = cycle.getDrinks().map { drink ->
+                numberOfLeaks = DBManager.instance.getLeaksForCycle(cycle).size
+                drinks = DBManager.instance.getDrinksForCycle(cycle).map { drink ->
                     DrinkChartComponent(
                         drinkType = DrinkType.from(drink.type ?: DrinkType.Water.name),
                         quantity = drink.quantity ?: 0,
@@ -105,28 +102,32 @@ class MeasureActivity : AppCompatActivity() {
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE
 
-        // 1️⃣ Start syncing with sensor
+        // Start syncing with sensor
         SensorManager.getInstance().startSync()
 
-        // 2️⃣ Create a new cycle
+        // Create a new cycle
+        val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
         val newCycle = Cycle(
-            number = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1,
+            number = newCycleNumber,
             startDate = Date(),
             isFinished = false
         )
+
+        // Add to both managers
         CycleManager.instance.addCycle(newCycle)
+        DBManager.instance.addCycle(newCycle)
 
-        // 3️⃣ Save that measuring has started
+        // Update SettingsManager
         SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+        SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
 
-        // 4️⃣ Optional: show dialog before redirecting
-        Utils.showStartMeasuringDialog(this@MeasureActivity)
+        // Show start measuring dialog
+        Utils.showStartMeasuringDialog(this)
 
-        // 5️⃣ Go to Home screen
-        val intent = Intent(this, Home::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-        startActivity(intent)
-        finish() // close MeasureActivity
+        // Refresh Measure screen to show Day 1 / Leak 0
+        setContent()
+
+        // Re-enable FAB after delay
+        binding.fab.postDelayed({ binding.fab.visibility = View.VISIBLE }, 2000)
     }
-
 }
