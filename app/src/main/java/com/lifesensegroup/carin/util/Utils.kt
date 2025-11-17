@@ -291,14 +291,6 @@ object Utils {
         return DateTime(year, month, day, hour, 0).toDate()
     }
 
-   // fun getDateApproximatedToHourFrom(date: Date): Date {
-     //   val calendar = Calendar.getInstance()
-       // calendar.time = date
-        //calendar.set(Calendar.MINUTE, 0)
-        //calendar.set(Calendar.SECOND, 0)
-        //calendar.set(Calendar.MILLISECOND, 0)
-        //return calendar.time
-    //}
 
 
 

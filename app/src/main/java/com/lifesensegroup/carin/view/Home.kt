@@ -66,7 +66,10 @@ class Home : AppCompatActivity() {
             binding.fabStartMeasuring.visibility = View.GONE
         }
 
-        binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
+      //  binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
+        // FORCE HIDE btnSync — ALWAYS
+        binding.btnSync.visibility = View.GONE
+
     }
 
     override fun onResume() {

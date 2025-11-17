@@ -101,39 +101,7 @@ class MeasureActivity : AppCompatActivity() {
     }
 
 
-    /*  17 Nov 2025
-    private fun startMeasuringProcess() {
-        binding.fab.visibility = View.GONE
-
-        // Start syncing with sensor
-        SensorManager.getInstance().startSync()
-
-        // Create a new cycle
-        val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
-        val newCycle = Cycle(
-            number = newCycleNumber,
-            startDate = Date(),
-            isFinished = false
-        )
-
-        // Add to both managers
-        CycleManager.instance.addCycle(newCycle)
-        DBManager.instance.addCycle(newCycle)
-
-        // Update SettingsManager
-        SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-        SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
-
-        // Show start measuring dialog
-        Utils.showStartMeasuringDialog(this)
-
-        // Refresh Measure screen to show Day 1 / Leak 0
-        setContent()
-
-        // Re-enable FAB after delay
-        binding.fab.postDelayed({ binding.fab.visibility = View.VISIBLE }, 2000)
-    }   */ //17 nov 2025
-
+  
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE
 
