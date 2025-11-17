@@ -18,7 +18,8 @@ import java.util.*
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SensorManager
 import com.lifesensegroup.carin.manager.SettingsManager
-
+import androidx.appcompat.app.AlertDialog
+import com.lifesensegroup.carin.util.customized
 
 
 class MeasureActivity : AppCompatActivity() {
@@ -99,6 +100,8 @@ class MeasureActivity : AppCompatActivity() {
         }
     }
 
+
+    /*  17 Nov 2025
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE
 
@@ -129,5 +132,46 @@ class MeasureActivity : AppCompatActivity() {
 
         // Re-enable FAB after delay
         binding.fab.postDelayed({ binding.fab.visibility = View.VISIBLE }, 2000)
+    }   */ //17 nov 2025
+
+    private fun startMeasuringProcess() {
+        binding.fab.visibility = View.GONE
+
+        // Show start measuring dialog
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.start_measuring)
+            .setMessage(R.string.start_measuring_details)
+            .setPositiveButton(R.string.start) { _, _ ->
+                // Start syncing with sensor only if user clicks Start
+                SensorManager.getInstance().startSync()
+
+                // Create a new cycle
+                val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
+                val newCycle = Cycle(
+                    number = newCycleNumber,
+                    startDate = Date(),
+                    isFinished = false
+                )
+
+                // Add to both managers
+                CycleManager.instance.addCycle(newCycle)
+                DBManager.instance.addCycle(newCycle)
+
+                // Update SettingsManager
+                SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+                SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
+
+                // Refresh Measure screen to show Day 1 / Leak 0
+                setContent()
+            }
+            .setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+                // Restore FAB visibility
+                binding.fab.visibility = View.VISIBLE
+            }
+            .show()
+
+        dialog.customized()
     }
+
 }

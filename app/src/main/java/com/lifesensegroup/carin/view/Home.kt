@@ -152,6 +152,9 @@ class Home : AppCompatActivity() {
             }
         }
 
+
+/*
+// 17 nov 2025 ...........................................
         binding.fabStartMeasuring.setOnClickListener {
             binding.fabStartMeasuring.visibility = View.GONE
 
@@ -178,7 +181,43 @@ class Home : AppCompatActivity() {
             Utils.showStartMeasuringDialog(this@Home)
 
             // STAY on Home – do NOT navigate to MeasureActivity
+        }  //17 nov 2025 ...................................
+
+        */
+        binding.fabStartMeasuring.setOnClickListener {
+            binding.fabStartMeasuring.visibility = View.GONE
+
+            // Show start measuring dialog
+            val dialog = AlertDialog.Builder(this@Home)
+                .setTitle(R.string.start_measuring)
+                .setMessage(R.string.start_measuring_details)
+                .setPositiveButton(R.string.start) { _, _ ->
+                    // Start syncing and measuring ONLY if user clicks Start
+                    SensorManager.getInstance().startSync()
+
+                    val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
+                    val newCycle = Cycle(
+                        number = newCycleNumber,
+                        startDate = Date(),
+                        isFinished = false
+                    )
+
+                    CycleManager.instance.addCycle(newCycle)
+                    DBManager.instance.addCycle(newCycle)
+
+                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+                    SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
+                }
+                .setNegativeButton(R.string.cancel) { dialog, _ ->
+                    dialog.dismiss()
+                    binding.fabStartMeasuring.visibility = View.VISIBLE // restore FAB
+                }
+                .show()
+
+            dialog.customized()
         }
+
+
     }
 
     private fun setProgressChartDefault() {
