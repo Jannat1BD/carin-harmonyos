@@ -6,56 +6,70 @@ import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
+import com.lifesensegroup.carin.databinding.ActivityExercisesBinding
 import com.lifesensegroup.carin.manager.ProfileManager
 import com.lifesensegroup.carin.model.HeaderEntity
 import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
 import com.lifesensegroup.carin.enumeration.ProfileInfo
+import java.util.*
 
 class ExercisesActivity : AppCompatActivity() {
 
-    private lateinit var recyclerView: RecyclerView
-    private lateinit var progressCircle: ProgressBar
+    private lateinit var binding: ActivityExercisesBinding
     private lateinit var adapter: VideoExercisesAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_exercises)
 
-        recyclerView = findViewById(R.id.rvVideos)
-        progressCircle = findViewById(R.id.progressCircle)
+        binding = ActivityExercisesBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        progressCircle.visibility = View.VISIBLE
+        // Show loading
+        binding.progressCircle.visibility = View.VISIBLE
 
         // Close button
-        findViewById<View>(R.id.btnClose).setOnClickListener { finish() }
+        binding.btnClose.setOnClickListener { finish() }
 
-        // Load exercises from JSON
-        val items = buildVideoListFromJson()
+        // Load exercises based on app language
+        val exercisesList = buildVideoListFromJson()
 
         // Setup RecyclerView
-        adapter = VideoExercisesAdapter(isHistory = true, context = this, entitiesList = items)
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = adapter
+        adapter = VideoExercisesAdapter(isHistory = true, context = this, entitiesList = exercisesList)
+        binding.rvVideos.layoutManager = LinearLayoutManager(this)
+        binding.rvVideos.adapter = adapter
 
-        progressCircle.visibility = View.GONE
+        // Hide loading
+        binding.progressCircle.visibility = View.GONE
     }
 
     private fun buildVideoListFromJson(): List<ListEntity> {
         val list = mutableListOf<ListEntity>()
 
-        // Get current week from ProfileManager
+        // Add header with current week
         val currentWeek = ProfileManager.instance.get(ProfileInfo.IntType.CURRENT_WEEK)
         list.add(HeaderEntity(week = currentWeek))
 
         try {
+            // Determine app language
+            val language = Locale.getDefault().language.lowercase(Locale.getDefault())
+            val jsonFileName = when (language) {
+                "ja" -> "ja_standard_exercises.json"
+                "ko" -> "KR_standard_exercises.json"
+                "it" -> "it_standard_exercises.json"
+                "nl" -> "nl_standard_exercises.json"
+                "pl" -> "pl_standard_exercises.json"
+                "sv" -> "sv_standard_exercises.json"
+                "zh", "zh-tw" -> "zh-TW_standard_exercises.json"
+                else -> "en_standard_exercises1.json"
+            }
+
             // Load JSON from assets
-            val jsonString = assets.open("en_standard_exercises1.json")
+            val jsonString = assets.open(jsonFileName)
                 .bufferedReader()
                 .use { it.readText() }
 
