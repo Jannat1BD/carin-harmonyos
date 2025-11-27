@@ -19,11 +19,12 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Appl
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.model.Drink
+import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import java.util.Date
-
 
 class Home : AppCompatActivity() {
 
@@ -40,6 +41,10 @@ class Home : AppCompatActivity() {
         Utils.askForAccessFineLocationPermission(this)
         NotificationsManager.getInstance().init(Appl.context())
 
+        // Initialize ObjectBox and DBManager
+        ObjectBoxManager.init(this)
+        DBManager.initialize()
+
         setButtonsListeners()
 
         binding.btnSync.visibility = View.GONE
@@ -52,7 +57,6 @@ class Home : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-
         setConnectionStatusBroadcastReceiver()
         setSyncStatusBroadcastReceiver()
 
@@ -66,15 +70,35 @@ class Home : AppCompatActivity() {
             binding.fabStartMeasuring.visibility = View.GONE
         }
 
-      //  binding.btnSync.visibility = if (CycleManager.instance.isMeasuring()) View.INVISIBLE else View.VISIBLE
-        // FORCE HIDE btnSync — ALWAYS
         binding.btnSync.visibility = View.GONE
-
     }
 
     override fun onResume() {
         super.onResume()
         showQualityOfLifeDialogIfNeeded()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        connectionStatusBroadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
+        syncStatusBroadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            setFABState()
+            if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
+                setProgressChartDefault()
+            } else {
+                loadLastCycleProgress()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        ObjectBoxManager.close() // safely close ObjectBox
     }
 
     private fun showQualityOfLifeDialogIfNeeded() {
@@ -93,24 +117,6 @@ class Home : AppCompatActivity() {
             ) {
                 qualityOfLifeFragment = QualityOfLifeFragment(start)
                 qualityOfLifeFragment?.show(supportFragmentManager, "qualityOfLife")
-            }
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        connectionStatusBroadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
-        syncStatusBroadcastReceiver?.let { LocalBroadcastManager.getInstance(this).unregisterReceiver(it) }
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            setFABState()
-            if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
-                setProgressChartDefault()
-            } else {
-                setProgress()
             }
         }
     }
@@ -155,42 +161,9 @@ class Home : AppCompatActivity() {
             }
         }
 
-
-/*
-// 17 nov 2025 ...........................................
         binding.fabStartMeasuring.setOnClickListener {
             binding.fabStartMeasuring.visibility = View.GONE
 
-            // Start syncing
-            SensorManager.getInstance().startSync()
-
-            // Create new cycle
-            val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
-            val newCycle = Cycle(
-                number = newCycleNumber,
-                startDate = Date(),
-                isFinished = false
-            )
-
-            // Add to BOTH managers
-            CycleManager.instance.addCycle(newCycle)
-            DBManager.instance.addCycle(newCycle)  // Important!
-
-            // Update SettingsManager flags
-            SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-            SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
-
-            // Show start measuring dialog
-            Utils.showStartMeasuringDialog(this@Home)
-
-            // STAY on Home – do NOT navigate to MeasureActivity
-        }  //17 nov 2025 ...................................
-
-        */
-        binding.fabStartMeasuring.setOnClickListener {
-            binding.fabStartMeasuring.visibility = View.GONE
-
-            // Show start measuring dialog
             val dialog = AlertDialog.Builder(this@Home)
                 .setTitle(R.string.start_measuring)
                 .setMessage(R.string.start_measuring_details)
@@ -199,28 +172,23 @@ class Home : AppCompatActivity() {
                     SensorManager.getInstance().startSync()
 
                     val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
-                    val newCycle = Cycle(
-                        number = newCycleNumber,
-                        startDate = Date(),
-                        isFinished = false
-                    )
+                    val newCycle = Cycle(number = newCycleNumber.toLong(), startDate = Date(), isFinished = false)
 
                     CycleManager.instance.addCycle(newCycle)
                     DBManager.instance.addCycle(newCycle)
+                    ObjectBoxManager.addCycle(newCycle)
 
                     SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
                     SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
                 }
                 .setNegativeButton(R.string.cancel) { dialog, _ ->
                     dialog.dismiss()
-                    binding.fabStartMeasuring.visibility = View.VISIBLE // restore FAB
+                    binding.fabStartMeasuring.visibility = View.VISIBLE
                 }
                 .show()
 
             dialog.customized()
         }
-
-
     }
 
     private fun setProgressChartDefault() {
@@ -228,16 +196,12 @@ class Home : AppCompatActivity() {
         binding.tvProgress.text = ""
     }
 
-    private fun setProgressWillBeAvailableState() {
-        binding.progressDonut.progress = 0
-        binding.tvProgress.text = getString(R.string.progress_not_available)
-    }
-
-    private fun setProgress() {
-        InMemoryStore.currentCycleProgress?.let { progress ->
-            binding.progressDonut.progress = progress
-            binding.tvProgress.text = String.format(getString(R.string.progress), progress)
-        } ?: setProgressWillBeAvailableState()
+    private fun loadLastCycleProgress() {
+        val cycle = DBManager.instance.getLastCycle() ?: return
+        val drinks: List<Drink> = ObjectBoxManager.getDrinksForCycle(cycle.number ?: 0L)
+        val progress = drinks.sumOf { it.quantity ?: 0L }.toInt()
+        binding.progressDonut.progress = progress
+        binding.tvProgress.text = getString(R.string.progress, progress)
     }
 
     private fun setUISyncStatus(txt: String, blink: Boolean) {

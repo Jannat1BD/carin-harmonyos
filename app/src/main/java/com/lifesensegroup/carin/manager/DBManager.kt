@@ -39,14 +39,13 @@ class DBManager private constructor() {
 
     fun getCyclesSortedByNumber(): List<Cycle> = getCycles(true)
 
-    fun createCycle(number: Int, startDate: Date): Cycle {
-        val newCycle = Cycle(number, startDate)
+    fun createCycle(number: Long, startDate: Date): Cycle {
+        val newCycle = Cycle(number = number, startDate = startDate)
         cyclesList.add(newCycle)
         return newCycle
     }
 
-    // ===== Drink Management =====
-    fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Int, date: Date) {
+    fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Long, date: Date) {
         val drink = Drink(
             id = drinksList.size.toLong() + 1,
             type = type.name,
@@ -57,15 +56,26 @@ class DBManager private constructor() {
         drinksList.add(drink)
     }
 
+
     fun getDrinksForCycle(cycle: Cycle): List<Drink> =
         drinksList.filter { it.cycleNumber == cycle.number }
 
-    // ===== Leak Management (stub only) =====
+    // ===== Leak Management =====
+    fun addLeakTo(cycle: Cycle, startDate: Date, endDate: Date) {
+        val leak = Leak(
+            id = leaksList.size.toLong() + 1,
+            cycleNumber = cycle.number,
+            startDate = startDate,
+            endDate = endDate
+        )
+        leaksList.add(leak)
+    }
+
     fun getLeaksForCycle(cycle: Cycle): List<Leak> =
         leaksList.filter { it.cycleNumber == cycle.number }
 
     // ===== Debug =====
     fun printSummary() {
-        println("Cycles: ${cyclesList.size}, Drinks: ${drinksList.size}")
+        println("Cycles: ${cyclesList.size}, Drinks: ${drinksList.size}, Leaks: ${leaksList.size}")
     }
 }

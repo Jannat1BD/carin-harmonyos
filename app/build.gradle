@@ -1,6 +1,7 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
+apply plugin: 'io.objectbox'
 //apply plugin: 'kotlin-android-extensions'
 //apply plugin: 'realm-android'
 android {
@@ -111,7 +112,8 @@ dependencies {
 
 
     kapt 'com.jakewharton:butterknife-compiler:10.1.0'
-
+    implementation "io.objectbox:objectbox-android:5.0.1" // runtime
+    kapt "io.objectbox:objectbox-processor:5.0.1"        // annotation processor for Kotlin
 
 }
 

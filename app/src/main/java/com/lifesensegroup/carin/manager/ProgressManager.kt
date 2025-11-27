@@ -23,25 +23,19 @@ class ProgressManager {
         val wetTime = cycle.getWetTime()
 
         // Filter out cycles that were completed before the given cycle
-        val previousCycles = cycles.filter { it.number != null && it.number!! < cycle.number!! }
+        val previousCycles = cycles.filter { it.number != null && (cycle.number ?: 0L) > it.number!! }
 
         if (previousCycles.isEmpty()) return 0
 
         var totalWetTime = previousCycles.sumOf { it.getWetTime() }
 
         // Avoid division by zero
-        if (totalWetTime == 0L) {
-            totalWetTime = 1
-        }
+        if (totalWetTime == 0L) totalWetTime = 1L
 
-        var progressPercentage = (100 - (wetTime * 100 / totalWetTime))
-        if (progressPercentage < 0) {
-            progressPercentage = 0
-        }
-        if (progressPercentage > 100) {
-            progressPercentage = 100
-        }
-        return progressPercentage.toInt()
+        var progressPercentage = (100 - (wetTime * 100 / totalWetTime)).toInt()
+        if (progressPercentage < 0) progressPercentage = 0
+        if (progressPercentage > 100) progressPercentage = 100
+        return progressPercentage
     }
 
     fun getProgressToShow(): Int? {
@@ -50,9 +44,8 @@ class ProgressManager {
             ?: return null
 
         return when (lastFinishedCycle.number) {
-            1 -> null
+            1L -> null
             else -> lastFinishedCycle.getProgress()
         }
     }
 }
-

@@ -1,15 +1,12 @@
 package com.lifesensegroup.carin.model
 
-//import io.realm.RealmObject
-//import io.realm.annotations.PrimaryKey
-//import io.realm.annotations.RealmClass
+import io.objectbox.annotation.Entity
+import io.objectbox.annotation.Id
 
-//@RealmClass
-open class VideoExerciseReference (
-     //   @PrimaryKey var code: String? = null,
-
+@Entity
+open class VideoExerciseReference(
+        @Id var id: Long = 0,     // ObjectBox requires an ID
         var code: String? = null,
-        var week: Int? = null,
+        var week: Int = 0,        // Non-nullable for ObjectBox queries
         var fibers: String? = null
-//) : RealmObject()
 )

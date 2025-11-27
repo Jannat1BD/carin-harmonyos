@@ -1,63 +1,93 @@
 package com.lifesensegroup.carin.util
 
-import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.SettingsManager
-import com.lifesensegroup.carin.model.Leak
+import com.lifesensegroup.carin.model.*
+import com.lifesensegroup.carin.enumeration.DrinkType
 import java.util.*
 
-class OtherMigrationsManager {
+object OtherMigrationsManager {
 
-    init {
-        instance = this
+    // ===== In-memory lists (like DBManager) =====
+    private val cyclesList = mutableListOf<Cycle>()
+    private val drinksList = mutableListOf<Drink>()
+    private val leaksList = mutableListOf<Leak>()
+    private val dbEntriesList = mutableListOf<DBEntry>()
+    private val videoExercisesList = mutableListOf<VideoExerciseReference>()
+
+    // ===== Cycle Methods =====
+    fun addCycle(cycle: Cycle) {
+        cyclesList.add(cycle)
     }
 
-    companion object {
-        @JvmStatic
-        lateinit var instance: OtherMigrationsManager
-            private set
+    fun getCycleByNumber(number: Long): Cycle? =
+        cyclesList.firstOrNull { it.number == number }
+
+    fun getCycles(sortAscending: Boolean = true): List<Cycle> =
+        if (sortAscending) cyclesList.sortedBy { it.number } else cyclesList.sortedByDescending { it.number }
+
+    // ===== Drink Methods =====
+    fun addDrink(drink: Drink) {
+        drinksList.add(drink)
     }
 
-    // Local list to store leaks (in-memory alternative to DB)
-    private val leaksList: MutableList<Leak> = mutableListOf()
+    fun getDrinksForCycle(cycleNumber: Long): List<Drink> =
+        drinksList.filter { it.cycleNumber == cycleNumber }
 
-    fun fixLeaksEndDateIfNeeded() {
-        if (!SettingsManager.instance.get(Setting.BooleanType.FixedLeaksEndDate)) {
-
-            leaksList.filter { it.endDate != null }.map { leak ->
-                val endDate = leak.endDate!!
-                leak.getCycle()?.let { cycle ->
-                    if (endDate > cycle.getEndDate() || leak.getDuration() == (1000L * 60) || endDate < leak.startDate) {
-                        val newEndDate = findClosestNextValidEndDateFor(leak)
-                        leak.endDate = newEndDate
-                    }
-                }
-            }
-
-            SettingsManager.instance.set(Setting.BooleanType.FixedLeaksEndDate, true)
-        }
+    fun addDrinkTo(cycle: Cycle, type: DrinkType, quantity: Long, date: Date) {
+        val drink = Drink(
+            id = drinksList.size.toLong() + 1,
+            type = type.name,
+            quantity = quantity,
+            date = date,
+            cycleNumber = cycle.number
+        )
+        drinksList.add(drink)
     }
 
-    private fun findClosestNextValidEndDateFor(leak: Leak): Date {
-        val cycle = leak.getCycle() ?: return Date() // If no cycle, return current date
-        var validEndDate = cycle.getEndDate() ?: return Date()
-
-        val newerLeaks = leaksList.filter {
-            it.cycleNumber == cycle.number &&
-                    it.startDate != null && it.endDate != null &&
-                    it.startDate!! > leak.startDate!!
-        }
-
-        newerLeaks.map { newerLeak ->
-            if (newerLeak.startDate!! < validEndDate) {
-                validEndDate = newerLeak.startDate!!
-            }
-        }
-
-        return validEndDate
-    }
-
-    // Function to manually add leaks (since no DB is used)
+    // ===== Leak Methods =====
     fun addLeak(leak: Leak) {
         leaksList.add(leak)
+    }
+
+    fun getLeaksForCycle(cycleNumber: Long): List<Leak> =
+        leaksList.filter { it.cycleNumber == cycleNumber }
+
+    fun addLeakTo(cycle: Cycle, startDate: Date, endDate: Date) {
+        val leak = Leak(
+            id = leaksList.size.toLong() + 1,
+            cycleNumber = cycle.number,
+            startDate = startDate,
+            endDate = endDate
+        )
+        leaksList.add(leak)
+    }
+
+    // Fix missing endDate if needed
+    fun fixLeaksEndDateIfNeeded() {
+        leaksList.forEach { leak ->
+            if (leak.endDate == null && leak.startDate != null) {
+                leak.endDate = leak.startDate
+            }
+        }
+    }
+
+    // ===== DBEntry Methods =====
+    fun addDBEntry(entry: DBEntry) {
+        dbEntriesList.add(entry)
+    }
+
+    fun getDBEntryByKey(key: String): DBEntry? =
+        dbEntriesList.firstOrNull { it.key == key }
+
+    // ===== VideoExercise Methods =====
+    fun addVideoExercise(video: VideoExerciseReference) {
+        videoExercisesList.add(video)
+    }
+
+    fun getVideoExercisesForWeek(week: Int): List<VideoExerciseReference> =
+        videoExercisesList.filter { it.week == week }
+
+    // ===== Utility =====
+    fun printSummary() {
+        println("Cycles: ${cyclesList.size}, Drinks: ${drinksList.size}, Leaks: ${leaksList.size}, DBEntries: ${dbEntriesList.size}")
     }
 }

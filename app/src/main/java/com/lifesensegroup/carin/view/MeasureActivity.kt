@@ -3,24 +3,22 @@ package com.lifesensegroup.carin.view
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AlertDialog
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
 import com.lifesensegroup.carin.databinding.ActivityMeasureBinding
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.CycleManager
+import com.lifesensegroup.carin.manager.SensorManager
+import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.DrinkChartComponent
 import com.lifesensegroup.carin.model.MeasuringDayChart
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
-import com.lifesensegroup.carin.util.Utils
-import java.util.*
-import com.lifesensegroup.carin.enumeration.Setting
-import com.lifesensegroup.carin.manager.SensorManager
-import com.lifesensegroup.carin.manager.SettingsManager
-import androidx.appcompat.app.AlertDialog
 import com.lifesensegroup.carin.util.customized
-
+import java.util.*
 
 class MeasureActivity : AppCompatActivity() {
 
@@ -36,16 +34,14 @@ class MeasureActivity : AppCompatActivity() {
 
         binding.btnClose.setOnClickListener { finish() }
 
-        // FAB acts as "Start Measuring" – optional
         binding.fab.setOnClickListener { startMeasuringProcess() }
 
-        // Show current cycles if any
         setContent()
     }
 
     override fun onResume() {
         super.onResume()
-        setContent() // Refresh every time user opens Measure
+        setContent()
     }
 
     private fun setContent() {
@@ -91,55 +87,47 @@ class MeasureActivity : AppCompatActivity() {
                 drinks = DBManager.instance.getDrinksForCycle(cycle).map { drink ->
                     DrinkChartComponent(
                         drinkType = DrinkType.from(drink.type ?: DrinkType.Water.name),
-                        quantity = drink.quantity ?: 0,
+                        quantity = (drink.quantity ?: 0L).toInt(), // ✅ Safe conversion from Long? to Int
                         date = drink.date
                     )
                 }.toMutableList()
             }
-            MeasuringDayFragment(cycle.number ?: 0, measuringDayChart)
+
+            MeasuringDayFragment(cycle.number?.toInt() ?: 0, measuringDayChart) // ✅ Safe conversion Long? -> Int
         }
     }
 
 
-  
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE
 
-        // Show start measuring dialog
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.start_measuring)
             .setMessage(R.string.start_measuring_details)
             .setPositiveButton(R.string.start) { _, _ ->
-                // Start syncing with sensor only if user clicks Start
                 SensorManager.getInstance().startSync()
 
-                // Create a new cycle
                 val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
                 val newCycle = Cycle(
-                    number = newCycleNumber,
+                    number = newCycleNumber.toLong(), // ✅ convert Int to Long for DBManager/Cycle
                     startDate = Date(),
                     isFinished = false
                 )
 
-                // Add to both managers
                 CycleManager.instance.addCycle(newCycle)
                 DBManager.instance.addCycle(newCycle)
 
-                // Update SettingsManager
                 SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
                 SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
 
-                // Refresh Measure screen to show Day 1 / Leak 0
                 setContent()
             }
             .setNegativeButton(R.string.cancel) { dialog, _ ->
                 dialog.dismiss()
-                // Restore FAB visibility
                 binding.fab.visibility = View.VISIBLE
             }
             .show()
 
         dialog.customized()
     }
-
 }

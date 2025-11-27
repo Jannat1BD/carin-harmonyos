@@ -37,8 +37,6 @@ class AddDrink : AppCompatActivity() {
 
         binding.btnEnter.setOnClickListener { enterTapped() }
         binding.btnClose.setOnClickListener { finish() }
-        // Close button
-       // binding.btnClose.setOnClickListener { finish()}
     }
 
     private fun setupDrinkComponents() {
@@ -82,11 +80,17 @@ class AddDrink : AppCompatActivity() {
         val input = binding.txtDrinkQuantity.text.toString().trim()
         var message = ""
 
-        val quantity = try { input.toInt().takeIf { it > 0 } ?: run { message = getString(R.string.no_drink_quantity); null } }
-        catch (e: Exception) { message = getString(R.string.no_drink_quantity); null }
+        val quantity = try {
+            input.toInt().takeIf { it > 0 } ?: run { message = getString(R.string.no_drink_quantity); null }
+        } catch (e: Exception) {
+            message = getString(R.string.no_drink_quantity); null
+        }
 
         if (drinkTapped == null) message = getString(R.string.no_drink_type)
-        if (message.isNotBlank()) { Toast.makeText(this, message, Toast.LENGTH_SHORT).show(); return }
+        if (message.isNotBlank()) {
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            return
+        }
 
         var cycle = DBManager.instance.getLastCycle()
         if (cycle == null) cycle = DBManager.instance.createCycle(1, Date())
@@ -96,10 +100,10 @@ class AddDrink : AppCompatActivity() {
             val selectedUnit = LiquidVolumeUnit.values()[binding.spinnerVolumeUnit.selectedItemPosition]
             if (selectedUnit != LiquidVolumeUnit.Ml) finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
 
-            DBManager.instance.addDrinkTo(cycle, drinkTapped!!, finalQty, Date())
+            DBManager.instance.addDrinkTo(cycle, drinkTapped!!, finalQty.toLong(), Date())
         }
 
-        setResult(RESULT_OK) // <-- important
+        setResult(RESULT_OK)
         finish()
     }
 
