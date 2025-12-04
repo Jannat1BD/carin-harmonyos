@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.view
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
@@ -28,6 +29,11 @@ class MeasureActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Initialize ObjectBox FIRST
+        ObjectBoxManager.init(this)
+
+        // Initialize DBManager
         DBManager.initialize()
 
         // Initialize CycleManager
@@ -35,6 +41,9 @@ class MeasureActivity : AppCompatActivity() {
 
         binding = ActivityMeasureBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Debug: Check what's in ObjectBox
+        debugObjectBoxContents()
 
         binding.btnClose.setOnClickListener { finish() }
 
@@ -48,6 +57,27 @@ class MeasureActivity : AppCompatActivity() {
         setContent()
     }
 
+    private fun debugObjectBoxContents() {
+        Log.d("MeasureActivity", "=== DEBUG ObjectBox Contents ===")
+
+        // Check all cycles
+        val allCycles = ObjectBoxManager.getAllCycles()
+        Log.d("MeasureActivity", "Total cycles in ObjectBox: ${allCycles.size}")
+
+        allCycles.forEach { cycle ->
+            Log.d("MeasureActivity", "Cycle ${cycle.number}: Start=${cycle.startDate}, Finished=${cycle.isFinished}")
+
+            // Check drinks for this cycle
+            val drinks = ObjectBoxManager.getDrinksForCycle(cycle.number ?: 0L)
+            Log.d("MeasureActivity", "  - Drinks in cycle ${cycle.number}: ${drinks.size}")
+
+            drinks.forEachIndexed { index, drink ->
+                Log.d("MeasureActivity", "    ${index + 1}. ${drink.type}: ${drink.quantity} ml at ${drink.date}")
+            }
+        }
+        Log.d("MeasureActivity", "=== END DEBUG ===")
+    }
+
     override fun onResume() {
         super.onResume()
         // Check again in case measurement started from Home activity
@@ -58,7 +88,19 @@ class MeasureActivity : AppCompatActivity() {
     }
 
     private fun setContent() {
-        val cycles = DBManager.instance.getCycles(sortAscending = true)
+        // Try to get cycles from ObjectBox first
+        val cyclesFromObjectBox = ObjectBoxManager.getAllCycles()
+
+        val cycles = if (cyclesFromObjectBox.isNotEmpty()) {
+            Log.d("MeasureActivity", "Using ${cyclesFromObjectBox.size} cycles from ObjectBox")
+            cyclesFromObjectBox
+        } else {
+            // Fallback to DBManager
+            val dbCycles = DBManager.instance.getCycles(sortAscending = true)
+            Log.d("MeasureActivity", "Using ${dbCycles.size} cycles from DBManager (fallback)")
+            dbCycles
+        }
+
         if (cycles.isNotEmpty()) {
             setData(cycles)
         } else {
@@ -99,16 +141,28 @@ class MeasureActivity : AppCompatActivity() {
 
     private fun buildFragments(cycles: List<Cycle>): List<MeasuringDayFragment> {
         return cycles.map { cycle ->
+            // Get cycle number
+            val cycleNumber = cycle.number ?: 0L
+
+            // Get drinks from ObjectBox for this cycle
+            val drinksFromObjectBox = ObjectBoxManager.getDrinksForCycle(cycleNumber)
+
+            Log.d("MeasureActivity", "Building fragment for cycle $cycleNumber: ${drinksFromObjectBox.size} drinks from ObjectBox")
+
             val measuringDayChart = MeasuringDayChart().apply {
                 startDate = cycle.startDate
-                numberOfLeaks = DBManager.instance.getLeaksForCycle(cycle).size
-                drinks = DBManager.instance.getDrinksForCycle(cycle).map { drink ->
+
+                // Convert drinks to DrinkChartComponent
+                drinks = drinksFromObjectBox.map { drink ->
                     DrinkChartComponent(
                         drinkType = DrinkType.from(drink.type ?: DrinkType.Water.name),
                         quantity = (drink.quantity ?: 0L).toInt(),
                         date = drink.date
                     )
                 }.toMutableList()
+
+                // Get leaks if needed
+                numberOfLeaks = DBManager.instance.getLeaksForCycle(cycle).size
             }
 
             MeasuringDayFragment(cycle.number?.toInt() ?: 0, measuringDayChart)
@@ -132,6 +186,7 @@ class MeasureActivity : AppCompatActivity() {
                     isFinished = false
                 )
 
+                // Save to both ObjectBox and DBManager
                 CycleManager.instance.addCycle(newCycle)
                 DBManager.instance.addCycle(newCycle)
                 ObjectBoxManager.addCycle(newCycle)

@@ -14,6 +14,8 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.model.Drink
+import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.Utils
 import java.util.*
 
@@ -29,7 +31,10 @@ class AddDrink : AppCompatActivity() {
         binding = ActivityAddDrinkBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Initialize DBManager safely
+        // Initialize ObjectBox
+        ObjectBoxManager.init(this)
+
+        // Initialize DBManager
         DBManager.initialize()
 
         setupDrinkComponents()
@@ -92,15 +97,70 @@ class AddDrink : AppCompatActivity() {
             return
         }
 
-        var cycle = DBManager.instance.getLastCycle()
-        if (cycle == null) cycle = DBManager.instance.createCycle(1, Date())
+        // Get the current active cycle from ObjectBox
+        val activeCycle = ObjectBoxManager.getActiveCycle()
+
+        var cycle: Cycle? = null
+        var cycleNumber: Long = 0
+
+        if (activeCycle != null) {
+            cycle = activeCycle
+            cycleNumber = activeCycle.number ?: 0L
+        } else {
+            // Try to get from DBManager as fallback
+            cycle = DBManager.instance.getLastCycle()
+            if (cycle != null) {
+                cycleNumber = cycle.number ?: 0L
+            } else {
+                // Create a new cycle if none exists
+                val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
+                val newCycle = Cycle(
+                    number = newCycleNumber.toLong(),
+                    startDate = Date(),
+                    endDate = Date(Date().time + 24 * 60 * 60 * 1000),
+                    isFinished = false
+                )
+
+                // Save to both ObjectBox and DBManager
+                ObjectBoxManager.addCycle(newCycle)
+                DBManager.instance.addCycle(newCycle)
+
+                cycle = newCycle
+                cycleNumber = newCycleNumber.toLong()
+
+                // Update cycle number in settings
+                SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
+            }
+        }
 
         quantity?.let { qty ->
             var finalQty = qty
             val selectedUnit = LiquidVolumeUnit.values()[binding.spinnerVolumeUnit.selectedItemPosition]
-            if (selectedUnit != LiquidVolumeUnit.Ml) finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
+            if (selectedUnit != LiquidVolumeUnit.Ml) {
+                finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
+            }
 
-            DBManager.instance.addDrinkTo(cycle, drinkTapped!!, finalQty.toLong(), Date())
+            // 1. Save to ObjectBox (PERSISTENT)
+            val drinkForObjectBox = Drink().apply {
+                type = drinkTapped!!.name
+                this.quantity = finalQty.toLong()
+                this.date = Date()
+                this.cycleNumber = cycleNumber
+            }
+
+            val drinkId = ObjectBoxManager.addDrink(drinkForObjectBox)
+            Log.d("AddDrink", "Drink saved to ObjectBox. ID: $drinkId, Type: ${drinkTapped!!.name}, Quantity: $finalQty ml, Cycle: $cycleNumber")
+
+            // 2. Also save to DBManager for compatibility
+            DBManager.instance.addDrinkTo(cycle!!, drinkTapped!!, finalQty.toLong(), Date())
+
+            // 3. Verify the drink was saved
+            val savedDrinks = ObjectBoxManager.getDrinksForCycle(cycleNumber)
+            Log.d("AddDrink", "Verification: Total drinks for cycle $cycleNumber: ${savedDrinks.size}")
+
+            // Show confirmation
+            // Show confirmation - simple version
+            Toast.makeText(this, "Added ${drinkTapped!!.name}: $finalQty ml", Toast.LENGTH_SHORT).show()
         }
 
         setResult(RESULT_OK)
