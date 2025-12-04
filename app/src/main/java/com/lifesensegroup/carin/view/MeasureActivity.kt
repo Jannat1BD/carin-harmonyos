@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.DrinkChartComponent
 import com.lifesensegroup.carin.model.MeasuringDayChart
+import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.view.fragment.MeasuringDayFragment
 import com.lifesensegroup.carin.util.customized
 import java.util.*
@@ -29,6 +30,9 @@ class MeasureActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         DBManager.initialize()
 
+        // Initialize CycleManager
+        CycleManager.instance.initialize()
+
         binding = ActivityMeasureBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -36,11 +40,20 @@ class MeasureActivity : AppCompatActivity() {
 
         binding.fab.setOnClickListener { startMeasuringProcess() }
 
+        // Check if already measuring when activity starts
+        if (CycleManager.instance.isMeasuring()) {
+            binding.fab.visibility = View.GONE
+        }
+
         setContent()
     }
 
     override fun onResume() {
         super.onResume()
+        // Check again in case measurement started from Home activity
+        if (CycleManager.instance.isMeasuring()) {
+            binding.fab.visibility = View.GONE
+        }
         setContent()
     }
 
@@ -50,6 +63,11 @@ class MeasureActivity : AppCompatActivity() {
             setData(cycles)
         } else {
             setNoDataScreen()
+        }
+
+        // Hide FAB if currently measuring
+        if (CycleManager.instance.isMeasuring()) {
+            binding.fab.visibility = View.GONE
         }
     }
 
@@ -87,16 +105,15 @@ class MeasureActivity : AppCompatActivity() {
                 drinks = DBManager.instance.getDrinksForCycle(cycle).map { drink ->
                     DrinkChartComponent(
                         drinkType = DrinkType.from(drink.type ?: DrinkType.Water.name),
-                        quantity = (drink.quantity ?: 0L).toInt(), // ✅ Safe conversion from Long? to Int
+                        quantity = (drink.quantity ?: 0L).toInt(),
                         date = drink.date
                     )
                 }.toMutableList()
             }
 
-            MeasuringDayFragment(cycle.number?.toInt() ?: 0, measuringDayChart) // ✅ Safe conversion Long? -> Int
+            MeasuringDayFragment(cycle.number?.toInt() ?: 0, measuringDayChart)
         }
     }
-
 
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE
@@ -109,22 +126,30 @@ class MeasureActivity : AppCompatActivity() {
 
                 val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
                 val newCycle = Cycle(
-                    number = newCycleNumber.toLong(), // ✅ convert Int to Long for DBManager/Cycle
+                    number = newCycleNumber.toLong(),
                     startDate = Date(),
+                    endDate = Date(Date().time + 24 * 60 * 60 * 1000), // Add endDate
                     isFinished = false
                 )
 
                 CycleManager.instance.addCycle(newCycle)
                 DBManager.instance.addCycle(newCycle)
+                ObjectBoxManager.addCycle(newCycle)
 
                 SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
                 SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
+
+                // FAB should stay hidden
+                binding.fab.visibility = View.GONE
 
                 setContent()
             }
             .setNegativeButton(R.string.cancel) { dialog, _ ->
                 dialog.dismiss()
-                binding.fab.visibility = View.VISIBLE
+                // Only show FAB if not currently measuring
+                if (!CycleManager.instance.isMeasuring()) {
+                    binding.fab.visibility = View.VISIBLE
+                }
             }
             .show()
 
