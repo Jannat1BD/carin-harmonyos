@@ -1,10 +1,3 @@
-/*
- * Created by Francesco Narese on 11/06/18 14:25
- * Copyright (c) 2018 LifeSense Group. All rights reserved.
- *
- * Last modified on 11/06/18 14:25
- */
-
 package com.lifesensegroup.carin.model
 
 import com.github.mikephil.charting.data.BarData
@@ -24,17 +17,17 @@ class MeasureCell {
 
     init {
         cycleDays = ArrayList()
-        val days = CycleManager.DAYS_PER_CYCLE
-        for (i in 1..days){
+        val days = CycleManager.Companion.DAYS_PER_CYCLE  // Fully qualified
+        for (i in 1..days) {
             cycleDays!!.add(CycleDay(i))
         }
     }
 
-    fun addLeak(){
+    fun addLeak() {
         numLeaks++
     }
 
-    fun getLeaksNumber() : Int {
+    fun getLeaksNumber(): Int {
         return numLeaks
     }
 }

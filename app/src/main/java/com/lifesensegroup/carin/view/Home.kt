@@ -25,6 +25,7 @@ import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import java.util.Date
+import android.util.Log
 
 class Home : AppCompatActivity() {
 
@@ -45,8 +46,14 @@ class Home : AppCompatActivity() {
         ObjectBoxManager.init(this)
         DBManager.initialize()
 
+        // Initialize CycleManager
+        CycleManager.instance.initialize()
         setButtonsListeners()
 
+// Check if already measuring when app starts
+        if (CycleManager.instance.isMeasuring()) {
+            binding.fabStartMeasuring.visibility = View.GONE
+        }
         binding.btnSync.visibility = View.GONE
 
         binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).uppercase())
@@ -62,7 +69,10 @@ class Home : AppCompatActivity() {
 
         setUISensorConnected()
         CycleManager.instance.finishCyclesIfNeeded()
-        SensorManager.getInstance().setSensorCommunication(false)
+
+        // Check and auto-reconnect if needed
+        checkAndReconnectSensorIfNeeded()
+
         setUISyncStatus("", false)
         setSensorCycleStatus()
 
@@ -127,6 +137,18 @@ class Home : AppCompatActivity() {
         }
     }
 
+    private fun checkAndReconnectSensorIfNeeded() {
+        if (CycleManager.instance.isMeasuring()) {
+            // Check if we have a sensor name saved (sensor was previously paired)
+            val sensorName = SettingsManager.instance.get(Setting.StringType.SensorName)
+            if (sensorName.isNotEmpty() && !SensorManager.getInstance().isConnected) {
+                // Auto-reconnect to sensor when measurement is active
+                SensorManager.getInstance().setSensorCommunication(false)
+            }
+        }
+    }
+
+
     private fun setButtonsListeners() {
         binding.btnSync.setOnClickListener {
             if (!CycleManager.instance.isMeasuring()) {
@@ -172,7 +194,14 @@ class Home : AppCompatActivity() {
                     SensorManager.getInstance().startSync()
 
                     val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
-                    val newCycle = Cycle(number = newCycleNumber.toLong(), startDate = Date(), isFinished = false)
+
+                    // Create cycle with endDate
+                    val newCycle = Cycle(
+                        number = newCycleNumber.toLong(),
+                        startDate = Date(),
+                        endDate = Date(Date().time + 24 * 60 * 60 * 1000), // Always set this
+                        isFinished = false
+                    )
 
                     CycleManager.instance.addCycle(newCycle)
                     DBManager.instance.addCycle(newCycle)
@@ -180,6 +209,8 @@ class Home : AppCompatActivity() {
 
                     SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
                     SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
+                    // Hide the button immediately
+                    binding.fabStartMeasuring.visibility = View.GONE
                 }
                 .setNegativeButton(R.string.cancel) { dialog, _ ->
                     dialog.dismiss()
@@ -245,7 +276,9 @@ class Home : AppCompatActivity() {
     }
 
     private fun setUISensorConnected() {
-        binding.imgConnected.visibility = if (SensorManager.getInstance().isConnected) View.VISIBLE else View.INVISIBLE
+        val isConnected = SensorManager.getInstance().isConnected
+        Log.d("HOME_DEBUG", "Sensor connected: $isConnected") // Add logging
+        binding.imgConnected.visibility = if (isConnected) View.VISIBLE else View.INVISIBLE
     }
 
     private fun setSyncStatusBroadcastReceiver() {

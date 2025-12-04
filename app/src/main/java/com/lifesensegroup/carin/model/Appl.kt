@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
+import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.OtherMigrationsManager
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
@@ -26,6 +27,9 @@ class Appl : Application() {
     override fun onCreate() {
         super.onCreate()
 
+        //// Initialize ObjectBox first
+        ObjectBoxManager.init(this)
+
         //// Initializations
         val settings = SettingsManager.instance
         if (Utils.sharedPreferencesFileDoesExist()) {
@@ -39,12 +43,10 @@ class Appl : Application() {
         ProfileManager.instance.initPrefs()
         ProfileManager.instance.migrate()
 
-        CycleManager()
+        // Use singleton instance instead of constructor
+        CycleManager.instance
         VideoDownloadManager()
         ProgressManager()
-
-        // Initialize ObjectBox first
-        //OtherMigrationsManager.init(this)
 
         SensorManager.createInstance()
 

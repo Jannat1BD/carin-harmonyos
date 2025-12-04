@@ -1,77 +1,116 @@
 package com.lifesensegroup.carin.manager
-
 import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.Testing
 import org.joda.time.Days
 import org.joda.time.LocalDate
 import java.util.*
-
-class CycleManager {
-
-    private val cycles = mutableListOf<Cycle>() // in-memory storage of cycles
-    private var measuringCycle: Cycle? = null
-
-    init {
-        instance = this
-    }
+class CycleManager private constructor() {
 
     companion object {
-        lateinit var instance: CycleManager
+        val instance: CycleManager by lazy { CycleManager() }
+        const val DAYS_PER_CYCLE = 1  // Add this
+    }
+    private val cycles = mutableListOf<Cycle>()
+    private var measuringCycle: Cycle? = null
 
-        const val DAYS_PER_CYCLE = 1
-        const val MILLIS_IN_CYCLE = 1000 * 60 * 60 * 24 * DAYS_PER_CYCLE
+    fun initialize() {
+        // This method can be called to refresh in-memory data if needed
+        // But we'll always check ObjectBox directly
+    }
+    fun createNewCycle(): Cycle {
+        val cycle = Cycle(
+            number = 0,
+            startDate = Date(),
+            isFinished = false
+        )
+        val id = ObjectBoxManager.addCycle(cycle)
+        cycle.id = id
+        return cycle
     }
 
-    // Check if there is an active measuring cycle
+
+    fun getCycle(id: Long): Cycle? {
+        return ObjectBoxManager.getCycleById(id)
+    }
+
+    fun getAllCycles(): List<Cycle> {
+        return ObjectBoxManager.getAllCycles()
+    }
+
+
+    fun finishCyclesIfNeeded() {
+        val now = Date()
+        val allCycles = ObjectBoxManager.getAllCycles()
+
+        allCycles.forEach { cycle ->
+            // Use the endDate property directly
+            if (!cycle.isFinished && cycle.endDate != null && now.after(cycle.endDate)) {
+                cycle.isFinished = true
+                ObjectBoxManager.updateCycle(cycle)
+            }
+        }
+    }
+
+
     fun isMeasuring(): Boolean {
-        // If measuringCycle is set, we are measuring
-        if (measuringCycle != null) return true
-
-        // Fallback: check last cycle's isFinished flag
-        return getLastCycle()?.let { !it.isFinished } ?: false
+      //  return cycles.any { !it.isFinished }
+        // Check ObjectBox for any unfinished cycles
+        return ObjectBoxManager.getActiveCycle() != null
     }
 
+    // Optional: add a cycle manually
     fun addCycle(cycle: Cycle) {
-        measuringCycle = cycle
-        cycles.add(cycle)
+     //   cycles.add(cycle)
+        ObjectBoxManager.addCycle(cycle)
     }
 
-    fun getLastCycle(): Cycle? {
-        return cycles.maxByOrNull { it.startDate?.time ?: Long.MIN_VALUE }
+    fun stopCycleForSensor() {
+        val activeCycle = ObjectBoxManager.getActiveCycle()
+        activeCycle?.let {
+            it.isFinished = true
+            ObjectBoxManager.updateCycle(it)
+        }
     }
+  //  fun getMeasuringState(): MeasuringState {
+      //  if (Testing.FAB_UNLOCKED) return MeasuringState.ShouldMeasure
+      //  if (isMeasuring()) return MeasuringState.Measuring
 
-    fun getAllCycles(): List<Cycle> = cycles
+      //  cycles.sortedBy { it.startDate }.findLast { it.isFinished }?.let { cycle ->
+        //    if (Days.daysBetween(LocalDate(cycle.startDate!!), LocalDate(Date())).days < 7) {
+        //        return MeasuringState.ShouldNotMeasure
+        //    }}
+      //  return MeasuringState.ShouldMeasure }
+
 
     fun getMeasuringState(): MeasuringState {
         if (Testing.FAB_UNLOCKED) return MeasuringState.ShouldMeasure
+
+        // Check for active cycles
         if (isMeasuring()) return MeasuringState.Measuring
 
-        cycles.sortedBy { it.startDate }.findLast { it.isFinished }?.let { cycle ->
-            if (Days.daysBetween(LocalDate(cycle.startDate!!), LocalDate(Date())).days < 7) {
-                return MeasuringState.ShouldNotMeasure
+        // Check last finished cycle
+        val lastFinishedCycle = ObjectBoxManager.getAllCycles()
+            .filter { it.isFinished }
+            .maxByOrNull { it.startDate ?: Date(0) }
+
+        lastFinishedCycle?.let { cycle ->
+            if (cycle.startDate != null) {
+                val daysBetween = Days.daysBetween(
+                    LocalDate(cycle.startDate),
+                    LocalDate(Date())
+                ).days
+                if (daysBetween < 7) {
+                    return MeasuringState.ShouldNotMeasure
+                }
             }
         }
         return MeasuringState.ShouldMeasure
     }
 
-    fun finishCyclesIfNeeded() {
-        val now = Date()
-        cycles.forEach { cycle ->
-            val endDate = cycle.getEndDate()
-            if (endDate != null && !cycle.isFinished && now.time > endDate.time) {
-                cycle.isFinished = true
-                logEvent("Finished cycle ${cycle.number}")
-            }
-        }
-    }
-
-    fun stopCycleForSensor() {
-        measuringCycle?.isFinished = true
-        measuringCycle = null
-    }
-
-    private fun logEvent(message: String) {
-        println(message)
+    fun getActiveCycle(): Cycle? {
+        return ObjectBoxManager.getActiveCycle()
     }
 }
+

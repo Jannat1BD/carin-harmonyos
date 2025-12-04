@@ -522,7 +522,8 @@ public class SensorManager {
 
         if(!SettingsManager.getInstance().get(Setting.StringType.SensorName).equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
-            if(CycleManager.instance.isMeasuring() || skipMeasureringCheck == true){
+         //   if(CycleManager.instance.isMeasuring() || skipMeasureringCheck == true){
+            if(CycleManager.Companion.getInstance().isMeasuring() || skipMeasureringCheck == true){
                 if(!isConnected()){
                     if (bluetoothAdapter != null) {
                         connectToMySensor();

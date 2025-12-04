@@ -10,14 +10,9 @@ data class Cycle(
     @Id var id: Long = 0,
     var number: Long? = null,      // cycle number as Long
     var startDate: Date? = null,
+    var endDate: Date? = null,
     var isFinished: Boolean = false
 ) {
-
-    fun getEndDate(): Date? {
-        return startDate?.let {
-            Date(it.time + 24 * 60 * 60 * 1000) // 1 day per cycle
-        }
-    }
 
     fun getDrinks(): List<Drink> = DBManager.instance.getDrinksForCycle(this)
     fun getLeaks(): List<Leak> = DBManager.instance.getLeaksForCycle(this)

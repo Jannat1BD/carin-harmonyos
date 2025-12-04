@@ -10,5 +10,6 @@ data class Drink(
     var type: String? = null,
     var quantity: Long? = null,     // <-- quantity as Long
     var date: Date? = null,
-    var cycleNumber: Long? = null   // <-- match Cycle.number type
+    //var cycleNumber: Long? = null   // <-- match Cycle.number type
+    var cycleNumber: Long? = 0
 )

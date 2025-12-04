@@ -5,48 +5,90 @@ import com.lifesensegroup.carin.MyObjectBox
 import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.Drink
 import com.lifesensegroup.carin.model.Drink_
-import io.objectbox.Box
+import com.lifesensegroup.carin.model.Cycle_  // Make sure this import exists
 import io.objectbox.BoxStore
 
 object ObjectBoxManager {
 
-    private var boxStore: BoxStore? = null
+    private lateinit var boxStore: BoxStore
 
-    /** Public getter for BoxStore */
     val boxStoreInstance: BoxStore
-        get() = boxStore ?: throw IllegalStateException(
-            "ObjectBox is not initialized. Call ObjectBoxManager.init(context) first."
-        )
+        get() = boxStore
 
-    /** Initialize ObjectBox only once */
+    /** Initialize ObjectBox (must be called ONCE from Appl.kt) */
     fun init(context: Context) {
-        if (boxStore != null) return
+        if (::boxStore.isInitialized) return
+
         boxStore = MyObjectBox.builder()
             .androidContext(context.applicationContext)
             .build()
     }
 
-    /** Add a Cycle */
-    fun addCycle(cycle: Cycle) {
-        val box: Box<Cycle> = boxStoreInstance.boxFor(Cycle::class.java)
-        box.put(cycle)
+    /** --------------------- Cycle Methods --------------------- */
+
+    fun addCycle(cycle: Cycle): Long {
+        return boxStore.boxFor(Cycle::class.java).put(cycle)
     }
 
-    /** Add a Drink */
-    fun addDrink(drink: Drink) {
-        val box: Box<Drink> = boxStoreInstance.boxFor(Drink::class.java)
-        box.put(drink)
+    fun getCycleById(id: Long): Cycle? {
+        return boxStore.boxFor(Cycle::class.java).get(id)
     }
 
-    /** Get Drinks for a Cycle */
+    fun getAllCycles(): List<Cycle> {
+        return boxStore.boxFor(Cycle::class.java).all
+    }
+
+    fun updateCycle(cycle: Cycle): Long {
+        return boxStore.boxFor(Cycle::class.java).put(cycle)
+    }
+
+    fun deleteCycle(id: Long) {
+        boxStore.boxFor(Cycle::class.java).remove(id)
+    }
+
+    fun getActiveCycle(): Cycle? {
+        return boxStore.boxFor(Cycle::class.java)
+            .query()
+            .equal(Cycle_.isFinished, false)
+            .build()
+            .findFirst()
+    }
+
+    fun getUnfinishedCycles(): List<Cycle> {
+        return boxStore.boxFor(Cycle::class.java)
+            .query()
+            .equal(Cycle_.isFinished, false)
+            .build()
+            .find()
+    }
+
+    /** --------------------- Drink Methods --------------------- */
+
+    fun addDrink(drink: Drink): Long {
+        return boxStore.boxFor(Drink::class.java).put(drink)
+    }
+
+    fun updateDrink(drink: Drink): Long {
+        return boxStore.boxFor(Drink::class.java).put(drink)
+    }
+
+    fun deleteDrink(id: Long) {
+        boxStore.boxFor(Drink::class.java).remove(id)
+    }
+
     fun getDrinksForCycle(cycleNumber: Long): List<Drink> {
-        val box: Box<Drink> = boxStoreInstance.boxFor(Drink::class.java)
-        return box.query().equal(Drink_.cycleNumber, cycleNumber).build().find()
+        return boxStore.boxFor(Drink::class.java)
+            .query()
+            .equal(Drink_.cycleNumber, cycleNumber)
+            .build()
+            .find()
     }
 
-    /** Close BoxStore safely */
+    /** --------------------- Close --------------------- */
+
     fun close() {
-        boxStore?.close()
-        boxStore = null
+        if (::boxStore.isInitialized) {
+            boxStore.close()
+        }
     }
 }
