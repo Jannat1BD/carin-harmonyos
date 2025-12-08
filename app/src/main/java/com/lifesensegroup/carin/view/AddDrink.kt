@@ -37,11 +37,22 @@ class AddDrink : AppCompatActivity() {
         // Initialize DBManager
         DBManager.initialize()
 
+        // Set TimePicker to 24-hour format and block focus
+        binding.pickerDrinkDate.setIs24HourView(true)
+        binding.pickerDrinkDate.descendantFocusability = TimePicker.FOCUS_BLOCK_DESCENDANTS
+
         setupDrinkComponents()
         setupSpinnerVolumeUnit()
 
         binding.btnEnter.setOnClickListener { enterTapped() }
         binding.btnClose.setOnClickListener { finish() }
+
+        // Hide keyboard when focus is lost
+        binding.txtDrinkQuantity.setOnFocusChangeListener { view, hasFocus ->
+            if (!hasFocus) {
+                Utils.hideKeyboard(view)
+            }
+        }
     }
 
     private fun setupDrinkComponents() {
@@ -140,31 +151,52 @@ class AddDrink : AppCompatActivity() {
                 finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
             }
 
-            // 1. Save to ObjectBox (PERSISTENT)
-            val drinkForObjectBox = Drink().apply {
-                type = drinkTapped!!.name
-                this.quantity = finalQty.toLong()
-                this.date = Date()
-                this.cycleNumber = cycleNumber
+            // Create date with selected time from TimePicker
+            val date = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, binding.pickerDrinkDate.hour)
+                set(Calendar.MINUTE, binding.pickerDrinkDate.minute)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
             }
+            val selectedDateTime = date.time
 
-            val drinkId = ObjectBoxManager.addDrink(drinkForObjectBox)
-            Log.d("AddDrink", "Drink saved to ObjectBox. ID: $drinkId, Type: ${drinkTapped!!.name}, Quantity: $finalQty ml, Cycle: $cycleNumber")
+            Log.d("AddDrink", "Selected time: ${binding.pickerDrinkDate.hour}:${binding.pickerDrinkDate.minute}")
+            Log.d("AddDrink", "Selected dateTime: $selectedDateTime")
+            Log.d("AddDrink", "Cycle start: ${cycle!!.startDate}, Cycle end: ${cycle.endDate}")
 
-            // 2. Also save to DBManager for compatibility
-            DBManager.instance.addDrinkTo(cycle!!, drinkTapped!!, finalQty.toLong(), Date())
+            // Check if the selected time is within the cycle's timeframe
+            if (selectedDateTime.after(cycle.startDate) && selectedDateTime.before(cycle.endDate)) {
+                // 1. Save to ObjectBox (PERSISTENT)
+                val drinkForObjectBox = Drink().apply {
+                    type = drinkTapped!!.name
+                    this.quantity = finalQty.toLong()
+                    this.date = selectedDateTime  // Use selected time instead of current time
+                    this.cycleNumber = cycleNumber
+                }
 
-            // 3. Verify the drink was saved
-            val savedDrinks = ObjectBoxManager.getDrinksForCycle(cycleNumber)
-            Log.d("AddDrink", "Verification: Total drinks for cycle $cycleNumber: ${savedDrinks.size}")
+                val drinkId = ObjectBoxManager.addDrink(drinkForObjectBox)
+                Log.d("AddDrink", "Drink saved to ObjectBox. ID: $drinkId, Type: ${drinkTapped!!.name}, Quantity: $finalQty ml, Time: $selectedDateTime, Cycle: $cycleNumber")
 
-            // Show confirmation
-            // Show confirmation - simple version
-            Toast.makeText(this, "Added ${drinkTapped!!.name}: $finalQty ml", Toast.LENGTH_SHORT).show()
+                // 2. Also save to DBManager for compatibility
+                DBManager.instance.addDrinkTo(cycle!!, drinkTapped!!, finalQty.toLong(), selectedDateTime)
+
+                // 3. Verify the drink was saved
+                val savedDrinks = ObjectBoxManager.getDrinksForCycle(cycleNumber)
+                Log.d("AddDrink", "Verification: Total drinks for cycle $cycleNumber: ${savedDrinks.size}")
+
+                // Save favourite volume unit setting
+                SettingsManager.instance.set(Setting.IntType.FavouriteLiquidVolumeUnit, binding.spinnerVolumeUnit.selectedItemPosition)
+
+                // Show confirmation
+                Toast.makeText(this, "Added ${drinkTapped!!.name}: $finalQty ml at ${binding.pickerDrinkDate.hour}:${String.format("%02d", binding.pickerDrinkDate.minute)}", Toast.LENGTH_SHORT).show()
+
+                setResult(RESULT_OK)
+                finish()
+            } else {
+                // Time is outside the cycle's timeframe
+                Toast.makeText(this, "Selected time is outside the current measurement cycle timeframe", Toast.LENGTH_LONG).show()
+            }
         }
-
-        setResult(RESULT_OK)
-        finish()
     }
 
     fun numberTapped(view: View) {
