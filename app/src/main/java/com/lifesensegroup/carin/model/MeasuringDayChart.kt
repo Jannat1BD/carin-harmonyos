@@ -11,7 +11,7 @@ class MeasuringDayChart {
 
     var drinksData: BarData? = null
     var leaksData: ScatterData? = null
-    var activityData: ScatterData? = null
+    var activityData: BarData? = null  // <-- CHANGE to BarData
 
     fun increaseLeaksNumber(){
         numberOfLeaks++

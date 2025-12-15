@@ -61,9 +61,10 @@ class DBManager private constructor() {
         drinksList.filter { it.cycleNumber == cycle.number }
 
     // ===== Leak Management =====
-    fun addLeakTo(cycle: Cycle, startDate: Date, endDate: Date) {
+    fun addLeakTo(cycle: Cycle, startDate: Date, endDate: Date, activity: Int? = null) { // Add activity parameter
         val leak = Leak(
             id = leaksList.size.toLong() + 1,
+            activity = activity,  // <-- Pass activity
             cycleNumber = cycle.number,
             startDate = startDate,
             endDate = endDate

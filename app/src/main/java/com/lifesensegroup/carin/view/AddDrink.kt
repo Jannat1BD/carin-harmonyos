@@ -151,26 +151,41 @@ class AddDrink : AppCompatActivity() {
                 finalQty = Utils.convert(qty, selectedUnit, LiquidVolumeUnit.Ml)
             }
 
-            // Create date with selected time from TimePicker
-            val date = Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, binding.pickerDrinkDate.hour)
-                set(Calendar.MINUTE, binding.pickerDrinkDate.minute)
-                set(Calendar.SECOND, 0)
-                set(Calendar.MILLISECOND, 0)
+            // FIXED: Create date based on CYCLE'S DATE, not today's date
+            val selectedDateTime = if (cycle != null && cycle.startDate != null) {
+                // Use cycle's start date as the base
+                val calendar = Calendar.getInstance().apply {
+                    time = cycle.startDate!!  // Start from cycle date
+                    set(Calendar.HOUR_OF_DAY, binding.pickerDrinkDate.hour)
+                    set(Calendar.MINUTE, binding.pickerDrinkDate.minute)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }
+                calendar.time
+            } else {
+                // Fallback to today if no cycle date
+                val date = Calendar.getInstance().apply {
+                    set(Calendar.HOUR_OF_DAY, binding.pickerDrinkDate.hour)
+                    set(Calendar.MINUTE, binding.pickerDrinkDate.minute)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }
+                date.time
             }
-            val selectedDateTime = date.time
 
-            Log.d("AddDrink", "Selected time: ${binding.pickerDrinkDate.hour}:${binding.pickerDrinkDate.minute}")
-            Log.d("AddDrink", "Selected dateTime: $selectedDateTime")
-            Log.d("AddDrink", "Cycle start: ${cycle!!.startDate}, Cycle end: ${cycle.endDate}")
+            Log.d("AddDrink", "Cycle date base: ${cycle?.startDate}")
+            Log.d("AddDrink", "Selected hour: ${binding.pickerDrinkDate.hour}")
+            Log.d("AddDrink", "Selected minute: ${binding.pickerDrinkDate.minute}")
+            Log.d("AddDrink", "Resulting dateTime: $selectedDateTime")
+            Log.d("AddDrink", "Cycle start: ${cycle?.startDate}, Cycle end: ${cycle?.endDate}")
 
             // Check if the selected time is within the cycle's timeframe
-            if (selectedDateTime.after(cycle.startDate) && selectedDateTime.before(cycle.endDate)) {
+            if (cycle != null && selectedDateTime.after(cycle.startDate) && selectedDateTime.before(cycle.endDate)) {
                 // 1. Save to ObjectBox (PERSISTENT)
                 val drinkForObjectBox = Drink().apply {
                     type = drinkTapped!!.name
                     this.quantity = finalQty.toLong()
-                    this.date = selectedDateTime  // Use selected time instead of current time
+                    this.date = selectedDateTime  // Now uses correct date with cycle date + selected time
                     this.cycleNumber = cycleNumber
                 }
 

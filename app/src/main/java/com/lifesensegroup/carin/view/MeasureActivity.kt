@@ -5,6 +5,13 @@ import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.github.mikephil.charting.data.BarData
+import com.github.mikephil.charting.data.BarDataSet
+import com.github.mikephil.charting.data.BarEntry
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.ScatterData
+import com.github.mikephil.charting.data.ScatterDataSet
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.DaysTabsAdapter
 import com.lifesensegroup.carin.databinding.ActivityMeasureBinding
@@ -139,20 +146,22 @@ class MeasureActivity : AppCompatActivity() {
         binding.linLayoutNoData.visibility = View.VISIBLE
     }
 
+
     private fun buildFragments(cycles: List<Cycle>): List<MeasuringDayFragment> {
         return cycles.map { cycle ->
-            // Get cycle number
             val cycleNumber = cycle.number ?: 0L
-
-            // Get drinks from ObjectBox for this cycle
             val drinksFromObjectBox = ObjectBoxManager.getDrinksForCycle(cycleNumber)
+            // DEBUG: Check drink dates
+            Log.d("MeasureActivity", "=== Cycle ${cycle.number} Drinks ===")
+            drinksFromObjectBox.forEachIndexed { index, drink ->
+                Log.d("MeasureActivity", "Drink $index: Type=${drink.type}, Qty=${drink.quantity}, Date=${drink.date}")
+            }
 
-            Log.d("MeasureActivity", "Building fragment for cycle $cycleNumber: ${drinksFromObjectBox.size} drinks from ObjectBox")
 
-            val measuringDayChart = MeasuringDayChart().apply {
+            MeasuringDayChart().apply {
                 startDate = cycle.startDate
 
-                // Convert drinks to DrinkChartComponent
+                // 1. Drinks data
                 drinks = drinksFromObjectBox.map { drink ->
                     DrinkChartComponent(
                         drinkType = DrinkType.from(drink.type ?: DrinkType.Water.name),
@@ -161,13 +170,74 @@ class MeasureActivity : AppCompatActivity() {
                     )
                 }.toMutableList()
 
-                // Get leaks if needed
-                numberOfLeaks = DBManager.instance.getLeaksForCycle(cycle).size
-            }
+                // 2. Leaks chart data (ScatterData)
+                leaksData = createLeaksScatterData(cycle)
 
-            MeasuringDayFragment(cycle.number?.toInt() ?: 0, measuringDayChart)
+                // 3. Activity chart data (BarData - NOT ScatterData!)
+                activityData = createActivityBarData(cycle)  // <-- Must return BarData
+
+                // 4. Count leaks
+                numberOfLeaks = DBManager.instance.getLeaksForCycle(cycle).size
+            }.let { chart ->
+                MeasuringDayFragment(cycle.number?.toInt() ?: 0, chart)
+            }
         }
     }
+
+    // Add this method (returns BarData for activity chart)
+    private fun createActivityBarData(cycle: Cycle): BarData? {
+        val leaks = DBManager.instance.getLeaksForCycle(cycle)
+        if (leaks.isEmpty()) return null
+
+        val entries = leaks.mapNotNull { leak ->
+            leak.startDate?.let { startDate ->
+                leak.activity?.let { activity ->
+                    cycle.startDate?.let { cycleStart ->
+                        val hour = (startDate.time - cycleStart.time) / 1000 / 60
+                        BarEntry(hour.toFloat(), activity.toFloat())
+                    }
+                }
+            }
+        }
+
+        if (entries.isEmpty()) return null
+
+        val dataSet = BarDataSet(entries, "").apply {
+            color = ContextCompat.getColor(this@MeasureActivity, R.color.blue)
+            setDrawValues(false)
+        }
+
+        val barData = BarData(dataSet)
+        barData.barWidth = 26f
+        return barData
+    }
+
+    private fun createLeaksScatterData(cycle: Cycle): ScatterData? {
+        val leaks = DBManager.instance.getLeaksForCycle(cycle)
+        if (leaks.isEmpty()) return null
+
+        val entries = leaks.mapNotNull { leak ->
+            leak.startDate?.let { startDate ->
+                cycle.startDate?.let { cycleStart ->
+                    val hour = (startDate.time - cycleStart.time) / 1000 / 60
+                    Entry(hour.toFloat(), 1f) // y=1 for leaks
+                }
+            }
+        }
+
+        val dataSet = ScatterDataSet(entries, "").apply {
+            color = ContextCompat.getColor(this@MeasureActivity, R.color.lifesense_dark_green)
+            scatterShapeSize = 24f
+            setScatterShape(com.github.mikephil.charting.charts.ScatterChart.ScatterShape.CIRCLE)
+            setDrawValues(false)
+        }
+
+        return ScatterData(dataSet)
+    }
+
+
+    // REMOVE THIS METHOD or rename it - it's causing the type mismatch
+    // private fun createActivityBarData(cycle: Cycle): BarData? { ... }
 
     private fun startMeasuringProcess() {
         binding.fab.visibility = View.GONE

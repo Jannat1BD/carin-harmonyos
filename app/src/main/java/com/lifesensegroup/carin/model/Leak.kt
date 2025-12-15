@@ -7,8 +7,8 @@ import java.util.*
 @Entity
 data class Leak(
     @Id var id: Long = 0,
-    var activity: Int? = null,
-    var cycleNumber: Long? = null,  // <-- match Cycle.number type
+    var activity: Int? = null,  // <-- ADD THIS BACK!
+    var cycleNumber: Long? = null,
     var startDate: Date? = null,
     var endDate: Date? = null
 ) {

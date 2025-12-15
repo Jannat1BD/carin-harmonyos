@@ -4,13 +4,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.components.Description
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.ScatterData
+import com.github.mikephil.charting.data.ScatterDataSet
 import com.lifesensegroup.carin.databinding.FragmentMeasuringDayBinding
 import com.lifesensegroup.carin.model.DrinkChartData
 import com.lifesensegroup.carin.model.MeasuringDayChart
@@ -39,7 +42,15 @@ class MeasuringDayFragment(
 
         setupDrinkChartData()
         setupUI()
+
+        // Configure ALL charts
+        configureDrinksChart()
+        configureLeaksChart()
+        configureActivityChart()
+
+        // Load ALL charts
         loadDrinksChart()
+        loadLeaksAndActivityChart()
 
         return binding.root
     }
@@ -82,10 +93,9 @@ class MeasuringDayFragment(
         val nonCarbonatedAmount = drinks.filter { it.drinkType == DrinkType.NonCarbonated }.sumOf { it.quantity ?: 0 }
         binding.tvNonCarbonatedNumber.text = drinks.filter { it.drinkType == DrinkType.NonCarbonated }.size.toString()
         binding.tvNonCarbonatedQuantity.text = nonCarbonatedAmount.toString()
-
-        // Configure chart
-        configureDrinksChart()
     }
+
+    // ========== CHART CONFIGURATION METHODS ==========
 
     private fun configureDrinksChart() {
         with(binding.chartDrinks) {
@@ -94,7 +104,7 @@ class MeasuringDayFragment(
             axisLeft.setDrawGridLines(false)
             axisLeft.setDrawLabels(false)
             xAxis.setDrawGridLines(false)
-            xAxis.setDrawLabels(false)  // IMPORTANT: Hide labels on drinks chart
+            xAxis.setDrawLabels(false)
             axisRight.isEnabled = false
             xAxis.isEnabled = true
             xAxis.position = XAxis.XAxisPosition.BOTTOM
@@ -112,13 +122,62 @@ class MeasuringDayFragment(
             xAxis.axisMaximum = chartPrecision.toFloat()
             axisLeft.axisMinimum = 0f
             axisLeft.axisMaximum = 500f
-
-            // You can still keep the formatter but labels won't be drawn
-            xAxis.valueFormatter = MyValueFormatter(chartStartingHourOffset)
-            xAxis.granularity = 60f
-            xAxis.labelCount = 25
         }
     }
+
+    private fun configureLeaksChart() {
+        with(binding.chartLeaks) {
+            setNoDataText("")
+            axisLeft.isEnabled = false
+            axisLeft.setDrawLabels(false)
+            xAxis.position = XAxis.XAxisPosition.BOTTOM
+            axisRight.isEnabled = false
+            xAxis.isEnabled = true
+            xAxis.setDrawGridLines(false)
+            xAxis.setDrawLabels(false)
+            isDoubleTapToZoomEnabled = false
+            isHighlightPerDragEnabled = false
+            isHighlightPerTapEnabled = false
+            legend.isEnabled = false
+            setPinchZoom(false)
+            isScaleXEnabled = false
+            isScaleYEnabled = false
+            isDragEnabled = false
+            description = Description().also { it.text = "" }
+            xAxis.axisMinimum = 0f
+            xAxis.axisMaximum = chartPrecision.toFloat()
+            axisLeft.axisMinimum = 0f
+            axisLeft.axisMaximum = 2f
+        }
+    }
+
+    private fun configureActivityChart() {
+        with(binding.chartActivity) {
+            setNoDataText("")
+            axisLeft.isEnabled = false
+            axisLeft.setDrawLabels(false)
+            axisRight.isEnabled = false
+            xAxis.isEnabled = true
+            xAxis.setDrawGridLines(false)
+            xAxis.position = XAxis.XAxisPosition.BOTTOM
+            isDoubleTapToZoomEnabled = false
+            isHighlightPerDragEnabled = false
+            isHighlightPerTapEnabled = false
+            legend.isEnabled = false
+            setPinchZoom(false)
+            isScaleXEnabled = false
+            isScaleYEnabled = false
+            isDragEnabled = false
+            xAxis.valueFormatter = MyValueFormatter(chartStartingHourOffset)
+            description = Description().also { it.text = "" }
+            xAxis.axisMinimum = 0f
+            xAxis.axisMaximum = chartPrecision.toFloat()
+            axisLeft.axisMinimum = 0f
+            axisLeft.axisMaximum = 90f
+        }
+    }
+
+    // ========== CHART LOADING METHODS ==========
 
     private fun loadDrinksChart() {
         // Group drinks by type
@@ -147,14 +206,52 @@ class MeasuringDayFragment(
 
         if (dataSets.isNotEmpty()) {
             val barData = BarData(dataSets)
-            barData.barWidth = 15f
+            barData.barWidth = 26f
             barData.setValueTextSize(10f)
 
             binding.chartDrinks.data = barData
             binding.chartDrinks.invalidate()
         } else {
-            binding.chartDrinks.clear()
+            // Create EMPTY transparent data to preserve X-axis visibility
+            val emptyDataSet = BarDataSet(emptyList<BarEntry>(), "")
+            emptyDataSet.color = ContextCompat.getColor(requireContext(), android.R.color.transparent)
+
+            val emptyData = BarData(emptyDataSet)
+            emptyData.barWidth = 26f
+
+            binding.chartDrinks.data = emptyData
             binding.chartDrinks.invalidate()
+        }
+    }
+
+    private fun loadLeaksAndActivityChart() {
+        // 1. Load leaks chart data
+        measuringDay.leaksData?.let { leaksData ->
+            binding.chartLeaks.data = leaksData
+            binding.chartLeaks.invalidate()
+        } ?: run {
+            // Create EMPTY transparent leaks data to preserve chart structure
+            val emptyLeaksDataSet = ScatterDataSet(emptyList<Entry>(), "")
+            emptyLeaksDataSet.color = ContextCompat.getColor(requireContext(), android.R.color.transparent)
+            val emptyLeaksData = ScatterData(emptyLeaksDataSet)
+            binding.chartLeaks.data = emptyLeaksData
+            binding.chartLeaks.invalidate()
+        }
+
+        // 2. Load activity chart data - ALWAYS show X-axis with time labels
+        measuringDay.activityData?.let { activityData ->
+            binding.chartActivity.data = activityData
+            binding.chartActivity.invalidate()
+        } ?: run {
+            // Create EMPTY transparent activity data to preserve X-axis with labels
+            val emptyActivityDataSet = BarDataSet(emptyList<BarEntry>(), "")
+            emptyActivityDataSet.color = ContextCompat.getColor(requireContext(), android.R.color.transparent)
+
+            val emptyActivityData = BarData(emptyActivityDataSet)
+            emptyActivityData.barWidth = 26f
+
+            binding.chartActivity.data = emptyActivityData
+            binding.chartActivity.invalidate()
         }
     }
 }
