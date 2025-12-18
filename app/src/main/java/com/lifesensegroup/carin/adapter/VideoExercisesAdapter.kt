@@ -12,6 +12,8 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.databinding.CellExerciseVideoBinding
 import com.lifesensegroup.carin.databinding.CellHistoryButtonBinding
 import com.lifesensegroup.carin.databinding.CellWeekHeaderBinding
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
@@ -77,7 +79,6 @@ class VideoExercisesAdapter(
         }
     }
 
-
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val entity = entitiesList[position]
 
@@ -96,6 +97,9 @@ class VideoExercisesAdapter(
                     intent.putExtra("code", video.code)
                     intent.putExtra("title", video.title)
                     context.startActivity(intent)
+
+                    // Mark video as watched when played
+                    markVideoAsWatched(video.code)
                 } else {
                     Toast.makeText(
                         context,
@@ -111,6 +115,7 @@ class VideoExercisesAdapter(
             } else {
                 b.btnInfo.visibility = View.VISIBLE
                 b.btnInfo.setOnClickListener {
+                    lastInfoClicked = video.code
                     AlertDialog.Builder(context)
                         .setMessage(video.description)
                         .setPositiveButton(R.string.got_it) { dialog, _ ->
@@ -121,23 +126,41 @@ class VideoExercisesAdapter(
             }
 
             // Handle watched videos
-         //   val watchedVideos = getWatchedVideos() //implement this based on your old SettingsManager logic
-            val watchedVideos = "" // no videos watched
+            val watchedVideos = SettingsManager.instance.get(Setting.StringType.VideosWatched)
 
-            if (watchedVideos.contains("," + video.code)) {
+            // Check if this video is watched
+            val isWatched = watchedVideos.contains(",${video.code}")
+
+            if (isWatched) {
                 b.vinkThumb.visibility = View.VISIBLE
+                currentElementIndex = position
                 b.btnPlay.alpha = 1f
                 b.btnInfo.alpha = 1f
                 b.imgThumb.alpha = 1f
                 b.tvTitle.alpha = 1f
+                b.vinkThumb.alpha = 1f
             } else {
                 b.vinkThumb.visibility = View.INVISIBLE
                 if (!isHistory) {
-                    // disable other videos if not watched yet
-                    b.btnPlay.alpha = 0.5f
-                    b.btnInfo.alpha = 0.5f
-                    b.imgThumb.alpha = 0.5f
-                    b.tvTitle.alpha = 0.5f
+                    // Disable other videos if not watched yet (similar to old logic)
+                    if (position != 0 && currentElementIndex != (position - 1)) {
+                        b.btnPlay.alpha = 1f
+                        b.btnInfo.alpha = 1f
+                        b.imgThumb.alpha = 1f
+                        b.tvTitle.alpha = 1f
+                        b.vinkThumb.alpha = 1f
+                    } else {
+                        if (video.code != lastInfoClicked) {
+                            if (!video.description.isNullOrBlank()) {
+                                b.imgThumb.alpha = 1f
+                                b.tvTitle.alpha = 1f
+                            }
+                            b.btnInfo.alpha = 1f
+                        } else {
+                            b.imgThumb.alpha = 1f
+                            b.tvTitle.alpha = 1f
+                        }
+                    }
                 }
             }
 
@@ -158,5 +181,15 @@ class VideoExercisesAdapter(
         }
     }
 
-
+    private fun markVideoAsWatched(videoCode: String) {
+        val watchedVideos = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+        if (!watchedVideos.contains(",$videoCode")) {
+            val updated = if (watchedVideos.isBlank()) {
+                ",$videoCode"
+            } else {
+                "$watchedVideos,$videoCode"
+            }
+            SettingsManager.instance.set(Setting.StringType.VideosWatched, updated)
+        }
+    }
 }

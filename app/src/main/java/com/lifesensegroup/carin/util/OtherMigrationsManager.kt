@@ -49,12 +49,12 @@ object OtherMigrationsManager {
     }
 
     fun getLeaksForCycle(cycleNumber: Long): List<Leak> =
-        leaksList.filter { it.cycleNumber == cycleNumber }
+        leaksList.filter { it.cycleNumber.toLong() == cycleNumber }  // FIXED: Convert Int to Long
 
     fun addLeakTo(cycle: Cycle, startDate: Date, endDate: Date) {
         val leak = Leak(
             id = leaksList.size.toLong() + 1,
-            cycleNumber = cycle.number,
+            cycleNumber = cycle.number?.toInt() ?: 0,  // FIXED: Convert Long? to Int
             startDate = startDate,
             endDate = endDate
         )

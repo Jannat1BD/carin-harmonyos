@@ -34,8 +34,8 @@ class AddDrink : AppCompatActivity() {
         // Initialize ObjectBox
         ObjectBoxManager.init(this)
 
-        // Initialize DBManager
-        DBManager.initialize()
+        // DBManager is already initialized via lazy property, no need to call initialize()
+        // Remove this line: DBManager.initialize()
 
         // Set TimePicker to 24-hour format and block focus
         binding.pickerDrinkDate.setIs24HourView(true)
@@ -124,23 +124,22 @@ class AddDrink : AppCompatActivity() {
                 cycleNumber = cycle.number ?: 0L
             } else {
                 // Create a new cycle if none exists
-                val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
+                val newCycleNumber = (ObjectBoxManager.getAllCycles().maxOfOrNull { it.number ?: 0L } ?: 0L) + 1
                 val newCycle = Cycle(
-                    number = newCycleNumber.toLong(),
+                    number = newCycleNumber,
                     startDate = Date(),
                     endDate = Date(Date().time + 24 * 60 * 60 * 1000),
                     isFinished = false
                 )
 
-                // Save to both ObjectBox and DBManager
+                // Save to ObjectBox
                 ObjectBoxManager.addCycle(newCycle)
-                DBManager.instance.addCycle(newCycle)
 
                 cycle = newCycle
-                cycleNumber = newCycleNumber.toLong()
+                cycleNumber = newCycleNumber
 
                 // Update cycle number in settings
-                SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
+                SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber.toInt())
             }
         }
 
@@ -192,7 +191,7 @@ class AddDrink : AppCompatActivity() {
                 val drinkId = ObjectBoxManager.addDrink(drinkForObjectBox)
                 Log.d("AddDrink", "Drink saved to ObjectBox. ID: $drinkId, Type: ${drinkTapped!!.name}, Quantity: $finalQty ml, Time: $selectedDateTime, Cycle: $cycleNumber")
 
-                // 2. Also save to DBManager for compatibility
+                // 2. Also save to DBManager for compatibility (if DBManager uses ObjectBox internally)
                 DBManager.instance.addDrinkTo(cycle!!, drinkTapped!!, finalQty.toLong(), selectedDateTime)
 
                 // 3. Verify the drink was saved

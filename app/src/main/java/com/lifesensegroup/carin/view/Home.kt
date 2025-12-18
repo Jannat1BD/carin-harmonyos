@@ -44,7 +44,7 @@ class Home : AppCompatActivity() {
 
         // Initialize ObjectBox and DBManager
         ObjectBoxManager.init(this)
-        DBManager.initialize()
+       // DBManager.initialize()
 
         // Initialize CycleManager
         CycleManager.instance.initialize()

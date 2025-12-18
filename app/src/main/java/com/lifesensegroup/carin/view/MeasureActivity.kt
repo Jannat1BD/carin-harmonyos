@@ -41,7 +41,7 @@ class MeasureActivity : AppCompatActivity() {
         ObjectBoxManager.init(this)
 
         // Initialize DBManager
-        DBManager.initialize()
+        //DBManager.initialize()
 
         // Initialize CycleManager
         CycleManager.instance.initialize()

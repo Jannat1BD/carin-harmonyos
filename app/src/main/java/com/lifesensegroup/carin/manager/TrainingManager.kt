@@ -1,53 +1,66 @@
-
-
 package com.lifesensegroup.carin.manager
 
+import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
 import org.json.JSONArray
-import com.lifesensegroup.carin.R
+import org.json.JSONException
 import org.json.JSONObject
+import java.util.*
 
 object TrainingManager {
 
     private const val MAX_WEEKS_NUMBER = 8
 
-    private var lastFinishedCycle: Cycle? = null
-    private var sensorName: String = "DefaultSensor"
-    private val cycles: MutableList<Cycle> = mutableListOf()
-
-    data class Cycle(
-        val number: Int? = null,
-        val leaks: List<Leak> = emptyList()
-    )
-
     fun getTrainingWeek(): Int {
         var week = 1
-        if (sensorName.isNotBlank()) {
-            lastFinishedCycle?.let { cycle ->
-                week = (cycle.number ?: 0) + 1
+
+        // Get last finished cycle from ObjectBox via DBManager
+        val lastFinishedCycle = DBManager.instance.getLastFinishedCycle()
+
+        lastFinishedCycle?.let { cycle ->
+            // Check if sensor is unlocked (sensor name is not blank)
+            val sensorName = SettingsManager.instance.get(Setting.StringType.SensorName)
+            if (sensorName.isNotBlank()) {
+                // Convert Long? to Int safely
+                val cycleNumber = cycle.number?.toInt() ?: 0
+                week = cycleNumber + 1
             }
         }
+
         return week.coerceAtMost(MAX_WEEKS_NUMBER)
     }
 
-    private fun didDetectLeaksFor(cycle: Int): Boolean {
-        return cycles.find { it.number == cycle }?.leaks?.isNotEmpty() ?: false
+    private fun didDetectLeaksFor(cycleNumber: Int): Boolean {
+        // Get cycle from DBManager and check for leaks
+        val cycle = DBManager.instance.getCycle(cycleNumber.toLong())
+        return cycle?.getLeaks()?.isNotEmpty() ?: false
     }
 
     private fun calculateTargetFibersFor(cycle: Int): ProfileManager.TargetFibersValues {
         var lowActivityDuration: Long = 0
         var mediumHighActivityDuration: Long = 0
 
-        val sensorStr: String? = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+        val sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
 
         if (sensorStr == "PRO") {
-            cycles.find { it.number == cycle }?.takeIf { didDetectLeaksFor(cycle) }?.let { cycle ->
-                for (leak in cycle.leaks) {
+            // Get cycle from DBManager
+            val dbCycle = DBManager.instance.getCycle(cycle.toLong())
+
+            dbCycle?.takeIf { it.isFinished && didDetectLeaksFor(cycle) }?.run {
+                for (leak in this.getLeaks()) {
                     leak.getDuration()?.let { wetTime ->
-                        if (ActivityLevel.isLow(leak.activity!!)) lowActivityDuration += wetTime
-                        else mediumHighActivityDuration += wetTime
+                        // Check if activity level is low
+                        val isLowActivity = leak.activity?.let { activityCode ->
+                            ActivityLevel.isLow(activityCode)
+                        } ?: false
+
+                        if (isLowActivity) {
+                            lowActivityDuration += wetTime
+                        } else {
+                            mediumHighActivityDuration += wetTime
+                        }
                     }
                 }
                 return when {
@@ -55,7 +68,9 @@ object TrainingManager {
                     lowActivityDuration > mediumHighActivityDuration -> ProfileManager.TargetFibersValues.Slow
                     else -> ProfileManager.TargetFibersValues.Both
                 }
-            } ?: return calculateTargetFibersFromAnswers()
+            } ?: run {
+                return calculateTargetFibersFromAnswers()
+            }
         } else {
             return calculateTargetFibersFromAnswers()
         }
@@ -66,26 +81,32 @@ object TrainingManager {
         var slowFibersScore = 0
         var fastFibersScore = 0
 
-        val urineLossPeriod: HashMap<LeakDuring, Boolean>? =
-            ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)
-
-        urineLossPeriod?.let { map ->
-            if (map[LeakDuring.Sleeping] == true) slowFibersScore++
-            if (map[LeakDuring.Sneezing] == true) fastFibersScore++
-            if (map[LeakDuring.Exercising] == true) {
-                slowFibersScore++
-                fastFibersScore++
+        ProfileManager.instance.get(ProfileInfo.HashMapStringBooleanType.UrineLossPeriod)?.let {
+            if (it[LeakDuring.Sleeping] == true) {
+                slowFibersScore += 1
             }
-            if (map[LeakDuring.StayingStill] == true) slowFibersScore++
+            if (it[LeakDuring.Sneezing] == true) {
+                fastFibersScore += 1
+            }
+            if (it[LeakDuring.Exercising] == true) {
+                slowFibersScore += 1
+                fastFibersScore += 1
+            }
+            if (it[LeakDuring.StayingStill] == true) {
+                slowFibersScore += 1
+            }
 
-            val difference = kotlin.math.abs(slowFibersScore - fastFibersScore)
-            targetFibers = when {
-                difference <= 1 && slowFibersScore > 0 && fastFibersScore > 0 -> ProfileManager.TargetFibersValues.Both
-                slowFibersScore > fastFibersScore -> ProfileManager.TargetFibersValues.Slow
-                else -> ProfileManager.TargetFibersValues.Fast
+            val fibersScoreDifference = Math.abs(slowFibersScore - fastFibersScore)
+            targetFibers = if (fibersScoreDifference <= 1 && (slowFibersScore != 0 && fastFibersScore != 0)) {
+                ProfileManager.TargetFibersValues.Both
+            } else {
+                if (slowFibersScore > fastFibersScore) {
+                    ProfileManager.TargetFibersValues.Slow
+                } else {
+                    ProfileManager.TargetFibersValues.Fast
+                }
             }
         }
-
         return targetFibers
     }
 
@@ -102,38 +123,73 @@ object TrainingManager {
         }
     }
 
-    fun getVideoExercises(option: VideosGettingOption): List<VideoExercise> {
-        val weeks = getWeeksFrom(option)
+    fun getVideoExercises(getOption: VideosGettingOption): List<VideoExercise> {
+        val weeks = getWeeksFrom(getOption)
         val list = getStandardVideoExercisesFor(weeks).toMutableList()
         list.addAll(getPersonalisedVideoExercisesFor(weeks))
         return list
     }
 
     private fun getStandardVideoExercisesFor(weeks: List<Int>): List<VideoExercise> {
+        fun getDescriptionKey(video: JSONObject, targetFibersValues: ProfileManager.TargetFibersValues): String {
+            return when (targetFibersValues) {
+                ProfileManager.TargetFibersValues.Slow -> {
+                    if (video.has("description_slow")) "description_slow" else "description"
+                }
+                ProfileManager.TargetFibersValues.Fast -> {
+                    if (video.has("description_fast")) "description_fast" else "description"
+                }
+                ProfileManager.TargetFibersValues.Both -> {
+                    if (video.has("description_general")) "description_general" else "description"
+                }
+            }
+        }
+
         val videos = mutableListOf<VideoExercise>()
-        val weeklyCodes = getStandardWeeklyVideoCodesFor(weeks)
+        val weeklyVideoCodes = getStandardWeeklyVideoCodesFor(weeks)
 
-        val jsonString = Appl.context().assets
-            .open(Appl.context().resources.getString(R.string.standard_exercises_json_uri))
-            .bufferedReader(Charsets.UTF_8)
-            .use { it.readText() }
+        // Load JSON based on language
+        val language = Locale.getDefault().language.lowercase(Locale.getDefault())
+        val jsonFileName = when (language) {
+            "ja" -> "ja_standard_exercises.json"
+            "ko" -> "KR_standard_exercises.json"
+            "it" -> "it_standard_exercises.json"
+            "nl" -> "nl_standard_exercises.json"
+            "pl" -> "pl_standard_exercises.json"
+            "sv" -> "sv_standard_exercises.json"
+            "zh", "zh-tw" -> "zh-TW_standard_exercises.json"
+            else -> "en_standard_exercises.json"
+        }
 
-        val jsonArray = JSONArray(jsonString)
+        val videosString = try {
+            Appl.context().assets.open(jsonFileName).bufferedReader(Charsets.UTF_8).use {
+                it.readText()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return emptyList()
+        }
 
-        weeklyCodes.forEach { weekly ->
-            for (i in 0 until jsonArray.length()) {
-                val obj = jsonArray.getJSONObject(i)
-                if (weekly.codes.contains(obj.getString("code"))) {
-                    videos.add(
-                        VideoExercise(
-                            obj.getString("code"),
-                            obj.getString("title"),
-                            obj.getString("description"),
-                            obj.getString("link"),
-                            obj.getString("thumb"),
-                            weekly.week
-                        )
+        val videosArray: JSONArray = try {
+            JSONArray(videosString)
+        } catch (e: JSONException) {
+            e.printStackTrace()
+            return emptyList()
+        }
+
+        for (weeklyVideoCodesSingle in weeklyVideoCodes) {
+            for (i in 0 until videosArray.length()) {
+                val videoObject = videosArray.getJSONObject(i)
+                if (weeklyVideoCodesSingle.codes.contains(videoObject.getString("code"))) {
+                    val videoModel = VideoExercise(
+                        code = videoObject.getString("code"),
+                        title = videoObject.getString("title"),
+                        description = videoObject.getString(getDescriptionKey(videoObject, weeklyVideoCodesSingle.fibers!!)),
+                        link = videoObject.getString("link"),
+                        thumb = videoObject.getString("thumb"),
+                        week = weeklyVideoCodesSingle.week
                     )
+                    videos.add(videoModel)
                 }
             }
         }
@@ -142,81 +198,93 @@ object TrainingManager {
     }
 
     private fun getStandardWeeklyVideoCodesFor(weeks: List<Int>): List<WeeklyVideoCodes> {
-        return weeks.mapNotNull { week ->
+        val videos = mutableListOf<WeeklyVideoCodes>()
+
+        for (week in weeks) {
             WeeklyVideoExercises.StandardVideo.values().firstOrNull { it.week == week }?.let {
-                WeeklyVideoCodes(week, it.videos.toList(), calculateTargetFibersFor(week - 1))
+                val weeklyVideoCodes = WeeklyVideoCodes(week, it.videos.toList(), calculateTargetFibersFor(week - 1))
+                videos.add(weeklyVideoCodes)
             }
         }
+        return videos
+    }
+
+    private fun getPersonalisedWeeklyVideoCodesFor(weeks: List<Int>): List<WeeklyVideoCodes> {
+        val videos = mutableListOf<WeeklyVideoCodes>()
+
+        for (week in weeks) {
+            val videoCodes = mutableListOf<String>()
+
+            when (calculateTargetFibersFor(week - 1)) {
+                ProfileManager.TargetFibersValues.Slow -> WeeklyVideoExercises.PersonalisedVideo.Slow.values()
+                    .firstOrNull { it.week == week }?.let { videoCodes.addAll(it.videos) }
+                ProfileManager.TargetFibersValues.Fast -> WeeklyVideoExercises.PersonalisedVideo.Fast.values()
+                    .firstOrNull { it.week == week }?.let { videoCodes.addAll(it.videos) }
+                ProfileManager.TargetFibersValues.Both -> {
+                    val slowVideos = WeeklyVideoExercises.PersonalisedVideo.Slow.values()
+                        .firstOrNull { it.week == week }?.let { it.videos }?.toList() ?: emptyList()
+                    val fastVideos = WeeklyVideoExercises.PersonalisedVideo.Fast.values()
+                        .firstOrNull { it.week == week }?.let { it.videos }?.toList() ?: emptyList()
+                    val both = (slowVideos + fastVideos).distinct()
+                    videoCodes.addAll(both)
+                }
+            }
+            videos.add(WeeklyVideoCodes(week, videoCodes, null))
+        }
+        return videos
     }
 
     private fun getPersonalisedVideoExercisesFor(weeks: List<Int>): List<VideoExercise> {
         val videos = mutableListOf<VideoExercise>()
-        val weeklyCodes = getPersonalisedWeeklyVideoCodesFor(weeks)
+        val weeklyVideoCodes = getPersonalisedWeeklyVideoCodesFor(weeks)
 
-        // Read the old personalised JSON
-        val jsonString = Appl.context().assets
-            .open("en_personalised_exercises1.json")
-            .bufferedReader(Charsets.UTF_8)
-            .use { it.readText() }
+        // Load personalized JSON based on language
+        val language = Locale.getDefault().language.lowercase(Locale.getDefault())
+        val jsonFileName = when (language) {
+            "ja" -> "ja_personalised_exercises.json"
+            "ko" -> "KR_personalised_exercises.json"
+            "it" -> "it_personalised_exercises.json"
+            "nl" -> "nl_personalised_exercises.json"
+            "pl" -> "pl_personalised_exercises.json"
+            "sv" -> "sv_personalised_exercises.json"
+            "zh", "zh-tw" -> "zh-TW_personalised_exercises.json"
+            else -> "en_personalised_exercises.json"
+        }
 
-        val jsonArray = JSONArray(jsonString)
+        // Try to load the file, if it doesn't exist return empty list
+        val videosString = try {
+            Appl.context().assets.open(jsonFileName).bufferedReader(Charsets.UTF_8).use {
+                it.readText()
+            }
+        } catch (e: Exception) {
+            // If personalised file doesn't exist, return empty list
+            return emptyList()
+        }
 
-        weeklyCodes.forEach { weekly ->
-            for (i in 0 until jsonArray.length()) {
-                val obj = jsonArray.getJSONObject(i)
-                if (weekly.codes.contains(obj.getString("code"))) {
-                    videos.add(
-                        VideoExercise(
-                            obj.getString("code"),
-                            obj.getString("title"),
-                            obj.getString("description"),
-                            obj.getString("link"),
-                            obj.getString("thumb"),
-                            weekly.week
-                        )
+        val videosArray = try {
+            JSONArray(videosString)
+        } catch (e: JSONException) {
+            e.printStackTrace()
+            return emptyList()
+        }
+
+        for (weeklyVideoCodesSingle in weeklyVideoCodes) {
+            for (i in 0 until videosArray.length()) {
+                val videoObject = videosArray.getJSONObject(i)
+                if (weeklyVideoCodesSingle.codes.contains(videoObject.getString("code"))) {
+                    val videoModel = VideoExercise(
+                        code = videoObject.getString("code"),
+                        title = videoObject.getString("title"),
+                        description = videoObject.getString("description"),
+                        link = videoObject.getString("link"),
+                        thumb = videoObject.getString("thumb"),
+                        week = weeklyVideoCodesSingle.week
                     )
+                    videos.add(videoModel)
                 }
             }
         }
 
         return videos
     }
-
-    private fun getPersonalisedWeeklyVideoCodesFor(weeks: List<Int>): List<WeeklyVideoCodes> {
-        return weeks.map { week ->
-            val codes = mutableListOf<String>()
-            when (calculateTargetFibersFor(week - 1)) {
-                ProfileManager.TargetFibersValues.Slow ->
-                    WeeklyVideoExercises.PersonalisedVideo.Slow.values()
-                        .firstOrNull { it.week == week }
-                        ?.videos
-                        ?.toList()
-                        ?.let { codes.addAll(it) }
-
-                ProfileManager.TargetFibersValues.Fast ->
-                    WeeklyVideoExercises.PersonalisedVideo.Fast.values()
-                        .firstOrNull { it.week == week }
-                        ?.videos
-                        ?.toList()
-                        ?.let { codes.addAll(it) }
-
-                ProfileManager.TargetFibersValues.Both -> {
-                    val slow = WeeklyVideoExercises.PersonalisedVideo.Slow.values()
-                        .firstOrNull { it.week == week }
-                        ?.videos
-                        ?.toList() ?: emptyList()
-                    val fast = WeeklyVideoExercises.PersonalisedVideo.Fast.values()
-                        .firstOrNull { it.week == week }
-                        ?.videos
-                        ?.toList() ?: emptyList()
-                    codes.addAll((slow + fast).distinct())
-                }
-            }
-            WeeklyVideoCodes(week, codes, null)
-        }
-    }
 }
-
-
-
-

@@ -1,22 +1,20 @@
 package com.lifesensegroup.carin.view
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
-import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.databinding.ActivityExercisesBinding
-import com.lifesensegroup.carin.manager.ProfileManager
+import com.lifesensegroup.carin.enumeration.VideosGettingOption
+import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.TrainingManager
 import com.lifesensegroup.carin.model.HeaderEntity
 import com.lifesensegroup.carin.model.ListEntity
-import com.lifesensegroup.carin.model.VideoExercise
-import com.lifesensegroup.carin.enumeration.ProfileInfo
-import java.util.*
+import kotlin.concurrent.thread
 
 class ExercisesActivity : AppCompatActivity() {
 
@@ -29,62 +27,104 @@ class ExercisesActivity : AppCompatActivity() {
         binding = ActivityExercisesBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Show loading
-        binding.progressCircle.visibility = View.VISIBLE
+        Log.d("ExercisesActivity", "=== Starting ExercisesActivity ===")
 
-        // Close button
+        // Create test data if needed
+        DBManager.instance.createTestDataForExercises()
+
+        initializeUI()
+        loadExercises()
+    }
+
+    private fun initializeUI() {
         binding.btnClose.setOnClickListener { finish() }
+    }
 
-        // Load exercises based on app language
-        val exercisesList = buildVideoListFromJson()
+    private fun loadExercises() {
+        showLoading(true)
 
-        // Setup RecyclerView
-        adapter = VideoExercisesAdapter(isHistory = true, context = this, entitiesList = exercisesList)
+        thread {
+            try {
+                // Debug: Check cycles in database
+                val cycles = DBManager.instance.getCycles()
+                Log.d("ExercisesActivity", "Found ${cycles.size} cycles in database")
+                cycles.forEach { cycle ->
+                    Log.d("ExercisesActivity", "Cycle ${cycle.number}: finished=${cycle.isFinished}, start=${cycle.startDate}")
+                }
+
+                // Get training week
+                val currentWeek = TrainingManager.getTrainingWeek()
+                Log.d("ExercisesActivity", "Training Week calculated: $currentWeek")
+
+                // Get exercises
+                val exercises = TrainingManager.getVideoExercises(VideosGettingOption.Current)
+                Log.d("ExercisesActivity", "Loaded ${exercises.size} exercises for week $currentWeek")
+
+                exercises.forEach { exercise ->
+                    Log.d("ExercisesActivity", "Exercise: ${exercise.code} - ${exercise.title}")
+                }
+
+                runOnUiThread {
+                    showLoading(false)
+
+                    if (exercises.isEmpty()) {
+                        Toast.makeText(
+                            this@ExercisesActivity,
+                            "No exercises found for week $currentWeek. Check JSON files.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                        Log.e("ExercisesActivity", "ERROR: No exercises loaded!")
+                    } else {
+                        Toast.makeText(
+                            this@ExercisesActivity,
+                            "Loaded ${exercises.size} exercises for week $currentWeek",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                    setupRecyclerView(currentWeek, exercises)
+                }
+            } catch (e: Exception) {
+                Log.e("ExercisesActivity", "ERROR loading exercises: ${e.message}", e)
+                e.printStackTrace()
+
+                runOnUiThread {
+                    showLoading(false)
+                    Toast.makeText(
+                        this@ExercisesActivity,
+                        "Error: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    private fun setupRecyclerView(week: Int, videos: List<com.lifesensegroup.carin.model.VideoExercise>) {
+        val entitiesList = mutableListOf<ListEntity>()
+
+        // Add header
+        entitiesList.add(HeaderEntity(week = week))
+
+        // Add videos
+        entitiesList.addAll(videos)
+
+        adapter = VideoExercisesAdapter(
+            isHistory = false,
+            context = this,
+            entitiesList = entitiesList
+        )
+
         binding.rvVideos.layoutManager = LinearLayoutManager(this)
         binding.rvVideos.adapter = adapter
 
-        // Hide loading
-        binding.progressCircle.visibility = View.GONE
+        // Update title
+        binding.tvExercisesTitle.text = getString(R.string.week, week)
+
+        Log.d("ExercisesActivity", "Displaying ${videos.size} videos for week $week")
     }
 
-    private fun buildVideoListFromJson(): List<ListEntity> {
-        val list = mutableListOf<ListEntity>()
-
-        // Add header with current week
-        val currentWeek = ProfileManager.instance.get(ProfileInfo.IntType.CURRENT_WEEK)
-        list.add(HeaderEntity(week = currentWeek))
-
-        try {
-            // Determine app language
-            val language = Locale.getDefault().language.lowercase(Locale.getDefault())
-            val jsonFileName = when (language) {
-                "ja" -> "ja_standard_exercises.json"
-                "ko" -> "KR_standard_exercises.json"
-                "it" -> "it_standard_exercises.json"
-                "nl" -> "nl_standard_exercises.json"
-                "pl" -> "pl_standard_exercises.json"
-                "sv" -> "sv_standard_exercises.json"
-                "zh", "zh-tw" -> "zh-TW_standard_exercises.json"
-                else -> "en_standard_exercises1.json"
-            }
-
-            // Load JSON from assets
-            val jsonString = assets.open(jsonFileName)
-                .bufferedReader()
-                .use { it.readText() }
-
-            val gson = Gson()
-            val typeToken = object : TypeToken<List<VideoExercise>>() {}.type
-            val exercises: List<VideoExercise> = gson.fromJson(jsonString, typeToken)
-
-            // Add exercises to list
-            list.addAll(exercises)
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Toast.makeText(this, "Failed to load exercises", Toast.LENGTH_LONG).show()
-        }
-
-        return list
+    private fun showLoading(show: Boolean) {
+        binding.progressCircle.visibility = if (show) View.VISIBLE else View.GONE
     }
 }
