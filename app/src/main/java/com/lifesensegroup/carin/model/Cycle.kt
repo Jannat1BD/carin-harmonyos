@@ -8,7 +8,7 @@ import com.lifesensegroup.carin.manager.DBManager
 @Entity
 data class Cycle(
     @Id var id: Long = 0,
-    var number: Long? = null,      // cycle number as Long
+    var number: Long = 0,      // Changed from Long? to Long
     var startDate: Date? = null,
     var endDate: Date? = null,
     var isFinished: Boolean = false

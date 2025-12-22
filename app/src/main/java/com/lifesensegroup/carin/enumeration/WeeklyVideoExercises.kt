@@ -13,6 +13,7 @@ object WeeklyVideoExercises {
         Week3(3, arrayOf("12", "13")),
         Week4(4, arrayOf("14", "15", "16")),
         Week5(5, arrayOf("17", "18")),
+        
         Week6(6, arrayOf("19", "20")),
         Week7(7, arrayOf("21", "22")),
         Week8(8, arrayOf("23", "24"))

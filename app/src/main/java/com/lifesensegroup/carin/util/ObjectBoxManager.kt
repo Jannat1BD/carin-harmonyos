@@ -42,6 +42,7 @@ object ObjectBoxManager {
         return cycleBox.get(id)
     }
 
+    @JvmStatic
     fun getCycleByNumber(number: Long): Cycle? {
         return cycleBox.query()
             .equal(Cycle_.number, number)
@@ -53,6 +54,7 @@ object ObjectBoxManager {
         return cycleBox.all
     }
 
+    @JvmStatic
     fun getCyclesSortedByNumber(ascending: Boolean = true): List<Cycle> {
         val queryBuilder = cycleBox.query()
         return if (ascending) {
@@ -169,7 +171,7 @@ object ObjectBoxManager {
 
     fun getLeaksForCycle(cycleNumber: Int): List<Leak> {
         return leakBox.query()
-            .equal(Leak_.cycleNumber, cycleNumber.toLong())  // FIXED: Convert Int to Long
+            .equal(Leak_.cycleNumber, cycleNumber.toLong())
             .build()
             .find()
     }
@@ -261,8 +263,8 @@ object ObjectBoxManager {
             // Create cycle 1 (finished - week 1 completed)
             val cycle1 = Cycle(
                 number = 1,
-                startDate = java.util.Date(System.currentTimeMillis() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
-                endDate = java.util.Date(System.currentTimeMillis() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+                startDate = java.util.Date(System.currentTimeMillis() - 2 * 24 * 60 * 60 * 1000),
+                endDate = java.util.Date(System.currentTimeMillis() - 1 * 24 * 60 * 60 * 1000),
                 isFinished = true
             )
             addCycle(cycle1)
@@ -270,8 +272,8 @@ object ObjectBoxManager {
             // Create cycle 2 (current - week 2)
             val cycle2 = Cycle(
                 number = 2,
-                startDate = java.util.Date(System.currentTimeMillis() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
-                endDate = java.util.Date(System.currentTimeMillis()), // today
+                startDate = java.util.Date(System.currentTimeMillis() - 1 * 24 * 60 * 60 * 1000),
+                endDate = java.util.Date(System.currentTimeMillis()),
                 isFinished = false
             )
             addCycle(cycle2)

@@ -63,7 +63,12 @@ dependencies {
 
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
    // implementation 'com.google.android.material:material:1.12.0'
-    implementation 'com.google.android.material:material:1.0.0'
+   // implementation 'com.google.android.material:material:1.0.0'
+    implementation 'com.google.android.material:material:1.11.0'  // Updated from 1.0.0
+
+    // Material Calendar View - USE THIS VERSION
+    implementation 'com.prolificinteractive:material-calendarview:1.2.0'
+
    // implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
    // implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
@@ -71,7 +76,7 @@ dependencies {
 
     implementation 'org.jetbrains.kotlin:kotlin-stdlib'
    // implementation 'com.prolificinteractive:material-calendarview:1.4.3'
-    implementation 'com.prolificinteractive:material-calendarview:1.2.0'
+  //  implementation 'com.prolificinteractive:material-calendarview:1.2.0'
   //  implementation 'com.txusballesteros:FitChart:1.0'  // https://github.com/txusballesteros/fit-chart
    // implementation 'com.jakewharton:butterknife:10.2.3'
     implementation 'com.jakewharton:butterknife:10.1.0'

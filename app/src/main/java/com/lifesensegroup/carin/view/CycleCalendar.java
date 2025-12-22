@@ -1,43 +1,39 @@
 package com.lifesensegroup.carin.view;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.IntentFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.AppCompatImageButton;
-import androidx.appcompat.widget.AppCompatImageView;
 import android.text.style.LineBackgroundSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.View;
 
-import com.lifesensegroup.carin.model.Appl;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatImageButton;
+
+import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.Setting;
+import com.lifesensegroup.carin.manager.CycleManager;
+import com.lifesensegroup.carin.manager.SettingsManager;
+import com.lifesensegroup.carin.model.Appl;
+import com.lifesensegroup.carin.model.Cycle;
+import com.lifesensegroup.carin.util.ObjectBoxManager;
 import com.prolificinteractive.materialcalendarview.CalendarDay;
 import com.prolificinteractive.materialcalendarview.DayViewDecorator;
 import com.prolificinteractive.materialcalendarview.DayViewFacade;
 import com.prolificinteractive.materialcalendarview.MaterialCalendarView;
 import com.prolificinteractive.materialcalendarview.format.TitleFormatter;
 import com.prolificinteractive.materialcalendarview.spans.DotSpan;
-import com.lifesensegroup.carin.R;
-import com.lifesensegroup.carin.manager.CycleManager;
-//import com.lifesensegroup.carin.manager.DBManager;
-import com.lifesensegroup.carin.manager.SettingsManager;
-import com.lifesensegroup.carin.model.Cycle;
-import android.text.style.StyleSpan;
-import android.text.style.RelativeSizeSpan;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
-
-//import io.realm.Sort;
 
 public class CycleCalendar extends AppCompatActivity {
 
@@ -49,78 +45,135 @@ public class CycleCalendar extends AppCompatActivity {
         setContentView(R.layout.activity_calendar);
 
         btnClose = findViewById(R.id.btnClose);
-        
         btnClose.setOnClickListener((view) -> finish());
 
         MaterialCalendarView cal = findViewById(R.id.calendarView);
         cal.setShowOtherDates(MaterialCalendarView.SHOW_ALL);
         cal.setSelectionMode(MaterialCalendarView.SELECTION_MODE_NONE);
-        cal.setArrowColor(R.color.lightViolet);
         cal.setTitleFormatter(new MonthFormatter(getApplicationContext()));
+
+        // Match old code exactly - use Calendar objects for setMinimumDate/setMaximumDate
         if(SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber) > 0) {
-           // Cycle cycle = DBManager.instance.getCycle(1);
-            Calendar date = Calendar.getInstance();
-           // date.setTime(cycle.getStartDate());
-            cal.setMinimumDate(date);
-            date.add(Calendar.DAY_OF_MONTH, 200);
-            cal.setMaximumDate(date);
+            // Get cycle 1 from ObjectBox (matches old DBManager.instance.getCycle(1))
+            Cycle cycle = ObjectBoxManager.getCycleByNumber(1);
+            if (cycle != null && cycle.getStartDate() != null) {
+                Calendar date = Calendar.getInstance();
+                date.setTime(cycle.getStartDate());
+
+                // Version 1.2.0 uses Calendar objects, not CalendarDay
+                cal.setMinimumDate(date);
+
+                date.add(Calendar.DAY_OF_MONTH, 200);
+                cal.setMaximumDate(date);
+
+                createDecorators(cal, Appl.context());
+
+                Log.d("CycleCalendar", "Set calendar range: start=" + cycle.getStartDate() +
+                        ", end=" + date.getTime());
+            } else {
+                Log.e("CycleCalendar", "Cycle 1 not found or has no start date!");
+                // Fallback to current date if no start date
+                Calendar now = Calendar.getInstance();
+                cal.setMinimumDate(now);
+                now.add(Calendar.DAY_OF_MONTH, 200);
+                cal.setMaximumDate(now);
+                createDecorators(cal, Appl.context());
+            }
+        } else {
+            // If no cycles exist, create a default range
+            Log.d("CycleCalendar", "No cycles found, using default date range");
+            Calendar now = Calendar.getInstance();
+            cal.setMinimumDate(now);
+            now.add(Calendar.DAY_OF_MONTH, 200);
+            cal.setMaximumDate(now);
             createDecorators(cal, Appl.context());
         }
     }
 
-    // ToDo FRA: To test well, it crashes if I change date
-    public void createDecorators(MaterialCalendarView cal, Context applicationContext){
+    // FIXED: Correct date classification logic - each day is evaluated individually
+    public void createDecorators(MaterialCalendarView cal, Context applicationContext) {
         Calendar now = Calendar.getInstance();
         ArrayList<CalendarDay> past = new ArrayList<>();
         ArrayList<CalendarDay> present = new ArrayList<>();
         ArrayList<CalendarDay> future = new ArrayList<>();
         float density = this.getResources().getDisplayMetrics().density;
-        boolean isPast = true;
 
-      //  List<Cycle> cycles = DBManager.instance.getCycles(Sort.ASCENDING);
+        // Get cycles from ObjectBox
+        List<Cycle> cycles = ObjectBoxManager.getCyclesSortedByNumber(true);
+        Log.d("CycleCalendar", "createDecorators: Processing " + cycles.size() + " cycles");
         int middleCycleDay = CycleManager.DAYS_PER_CYCLE / 2;
 
-        Calendar cycleDate = Calendar.getInstance();
+        // Get today's date components for comparison
+        int currentYear = now.get(Calendar.YEAR);
+        int currentMonth = now.get(Calendar.MONTH);
+        int currentDay = now.get(Calendar.DAY_OF_MONTH);
 
-      //  for (Cycle cycle : cycles){
-         //   cycleDate.setTime(cycle.getStartDate());
-          //  for (int day = 0; day <= CycleManager.DAYS_PER_CYCLE; day++){
-           //     if (day == middleCycleDay){
-            //       ArrayList<CalendarDay> labelDay = new ArrayList<>();
-             //       labelDay.add(new CalendarDay(cycleDate));
-             //       cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay, cycle.getNumber(), density, Appl.context()));
-              //  }
-              //  if (isPast){
-                 //   int dayCycle = cycleDate.get(Calendar.DAY_OF_MONTH);
-                 //   int dayNow = now.get(Calendar.DAY_OF_MONTH);
-                 //   if(dayCycle == dayNow){
-                   //     int monthCycle = cycleDate.get(Calendar.MONTH);
-                    //    int monthNow = now.get(Calendar.MONTH);
-                    //    if(monthCycle == monthNow)
-                      //      present.add(new CalendarDay(cycleDate));
-                     //   isPast = false;
-                  //  } else
-                    //    past.add(new CalendarDay(cycleDate));
-              //  } else {
-               //     future.add(new CalendarDay(cycleDate));
-              //  }
-                //cycleDate.add(Calendar.DAY_OF_MONTH, 1);
-          //  }
-      //  }
+        for (Cycle cycle : cycles) {
+            if (cycle.getStartDate() == null) {
+                Log.w("CycleCalendar", "Skipping cycle #" + cycle.getNumber() + " (no start date)");
+                continue;
+            }
+
+            Calendar cycleDate = Calendar.getInstance();
+            cycleDate.setTime(cycle.getStartDate());
+
+            for (int day = 0; day <= CycleManager.DAYS_PER_CYCLE; day++) {
+                CalendarDay calendarDay = CalendarDay.from(cycleDate);
+
+                // Log for debugging
+                Log.d("CycleCalendar", "Processing: " + cycleDate.getTime() +
+                        " vs Today: " + now.getTime());
+
+                // Add label for middle day of each cycle
+                if (day == middleCycleDay) {
+                    ArrayList<CalendarDay> labelDay = new ArrayList<>();
+                    labelDay.add(calendarDay);
+                    Long cycleNum = cycle.getNumber();
+                    int cycleNumberInt = (cycleNum != null) ? cycleNum.intValue() : 0;
+                    cal.addDecorator(new CycleDayDecorator(CycleDayDecorator.LABEL, labelDay,
+                            cycleNumberInt, density, Appl.context()));
+                }
+
+                // FIXED: Proper date comparison - each day is evaluated independently
+                int year = cycleDate.get(Calendar.YEAR);
+                int month = cycleDate.get(Calendar.MONTH);
+                int dayOfMonth = cycleDate.get(Calendar.DAY_OF_MONTH);
+
+                if (year == currentYear && month == currentMonth && dayOfMonth == currentDay) {
+                    // This is today
+                    present.add(calendarDay);
+                    Log.d("CycleCalendar", "Marked as PRESENT: " + cycleDate.getTime());
+                } else if (cycleDate.before(now)) {
+                    // This is in the past (before today)
+                    past.add(calendarDay);
+                    Log.d("CycleCalendar", "Marked as PAST: " + cycleDate.getTime());
+                } else {
+                    // This is in the future (after today)
+                    future.add(calendarDay);
+                    Log.d("CycleCalendar", "Marked as FUTURE: " + cycleDate.getTime());
+                }
+
+                // Move to next day
+                cycleDate.add(Calendar.DAY_OF_MONTH, 1);
+            }
+        }
+
+        Log.d("CycleCalendar", "Classification results - Past: " + past.size() +
+                ", Present: " + present.size() + ", Future: " + future.size());
 
         ArrayList<CycleDayDecorator> decorators = new ArrayList<>();
         decorators.add(new CycleDayDecorator(CycleDayDecorator.PAST, past, density, applicationContext));
-        if(!present.isEmpty()){
+        if (!present.isEmpty()) {
             decorators.add(new CycleDayDecorator(CycleDayDecorator.PRESENT, present, density, applicationContext));
         }
         decorators.add(new CycleDayDecorator(CycleDayDecorator.FUTURE, future, density, applicationContext));
 
-        // FRA: Prepare the decorator for the current day
+        // Highlight current day with OneDayDecorator
         OneDayDecorator oneDayDecorator = new OneDayDecorator();
         oneDayDecorator.setDate(new Date());
         cal.addDecorator(oneDayDecorator);
 
-        // FRA: Prepare the decorator for the cycles
+        // Add all decorators to calendar
         cal.addDecorators(decorators);
     }
 }
@@ -147,7 +200,7 @@ class CycleDayDecorator implements DayViewDecorator {
                 this.color = applicationContext.getResources().getColor(R.color.lifesense_light_purple);
                 break;
             case PRESENT:
-                this.color = applicationContext.getResources().getColor(R.color.lifesense_dark_purple);//Color.parseColor("#947D8F");
+                this.color = applicationContext.getResources().getColor(R.color.lifesense_dark_purple);
                 break;
             case FUTURE:
                 this.color = Color.LTGRAY;
@@ -177,12 +230,6 @@ class CycleDayDecorator implements DayViewDecorator {
     @Override
     public void decorate(DayViewFacade view) {
         if(type == LABEL){
-//            TextView cycleLabel = new TextView(applicationContext);
-//            cycleLabel.setText("Cycle " + 1);
-//            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-//            params.setMargins(0,0,0,10);
-//            params.gravity = Gravity.CENTER;
-//            cycleLabel.setLayoutParams(params);
             view.addSpan(new TextSpan(cycleNumber, density, applicationContext));
             return;
         }
@@ -272,7 +319,8 @@ class TextSpan implements LineBackgroundSpan {
             paint.setColor(color);
         }
 
-        canvas.drawText(String.format(context.getResources().getString(R.string.day), cycleNumber), (left + 8 * density), (top - 8 * density), paint);
+        canvas.drawText(String.format(context.getResources().getString(R.string.day), cycleNumber),
+                (left + 8 * density), (top - 8 * density), paint);
         paint.setColor(oldColor);
     }
 }
@@ -319,7 +367,7 @@ class MonthFormatter implements TitleFormatter{
     }
 }
 
-// FRA: Highlight the desired day (bold and slightly bigger)
+// Highlight the desired day (bold and slightly bigger)
 class OneDayDecorator implements DayViewDecorator {
 
     private CalendarDay date;
@@ -340,6 +388,7 @@ class OneDayDecorator implements DayViewDecorator {
     }
 
     public void setDate(Date date) {
+        // For version 1.2.0, CalendarDay.from() accepts Date
         this.date = CalendarDay.from(date);
     }
 }
