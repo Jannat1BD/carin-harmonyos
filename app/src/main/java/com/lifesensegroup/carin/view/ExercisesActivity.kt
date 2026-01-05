@@ -12,8 +12,10 @@ import com.lifesensegroup.carin.databinding.ActivityExercisesBinding
 import com.lifesensegroup.carin.enumeration.VideosGettingOption
 import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.TrainingManager
+import com.lifesensegroup.carin.model.ButtonEntity
 import com.lifesensegroup.carin.model.HeaderEntity
 import com.lifesensegroup.carin.model.ListEntity
+import com.lifesensegroup.carin.model.VideoExercise
 import kotlin.concurrent.thread
 
 class ExercisesActivity : AppCompatActivity() {
@@ -29,8 +31,8 @@ class ExercisesActivity : AppCompatActivity() {
 
         Log.d("ExercisesActivity", "=== Starting ExercisesActivity ===")
 
-        // Create test data if needed
-        DBManager.instance.createTestDataForExercises()
+        // REMOVED: DBManager.instance.createTestDataForExercises()
+        // User will now start fresh with week 1
 
         initializeUI()
         loadExercises()
@@ -64,6 +66,15 @@ class ExercisesActivity : AppCompatActivity() {
                     Log.d("ExercisesActivity", "Exercise: ${exercise.code} - ${exercise.title}")
                 }
 
+                // Check for past videos (for history button)
+                val pastVideos = TrainingManager.getVideoExercises(VideosGettingOption.Past)
+                Log.d("ExercisesActivity", "Past videos count: ${pastVideos.size}")
+
+                // History button should ONLY show when week > 1
+                val shouldShowHistoryButton = currentWeek > 1 && pastVideos.isNotEmpty()
+                Log.d("ExercisesActivity", "Should show history button: $shouldShowHistoryButton")
+                Log.d("ExercisesActivity", "Week $currentWeek > 1 = ${currentWeek > 1}")
+
                 runOnUiThread {
                     showLoading(false)
 
@@ -77,12 +88,12 @@ class ExercisesActivity : AppCompatActivity() {
                     } else {
                         Toast.makeText(
                             this@ExercisesActivity,
-                            "Loaded ${exercises.size} exercises for week $currentWeek",
+                            "Week $currentWeek: ${exercises.size} exercises loaded",
                             Toast.LENGTH_SHORT
                         ).show()
                     }
 
-                    setupRecyclerView(currentWeek, exercises)
+                    setupRecyclerView(currentWeek, exercises, shouldShowHistoryButton)
                 }
             } catch (e: Exception) {
                 Log.e("ExercisesActivity", "ERROR loading exercises: ${e.message}", e)
@@ -100,7 +111,11 @@ class ExercisesActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupRecyclerView(week: Int, videos: List<com.lifesensegroup.carin.model.VideoExercise>) {
+    private fun setupRecyclerView(
+        week: Int,
+        videos: List<VideoExercise>,
+        shouldShowHistoryButton: Boolean = false
+    ) {
         val entitiesList = mutableListOf<ListEntity>()
 
         // Add header
@@ -108,6 +123,14 @@ class ExercisesActivity : AppCompatActivity() {
 
         // Add videos
         entitiesList.addAll(videos)
+
+        // Add history button ONLY if week > 1
+        if (shouldShowHistoryButton) {
+            Log.d("ExercisesActivity", "Adding history button (Week $week > 1)")
+            entitiesList.add(ButtonEntity())
+        } else {
+            Log.d("ExercisesActivity", "No history button (Week $week)")
+        }
 
         adapter = VideoExercisesAdapter(
             isHistory = false,

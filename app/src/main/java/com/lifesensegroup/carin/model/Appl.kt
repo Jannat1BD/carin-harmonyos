@@ -8,6 +8,7 @@ import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.OtherMigrationsManager
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.model.Appl
 
 class Appl : Application() {
 

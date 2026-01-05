@@ -1,51 +1,69 @@
 package com.lifesensegroup.carin.manager
 
+import android.util.Log
 import com.lifesensegroup.carin.model.Cycle
 
 class ProgressManager {
 
-    init {
-        instance = this
-    }
-
     companion object {
         @JvmStatic
-        lateinit var instance: ProgressManager
-    }
-
-    private val cycles = mutableListOf<Cycle>() // In-memory list to manage cycles
-
-    fun addCycle(cycle: Cycle) {
-        cycles.add(cycle)
+        val instance: ProgressManager by lazy { ProgressManager() }
+        private const val TAG = "ProgressManager"
     }
 
     fun calculateProgressFor(cycle: Cycle): Int {
-        val wetTime = cycle.getWetTime()
+        return try {
+            val wetTime = cycle.getWetTime()
 
-        // Filter out cycles that were completed before the given cycle
-        val previousCycles = cycles.filter { it.number != null && (cycle.number ?: 0L) > it.number!! }
+            // Get previous cycles from ObjectBox database via DBManager
+            val previousCycles = DBManager.instance.getCyclesPreviousTo(cycle)
 
-        if (previousCycles.isEmpty()) return 0
+            if (previousCycles.isEmpty()) return 0
 
-        var totalWetTime = previousCycles.sumOf { it.getWetTime() }
+            var totalWetTime = previousCycles.sumOf { it.getWetTime() }
 
-        // Avoid division by zero
-        if (totalWetTime == 0L) totalWetTime = 1L
+            // Avoid division by zero
+            if (totalWetTime == 0L) totalWetTime = 1L
 
-        var progressPercentage = (100 - (wetTime * 100 / totalWetTime)).toInt()
-        if (progressPercentage < 0) progressPercentage = 0
-        if (progressPercentage > 100) progressPercentage = 100
-        return progressPercentage
+            var progressPercentage = (100 - (wetTime * 100 / totalWetTime)).toInt()
+
+            // Ensure progress is between 0-100
+            when {
+                progressPercentage < 0 -> 0
+                progressPercentage > 100 -> 100
+                else -> progressPercentage
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error calculating progress", e)
+            0
+        }
     }
 
     fun getProgressToShow(): Int? {
-        val lastFinishedCycle = cycles.filter { it.isFinished && it.number != null }
-            .maxByOrNull { it.number!! }
-            ?: return null
+        return try {
+            // Get last finished cycle from ObjectBox via DBManager
+            val lastFinishedCycle = DBManager.instance.getLastFinishedCycle() ?: return null
 
-        return when (lastFinishedCycle.number) {
-            1L -> null
-            else -> lastFinishedCycle.getProgress()
+            return when (lastFinishedCycle.number) {
+                1L -> null
+                else -> lastFinishedCycle.getProgress()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error getting progress to show", e)
+            null
+        }
+    }
+
+    fun calculateAverageWetTime(): Long {
+        return try {
+            val cycles = DBManager.instance.getAllCycles()
+            if (cycles.isEmpty()) return 0L
+
+            val totalWetTime = cycles.sumOf { it.getWetTime() }
+            totalWetTime / cycles.size
+        } catch (e: Exception) {
+            Log.e(TAG, "Error calculating average wet time", e)
+            0L
         }
     }
 }
