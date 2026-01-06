@@ -42,15 +42,12 @@ class Home : AppCompatActivity() {
         Utils.askForAccessFineLocationPermission(this)
         NotificationsManager.getInstance().init(Appl.context())
 
-        // Initialize ObjectBox and DBManager
+        // Initialize ObjectBox
         ObjectBoxManager.init(this)
-       // DBManager.initialize()
 
-        // Initialize CycleManager
-        CycleManager.instance.initialize()
         setButtonsListeners()
 
-// Check if already measuring when app starts
+        // Check if already measuring when app starts
         if (CycleManager.instance.isMeasuring()) {
             binding.fabStartMeasuring.visibility = View.GONE
         }
@@ -148,7 +145,6 @@ class Home : AppCompatActivity() {
         }
     }
 
-
     private fun setButtonsListeners() {
         binding.btnSync.setOnClickListener {
             if (!CycleManager.instance.isMeasuring()) {
@@ -193,24 +189,20 @@ class Home : AppCompatActivity() {
                     // Start syncing and measuring ONLY if user clicks Start
                     SensorManager.getInstance().startSync()
 
-                    val newCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber) + 1
+                    // Use CycleManager to create the new cycle (it handles automatic numbering)
+                    val newCycle = CycleManager.instance.createNewCycle()
 
-                    // Create cycle with endDate
-                    val newCycle = Cycle(
-                        number = newCycleNumber.toLong(),
-                        startDate = Date(),
-                        endDate = Date(Date().time + 24 * 60 * 60 * 1000), // Always set this
-                        isFinished = false
+                    // Update settings
+                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+                    SettingsManager.instance.set(
+                        Setting.IntType.LastCycleNumber,
+                        (newCycle.number ?: 1L).toInt()
                     )
 
-                    CycleManager.instance.addCycle(newCycle)
-                    DBManager.instance.addCycle(newCycle)
-                    ObjectBoxManager.addCycle(newCycle)
-
-                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-                    SettingsManager.instance.set(Setting.IntType.LastCycleNumber, newCycleNumber)
                     // Hide the button immediately
                     binding.fabStartMeasuring.visibility = View.GONE
+
+                    Log.d("Home", "Created new cycle ${newCycle.number} with start date: ${newCycle.startDate}")
                 }
                 .setNegativeButton(R.string.cancel) { dialog, _ ->
                     dialog.dismiss()
@@ -228,8 +220,15 @@ class Home : AppCompatActivity() {
     }
 
     private fun loadLastCycleProgress() {
-        val cycle = DBManager.instance.getLastCycle() ?: return
-        val drinks: List<Drink> = ObjectBoxManager.getDrinksForCycle(cycle.number ?: 0L)
+        // Get the last cycle from CycleManager
+        val cycle = CycleManager.instance.getLastCycle() ?: return
+
+        // Get drinks for this cycle
+        val drinks = cycle.number?.let { cycleNumber ->
+            ObjectBoxManager.getDrinksForCycle(cycleNumber)
+        } ?: emptyList()
+
+        // Calculate progress
         val progress = drinks.sumOf { it.quantity ?: 0L }.toInt()
         binding.progressDonut.progress = progress
         binding.tvProgress.text = getString(R.string.progress, progress)
@@ -249,8 +248,13 @@ class Home : AppCompatActivity() {
         when (CycleManager.instance.getMeasuringState()) {
             MeasuringState.ShouldMeasure -> {
                 binding.fabStartMeasuring.apply {
+                    visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
+                    setOnClickListener {
+                        // Show the start measuring dialog
+                        showStartMeasuringDialog()
+                    }
                 }
             }
             MeasuringState.ShouldNotMeasure -> {
@@ -258,12 +262,62 @@ class Home : AppCompatActivity() {
                     visibility = View.VISIBLE
                     elevation = 0f
                     setBackgroundButtonColor(resources.getColor(R.color.grey226))
-                    setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
+                    setOnClickListener {
+                        Utils.showShouldNotMeasureDialog(this@Home)
+                    }
                 }
             }
-            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
+            MeasuringState.Measuring -> {
+                binding.fabStartMeasuring.visibility = View.GONE
+            }
         }
     }
+
+    private fun showStartMeasuringDialog() {
+        binding.fabStartMeasuring.visibility = View.GONE
+
+        val dialog = AlertDialog.Builder(this@Home)
+            .setTitle(R.string.start_measuring)
+            .setMessage(R.string.start_measuring_details)
+            .setPositiveButton(R.string.start) { _, _ ->
+                try {
+                    Log.d("Home", "Starting measurement process...")
+
+                    SensorManager.getInstance().startSync()
+                    Log.d("Home", "Sensor sync started")
+
+                    val newCycle = CycleManager.instance.createNewCycle()
+                    Log.d("Home", "New cycle created: number=${newCycle.number}")
+
+                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+                    val cycleNumber = (newCycle.number ?: 1L).toInt()
+                    SettingsManager.instance.set(Setting.IntType.LastCycleNumber, cycleNumber)
+                    Log.d("Home", "Settings updated: cycleNumber=$cycleNumber")
+
+                    binding.fabStartMeasuring.visibility = View.GONE
+
+                    Log.d("Home", "Measurement started successfully")
+
+                } catch (e: Exception) {
+                    Log.e("Home", "Error in measurement start: ${e.message}", e)
+                    e.printStackTrace()
+                    Toast.makeText(
+                        this@Home,
+                        "Error starting measurement: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    binding.fabStartMeasuring.visibility = View.VISIBLE
+                }
+            }
+            .setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+                binding.fabStartMeasuring.visibility = View.VISIBLE
+            }
+            .show()
+
+        dialog.customized()
+    }
+
 
     private fun setConnectionStatusBroadcastReceiver() {
         connectionStatusBroadcastReceiver = object : BroadcastReceiver() {
@@ -277,7 +331,7 @@ class Home : AppCompatActivity() {
 
     private fun setUISensorConnected() {
         val isConnected = SensorManager.getInstance().isConnected
-        Log.d("HOME_DEBUG", "Sensor connected: $isConnected") // Add logging
+        Log.d("HOME_DEBUG", "Sensor connected: $isConnected")
         binding.imgConnected.visibility = if (isConnected) View.VISIBLE else View.INVISIBLE
     }
 

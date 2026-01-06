@@ -40,16 +40,31 @@ class DBManager private constructor() {
         return ObjectBoxManager.getCycleById(id)
     }
 
+    // Create a cycle with specific number (called by CycleManager)
     fun createCycle(number: Long, startDate: Date): Cycle {
+        val endDate = Date(startDate.time + CycleManager.MILLIS_IN_CYCLE)
+
         val newCycle = Cycle(
             number = number,
             startDate = startDate,
-            endDate = calculateEndDate(startDate),
+            endDate = endDate,
             isFinished = false
         )
         ObjectBoxManager.addCycle(newCycle)
         return newCycle
     }
+
+    // Helper to get next cycle number
+    fun getNextCycleNumber(): Long {
+        val allCycles = getCycles()
+        return if (allCycles.isEmpty()) {
+            1L
+        } else {
+            val maxNumber = allCycles.maxOfOrNull { it.number ?: 0L } ?: 0L
+            maxNumber + 1
+        }
+    }
+
 
     private fun calculateEndDate(startDate: Date): Date {
         val calendar = Calendar.getInstance()

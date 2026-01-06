@@ -10,10 +10,11 @@ import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
 import com.lifesensegroup.carin.databinding.ActivityExercisesBinding
 import com.lifesensegroup.carin.enumeration.VideosGettingOption
-import com.lifesensegroup.carin.manager.DBManager
 import com.lifesensegroup.carin.manager.TrainingManager
+import com.lifesensegroup.carin.model.ButtonEntity
 import com.lifesensegroup.carin.model.HeaderEntity
 import com.lifesensegroup.carin.model.ListEntity
+import com.lifesensegroup.carin.model.VideoExercise
 import kotlin.concurrent.thread
 
 class ExercisesActivity : AppCompatActivity() {
@@ -29,15 +30,16 @@ class ExercisesActivity : AppCompatActivity() {
 
         Log.d("ExercisesActivity", "=== Starting ExercisesActivity ===")
 
-        // Create test data if needed
-        DBManager.instance.createTestDataForExercises()
-
         initializeUI()
         loadExercises()
     }
 
     private fun initializeUI() {
         binding.btnClose.setOnClickListener { finish() }
+
+        // Set title initially
+        val currentWeek = TrainingManager.getTrainingWeek()
+        binding.tvExercisesTitle.text = getString(R.string.week, currentWeek)
     }
 
     private fun loadExercises() {
@@ -45,44 +47,37 @@ class ExercisesActivity : AppCompatActivity() {
 
         thread {
             try {
-                // Debug: Check cycles in database
-                val cycles = DBManager.instance.getCycles()
-                Log.d("ExercisesActivity", "Found ${cycles.size} cycles in database")
-                cycles.forEach { cycle ->
-                    Log.d("ExercisesActivity", "Cycle ${cycle.number}: finished=${cycle.isFinished}, start=${cycle.startDate}")
-                }
-
-                // Get training week
+                // Get current training week (this is already capped at MAX_WEEKS_NUMBER)
                 val currentWeek = TrainingManager.getTrainingWeek()
-                Log.d("ExercisesActivity", "Training Week calculated: $currentWeek")
+                Log.d("ExercisesActivity", "Training Week: $currentWeek")
 
-                // Get exercises
+                // Get exercises for current week ONLY
+                // This follows the old logic - only show current week videos
                 val exercises = TrainingManager.getVideoExercises(VideosGettingOption.Current)
                 Log.d("ExercisesActivity", "Loaded ${exercises.size} exercises for week $currentWeek")
 
-                exercises.forEach { exercise ->
-                    Log.d("ExercisesActivity", "Exercise: ${exercise.code} - ${exercise.title}")
-                }
+                // Check if we should show history button
+                // OLD LOGIC: Show history button if currentWeek > 1
+                val shouldShowHistoryButton = currentWeek > 1
+                Log.d("ExercisesActivity", "Should show history button (week > 1): $shouldShowHistoryButton")
 
                 runOnUiThread {
                     showLoading(false)
 
                     if (exercises.isEmpty()) {
+                        // This should not happen if JSON files are correct
                         Toast.makeText(
                             this@ExercisesActivity,
-                            "No exercises found for week $currentWeek. Check JSON files.",
+                            "No exercises found for week $currentWeek",
                             Toast.LENGTH_LONG
                         ).show()
-                        Log.e("ExercisesActivity", "ERROR: No exercises loaded!")
-                    } else {
-                        Toast.makeText(
-                            this@ExercisesActivity,
-                            "Loaded ${exercises.size} exercises for week $currentWeek",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
+                        Log.e("ExercisesActivity", "ERROR: No exercises loaded for week $currentWeek")
 
-                    setupRecyclerView(currentWeek, exercises)
+                        // Still setup recycler view with empty list
+                        setupRecyclerView(currentWeek, exercises, shouldShowHistoryButton)
+                    } else {
+                        setupRecyclerView(currentWeek, exercises, shouldShowHistoryButton)
+                    }
                 }
             } catch (e: Exception) {
                 Log.e("ExercisesActivity", "ERROR loading exercises: ${e.message}", e)
@@ -92,7 +87,7 @@ class ExercisesActivity : AppCompatActivity() {
                     showLoading(false)
                     Toast.makeText(
                         this@ExercisesActivity,
-                        "Error: ${e.message}",
+                        "Error loading exercises: ${e.message}",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -100,15 +95,26 @@ class ExercisesActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupRecyclerView(week: Int, videos: List<com.lifesensegroup.carin.model.VideoExercise>) {
+    private fun setupRecyclerView(
+        week: Int,
+        videos: List<VideoExercise>,
+        shouldShowHistoryButton: Boolean = false
+    ) {
         val entitiesList = mutableListOf<ListEntity>()
 
-        // Add header
+        // Add header - JUST LIKE OLD CODE
         entitiesList.add(HeaderEntity(week = week))
 
-        // Add videos
+        // Add videos - JUST LIKE OLD CODE
         entitiesList.addAll(videos)
 
+        // Add history button if week > 1 - JUST LIKE OLD CODE
+        if (shouldShowHistoryButton) {
+            Log.d("ExercisesActivity", "Adding history button (week $week > 1)")
+            entitiesList.add(ButtonEntity())
+        }
+
+        // Create adapter - JUST LIKE OLD CODE
         adapter = VideoExercisesAdapter(
             isHistory = false,
             context = this,
@@ -118,10 +124,12 @@ class ExercisesActivity : AppCompatActivity() {
         binding.rvVideos.layoutManager = LinearLayoutManager(this)
         binding.rvVideos.adapter = adapter
 
-        // Update title
+        // Update title - JUST LIKE OLD CODE
         binding.tvExercisesTitle.text = getString(R.string.week, week)
 
         Log.d("ExercisesActivity", "Displaying ${videos.size} videos for week $week")
+        Log.d("ExercisesActivity", "Entities list has ${entitiesList.size} items")
+        Log.d("ExercisesActivity", "History button included: $shouldShowHistoryButton")
     }
 
     private fun showLoading(show: Boolean) {

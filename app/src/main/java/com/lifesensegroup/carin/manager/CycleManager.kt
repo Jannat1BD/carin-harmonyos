@@ -12,30 +12,63 @@ import java.util.*
 class CycleManager private constructor() {
 
     companion object {
+        @JvmStatic
         val instance: CycleManager by lazy { CycleManager() }
         const val DAYS_PER_CYCLE = 1
+        const val MILLIS_IN_CYCLE = 1000L * 60 * 60 * 24 * DAYS_PER_CYCLE
     }
 
-    private val cycles = mutableListOf<Cycle>()
-    private var measuringCycle: Cycle? = null
-
     fun initialize() {
-        // This method can be called to refresh in-memory data if needed
-        // But we'll always check ObjectBox directly
+        // Optional: Can be used for any initialization logic
+        // Currently empty since ObjectBox is initialized elsewhere
     }
 
     fun createNewCycle(): Cycle {
+        val startDate = Date()
+        val endDate = Date(startDate.time + MILLIS_IN_CYCLE)
+
+        val nextNumber = getNextCycleNumber()
+
         val cycle = Cycle(
-            number = 0,
-            startDate = Date(),
+            number = nextNumber,
+            startDate = startDate,
+            endDate = endDate,
             isFinished = false
         )
+
         val id = ObjectBoxManager.addCycle(cycle)
         cycle.id = id
         return cycle
     }
 
-    fun getCycle(id: Long): Cycle? {
+    private fun getNextCycleNumber(): Long {
+        val allCycles = ObjectBoxManager.getAllCycles()
+        return if (allCycles.isEmpty()) {
+            1L
+        } else {
+            val maxNumber = allCycles.maxOfOrNull { it.number ?: 0L } ?: 0L
+            maxNumber + 1
+        }
+    }
+
+    fun addCycle(cycle: Cycle): Cycle {
+        // This method is for adding pre-existing cycles
+        // Ensure cycle has an end date if not set
+        val startDate = cycle.startDate  // Store in local variable
+        if (cycle.endDate == null && startDate != null) {
+            cycle.endDate = Date(startDate.time + MILLIS_IN_CYCLE)  // Use local variable
+        }
+
+        val id = ObjectBoxManager.addCycle(cycle)
+        cycle.id = id
+        return cycle
+    }
+
+    fun getCycle(number: Long): Cycle? {
+        return ObjectBoxManager.getCycleByNumber(number)
+    }
+
+    fun getCycleById(id: Long): Cycle? {
         return ObjectBoxManager.getCycleById(id)
     }
 
@@ -43,33 +76,66 @@ class CycleManager private constructor() {
         return ObjectBoxManager.getAllCycles()
     }
 
+    fun getCycles(sortAscending: Boolean = true): List<Cycle> {
+        return ObjectBoxManager.getCyclesSortedByNumber(sortAscending)
+    }
+
+    fun getLastCycle(): Cycle? {
+        return ObjectBoxManager.getActiveCycle() ?:
+        ObjectBoxManager.getAllCycles().maxByOrNull { it.startDate?.time ?: 0L }
+    }
+
+    fun getLastFinishedCycle(): Cycle? {
+        return ObjectBoxManager.getLastFinishedCycle()
+    }
+
     fun finishCyclesIfNeeded() {
         val now = Date()
         val allCycles = ObjectBoxManager.getAllCycles()
 
         allCycles.forEach { cycle ->
-            // Use the endDate property directly
-            if (!cycle.isFinished && cycle.endDate != null && now.after(cycle.endDate)) {
+            if (!cycle.isFinished) {
+                // Get both dates safely by storing in local variables
+                val startDate = cycle.startDate
+                val existingEndDate = cycle.endDate
+
+                // Calculate end date if not set
+                val endDate = existingEndDate ?: if (startDate != null) {
+                    Date(startDate.time + MILLIS_IN_CYCLE)
+                } else {
+                    null
+                }
+
+                if (endDate != null && now.after(endDate)) {
+                    cycle.isFinished = true
+                    ObjectBoxManager.updateCycle(cycle)
+                }
+            }
+        }
+    }
+
+    fun finishCyclesCarinMiniAndPro() {
+        val allCycles = ObjectBoxManager.getAllCycles()
+        val now = Date()
+
+        allCycles.forEach { cycle ->
+            if (!cycle.isFinished) {
                 cycle.isFinished = true
+                cycle.endDate = now
                 ObjectBoxManager.updateCycle(cycle)
             }
         }
     }
 
     fun isMeasuring(): Boolean {
-        // Check ObjectBox for any unfinished cycles
         return ObjectBoxManager.getActiveCycle() != null
-    }
-
-    // Optional: add a cycle manually
-    fun addCycle(cycle: Cycle) {
-        ObjectBoxManager.addCycle(cycle)
     }
 
     fun stopCycleForSensor() {
         val activeCycle = ObjectBoxManager.getActiveCycle()
         activeCycle?.let {
             it.isFinished = true
+            it.endDate = Date()
             ObjectBoxManager.updateCycle(it)
         }
     }
@@ -77,22 +143,16 @@ class CycleManager private constructor() {
     fun getMeasuringState(): MeasuringState {
         if (Testing.FAB_UNLOCKED) return MeasuringState.ShouldMeasure
 
-        // Check for active cycles
         if (isMeasuring()) return MeasuringState.Measuring
 
-        // Check last finished cycle using java.time API (replaces Joda-Time)
         val lastFinishedCycle = ObjectBoxManager.getAllCycles()
             .filter { it.isFinished }
             .maxByOrNull { it.startDate?.time ?: 0L }
 
-        // FIXED: Store startDate in a local variable to avoid smart cast error
         lastFinishedCycle?.let { cycle ->
             val startDate = cycle.startDate  // Store in local variable
             if (startDate != null) {
-                // Convert Date to LocalDate using java.time API
-                val startLocalDate = startDate.toInstant()
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate()
+                val startLocalDate = startDate.toLocalDate()
                 val nowLocalDate = LocalDate.now()
 
                 val daysBetween = ChronoUnit.DAYS.between(startLocalDate, nowLocalDate)
@@ -106,6 +166,33 @@ class CycleManager private constructor() {
 
     fun getActiveCycle(): Cycle? {
         return ObjectBoxManager.getActiveCycle()
+    }
+
+    fun updateCycle(cycle: Cycle) {
+        ObjectBoxManager.updateCycle(cycle)
+    }
+
+    fun createCycle(number: Long, startDate: Date): Cycle {
+        val endDate = Date(startDate.time + MILLIS_IN_CYCLE)
+        val cycle = Cycle(
+            number = number,
+            startDate = startDate,
+            endDate = endDate,
+            isFinished = false
+        )
+        return addCycle(cycle)
+    }
+
+    fun removeCycle(number: Long) {
+        ObjectBoxManager.deleteCycleByNumber(number)
+    }
+
+    fun removeAllCycles() {
+        ObjectBoxManager.removeAllCycles()
+    }
+
+    fun printSummary() {
+        ObjectBoxManager.printDatabaseStats()
     }
 
     // Helper method to convert Date to LocalDate

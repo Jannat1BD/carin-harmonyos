@@ -75,7 +75,8 @@ class VideoExercisesAdapter(
                     false
                 )
             )
-            else -> throw IllegalArgumentException("Invalid view type")
+            //else -> throw IllegalArgumentException("Invalid view type")
+            else -> return object: RecyclerView.ViewHolder(View(parent.context)){}
         }
     }
 
