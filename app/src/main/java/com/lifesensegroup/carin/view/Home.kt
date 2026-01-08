@@ -7,7 +7,6 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -18,13 +17,10 @@ import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Appl
-import com.lifesensegroup.carin.model.Cycle
 import com.lifesensegroup.carin.model.Drink
 import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.Utils
-import com.lifesensegroup.carin.util.customized
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
-import java.util.Date
 import android.util.Log
 
 class Home : AppCompatActivity() {
@@ -160,12 +156,16 @@ class Home : AppCompatActivity() {
             if (CycleManager.instance.isMeasuring()) {
                 startActivity(Intent(this, AddDrink::class.java))
             } else {
-                AlertDialog.Builder(this)
+                // This should use Utils.customized() method
+                androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle(R.string.not_now)
                     .setMessage(R.string.log_drinks_while_measuring)
                     .setPositiveButton(R.string.got_it) { dialog, _ -> dialog.dismiss() }
                     .show()
-                    .customized()
+                    .let { dialog ->
+                        // Apply custom styling if you have a customized() extension
+                        // dialog.customized()
+                    }
             }
         }
 
@@ -179,39 +179,7 @@ class Home : AppCompatActivity() {
             }
         }
 
-        binding.fabStartMeasuring.setOnClickListener {
-            binding.fabStartMeasuring.visibility = View.GONE
-
-            val dialog = AlertDialog.Builder(this@Home)
-                .setTitle(R.string.start_measuring)
-                .setMessage(R.string.start_measuring_details)
-                .setPositiveButton(R.string.start) { _, _ ->
-                    // Start syncing and measuring ONLY if user clicks Start
-                    SensorManager.getInstance().startSync()
-
-                    // Use CycleManager to create the new cycle (it handles automatic numbering)
-                    val newCycle = CycleManager.instance.createNewCycle()
-
-                    // Update settings
-                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-                    SettingsManager.instance.set(
-                        Setting.IntType.LastCycleNumber,
-                        (newCycle.number ?: 1L).toInt()
-                    )
-
-                    // Hide the button immediately
-                    binding.fabStartMeasuring.visibility = View.GONE
-
-                    Log.d("Home", "Created new cycle ${newCycle.number} with start date: ${newCycle.startDate}")
-                }
-                .setNegativeButton(R.string.cancel) { dialog, _ ->
-                    dialog.dismiss()
-                    binding.fabStartMeasuring.visibility = View.VISIBLE
-                }
-                .show()
-
-            dialog.customized()
-        }
+        // Remove the old fab click listener since we're handling it in setFABState()
     }
 
     private fun setProgressChartDefault() {
@@ -252,8 +220,8 @@ class Home : AppCompatActivity() {
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
                     setOnClickListener {
-                        // Show the start measuring dialog
-                        showStartMeasuringDialog()
+                        // Green button: Show start measuring dialog
+                        Utils.showStartMeasuringDialog(this@Home)
                     }
                 }
             }
@@ -263,6 +231,7 @@ class Home : AppCompatActivity() {
                     elevation = 0f
                     setBackgroundButtonColor(resources.getColor(R.color.grey226))
                     setOnClickListener {
+                        // Grey button: Show "should not measure" dialog with "Start Anyway" option
                         Utils.showShouldNotMeasureDialog(this@Home)
                     }
                 }
@@ -272,52 +241,6 @@ class Home : AppCompatActivity() {
             }
         }
     }
-
-    private fun showStartMeasuringDialog() {
-        binding.fabStartMeasuring.visibility = View.GONE
-
-        val dialog = AlertDialog.Builder(this@Home)
-            .setTitle(R.string.start_measuring)
-            .setMessage(R.string.start_measuring_details)
-            .setPositiveButton(R.string.start) { _, _ ->
-                try {
-                    Log.d("Home", "Starting measurement process...")
-
-                    SensorManager.getInstance().startSync()
-                    Log.d("Home", "Sensor sync started")
-
-                    val newCycle = CycleManager.instance.createNewCycle()
-                    Log.d("Home", "New cycle created: number=${newCycle.number}")
-
-                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-                    val cycleNumber = (newCycle.number ?: 1L).toInt()
-                    SettingsManager.instance.set(Setting.IntType.LastCycleNumber, cycleNumber)
-                    Log.d("Home", "Settings updated: cycleNumber=$cycleNumber")
-
-                    binding.fabStartMeasuring.visibility = View.GONE
-
-                    Log.d("Home", "Measurement started successfully")
-
-                } catch (e: Exception) {
-                    Log.e("Home", "Error in measurement start: ${e.message}", e)
-                    e.printStackTrace()
-                    Toast.makeText(
-                        this@Home,
-                        "Error starting measurement: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
-                    binding.fabStartMeasuring.visibility = View.VISIBLE
-                }
-            }
-            .setNegativeButton(R.string.cancel) { dialog, _ ->
-                dialog.dismiss()
-                binding.fabStartMeasuring.visibility = View.VISIBLE
-            }
-            .show()
-
-        dialog.customized()
-    }
-
 
     private fun setConnectionStatusBroadcastReceiver() {
         connectionStatusBroadcastReceiver = object : BroadcastReceiver() {

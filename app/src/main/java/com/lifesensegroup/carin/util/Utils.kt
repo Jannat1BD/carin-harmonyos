@@ -212,14 +212,15 @@ object Utils {
         AlertDialog.Builder(activity)
             .setTitle(R.string.start_measuring)
             .setMessage(R.string.should_not_measure)
-            .setPositiveButton(R.string.start_anyway) { dialog,_ ->
+            .setPositiveButton(R.string.start_anyway) { dialog, _ ->
                 dialog.dismiss()
-                showStartMeasuringDialog(activity)
+                showStartMeasuringDialog(activity)  // This calls the measuring dialog
             }
-            .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+            .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
             .show()
             .customized()
     }
+
     // --- Sensor Data Helpers ---
     @Throws(ArrayIndexOutOfBoundsException::class)
     fun getSensorDataKeyFrom(string: String): String {
@@ -299,25 +300,40 @@ object Utils {
             AlertDialog.Builder(activity)
                 .setTitle(R.string.start_measuring)
                 .setMessage(R.string.start_measuring_details)
-                .setPositiveButton(R.string.start) { _,_ -> SensorManager.getInstance().startMeasure() }
-                .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+                .setPositiveButton(R.string.start) { _, _ ->
+                    // Create cycle first
+                    val newCycle = CycleManager.instance.createNewCycle()
+                    val cycleNumber = (newCycle.number ?: 1L).toInt()
+
+                    // Update settings
+                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+                    SettingsManager.instance.set(Setting.IntType.LastCycleNumber, cycleNumber)
+
+                    // Then call SensorManager
+                    SensorManager.getInstance().startMeasure()
+                }
+                .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 .show()
                 .customized()
         } else {
             AlertDialog.Builder(activity)
                 .setTitle(R.string.start_measuring)
                 .setMessage(R.string.start_measuring_no_sensor_details)
-                .setPositiveButton(R.string.pair_and_start) { _,_ ->
+                .setPositiveButton(R.string.pair_and_start) { _, _ ->
                     val i = Intent(activity, PairNewSensor::class.java)
                     i.putExtra(PairNewSensor.EXTRA_SHOULD_CONNECT_AFTER_CLOSING, true)
                     activity.startActivity(i)
                 }
-                .setNegativeButton(R.string.start_without_sensor) { _,_ -> SensorManager.getInstance().startMeasure() }
-                .setNeutralButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
+                .setNegativeButton(R.string.start_without_sensor) { _, _ ->
+                    SensorManager.getInstance().startMeasure()
+                }
+                .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 .show()
                 .customized()
         }
     }
+
+
     fun checkIfAppFirstTimeInstalled() : Boolean {
         val appFirstTimeInstalled = !(SettingsManager.instance.get(Setting.BooleanType.DidSendAppInstalledDBEntry))
         if(appFirstTimeInstalled){
