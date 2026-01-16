@@ -16,6 +16,7 @@ import com.lifesensegroup.carin.model.HeaderEntity
 import com.lifesensegroup.carin.model.ListEntity
 import com.lifesensegroup.carin.model.VideoExercise
 import kotlin.concurrent.thread
+import com.lifesensegroup.carin.manager.VideoDownloadManager
 
 class ExercisesActivity : AppCompatActivity() {
 
@@ -42,56 +43,80 @@ class ExercisesActivity : AppCompatActivity() {
         binding.tvExercisesTitle.text = getString(R.string.week, currentWeek)
     }
 
+    // In ExercisesActivity.kt - Update loadExercises() method
     private fun loadExercises() {
         showLoading(true)
 
         thread {
             try {
-                // Get current training week (this is already capped at MAX_WEEKS_NUMBER)
+                // Get current training week
                 val currentWeek = TrainingManager.getTrainingWeek()
-                Log.d("ExercisesActivity", "Training Week: $currentWeek")
+                Log.d("ExercisesActivity", "Loading exercises for Week: $currentWeek")
 
-                // Get exercises for current week ONLY
-                // This follows the old logic - only show current week videos
-                val exercises = TrainingManager.getVideoExercises(VideosGettingOption.Current)
-                Log.d("ExercisesActivity", "Loaded ${exercises.size} exercises for week $currentWeek")
+                // Get exercises for current week
+                val exercises = TrainingManager.getVideoExercisesForWeek(currentWeek)
+                Log.d("ExercisesActivity", "Loaded ${exercises.size} exercises")
 
-                // Check if we should show history button
-                // OLD LOGIC: Show history button if currentWeek > 1
-                val shouldShowHistoryButton = currentWeek > 1
-                Log.d("ExercisesActivity", "Should show history button (week > 1): $shouldShowHistoryButton")
+                // Debug: Check each exercise
+                exercises.forEach { exercise ->
+                    val hasVideo = VideoDownloadManager.instance.hasVideo(exercise.code)
+                    Log.d("ExercisesActivity", "Exercise ${exercise.code}: '${
+                        exercise.title}' - Video: ${if (hasVideo) "✓" else "✗"}")
+                }
 
                 runOnUiThread {
                     showLoading(false)
 
                     if (exercises.isEmpty()) {
-                        // This should not happen if JSON files are correct
                         Toast.makeText(
                             this@ExercisesActivity,
-                            "No exercises found for week $currentWeek",
+                            "No exercises found for Week $currentWeek",
                             Toast.LENGTH_LONG
                         ).show()
-                        Log.e("ExercisesActivity", "ERROR: No exercises loaded for week $currentWeek")
-
-                        // Still setup recycler view with empty list
-                        setupRecyclerView(currentWeek, exercises, shouldShowHistoryButton)
                     } else {
+                        // Show with history button if week > 1
+                        val shouldShowHistoryButton = currentWeek > 1
                         setupRecyclerView(currentWeek, exercises, shouldShowHistoryButton)
                     }
                 }
             } catch (e: Exception) {
-                Log.e("ExercisesActivity", "ERROR loading exercises: ${e.message}", e)
-                e.printStackTrace()
-
+                Log.e("ExercisesActivity", "Error loading exercises: ${e.message}", e)
                 runOnUiThread {
                     showLoading(false)
                     Toast.makeText(
                         this@ExercisesActivity,
-                        "Error loading exercises: ${e.message}",
+                        "Error loading exercises",
                         Toast.LENGTH_LONG
                     ).show()
                 }
             }
+        }
+    }
+    // Add this test method
+    private fun testVideoPlayback(video: VideoExercise) {
+        try {
+            // Test if video file exists
+            val hasVideo = VideoDownloadManager.instance.hasVideo(video.code)
+            Log.d("ExercisesActivity", "Test playback for ${video.code}: exists=$hasVideo")
+
+            if (hasVideo) {
+                // Try to get the video file
+                val filename = VideoDownloadManager.instance.getVideoFilename(video.code)
+                Log.d("ExercisesActivity", "Video filename: $filename")
+
+                // Check if file is in assets
+                val assetPath = "videos/$filename"
+                try {
+                    val inputStream = assets.open(assetPath)
+                    val size = inputStream.available()
+                    inputStream.close()
+                    Log.d("ExercisesActivity", "Video file size: $size bytes")
+                } catch (e: Exception) {
+                    Log.e("ExercisesActivity", "Cannot open video file: ${e.message}")
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("ExercisesActivity", "Video test failed: ${e.message}")
         }
     }
 
@@ -102,10 +127,10 @@ class ExercisesActivity : AppCompatActivity() {
     ) {
         val entitiesList = mutableListOf<ListEntity>()
 
-        // Add header - JUST LIKE OLD CODE
+
         entitiesList.add(HeaderEntity(week = week))
 
-        // Add videos - JUST LIKE OLD CODE
+
         entitiesList.addAll(videos)
 
         // Add history button if week > 1 - JUST LIKE OLD CODE
@@ -114,7 +139,7 @@ class ExercisesActivity : AppCompatActivity() {
             entitiesList.add(ButtonEntity())
         }
 
-        // Create adapter - JUST LIKE OLD CODE
+
         adapter = VideoExercisesAdapter(
             isHistory = false,
             context = this,

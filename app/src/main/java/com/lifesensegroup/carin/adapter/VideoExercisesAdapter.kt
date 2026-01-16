@@ -232,4 +232,8 @@ class VideoExercisesAdapter(
             SettingsManager.instance.set(Setting.StringType.VideosWatched, updated)
         }
     }
+
+
+
+
 }

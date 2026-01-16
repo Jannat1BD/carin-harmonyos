@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.view
 
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.util.Log // ← ADD THIS IMPORT
 import android.view.SurfaceHolder
 import android.view.View
 import android.view.WindowManager
@@ -46,25 +47,37 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         releaseMediaPlayer()
     }
 
+    // ⚠️ REMOVE THE DUPLICATE METHOD! Keep only this one:
     private fun loadVideo() {
         try {
+            Log.d("VideoPlayer", "Loading video for code: $videoCode")
+
             val filename = VideoDownloadManager.instance.getVideoFilename(videoCode!!)
+            Log.d("VideoPlayer", "Got filename: $filename")
+
             if (filename == null) {
                 showErrorAndFinish("Video not found")
                 return
             }
 
             // Get the video file
+            Log.d("VideoPlayer", "Trying to get video file: $filename")
             val videoFile = getVideoFile(filename)
+
             if (videoFile == null) {
                 showErrorAndFinish("Cannot load video file")
                 return
             }
 
+            Log.d("VideoPlayer", "Video file path: ${videoFile.absolutePath}")
+            Log.d("VideoPlayer", "Video file exists: ${videoFile.exists()}")
+            Log.d("VideoPlayer", "Video file size: ${videoFile.length()} bytes")
+
             // Play the video
             playVideo(videoFile)
 
         } catch (e: Exception) {
+            Log.e("VideoPlayer", "Error: ${e.message}", e)
             showErrorAndFinish("Error: ${e.message}")
         }
     }
@@ -92,6 +105,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
             cacheFile
         } catch (e: Exception) {
+            Log.e("VideoPlayer", "Error creating video file: ${e.message}")
             null
         }
     }
@@ -114,6 +128,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 }
 
                 setOnErrorListener { mp, what, extra ->
+                    Log.e("VideoPlayer", "Playback error: what=$what, extra=$extra")
                     showErrorAndFinish("Playback error")
                     true
                 }
@@ -122,6 +137,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 showLoading()
             }
         } catch (e: Exception) {
+            Log.e("VideoPlayer", "Cannot play video: ${e.message}")
             showErrorAndFinish("Cannot play video")
         }
     }

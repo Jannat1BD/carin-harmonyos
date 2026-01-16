@@ -1,5 +1,6 @@
 package com.lifesensegroup.carin.manager
 
+import android.util.Log  // ← ADD THIS IMPORT
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.Utils
@@ -53,6 +54,59 @@ object TrainingManager {
             }
         }
         return targetFibers
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////
+    fun getWeek1TestExercises(): List<VideoExercise> {
+        val exercises = mutableListOf<VideoExercise>()
+
+        // Just test with 3 exercises from Week 1
+        val testExercises = listOf(
+            VideoExercise("1", "骨盆底肌群介紹",  "骨盆底肌肉控制膀胱，並為骨盆腔器官提供了支撐作用。骨盆底由稱為提肛門肌、尾骨肌和相關結締組織的肌肉組成。骨盆底肌肉跨越骨盆底下方的區域，像吊床一樣將其撐起來。\n\n在這項練習結束時，我們希望您能達成此目的：\n更徹底的瞭解您的骨盆底。", 1),
+            VideoExercise("2", "感受一下您的骨盆底肌群", "這項練習將幫助您接觸到您的骨盆底肌群。我們建議您準備一個充氣健身球坐上去。如果沒有，可以用椅子代替健身球。但是我們建議健身使用球，因為它會使練習更具挑戰性。如果您有背部的問題，請略過此練習，並請迅速就醫。\n\n在這項練習結束時，我們希望您能達成此目的：\n您更能接觸到您的骨盆底肌群\n\n您知道嗎？ 這些健身球也適合在工作或家中全天候使用。請確保它們正確充氣，並維持在正確的高度，讓您的腿可以90度坐著。", 1),
+            VideoExercise("3", "如何收縮骨盆底肌群 part 1", "在這段介紹影片中，您將學習如何收縮骨盆底。在這項練習中，您需要一條毛巾和一片空地，然後躺下。在開始練習之前，花一些時間練習感受骨盆底的位置。\n\n在這項練習結束時，我們希望您達成以下目標：\n您已經找到了骨盆底並開始能夠控制它。\n\n試試這個！吮吸拇指尖，這個訣竅可幫助您進一步找到骨盆底。這聽起來可能很奇怪，但它確實有助於收縮骨盆底肌肉。", 1)
+        )
+
+        println("DEBUG: Created ${testExercises.size} test exercises")
+        return testExercises
+    }
+    ///////////////////////////////////
+
+    // In TrainingManager.kt
+    fun getVideoExercisesForWeek(week: Int): List<VideoExercise> {
+        val exercises = mutableListOf<VideoExercise>()
+
+        // Get all video codes from VideoDownloadManager
+        val allCodes = VideoDownloadManager.instance.getAllVideoCodes()
+
+        // Filter codes for this week (simple logic for testing)
+        allCodes.forEach { code ->
+            // Simple week assignment based on code
+            val exerciseWeek = when {
+                code.toIntOrNull() in 1..8 -> 1
+                code.toIntOrNull() in 9..16 -> 2
+                code.toIntOrNull() in 17..24 -> 3
+                code.contains(".") -> {
+                    // For codes like "1.1", "1.2" - get first part
+                    code.split(".")[0].toIntOrNull() ?: 1
+                }
+                else -> 1
+            }
+
+            if (exerciseWeek == week) {
+                exercises.add(
+                    VideoExercise(
+                        code = code,
+                        title = "Exercise $code",
+                        description = "Description for exercise $code",
+                        week = week
+                    )
+                )
+            }
+        }
+
+        Log.d("TrainingManager", "Found ${exercises.size} exercises for week $week")  // ← Now Log works
+        return exercises
     }
 
     fun slowOrFastFibers(): String {
