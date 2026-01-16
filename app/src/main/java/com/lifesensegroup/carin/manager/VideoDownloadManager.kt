@@ -1,87 +1,154 @@
 package com.lifesensegroup.carin.manager
-
-import android.Manifest
-import android.app.Activity
-import android.content.pm.PackageManager
-import android.net.Uri
-import androidx.core.content.ContextCompat
-import com.google.android.exoplayer2.MediaItem
-import com.google.android.exoplayer2.source.MediaSource
-import com.google.android.exoplayer2.source.ProgressiveMediaSource
-import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
-import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory
-import com.google.android.exoplayer2.upstream.DataSource
-import com.google.android.exoplayer2.upstream.cache.Cache
-import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvictor
-import com.google.android.exoplayer2.upstream.cache.SimpleCache
-import com.google.android.exoplayer2.upstream.cache.CacheDataSource
-import com.google.android.exoplayer2.util.Util
+import java.io.*
+import android.content.Context
 import com.lifesensegroup.carin.model.Appl
-import java.io.File
 
 class VideoDownloadManager {
-
-    private val userAgent: String
-    private val downloadCache: Cache
-    private val upstreamDataSourceFactory: DefaultDataSourceFactory
-    private val cacheDirectory: File
-
-    private val MAX_CACHE_SIZE: Long = 1024 * 1024 * 60 // 60 MB
-
-    // Use packageName instead of BuildConfig.APPLICATION_ID
-    private val cacheDir = File(Appl.context().cacheDir, "/Android/data/${Appl.context().packageName}/cache")
 
     companion object {
         @JvmStatic
         lateinit var instance: VideoDownloadManager
-    }
 
-    init {
-        instance = this
-        userAgent = Util.getUserAgent(Appl.context(), "Carin")
-        cacheDirectory = getCacheDirectory()
-        downloadCache = SimpleCache(cacheDirectory, LeastRecentlyUsedCacheEvictor(MAX_CACHE_SIZE))
-        upstreamDataSourceFactory = DefaultDataSourceFactory(Appl.context(), userAgent)
-    }
-
-    private fun getCacheDirectory(): File {
-        if (!cacheDir.exists()) {
-            cacheDir.mkdirs()
+        fun initialize() {
+            instance = VideoDownloadManager()
         }
-        return cacheDir
     }
 
-    private fun getCacheDataSourceFactory(): DataSource.Factory {
-        return CacheDataSource.Factory()
-            .setCache(downloadCache)
-            .setUpstreamDataSourceFactory(upstreamDataSourceFactory)
-    }
+    // ==================== CLEAN VIDEO MAPPING ====================
+    // Match EXACTLY with your JSON codes
+    private val videoMapping = mapOf(
+        // ============ STANDARD EXERCISES ============
+        "1" to "zh-tw_-_1.1_introduction_to_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "2" to "zh-tw_-_1.2_feel_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "3" to "zh-tw_-_1.3_how_to_contract_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "4" to "zh-tw_-_1.4_how_to_contract_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "5" to "zh-tw_-_1.5_how_to_contract_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "6" to "zh-tw_-_1.6_how_to_contract_your_pelvic_floor_muscles_in_daily_life (360p).mp4",
+        "7" to "zh-tw_-_1.7_how_to_contract_your_pelvic_floor_muscles_in_daily_life_v1 (360p).mp4",
+        "8" to "zh-tw_-_2.8_coordination_of_the_pelvic_floor_muscles_v1 (360p).mp4",
+        "9" to "zh-tw_-_2.9_contract_and_coordinate_v1 (360p).mp4",
+        "10" to "zh-tw_-_2.10_contract_and_coordinate_v1 (360p).mp4",
+        "11" to "zh-tw_-_3.12_coordination_of_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "12" to "zh-tw_-_3.13_coordination_of_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "13" to "zh-tw_-_4.15_coordination_of_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "14" to "zh-tw_-_5.17_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "15" to "zh-tw_-_5.18_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "16" to "zh-tw_-_5.19_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "17" to "zh-tw_-_6.21_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "18" to "zh-tw_-_6.22_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
+        "19" to "zh-tw_-_7.23_strengthen_the_pelvic_floor_muscles_v1 (360p).mp4",
+        "20" to "zh-tw_-_7.24_strengthen_your_pelvic_floor_muscles (360p).mp4",
+        "21" to "zh-tw_-_strengthen_pelvic_floor_part7_v1 (360p).mp4",
+        "22" to "zh-tw_-_strengthen_pelvic_floor_part8_v1 (360p).mp4",
+        "23" to "zh-tw_-_strengthen_pelvic_floor_part9_v1 (360p).mp4",
+        "24" to "zh-tw_-_strengthen_pelvic_floor_part10_v1 (360p).mp4",
 
-    fun getMediaSource(videoUri: Uri, activity: Activity): MediaSource {
-        val dataSourceFactory: DataSource.Factory = if (ContextCompat.checkSelfPermission(
-                activity,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            getCacheDataSourceFactory()
-        } else {
-            DefaultDataSourceFactory(Appl.context(), userAgent)
+        // ============ PERSONALISED EXERCISES ============
+        // These MUST match your zh-TW_personalised_exercises.json codes
+        "1.1" to "zh-tw_-_1.1_-_belly_breathing_v1 (360p).mp4",
+        "1.2" to "zh-tw_-_1.2_-_daily_life_pt_1_v1 (360p).mp4",
+        "1.3" to "zh-tw_-_1.3_-_daily_life_pt_2_v1 (360p).mp4",
+        "1.4" to "zh-tw_-_1.4_-_good_posture_v1 (360p).mp4",
+        "2.1" to "zh-tw_-_2.1_-_standing_v1 (360p).mp4",
+        "2.2" to "zh-tw_-_2.2_-_standing_and_sitting_v1 (360p).mp4",
+        "3.1.1s" to "zh-tw_-_3.1.1s_-_alternating_knee_lift_(slow)_v1 (360p).mp4",
+        "3.1.1f" to "zh-tw_-_3.1.1f_-_alternating_knee_lift_(fast)_v1 (360p).mp4",
+        "3.1.2s" to "zh-tw_-_3.1.2s_-_lift_and_circle_(slow)_v1 (360p).mp4",
+        "3.1.2f" to "zh-tw_-_3.1.2f_-_alternating_knee_lift_(fast)_v1 (360p).mp4",
+        "3.2s" to "zh-tw_-_3.2s_-_alternating_arm_lift_(slow)_v1 (360p).mp4",
+        "3.2f" to "zh-tw_-_3.2f_-_alternating_arm_lift_(fast)_v1 (360p).mp4",
+        "3.3s" to "zh-tw_-_3.3s_-_alternating_leg_extention_(slow)_v1 (360p).mp4",
+        "3.3f" to "zh-tw_-_3.3f_-_alternating_leg_extensions_(fast)_v1 (360p).mp4",
+        "3.4s" to "zh-tw_-_3.4s_-_pressure_(slow)_v1 (360p).mp4",
+        "3.4f" to "zh-tw_-_3.4f_-_pressure_(fast)_v1 (360p).mp4",
+        "3.5s" to "zh-tw_-_3.5s_-_pressure_pt_2_(slow)_v1 (360p).mp4",
+        "3.5f" to "zh-tw_-_3.5f_-_pressure_pt_2_(fast)_v1 (360p).mp4",
+        "4.2" to "zh-tw_-_4.2_-_alternating_leg_movement_v1 (360p).mp4",
+        "4.3" to "zh-tw_-_4.3_-_belly_position_tense_pelvic_floor_v1 (360p).mp4",
+        "4.4" to "zh-tw_-_4.4_-_alternating_calf_lift_v1 (360p).mp4",
+        "4.5" to "zh-tw_-_4.5_-_side_abdominals_knee_lift_v1 (360p).mp4",
+        "5.1" to "zh-tw_-_5.1_-_pulse_v1 (360p).mp4",
+        "5.2" to "zh-tw_-_5.2_-_daily_life_pt_3_v1 (360p).mp4",
+        "5.3" to "zh-tw_-_5.3_-_jump_v1 (360p).mp4",
+        "5.4" to "zh-tw_-_5.4_-_side_jump_v1 (360p).mp4"
+    )
+
+    /**
+     * Get video filename for a code
+     */
+    fun getVideoFilename(videoCode: String): String? = videoMapping[videoCode]
+
+    /**
+     * Check if video exists in assets
+     */
+    fun hasVideo(videoCode: String): Boolean {
+        val filename = getVideoFilename(videoCode) ?: return false
+        return try {
+            val context = Appl.context()
+            val inputStream = context.assets.open("videos/$filename")
+            inputStream.close()
+            true
+        } catch (e: Exception) {
+            false
         }
-
-        val mediaItem = MediaItem.fromUri(videoUri)
-        return ProgressiveMediaSource.Factory(dataSourceFactory)
-            .createMediaSource(mediaItem)
     }
 
-    fun getTrackSelector(): DefaultTrackSelector {
-        val videoTrackSelectionFactory = AdaptiveTrackSelection.Factory()
-        return DefaultTrackSelector(Appl.context(), videoTrackSelectionFactory)
-    }
+    /**
+     * Get video file URI for Huawei Video Kit
+     * This copies asset to temp file and returns file:// URI
+     */
+    fun getVideoFileUri(videoCode: String, context: Context): String? {
+        return try {
+            val filename = getVideoFilename(videoCode) ?: return null
+            val assetPath = "videos/$filename"
 
-    fun clearVideoCache() {
-        if (cacheDir.exists()) {
-            cacheDir.listFiles()?.forEach { it.delete() }
+            // Check if file exists in assets
+            val inputStream = context.assets.open(assetPath)
+            val fileSize = inputStream.available()
+            inputStream.close()
+
+            if (fileSize == 0) {
+                println("ERROR: Video '$videoCode' is empty")
+                return null
+            }
+
+            // Create temp file in cache
+            val cacheDir = context.cacheDir
+            val tempFile = File(cacheDir, filename)
+
+            // Copy if not already copied
+            if (!tempFile.exists() || tempFile.length() != fileSize.toLong()) {
+                val assetStream = context.assets.open(assetPath)
+                val fileStream = FileOutputStream(tempFile)
+                assetStream.copyTo(fileStream)
+                assetStream.close()
+                fileStream.close()
+
+                println("DEBUG: Copied '$videoCode' to ${tempFile.absolutePath}")
+            }
+
+            "file://${tempFile.absolutePath}"
+
+        } catch (e: Exception) {
+            println("ERROR: Failed to get video URI for '$videoCode': ${e.message}")
+            null
         }
+    }
+
+    /**
+     * Get all available video codes
+     */
+    fun getAllVideoCodes(): List<String> = videoMapping.keys.toList()
+
+    /**
+     * Debug: Print all video mappings
+     */
+    fun printAllMappings() {
+        println("=== VIDEO MAPPINGS DEBUG ===")
+        videoMapping.forEach { (code, filename) ->
+            val exists = hasVideo(code)
+            println("${if (exists) "✓" else "✗"} $code -> $filename")
+        }
+        println("===========================")
     }
 }

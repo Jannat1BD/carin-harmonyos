@@ -150,7 +150,7 @@ class Home : AppCompatActivity() {
         binding.btnSync.background = null
 
         binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
-        binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
+       // binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
 
         binding.btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()) {

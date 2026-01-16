@@ -1,169 +1,162 @@
 package com.lifesensegroup.carin.view
 
-import android.net.Uri
+import android.media.MediaPlayer
 import android.os.Bundle
+import android.view.SurfaceHolder
+import android.view.View
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.exoplayer2.*
-import com.google.android.exoplayer2.source.MediaSource
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
-import com.google.android.exoplayer2.trackselection.TrackSelectionParameters
-import com.google.android.exoplayer2.util.Util
-import com.lifesensegroup.carin.databinding.ActivityVideoPlayerBinding
+import androidx.appcompat.app.AlertDialog
+import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.manager.VideoDownloadManager
-import java.util.*
+import java.io.File
+import java.io.FileOutputStream
+import java.io.InputStream
+import java.io.OutputStream
 
-class VideoPlayer : AppCompatActivity() {
+class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
-    private lateinit var binding: ActivityVideoPlayerBinding
-
-    private val KEY_TRACK_SELECTOR_PARAMETERS = "track_selector_parameters"
-    private val KEY_POSITION = "position"
-
-    private lateinit var openedVideoDate: Date
-    private var player: SimpleExoPlayer? = null
-    private var videoSource: MediaSource? = null
-    private lateinit var videoUri: Uri
-    private var trackSelector: DefaultTrackSelector? = null
-    private var trackSelectorParameters: TrackSelectionParameters? = null
-    private var startPosition: Long = 0
-
-    private var totalWatchedTime = 0
-    private lateinit var partialWatchedStartDate: Date
-    private lateinit var partialWatchedEndDate: Date
+    private var mediaPlayer: MediaPlayer? = null
+    private var videoCode: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityVideoPlayerBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        if (intent.getBooleanExtra("exercise", false)) {
-            openedVideoDate = Date()
-        }
-
-        videoUri = Uri.parse(intent.getStringExtra("uri"))
-
-       // binding.exoClose.setOnClickListener { finish() }
-
-        savedInstanceState?.let {
-            it.getBundle(KEY_TRACK_SELECTOR_PARAMETERS)?.let { bundle ->
-                trackSelectorParameters = TrackSelectionParameters.fromBundle(bundle)
-            }
-            startPosition = it.getLong(KEY_POSITION)
-        } ?: run {
-            trackSelectorParameters = TrackSelectionParameters.Builder(this).build()
-            clearStartPosition()
-        }
+        setContentView(R.layout.activity_video_player)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        videoCode = intent.getStringExtra("video_code")
+        if (videoCode == null) {
+            showErrorAndFinish("Video not specified")
+            return
+        }
+
+        val playerView = findViewById<android.view.SurfaceView>(R.id.playerView)
+        playerView.holder.addCallback(this)
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        updateTrackSelectorParameters()
-        updateStartPosition()
-        outState.putBundle(KEY_TRACK_SELECTOR_PARAMETERS, trackSelectorParameters?.toBundle())
-        outState.putLong(KEY_POSITION, startPosition)
+    override fun surfaceCreated(holder: SurfaceHolder) {
+        loadVideo()
     }
 
-    override fun onStart() {
-        super.onStart()
-        if (Util.SDK_INT > 23) {
-            initializePlayer()
-            binding.playerView.onResume()
-            player?.seekTo(startPosition)
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {}
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        releaseMediaPlayer()
+    }
+
+    private fun loadVideo() {
+        try {
+            val filename = VideoDownloadManager.instance.getVideoFilename(videoCode!!)
+            if (filename == null) {
+                showErrorAndFinish("Video not found")
+                return
+            }
+
+            // Get the video file
+            val videoFile = getVideoFile(filename)
+            if (videoFile == null) {
+                showErrorAndFinish("Cannot load video file")
+                return
+            }
+
+            // Play the video
+            playVideo(videoFile)
+
+        } catch (e: Exception) {
+            showErrorAndFinish("Error: ${e.message}")
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        partialWatchedStartDate = Date()
+    private fun getVideoFile(filename: String): File? {
+        return try {
+            val assetPath = "videos/$filename"
 
-        if (Util.SDK_INT <= 23 || player == null) {
-            initializePlayer()
-            binding.playerView.onResume()
-            player?.seekTo(startPosition)
+            // Create cache directory
+            val cacheDir = File(cacheDir, "videos")
+            if (!cacheDir.exists()) {
+                cacheDir.mkdirs()
+            }
+
+            // Create cache file
+            val cacheFile = File(cacheDir, filename)
+
+            // Copy from assets to cache
+            val inputStream: InputStream = assets.open(assetPath)
+            val outputStream: OutputStream = FileOutputStream(cacheFile)
+
+            inputStream.copyTo(outputStream)
+            inputStream.close()
+            outputStream.close()
+
+            cacheFile
+        } catch (e: Exception) {
+            null
         }
+    }
+
+    private fun playVideo(videoFile: File) {
+        try {
+            mediaPlayer = MediaPlayer().apply {
+                setDataSource(videoFile.absolutePath)
+
+                val surfaceView = findViewById<android.view.SurfaceView>(R.id.playerView)
+                setDisplay(surfaceView.holder)
+
+                setOnPreparedListener {
+                    hideLoading()
+                    start()
+                }
+
+                setOnCompletionListener {
+                    Toast.makeText(this@VideoPlayer, "Video completed", Toast.LENGTH_SHORT).show()
+                }
+
+                setOnErrorListener { mp, what, extra ->
+                    showErrorAndFinish("Playback error")
+                    true
+                }
+
+                prepareAsync()
+                showLoading()
+            }
+        } catch (e: Exception) {
+            showErrorAndFinish("Cannot play video")
+        }
+    }
+
+    private fun showLoading() {
+        val progressBar = findViewById<android.widget.ProgressBar>(R.id.progressBar)
+        progressBar.visibility = View.VISIBLE
+    }
+
+    private fun hideLoading() {
+        val progressBar = findViewById<android.widget.ProgressBar>(R.id.progressBar)
+        progressBar.visibility = View.INVISIBLE
+    }
+
+    private fun showErrorAndFinish(message: String) {
+        AlertDialog.Builder(this)
+            .setTitle("Error")
+            .setMessage(message)
+            .setPositiveButton("OK") { _, _ -> finish() }
+            .show()
+    }
+
+    private fun releaseMediaPlayer() {
+        mediaPlayer?.release()
+        mediaPlayer = null
     }
 
     override fun onPause() {
         super.onPause()
-        partialWatchedEndDate = Date()
-        val partialWatchedTime =
-            ((partialWatchedEndDate.time - partialWatchedStartDate.time) / 1000).toInt()
-        totalWatchedTime += partialWatchedTime
-
-        if (Util.SDK_INT <= 23) {
-            binding.playerView.onPause()
-            releasePlayer()
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        if (Util.SDK_INT > 23) {
-            binding.playerView.onPause()
-            releasePlayer()
-        }
+        mediaPlayer?.pause()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        VideoDownloadManager.instance.clearVideoCache()
+        releaseMediaPlayer()
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-    }
-
-    private fun initializePlayer() {
-        if (player == null) {
-            videoSource = VideoDownloadManager.instance.getMediaSource(videoUri, this)
-            trackSelector = VideoDownloadManager.instance.getTrackSelector().also {
-                player = SimpleExoPlayer.Builder(this).setTrackSelector(it).build()
-            }
-            trackSelector?.setParameters(trackSelectorParameters!!)
-        }
-
-        player?.apply {
-            playWhenReady = true
-            addListener(PlayerEventListener())
-            binding.playerView.player = this
-            videoSource?.let { prepare(it) }
-        }
-    }
-
-    private fun clearStartPosition() {
-        startPosition = C.TIME_UNSET
-    }
-
-    private fun updateTrackSelectorParameters() {
-        trackSelectorParameters = trackSelector?.parameters
-    }
-
-    private fun updateStartPosition() {
-        startPosition = player?.currentPosition ?: C.TIME_UNSET
-    }
-
-    private fun releasePlayer() {
-        player?.apply {
-            removeListener(PlayerEventListener())
-            release()
-        }
-        player = null
-        videoSource = null
-        trackSelector = null
-    }
-
-    private inner class PlayerEventListener : Player.Listener {
-        override fun onPlaybackStateChanged(state: Int) {
-            when (state) {
-                Player.STATE_IDLE -> { }
-                Player.STATE_BUFFERING -> { }
-                Player.STATE_READY -> { }
-                Player.STATE_ENDED -> { }
-            }
-        }
-
-        override fun onPlayerError(error: PlaybackException) {
-            error.printStackTrace()
-        }
     }
 }

@@ -5,7 +5,6 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.lifesensegroup.carin.R
@@ -14,8 +13,8 @@ import com.lifesensegroup.carin.databinding.CellHistoryButtonBinding
 import com.lifesensegroup.carin.databinding.CellWeekHeaderBinding
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.SettingsManager
+import com.lifesensegroup.carin.manager.VideoDownloadManager
 import com.lifesensegroup.carin.model.*
-import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.ExercisesHistoryActivity
 import com.lifesensegroup.carin.view.VideoPlayer
 import com.squareup.picasso.Picasso
@@ -33,14 +32,46 @@ class VideoExercisesAdapter(
     private var currentElementIndex = -1
     private var lastInfoClicked = ""
 
+    private val videoManager get() = VideoDownloadManager.instance
+
     inner class VideoExerciseViewHolder(val binding: CellExerciseVideoBinding) :
-        RecyclerView.ViewHolder(binding.root)
+        RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            binding.btnPlay.setOnClickListener {
+                val position = adapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    val entity = entitiesList[position]
+                    if (entity is VideoExercise) {
+                        playLocalVideo(entity)
+                    }
+                }
+            }
+
+            binding.btnInfo.setOnClickListener {
+                val position = adapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    val entity = entitiesList[position]
+                    if (entity is VideoExercise) {
+                        showVideoInfo(entity)
+                    }
+                }
+            }
+        }
+    }
 
     inner class WeekHeaderViewHolder(val binding: CellWeekHeaderBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     inner class SeeHistoryButtonViewHolder(val binding: CellHistoryButtonBinding) :
-        RecyclerView.ViewHolder(binding.root)
+        RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            binding.btnSeeHistory.setOnClickListener {
+                context.startActivity(Intent(context, ExercisesHistoryActivity::class.java))
+            }
+        }
+    }
 
     override fun getItemViewType(position: Int): Int {
         return when (entitiesList[position].type()) {
@@ -75,8 +106,7 @@ class VideoExercisesAdapter(
                     false
                 )
             )
-            //else -> throw IllegalArgumentException("Invalid view type")
-            else -> return object: RecyclerView.ViewHolder(View(parent.context)){}
+            else -> object : RecyclerView.ViewHolder(View(parent.context)) {}
         }
     }
 
@@ -89,97 +119,106 @@ class VideoExercisesAdapter(
 
             b.tvTitle.text = video.title
 
-            // Play button
-            b.btnPlay.setOnClickListener {
-                if (Utils.isConnectedToInternet(context)) {
-                    val intent = Intent(context, VideoPlayer::class.java)
-                    intent.putExtra("uri", video.link)
-                    intent.putExtra("exercise", true)
-                    intent.putExtra("code", video.code)
-                    intent.putExtra("title", video.title)
-                    context.startActivity(intent)
-
-                    // Mark video as watched when played
-                    markVideoAsWatched(video.code)
-                } else {
-                    Toast.makeText(
-                        context,
-                        R.string.internet_connection_required,
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }
-
-            // Info button
-            if (video.description.isNullOrBlank()) {
-                b.btnInfo.visibility = View.INVISIBLE
-            } else {
-                b.btnInfo.visibility = View.VISIBLE
-                b.btnInfo.setOnClickListener {
-                    lastInfoClicked = video.code
-                    AlertDialog.Builder(context)
-                        .setMessage(video.description)
-                        .setPositiveButton(R.string.got_it) { dialog, _ ->
-                            dialog.dismiss()
-                            notifyDataSetChanged()
-                        }.show()
-                }
-            }
+            // Info button visibility
+            b.btnInfo.visibility = if (video.description.isNullOrBlank()) View.INVISIBLE else View.VISIBLE
 
             // Handle watched videos
             val watchedVideos = SettingsManager.instance.get(Setting.StringType.VideosWatched)
-
-            // Check if this video is watched
             val isWatched = watchedVideos.contains(",${video.code}")
 
             if (isWatched) {
                 b.vinkThumb.visibility = View.VISIBLE
                 currentElementIndex = position
-                b.btnPlay.alpha = 1f
-                b.btnInfo.alpha = 1f
-                b.imgThumb.alpha = 1f
-                b.tvTitle.alpha = 1f
-                b.vinkThumb.alpha = 1f
+                enableAllViews(b)
             } else {
                 b.vinkThumb.visibility = View.INVISIBLE
                 if (!isHistory) {
-                    // Disable other videos if not watched yet (similar to old logic)
-                    if (position != 0 && currentElementIndex != (position - 1)) {
-                        b.btnPlay.alpha = 1f
-                        b.btnInfo.alpha = 1f
-                        b.imgThumb.alpha = 1f
-                        b.tvTitle.alpha = 1f
-                        b.vinkThumb.alpha = 1f
-                    } else {
-                        if (video.code != lastInfoClicked) {
-                            if (!video.description.isNullOrBlank()) {
-                                b.imgThumb.alpha = 1f
-                                b.tvTitle.alpha = 1f
-                            }
-                            b.btnInfo.alpha = 1f
-                        } else {
-                            b.imgThumb.alpha = 1f
-                            b.tvTitle.alpha = 1f
-                        }
-                    }
+                    handleUnwatchedVideo(position, video, b)
+                } else {
+                    enableAllViews(b)
                 }
             }
 
-            // Load thumbnail from assets
-            val imgPath = "file:///android_asset/images/${video.code}.jpg"
-            Picasso.get().load(imgPath).into(b.imgThumb)
+            // ✅ Load thumbnail from assets/images/ folder
+            loadThumbnail(video.code, b.imgThumb)
         }
 
         if (holder is WeekHeaderViewHolder) {
             val header = entity as HeaderEntity
             holder.binding.tvWeekHeader.text = context.getString(R.string.week, header.week)
         }
+    }
 
-        if (holder is SeeHistoryButtonViewHolder) {
-            holder.binding.btnSeeHistory.setOnClickListener {
-                context.startActivity(Intent(context, ExercisesHistoryActivity::class.java))
-            }
+    private fun enableAllViews(b: CellExerciseVideoBinding) {
+        b.btnPlay.alpha = 1f
+        b.btnInfo.alpha = 1f
+        b.imgThumb.alpha = 1f
+        b.tvTitle.alpha = 1f
+        b.vinkThumb.alpha = 1f
+        b.btnPlay.isEnabled = true
+        b.btnInfo.isEnabled = true
+    }
+
+    private fun handleUnwatchedVideo(position: Int, video: VideoExercise, b: CellExerciseVideoBinding) {
+        if (position != 0 && currentElementIndex != (position - 1)) {
+            // Disable video if previous one not watched
+            b.btnPlay.alpha = 0.5f
+            b.btnInfo.alpha = 0.5f
+            b.imgThumb.alpha = 0.5f
+            b.tvTitle.alpha = 0.5f
+            b.btnPlay.isEnabled = false
+            b.btnInfo.isEnabled = false
+        } else {
+            // Enable video
+            enableAllViews(b)
         }
+    }
+
+    private fun loadThumbnail(videoCode: String, imageView: android.widget.ImageView) {
+        try {
+            // ✅ Your thumbnails are in assets/images/
+            val imgPath = "file:///android_asset/images/$videoCode.jpg"
+
+            Picasso.get()
+                .load(imgPath)
+                .into(imageView)
+
+        } catch (e: Exception) {
+            // If loading fails, show a simple gray background
+            imageView.setBackgroundColor(0xFFCCCCCC.toInt())
+        }
+    }
+
+    private fun showVideoInfo(video: VideoExercise) {
+        lastInfoClicked = video.code
+        AlertDialog.Builder(context)
+            .setTitle(video.title)
+            .setMessage(video.description)
+            .setPositiveButton(R.string.got_it) { dialog, _ ->
+                dialog.dismiss()
+                notifyDataSetChanged()
+            }
+            .show()
+    }
+
+    private fun playLocalVideo(video: VideoExercise) {
+        // Check if video exists before playing
+        if (!videoManager.hasVideo(video.code)) {
+            AlertDialog.Builder(context)
+                .setTitle("Video Not Available")
+                .setMessage("Video '${video.title}' is not available in the app.")
+                .setPositiveButton("OK", null)
+                .show()
+            return
+        }
+
+        val intent = Intent(context, VideoPlayer::class.java)
+        intent.putExtra("video_code", video.code)
+        intent.putExtra("exercise", true)
+        intent.putExtra("title", video.title)
+        context.startActivity(intent)
+
+        markVideoAsWatched(video.code)
     }
 
     private fun markVideoAsWatched(videoCode: String) {

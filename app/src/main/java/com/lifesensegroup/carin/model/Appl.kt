@@ -8,6 +8,7 @@ import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.OtherMigrationsManager
 import com.lifesensegroup.carin.util.Testing
 import com.lifesensegroup.carin.util.Utils
+import com.lifesensegroup.carin.manager.VideoDownloadManager
 
 class Appl : Application() {
 
@@ -29,7 +30,8 @@ class Appl : Application() {
 
         //// Initialize ObjectBox first
         ObjectBoxManager.init(this)
-
+        // Initialize VideoDownloadManager
+        VideoDownloadManager.initialize()
         //// Initializations
         val settings = SettingsManager.instance
         if (Utils.sharedPreferencesFileDoesExist()) {

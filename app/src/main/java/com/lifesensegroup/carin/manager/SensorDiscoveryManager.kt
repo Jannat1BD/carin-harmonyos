@@ -47,12 +47,7 @@ class SensorDiscoveryManager private constructor(private val delegate: SensorDis
     private var scanner = BluetoothLeScannerCompat.getScanner()
     private var isScanning = false
 
-    // private val requestMultiplePermissions =
-    //     registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
-    //         permissions.entries.forEach {
-    //             Log.d("test006", "${it.key} = ${it.value}")
-    //         }
-    //     }
+
     fun shouldStartDiscovery() {
         if (Appl.context().packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
             activity?.let { activity ->
