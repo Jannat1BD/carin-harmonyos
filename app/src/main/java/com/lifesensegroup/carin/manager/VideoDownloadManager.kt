@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.manager
 import java.io.*
 import android.content.Context
 import com.lifesensegroup.carin.model.Appl
+import android.util.Log
 
 class VideoDownloadManager {
 
@@ -86,12 +87,16 @@ class VideoDownloadManager {
         return try {
             val context = Appl.context()
             val inputStream = context.assets.open("videos/$filename")
+            val available = inputStream.available()
             inputStream.close()
+            println("✅ VideoDownloadManager: Video '$videoCode' -> '$filename' exists ($available bytes)")
             true
         } catch (e: Exception) {
+            println("❌ VideoDownloadManager: Video '$videoCode' -> '$filename' NOT FOUND: ${e.message}")
             false
         }
     }
+
 
     /**
      * Get video file URI for Huawei Video Kit
@@ -151,4 +156,24 @@ class VideoDownloadManager {
         }
         println("===========================")
     }
+
+    fun debugListAssets() {
+        try {
+            val context = Appl.context()
+            Log.d("VideoDownloadManager", "=== DEBUG: LISTING ASSETS IN VIDEOS FOLDER ===")
+            val files = context.assets.list("videos")
+            if (files != null && files.isNotEmpty()) {
+                Log.d("VideoDownloadManager", "Found ${files.size} files:")
+                files.forEachIndexed { index, file ->
+                    Log.d("VideoDownloadManager", "  $index: $file")
+                }
+            } else {
+                Log.d("VideoDownloadManager", "No files found in assets/videos/")
+            }
+            Log.d("VideoDownloadManager", "==========================================")
+        } catch (e: Exception) {
+            Log.e("VideoDownloadManager", "ERROR listing assets: ${e.message}")
+        }
+    }
+
 }
