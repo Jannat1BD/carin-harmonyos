@@ -80,13 +80,13 @@ dependencies {
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'androidx.webkit:webkit:1.9.0'  // Updated version
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
     // Material Design
     implementation 'com.google.android.material:material:1.11.0'
     // Kotlin
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'  // Updated
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'  // Updated
+    //implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'  // Updated
 
     // ✅ Huawei Video Kit - ONLY video player
   //  implementation 'com.huawei.hms:videokit-player:1.0.4.300'
