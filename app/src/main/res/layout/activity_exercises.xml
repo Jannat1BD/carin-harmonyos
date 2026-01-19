@@ -69,4 +69,14 @@
         android:layout_weight="1"
         android:scrollbars="vertical"/>
 
+        <!-- Add this somewhere in your layout -->
+<Button
+    android:id="@+id/btnTestVideo"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Test Video 1"
+    android:layout_margin="16dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+
 </LinearLayout>

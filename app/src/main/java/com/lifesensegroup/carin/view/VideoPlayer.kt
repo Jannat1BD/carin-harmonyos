@@ -2,39 +2,79 @@ package com.lifesensegroup.carin.view
 
 import android.media.MediaPlayer
 import android.os.Bundle
-import android.util.Log // ← ADD THIS IMPORT
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.view.SurfaceHolder
 import android.view.View
 import android.view.WindowManager
+import android.widget.ImageButton
+import android.widget.ProgressBar
+import android.widget.SeekBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
 import com.lifesensegroup.carin.R
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.Setting
+import com.lifesensegroup.carin.manager.DBManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.manager.VideoDownloadManager
 import java.io.File
 import java.io.FileOutputStream
-import java.io.InputStream
-import java.io.OutputStream
+import java.util.*
+import java.util.concurrent.TimeUnit
 
 class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
     private var mediaPlayer: MediaPlayer? = null
     private var videoCode: String? = null
+    private var videoTitle: String? = null
+    private var isExercise: Boolean = false
+
+    // From old project
+    private val MINIMUM_SECS_FOR_DBENTRY = 1
+    private lateinit var openedVideoDate: Date
+    private var totalWatchedTime = 0
+    private lateinit var partialWatchedStartDate: Date
+    private lateinit var partialWatchedEndDate: Date
+
+    // Simple views
+    private lateinit var progressBar: ProgressBar
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_video_player)
 
+        Log.d("VideoPlayer", "🎬 === VIDEO PLAYER STARTED ===")
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         videoCode = intent.getStringExtra("video_code")
+        videoTitle = intent.getStringExtra("title")
+        isExercise = intent.getBooleanExtra("exercise", false)
+
         if (videoCode == null) {
             showErrorAndFinish("Video not specified")
             return
         }
 
+        if (isExercise) {
+            openedVideoDate = Date()
+        }
+
+        progressBar = findViewById(R.id.progressBar)
+
+        val btnClose = findViewById<ImageButton>(R.id.btnClose)
+        btnClose.setOnClickListener {
+            finish()
+        }
+
         val playerView = findViewById<android.view.SurfaceView>(R.id.playerView)
         playerView.holder.addCallback(this)
+
+        // Start tracking time like old project
+        partialWatchedStartDate = Date()
     }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
@@ -44,73 +84,59 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {}
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
-        releaseMediaPlayer()
+        cleanup()
     }
 
-    // ⚠️ REMOVE THE DUPLICATE METHOD! Keep only this one:
     private fun loadVideo() {
         try {
-            Log.d("VideoPlayer", "Loading video for code: $videoCode")
+            if (videoCode == null) return
 
-            val filename = VideoDownloadManager.instance.getVideoFilename(videoCode!!)
-            Log.d("VideoPlayer", "Got filename: $filename")
-
-            if (filename == null) {
+            val hasVideo = VideoDownloadManager.instance.hasVideo(videoCode!!)
+            if (!hasVideo) {
                 showErrorAndFinish("Video not found")
                 return
             }
 
-            // Get the video file
-            Log.d("VideoPlayer", "Trying to get video file: $filename")
-            val videoFile = getVideoFile(filename)
-
-            if (videoFile == null) {
-                showErrorAndFinish("Cannot load video file")
+            val filename = VideoDownloadManager.instance.getVideoFilename(videoCode!!)
+            if (filename == null) {
+                showErrorAndFinish("Video file not found")
                 return
             }
 
-            Log.d("VideoPlayer", "Video file path: ${videoFile.absolutePath}")
-            Log.d("VideoPlayer", "Video file exists: ${videoFile.exists()}")
-            Log.d("VideoPlayer", "Video file size: ${videoFile.length()} bytes")
+            val videoFile = copyVideoToCache(filename)
+            if (videoFile == null) {
+                showErrorAndFinish("Failed to load video")
+                return
+            }
 
-            // Play the video
-            playVideo(videoFile)
+            setupMediaPlayer(videoFile)
 
         } catch (e: Exception) {
-            Log.e("VideoPlayer", "Error: ${e.message}", e)
+            Log.e("VideoPlayer", "Error: ${e.message}")
             showErrorAndFinish("Error: ${e.message}")
         }
     }
 
-    private fun getVideoFile(filename: String): File? {
+    private fun copyVideoToCache(filename: String): File? {
         return try {
             val assetPath = "videos/$filename"
-
-            // Create cache directory
             val cacheDir = File(cacheDir, "videos")
-            if (!cacheDir.exists()) {
-                cacheDir.mkdirs()
-            }
+            if (!cacheDir.exists()) cacheDir.mkdirs()
 
-            // Create cache file
             val cacheFile = File(cacheDir, filename)
-
-            // Copy from assets to cache
-            val inputStream: InputStream = assets.open(assetPath)
-            val outputStream: OutputStream = FileOutputStream(cacheFile)
-
+            val inputStream = assets.open(assetPath)
+            val outputStream = FileOutputStream(cacheFile)
             inputStream.copyTo(outputStream)
             inputStream.close()
             outputStream.close()
 
             cacheFile
         } catch (e: Exception) {
-            Log.e("VideoPlayer", "Error creating video file: ${e.message}")
             null
         }
     }
 
-    private fun playVideo(videoFile: File) {
+    private fun setupMediaPlayer(videoFile: File) {
         try {
             mediaPlayer = MediaPlayer().apply {
                 setDataSource(videoFile.absolutePath)
@@ -128,7 +154,6 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 }
 
                 setOnErrorListener { mp, what, extra ->
-                    Log.e("VideoPlayer", "Playback error: what=$what, extra=$extra")
                     showErrorAndFinish("Playback error")
                     true
                 }
@@ -137,18 +162,15 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 showLoading()
             }
         } catch (e: Exception) {
-            Log.e("VideoPlayer", "Cannot play video: ${e.message}")
             showErrorAndFinish("Cannot play video")
         }
     }
 
     private fun showLoading() {
-        val progressBar = findViewById<android.widget.ProgressBar>(R.id.progressBar)
         progressBar.visibility = View.VISIBLE
     }
 
     private fun hideLoading() {
-        val progressBar = findViewById<android.widget.ProgressBar>(R.id.progressBar)
         progressBar.visibility = View.INVISIBLE
     }
 
@@ -160,19 +182,71 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             .show()
     }
 
-    private fun releaseMediaPlayer() {
+    private fun cleanup() {
         mediaPlayer?.release()
         mediaPlayer = null
     }
 
     override fun onPause() {
         super.onPause()
+        // Track time like old project
+        partialWatchedEndDate = Date()
+        val partialWatchedTime = ((partialWatchedEndDate.time - partialWatchedStartDate.time) / 1000).toInt()
+        totalWatchedTime += partialWatchedTime
+
         mediaPlayer?.pause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        partialWatchedStartDate = Date()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        releaseMediaPlayer()
+
+        // Final time tracking
+        partialWatchedEndDate = Date()
+        val partialWatchedTime = ((partialWatchedEndDate.time - partialWatchedStartDate.time) / 1000).toInt()
+        totalWatchedTime += partialWatchedTime
+
+        // Save to database exactly like old project
+        if (isExercise && videoCode != null && videoTitle != null) {
+            if (totalWatchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
+                DBManager.instance.createDBEntry(
+                    DBEntryType.Video,
+                    totalWatchedTime,
+                    openedVideoDate,
+                    "$videoCode - $videoTitle"
+                )
+
+                val watchedVideosString = SettingsManager.instance.get(Setting.StringType.VideosWatched)
+                if (!watchedVideosString.contains(",$videoCode")) {
+                    val updated = if (watchedVideosString.isBlank()) {
+                        ",$videoCode"
+                    } else {
+                        "$watchedVideosString,$videoCode"
+                    }
+                    SettingsManager.instance.set(Setting.StringType.VideosWatched, updated)
+                }
+            }
+        }
+
+        cleanup()
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        // Clear cache
+        clearVideoCache()
+    }
+
+    private fun clearVideoCache() {
+        try {
+            val cacheDir = File(cacheDir, "videos")
+            if (cacheDir.exists()) {
+                cacheDir.listFiles()?.forEach { it.delete() }
+            }
+        } catch (e: Exception) {
+            // Ignore
+        }
     }
 }

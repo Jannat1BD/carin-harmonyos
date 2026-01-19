@@ -2,13 +2,11 @@
 <androidx.constraintlayout.widget.ConstraintLayout 
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black"
-    tools:context=".view.VideoPlayer">
+    android:background="@android:color/black">
 
-    <!-- SurfaceView for MediaPlayer (replaces ExoPlayer's PlayerView) -->
+    <!-- SurfaceView for MediaPlayer -->
     <SurfaceView
         android:id="@+id/playerView"
         android:layout_width="0dp"
@@ -30,9 +28,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Optional: Close button -->
+    <!-- Media Controller -->
+    <include
+        layout="@layout/media_controller"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Close button -->
     <ImageButton
-        android:id="@+id/exo_close"
+        android:id="@+id/btnClose"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_margin="16dp"

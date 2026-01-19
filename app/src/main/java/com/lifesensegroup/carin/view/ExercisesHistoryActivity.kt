@@ -1,6 +1,6 @@
 package com.lifesensegroup.carin.view
-import android.view.View
 
+import android.view.View
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -68,9 +68,9 @@ class ExercisesHistoryActivity : AppCompatActivity() {
 
     private fun createEntitiesListFrom(videosList: List<VideoExercise>): List<ListEntity> {
         val list = mutableListOf<ListEntity>()
-        for (lev in TrainingManager.getTrainingWeek() - 1 downTo 1) {
-            videosList.filter { it.week == lev }.takeIf { it.isNotEmpty() }?.run {
-                list.add(HeaderEntity(lev))
+        for (week in TrainingManager.getTrainingWeek() - 1 downTo 1) {
+            videosList.filter { it.week == week }.takeIf { it.isNotEmpty() }?.run {
+                list.add(HeaderEntity(week))
                 for (video in this) {
                     list.add(video)
                 }

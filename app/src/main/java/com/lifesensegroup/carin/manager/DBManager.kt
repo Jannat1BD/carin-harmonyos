@@ -1,17 +1,43 @@
 package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.enumeration.DrinkType
-import com.lifesensegroup.carin.model.Cycle
-import com.lifesensegroup.carin.model.Drink
-import com.lifesensegroup.carin.model.Leak
+import com.lifesensegroup.carin.enumeration.DBEntryType
+import com.lifesensegroup.carin.enumeration.Setting  // Add this import
+import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.ObjectBoxManager
 import java.util.*
+import com.lifesensegroup.carin.model.Cycle
+import com.lifesensegroup.carin.manager.CycleManager
+
 
 class DBManager private constructor() {
 
     companion object {
         @JvmStatic
         val instance: DBManager by lazy { DBManager() }
+    }
+
+    // ===== DBEntry Management =====
+    fun createDBEntry(type: DBEntryType, value: Int, date: Date, extraInfo: String): Long {
+        val dbEntry = DBEntry(
+            type = type.value,
+            value = value,
+            date = date,
+            extraInfo = extraInfo
+        )
+        return ObjectBoxManager.addDBEntry(dbEntry)
+    }
+
+    fun getDBEntries(): List<DBEntry> {
+        return ObjectBoxManager.getAllDBEntries()
+    }
+
+    fun getDBEntriesByType(type: DBEntryType): List<DBEntry> {
+        return ObjectBoxManager.getDBEntriesByType(type.value)
+    }
+
+    fun deleteAllLogs() {
+        ObjectBoxManager.deleteAllDBEntries()
     }
 
     // ===== Cycle Management =====
@@ -63,14 +89,6 @@ class DBManager private constructor() {
             val maxNumber = allCycles.maxOfOrNull { it.number ?: 0L } ?: 0L
             maxNumber + 1
         }
-    }
-
-
-    private fun calculateEndDate(startDate: Date): Date {
-        val calendar = Calendar.getInstance()
-        calendar.time = startDate
-        calendar.add(Calendar.DAY_OF_MONTH, 1) // 1 day cycle
-        return calendar.time
     }
 
     fun updateCycle(cycle: Cycle) {
@@ -137,5 +155,36 @@ class DBManager private constructor() {
     // ===== Test Methods =====
     fun createTestDataForExercises() {
         ObjectBoxManager.createTestDataForExercises()
+    }
+
+    // ===== Missing methods from old Realm version =====
+    fun finishLeak(leak: Leak, endDate: Date, didDry: Boolean) {
+        leak.endDate = endDate
+        ObjectBoxManager.updateLeak(leak)
+        if (didDry) {
+            createDBEntry(DBEntryType.Dry, 0, endDate, "")
+        }
+    }
+
+    fun getPreviousCycles(): List<Cycle> {
+        val lastCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber).toLong()
+        return getCycles().filter { (it.number ?: 0L) < lastCycleNumber }
+    }
+
+    fun getCyclesPreviousTo(cycle: Cycle): List<Cycle> {
+        return getCycles().filter { (it.number ?: 0L) < (cycle.number ?: 0L) }
+    }
+
+    fun exportDataToCSV(): String {
+        // Simple version - you can implement full CSV export if needed
+        val csv = StringBuilder()
+        val cycles = getCycles()
+
+        csv.append("MEASURING DAY;START;END;FINISHED\n")
+        for (cycle in cycles) {
+            csv.append("${cycle.number};${cycle.startDate};${cycle.endDate};${cycle.isFinished}\n")
+        }
+
+        return csv.toString()
     }
 }

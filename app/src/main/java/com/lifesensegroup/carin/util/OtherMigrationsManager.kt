@@ -2,6 +2,7 @@ package com.lifesensegroup.carin.util
 
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.enumeration.DrinkType
+import com.lifesensegroup.carin.enumeration.DBEntryType  // Add this import
 import java.util.*
 
 object OtherMigrationsManager {
@@ -75,8 +76,22 @@ object OtherMigrationsManager {
         dbEntriesList.add(entry)
     }
 
-    fun getDBEntryByKey(key: String): DBEntry? =
-        dbEntriesList.firstOrNull { it.key == key }
+    fun addDBEntry(type: DBEntryType, value: Int, date: Date, extraInfo: String) {
+        val entry = DBEntry(
+            id = dbEntriesList.size.toLong() + 1,
+            type = type.value,
+            value = value,
+            date = date,
+            extraInfo = extraInfo
+        )
+        dbEntriesList.add(entry)
+    }
+
+    fun getDBEntryByType(type: DBEntryType): DBEntry? =
+        dbEntriesList.firstOrNull { it.type == type.value }
+
+    fun getDBEntriesByType(type: DBEntryType): List<DBEntry> =
+        dbEntriesList.filter { it.type == type.value }
 
     // ===== VideoExercise Methods =====
     fun addVideoExercise(video: VideoExerciseReference) {

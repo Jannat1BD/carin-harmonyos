@@ -290,4 +290,22 @@ object ObjectBoxManager {
             boxStore.close()
         }
     }
+
+    fun addDBEntry(dbEntry: DBEntry): Long {
+        return boxStore.boxFor(DBEntry::class.java).put(dbEntry)
+    }
+
+    fun getAllDBEntries(): List<DBEntry> {
+        return boxStore.boxFor(DBEntry::class.java).all
+    }
+
+    fun deleteAllDBEntries() {
+        boxStore.boxFor(DBEntry::class.java).removeAll()
+    }
+
+    fun getDBEntriesByType(type: String): List<DBEntry> {
+        val dbEntryBox = boxStore.boxFor(DBEntry::class.java)
+        return dbEntryBox.all.filter { it.type == type }
+    }
+
 }
