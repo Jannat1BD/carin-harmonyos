@@ -45,7 +45,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         Log.d("VideoPlayer", "🎬 === VIDEO PLAYER STARTED ===")
 
         // Debug: List all assets first
-        VideoDownloadManager.instance.debugListAssets()
+        debugListAllAssets()
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
@@ -92,6 +92,32 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
         // Start tracking time like old project
         partialWatchedStartDate = Date()
+    }
+
+    // Debug method to list all assets
+    private fun debugListAllAssets() {
+        try {
+            Log.d("VideoPlayer", "=== ACTUAL FILES IN ASSETS/VIDEOS ===")
+            val files = assets.list("videos")
+            if (files != null && files.isNotEmpty()) {
+                Log.d("VideoPlayer", "Found ${files.size} files:")
+                files.forEachIndexed { index, file ->
+                    try {
+                        val input = assets.open("videos/$file")
+                        val size = input.available()
+                        input.close()
+                        Log.d("VideoPlayer", "  $index: '$file' ($size bytes)")
+                    } catch (e: Exception) {
+                        Log.d("VideoPlayer", "  $index: '$file' (ERROR: ${e.message})")
+                    }
+                }
+            } else {
+                Log.d("VideoPlayer", "No files found in assets/videos/")
+            }
+            Log.d("VideoPlayer", "======================================")
+        } catch (e: Exception) {
+            Log.e("VideoPlayer", "Error listing assets: ${e.message}")
+        }
     }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
@@ -348,10 +374,10 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
         Log.d("VideoPlayer", "Total watched time: $totalWatchedTime seconds")
 
-        // Save to database exactly like old project
+        // Save to database for analytics (but NO watched tracking)
         if (isExercise && videoCode != null && videoTitle != null) {
             if (totalWatchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
-                Log.d("VideoPlayer", "Saving video to database...")
+                Log.d("VideoPlayer", "Saving video to database for analytics...")
                 try {
                     DBManager.instance.createDBEntry(
                         DBEntryType.Video,
@@ -364,16 +390,8 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                     Log.e("VideoPlayer", "❌ Error saving to database: ${e.message}")
                 }
 
-                val watchedVideosString = SettingsManager.instance.get(Setting.StringType.VideosWatched)
-                if (!watchedVideosString.contains(",$videoCode")) {
-                    val updated = if (watchedVideosString.isBlank()) {
-                        ",$videoCode"
-                    } else {
-                        "$watchedVideosString,$videoCode"
-                    }
-                    SettingsManager.instance.set(Setting.StringType.VideosWatched, updated)
-                    Log.d("VideoPlayer", "✅ Video marked as watched in settings")
-                }
+                // ⬇️⬇️⬇️ REMOVED: No watched videos tracking ⬇️⬇️⬇️
+                // All videos remain available immediately
             }
         }
 

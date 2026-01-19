@@ -5,324 +5,243 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Button
-import android.widget.Toast
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.lifesensegroup.carin.R
-import com.lifesensegroup.carin.adapter.VideoExercisesAdapter
-import com.lifesensegroup.carin.databinding.ActivityExercisesBinding
-import com.lifesensegroup.carin.enumeration.VideosGettingOption
-import com.lifesensegroup.carin.manager.TrainingManager
+import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.manager.VideoDownloadManager
-import com.lifesensegroup.carin.model.*
-import kotlin.concurrent.thread
-import java.io.File
-import java.io.FileNotFoundException
-import java.io.FileOutputStream
+import com.lifesensegroup.carin.enumeration.Setting
+
 
 class ExercisesActivity : AppCompatActivity() {
-
-    private lateinit var binding: ActivityExercisesBinding
-    private lateinit var adapter: VideoExercisesAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        binding = ActivityExercisesBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        // Create simple layout programmatically
+        val scrollView = ScrollView(this).apply {
+            isFillViewport = true
+        }
 
-        Log.d("ExercisesActivity", "🚀 === ExercisesActivity STARTED ===")
+        val mainLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(32, 32, 32, 32)
+        }
 
-        // Test video files immediately
-        testVideoFiles()
+        scrollView.addView(mainLayout)
+        setContentView(scrollView)
 
-        // Test JSON loading
-        testJsonLoading()
+        Log.d("ExercisesActivity", "=== EXERCISES ACTIVITY ===")
 
-        initializeUI()
-        loadExercises()
+        // Clear any existing watched videos data (optional)
+        clearWatchedVideosData()
 
-        // Run debug
-        debugVideoSetup()
+        // Add title
+        val title = TextView(this).apply {
+            text = "Exercise Videos"
+            textSize = 24f
+            setPadding(0, 0, 0, 32)
+        }
+        mainLayout.addView(title)
+
+        // Add description
+        val desc = TextView(this).apply {
+            text = "All videos are available immediately. Click any video to play."
+            textSize = 16f
+            setPadding(0, 0, 0, 32)
+        }
+        mainLayout.addView(desc)
+
+        // Add Week 1 videos
+        addVideoSection(mainLayout, "Week 1 Videos", getWeek1Videos())
+
+        // Add Week 2 videos
+        addVideoSection(mainLayout, "Week 2 Videos", getWeek2Videos())
+
+        // Add Week 3 videos
+        addVideoSection(mainLayout, "Week 3 Videos", getWeek3Videos())
+
+        // Add Week 4 videos
+        addVideoSection(mainLayout, "Week 4 Videos", getWeek4Videos())
+
+        // Add Week 5 videos
+        addVideoSection(mainLayout, "Week 5 Videos", getWeek5Videos())
+
+        // Add Week 6 videos
+        addVideoSection(mainLayout, "Week 6 Videos", getWeek6Videos())
+
+        // Add Week 7 videos
+        addVideoSection(mainLayout, "Week 7 Videos", getWeek7Videos())
+
+        // Add Week 8 videos
+        addVideoSection(mainLayout, "Week 8 Videos", getWeek8Videos())
+
+        // Add Personalised videos section
+        addPersonalisedVideos(mainLayout)
+
+        // Add TEST VIDEO button at the end
+        addTestVideoButton(mainLayout)
     }
 
-    private fun testVideoFiles() {
-        thread {
-            Log.d("ExercisesActivity", "📁 === TESTING VIDEO FILES ===")
+    private fun addVideoSection(parent: LinearLayout, sectionTitle: String, videoCodes: List<String>) {
+        if (videoCodes.isEmpty()) return
 
-            // Test first 3 videos
-            val testCodes = listOf("1", "2", "3", "1.1", "1.2")
+        // Section title
+        val title = TextView(this).apply {
+            text = sectionTitle
+            textSize = 20f
+            setPadding(0, 24, 0, 16)
+        }
+        parent.addView(title)
 
-            testCodes.forEach { code ->
-                val filename = VideoDownloadManager.instance.getVideoFilename(code)
-                val exists = VideoDownloadManager.instance.hasVideo(code)
+        // Add video buttons
+        videoCodes.forEach { videoCode ->
+            val button = Button(this).apply {
+                text = "Exercise $videoCode"
+                isEnabled = true  // Always enabled
+                alpha = 1.0f      // Fully visible, not blurred
 
-                if (filename != null && exists) {
-                    try {
-                        val inputStream = assets.open("videos/$filename")
-                        val size = inputStream.available()
-                        inputStream.close()
-                        Log.d("ExercisesActivity", "✅ Video $code: '$filename' ($size bytes)")
-                    } catch (e: Exception) {
-                        Log.e("ExercisesActivity", "❌ Video $code error: ${e.message}")
-                    }
-                } else {
-                    Log.e("ExercisesActivity", "❌ Video $code not found: filename='$filename', exists=$exists")
+                setOnClickListener {
+                    launchVideo(videoCode, "Exercise $videoCode")
+                }
+
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    setMargins(0, 8, 0, 8)
                 }
             }
+            parent.addView(button)
         }
     }
 
-    private fun testJsonLoading() {
-        thread {
-            try {
-                Log.d("ExercisesActivity", "📄 === TESTING JSON LOADING ===")
-
-                // Test loading Chinese JSON
-                val files = listOf("zh-TW_standard_exercises.json", "zh-TW_personalised_exercises.json")
-
-                files.forEach { filename ->
-                    try {
-                        val inputStream = assets.open(filename)
-                        val size = inputStream.available()
-                        val content = inputStream.bufferedReader().readText()
-                        inputStream.close()
-
-                        Log.d("ExercisesActivity", "✅ $filename: $size bytes")
-                        Log.d("ExercisesActivity", "   First 200 chars: ${content.take(200)}...")
-                    } catch (e: Exception) {
-                        Log.e("ExercisesActivity", "❌ Cannot load $filename: ${e.message}")
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e("ExercisesActivity", "JSON test error: ${e.message}")
-            }
-        }
-    }
-
-    private fun initializeUI() {
-        binding.btnClose.setOnClickListener { finish() }
-        val currentWeek = TrainingManager.getTrainingWeek()
-        binding.tvExercisesTitle.text = getString(R.string.week, currentWeek)
-        Log.d("ExercisesActivity", "UI initialized - Week $currentWeek")
-
-        // Add test button if it exists in layout
-        val testButton = findViewById<Button?>(R.id.btnTestVideo)
-        testButton?.setOnClickListener {
-            testSpecificVideo("1")
-
-            // Also try to launch VideoPlayer directly
-            val intent = Intent(this, VideoPlayer::class.java)
-            intent.putExtra("video_code", "1")
-            intent.putExtra("title", "Test Video 1")
-            intent.putExtra("exercise", true)
-            startActivity(intent)
-        }
-    }
-
-    private fun loadExercises() {
-        showLoading(true)
-        Log.d("ExercisesActivity", "🔄 Loading exercises...")
-
-        thread {
-            try {
-                Log.d("ExercisesActivity", "=== LOADING EXERCISES ===")
-
-                // Get current week
-                val currentWeek = TrainingManager.getTrainingWeek()
-                Log.d("ExercisesActivity", "Current week: $currentWeek")
-
-                // Get exercises - USE THE ORIGINAL METHOD
-                val exercises = TrainingManager.getVideoExercises(VideosGettingOption.Current)
-                Log.d("ExercisesActivity", "📊 Loaded ${exercises.size} exercises")
-
-                if (exercises.isEmpty()) {
-                    Log.e("ExercisesActivity", "❌ ERROR: No exercises loaded from TrainingManager!")
-
-                    // Create emergency test data
-                    val testExercises = createEmergencyTestData()
-                    Log.d("ExercisesActivity", "Created ${testExercises.size} test exercises")
-
-                    runOnUiThread {
-                        showLoading(false)
-                        setupRecyclerView(currentWeek, testExercises, false)
-                        Toast.makeText(this@ExercisesActivity,
-                            "Using test data (${testExercises.size} items)",
-                            Toast.LENGTH_SHORT).show()
-                    }
-                    return@thread
-                }
-
-                // Log each exercise
-                exercises.forEachIndexed { index, exercise ->
-                    val hasVideo = VideoDownloadManager.instance.hasVideo(exercise.code)
-                    Log.d("ExercisesActivity",
-                        "   [$index] ${exercise.code}: '${exercise.title}' - Video: ${if (hasVideo) "✅" else "❌"}")
-                }
-
-                runOnUiThread {
-                    showLoading(false)
-                    setupRecyclerView(currentWeek, exercises, false)
-                    Log.d("ExercisesActivity", "✅ Exercises loaded successfully")
-                }
-            } catch (e: Exception) {
-                Log.e("ExercisesActivity", "❌ ERROR loading exercises: ${e.message}", e)
-                runOnUiThread {
-                    showLoading(false)
-                    Toast.makeText(this@ExercisesActivity,
-                        "Error: ${e.message}",
-                        Toast.LENGTH_LONG).show()
-
-                    // Still setup with empty list to test UI
-                    setupRecyclerView(1, emptyList(), false)
-                }
-            }
-        }
-    }
-
-    private fun createEmergencyTestData(): List<VideoExercise> {
-        return listOf(
-            VideoExercise("1", "骨盆底肌群介紹", "測試描述 1", 1),
-            VideoExercise("2", "感受骨盆底肌群", "測試描述 2", 1),
-            VideoExercise("3", "如何收縮骨盆底", "測試描述 3", 1),
-            VideoExercise("1.1", "腹部呼吸", "測試描述 1.1", 1),
-            VideoExercise("1.2", "日常生活第一部分", "測試描述 1.2", 1)
+    private fun addPersonalisedVideos(parent: LinearLayout) {
+        val personalisedVideos = listOf(
+            "1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "3.1.1s", "3.1.1f",
+            "3.1.2s", "3.1.2f", "3.2s", "3.2f", "3.3s", "3.3f", "3.4s", "3.4f",
+            "3.5s", "3.5f", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4"
         )
+
+        if (personalisedVideos.isNotEmpty()) {
+            val title = TextView(this).apply {
+                text = "Personalised Videos"
+                textSize = 20f
+                setPadding(0, 24, 0, 16)
+            }
+            parent.addView(title)
+
+            // Create horizontal scroll for personalised videos
+            val scrollView = HorizontalScrollView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            }
+
+            val horizontalLayout = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, 0, 0, 16)
+            }
+
+            personalisedVideos.forEach { videoCode ->
+                val button = Button(this).apply {
+                    text = videoCode
+                    isEnabled = true
+                    alpha = 1.0f
+
+                    setOnClickListener {
+                        launchVideo(videoCode, "Personalised $videoCode")
+                    }
+
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply {
+                        setMargins(0, 0, 8, 0)
+                    }
+                }
+                horizontalLayout.addView(button)
+            }
+
+            scrollView.addView(horizontalLayout)
+            parent.addView(scrollView)
+        }
     }
 
-    private fun setupRecyclerView(
-        week: Int,
-        videos: List<VideoExercise>,
-        shouldShowHistoryButton: Boolean = false
-    ) {
-        Log.d("ExercisesActivity", "🔧 Setting up RecyclerView with ${videos.size} videos")
-
-        val entitiesList = mutableListOf<ListEntity>()
-
-        // Add header
-        entitiesList.add(HeaderEntity(week = week))
-        Log.d("ExercisesActivity", "Added header for week $week")
-
-        // Add videos
-        entitiesList.addAll(videos)
-        Log.d("ExercisesActivity", "Added ${videos.size} videos")
-
-        if (shouldShowHistoryButton) {
-            entitiesList.add(ButtonEntity())
-            Log.d("ExercisesActivity", "Added history button")
+    private fun addTestVideoButton(parent: LinearLayout) {
+        val divider = View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                2
+            ).apply {
+                setMargins(0, 32, 0, 32)
+            }
+            setBackgroundColor(resources.getColor(android.R.color.darker_gray))
         }
+        parent.addView(divider)
 
-        Log.d("ExercisesActivity", "Total entities: ${entitiesList.size}")
+        val testButton = Button(this).apply {
+            text = "TEST VIDEO 1"
+            isEnabled = true
+            alpha = 1.0f
 
-        // Log what we're passing to adapter
-        entitiesList.forEachIndexed { index, entity ->
-            when (entity) {
-                is HeaderEntity -> Log.d("ExercisesActivity", "  [$index] Header - Week ${entity.week}")
-                is VideoExercise -> Log.d("ExercisesActivity", "  [$index] Video - '${entity.code}': ${entity.title}")
-                is ButtonEntity -> Log.d("ExercisesActivity", "  [$index] History Button")
+            setOnClickListener {
+                launchVideo("test1", "Test Video 1")
+            }
+
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                setMargins(0, 16, 0, 16)
             }
         }
-
-        // Create adapter
-        adapter = VideoExercisesAdapter(
-            isHistory = false,
-            context = this,
-            entitiesList = entitiesList
-        )
-        Log.d("ExercisesActivity", "Adapter created")
-
-        // Setup RecyclerView
-        binding.rvVideos.layoutManager = LinearLayoutManager(this)
-        binding.rvVideos.adapter = adapter
-        Log.d("ExercisesActivity", "✅ RecyclerView setup complete - Adapter set")
-
-        // Force redraw
-        binding.rvVideos.invalidate()
-        binding.rvVideos.requestLayout()
+        parent.addView(testButton)
     }
 
-    private fun showLoading(show: Boolean) {
-        binding.progressCircle.visibility = if (show) View.VISIBLE else View.GONE
-        Log.d("ExercisesActivity", "Loading ${if (show) "shown" else "hidden"}")
-    }
+    private fun getWeek1Videos() = listOf("1", "2", "3", "4", "5", "6", "7")
+    private fun getWeek2Videos() = listOf("8", "9", "10", "11")
+    private fun getWeek3Videos() = listOf("12", "13")
+    private fun getWeek4Videos() = listOf("14", "15", "16")
+    private fun getWeek5Videos() = listOf("17", "18")
+    private fun getWeek6Videos() = listOf("19", "20")
+    private fun getWeek7Videos() = listOf("21", "22")
+    private fun getWeek8Videos() = listOf("23", "24")
 
-    private fun debugVideoSetup() {
-        Log.d("ExercisesDebug", "=== DEBUGGING VIDEO SETUP ===")
+    private fun launchVideo(videoCode: String, title: String) {
+        Log.d("ExercisesActivity", "Launching video: $videoCode - $title")
 
-        // 1. Check TrainingManager
-        Log.d("ExercisesDebug", "TrainingManager.getTrainingWeek(): ${TrainingManager.getTrainingWeek()}")
-
-        // 2. Load exercises
-        val exercises = TrainingManager.getVideoExercises(VideosGettingOption.Current)
-        Log.d("ExercisesDebug", "Loaded ${exercises.size} exercises")
-
-        // 3. Check each exercise
-        exercises.forEachIndexed { index, exercise ->
-            Log.d("ExercisesDebug", "Exercise $index:")
-            Log.d("ExercisesDebug", "  Code: '${exercise.code}'")
-            Log.d("ExercisesDebug", "  Title: '${exercise.title}'")
-            Log.d("ExercisesDebug", "  Week: ${exercise.week}")
-
-            // Check if video exists
-            val hasVideo = VideoDownloadManager.instance.hasVideo(exercise.code)
-            val filename = VideoDownloadManager.instance.getVideoFilename(exercise.code)
-            Log.d("ExercisesDebug", "  Has video: $hasVideo")
-            Log.d("ExercisesDebug", "  Filename: $filename")
-
-            if (!hasVideo) {
-                Log.e("ExercisesDebug", "  ❌ VIDEO NOT FOUND!")
-            }
-        }
-
-        // 4. Test with a simple video code
-        testSpecificVideo("1")
-        testSpecificVideo("1.1")
-    }
-
-    private fun testSpecificVideo(videoCode: String) {
-        Log.d("ExercisesDebug", "=== TESTING VIDEO CODE: '$videoCode' ===")
-
+        // Check if video exists
         val hasVideo = VideoDownloadManager.instance.hasVideo(videoCode)
-        val filename = VideoDownloadManager.instance.getVideoFilename(videoCode)
+        Log.d("ExercisesActivity", "Video '$videoCode' exists: $hasVideo")
 
-        Log.d("ExercisesDebug", "hasVideo('$videoCode'): $hasVideo")
-        Log.d("ExercisesDebug", "getVideoFilename('$videoCode'): $filename")
-
-        if (filename != null) {
-            try {
-                // Try to open the file
-                val inputStream = assets.open("videos/$filename")
-                val size = inputStream.available()
-                inputStream.close()
-                Log.d("ExercisesDebug", "✅ File exists, size: $size bytes")
-
-                // Check if file is playable
-                val cacheDir = File(cacheDir, "videos")
-                if (!cacheDir.exists()) cacheDir.mkdirs()
-                val cacheFile = File(cacheDir, filename)
-
-                val assetStream = assets.open("videos/$filename")
-                val fileStream = FileOutputStream(cacheFile)
-                assetStream.copyTo(fileStream)
-                assetStream.close()
-                fileStream.close()
-
-                Log.d("ExercisesDebug", "✅ Copied to cache: ${cacheFile.absolutePath}")
-
-            } catch (e: FileNotFoundException) {
-                Log.e("ExercisesDebug", "❌ File not found: videos/$filename")
-
-                // List what's in videos folder
-                try {
-                    val files = assets.list("videos")
-                    Log.e("ExercisesDebug", "Files in assets/videos/: ${files?.joinToString(", ")}")
-                } catch (e2: Exception) {
-                    Log.e("ExercisesDebug", "Cannot list assets/videos: ${e2.message}")
-                }
-
-            } catch (e: Exception) {
-                Log.e("ExercisesDebug", "❌ Error: ${e.message}")
-            }
+        if (!hasVideo) {
+            Log.e("ExercisesActivity", "Video '$videoCode' not found!")
+            // Show error toast
+            android.widget.Toast.makeText(this, "Video '$videoCode' not available", android.widget.Toast.LENGTH_SHORT).show()
+            return
         }
+
+        val intent = Intent(this, VideoPlayer::class.java)
+        intent.putExtra("video_code", videoCode)
+        intent.putExtra("title", title)
+        intent.putExtra("exercise", true)
+        startActivity(intent)
+    }
+
+    private fun clearWatchedVideosData() {
+        // Clear any existing watched videos tracking
+        SettingsManager.instance.set(Setting.StringType.VideosWatched, "")
+        Log.d("ExercisesActivity", "Cleared watched videos data")
+    }
+}
+
+// Add this class if not exists
+class HorizontalScrollView(context: android.content.Context) : android.widget.HorizontalScrollView(context) {
+    init {
+        isHorizontalScrollBarEnabled = true
     }
 }

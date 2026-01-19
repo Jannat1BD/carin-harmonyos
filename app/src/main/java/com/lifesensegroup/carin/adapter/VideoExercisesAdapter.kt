@@ -31,7 +31,6 @@ class VideoExercisesAdapter(
     private val WEEK_HEADER = 1
     private val SEE_HISTORY_BUTTON = 2
 
-    private var currentElementIndex = -1
     private var lastInfoClicked = ""
 
     private val videoManager get() = VideoDownloadManager.instance
@@ -162,22 +161,14 @@ class VideoExercisesAdapter(
             // Info button visibility
             b.btnInfo.visibility = if (video.description.isNullOrBlank()) View.INVISIBLE else View.VISIBLE
 
-            // Handle watched videos
+            // ⬇️⬇️⬇️ SIMPLIFIED: ALWAYS ENABLE ALL VIDEOS ⬇️⬇️⬇️
+            enableAllViews(b)
+
+            // Optional: Show checkmark if watched, but still enable
             val watchedVideos = SettingsManager.instance.get(Setting.StringType.VideosWatched)
             val isWatched = watchedVideos.contains(",${video.code}")
-
-            if (isWatched) {
-                b.vinkThumb.visibility = View.VISIBLE
-                currentElementIndex = position
-                enableAllViews(b)
-            } else {
-                b.vinkThumb.visibility = View.INVISIBLE
-                if (!isHistory) {
-                    handleUnwatchedVideo(position, video, b)
-                } else {
-                    enableAllViews(b)
-                }
-            }
+            b.vinkThumb.visibility = if (isWatched) View.VISIBLE else View.INVISIBLE
+            // ⬆️⬆️⬆️ SIMPLIFIED: ALWAYS ENABLE ALL VIDEOS ⬆️⬆️⬆️
 
             // Load thumbnail
             loadThumbnail(video.code, b.imgThumb)
@@ -197,21 +188,6 @@ class VideoExercisesAdapter(
         b.vinkThumb.alpha = 1f
         b.btnPlay.isEnabled = true
         b.btnInfo.isEnabled = true
-    }
-
-    private fun handleUnwatchedVideo(position: Int, video: VideoExercise, b: CellExerciseVideoBinding) {
-        if (position != 0 && currentElementIndex != (position - 1)) {
-            // Disable video if previous one not watched
-            b.btnPlay.alpha = 0.5f
-            b.btnInfo.alpha = 0.5f
-            b.imgThumb.alpha = 0.5f
-            b.tvTitle.alpha = 0.5f
-            b.btnPlay.isEnabled = false
-            b.btnInfo.isEnabled = false
-        } else {
-            // Enable video
-            enableAllViews(b)
-        }
     }
 
     private fun loadThumbnail(videoCode: String, imageView: android.widget.ImageView) {
