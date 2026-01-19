@@ -9,7 +9,9 @@ class VideoDownloadManager {
     companion object {
         @JvmStatic
         lateinit var instance: VideoDownloadManager
+            private set
 
+        @JvmStatic
         fun initialize() {
             instance = VideoDownloadManager()
         }

@@ -2,20 +2,21 @@ package com.lifesensegroup.carin.view
 
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.SurfaceHolder
 import android.view.View
 import android.view.WindowManager
 import android.widget.ImageButton
 import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
-import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.DBManager
-import com.lifesensegroup.carin.manager.SettingsManager
 import com.lifesensegroup.carin.manager.VideoDownloadManager
 import java.io.File
 import java.io.FileOutputStream
@@ -28,15 +29,16 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
     private var videoTitle: String? = null
     private var isExercise: Boolean = false
 
-    // From old project
+    // Tracking variables
     private val MINIMUM_SECS_FOR_DBENTRY = 1
     private lateinit var openedVideoDate: Date
     private var totalWatchedTime = 0
     private lateinit var partialWatchedStartDate: Date
     private lateinit var partialWatchedEndDate: Date
 
-    // Simple views
+    // Views
     private lateinit var progressBar: ProgressBar
+    private lateinit var videoTitleText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,11 +46,10 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
         Log.d("VideoPlayer", "🎬 === VIDEO PLAYER STARTED ===")
 
-        // Debug: List all assets first
-        debugListAllAssets()
-
+        // Keep screen on during video playback
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
+        // Get intent data
         videoCode = intent.getStringExtra("video_code")
         videoTitle = intent.getStringExtra("title")
         isExercise = intent.getBooleanExtra("exercise", false)
@@ -64,7 +65,10 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             return
         }
 
-        // Debug: Check if video exists
+        // Initialize VideoDownloadManager if needed
+        initializeVideoDownloadManager()
+
+        // Check if video exists
         Log.d("VideoPlayer", "Checking if video '$videoCode' exists...")
         val hasVideo = VideoDownloadManager.instance.hasVideo(videoCode!!)
         Log.d("VideoPlayer", "Video '$videoCode' exists: $hasVideo")
@@ -75,11 +79,18 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             return
         }
 
-        if (isExercise) {
-            openedVideoDate = Date()
-        }
+        // Start tracking time
+        openedVideoDate = Date()
+        partialWatchedStartDate = Date()
 
+        // Initialize views
         progressBar = findViewById(R.id.progressBar)
+        videoTitleText = findViewById(R.id.videoTitle)
+
+        // Set video title
+        videoTitle?.let {
+            videoTitleText.text = it
+        }
 
         val btnClose = findViewById<ImageButton>(R.id.btnClose)
         btnClose.setOnClickListener {
@@ -87,36 +98,20 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             finish()
         }
 
+        // Setup SurfaceView for video playback
         val playerView = findViewById<android.view.SurfaceView>(R.id.playerView)
         playerView.holder.addCallback(this)
-
-        // Start tracking time like old project
-        partialWatchedStartDate = Date()
     }
 
-    // Debug method to list all assets
-    private fun debugListAllAssets() {
+    private fun initializeVideoDownloadManager() {
         try {
-            Log.d("VideoPlayer", "=== ACTUAL FILES IN ASSETS/VIDEOS ===")
-            val files = assets.list("videos")
-            if (files != null && files.isNotEmpty()) {
-                Log.d("VideoPlayer", "Found ${files.size} files:")
-                files.forEachIndexed { index, file ->
-                    try {
-                        val input = assets.open("videos/$file")
-                        val size = input.available()
-                        input.close()
-                        Log.d("VideoPlayer", "  $index: '$file' ($size bytes)")
-                    } catch (e: Exception) {
-                        Log.d("VideoPlayer", "  $index: '$file' (ERROR: ${e.message})")
-                    }
-                }
-            } else {
-                Log.d("VideoPlayer", "No files found in assets/videos/")
-            }
-            Log.d("VideoPlayer", "======================================")
-        } catch (e: Exception) {
-            Log.e("VideoPlayer", "Error listing assets: ${e.message}")
+            // Simple check: if we can access instance, it's initialized
+            VideoDownloadManager.instance
+            Log.d("VideoPlayer", "✅ VideoDownloadManager already initialized")
+        } catch (e: UninitializedPropertyAccessException) {
+            Log.d("VideoPlayer", "⚠️ VideoDownloadManager not initialized, initializing now...")
+            VideoDownloadManager.initialize()
+            Log.d("VideoPlayer", "✅ VideoDownloadManager initialized")
         }
     }
 
@@ -143,6 +138,9 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 showErrorAndFinish("No video code provided")
                 return
             }
+
+            // Ensure VideoDownloadManager is initialized
+            initializeVideoDownloadManager()
 
             val hasVideo = VideoDownloadManager.instance.hasVideo(videoCode!!)
             Log.d("VideoPlayer", "Video exists in assets: $hasVideo")
@@ -174,8 +172,6 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             Log.d("VideoPlayer", "✅ Video file copied to cache")
             Log.d("VideoPlayer", "Video file path: ${videoFile.absolutePath}")
             Log.d("VideoPlayer", "File size: ${videoFile.length()} bytes")
-            Log.d("VideoPlayer", "File exists: ${videoFile.exists()}")
-            Log.d("VideoPlayer", "File can read: ${videoFile.canRead()}")
 
             setupMediaPlayer(videoFile)
 
@@ -211,6 +207,13 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             // Create cache file
             val cacheFile = File(cacheDir, filename)
             Log.d("VideoPlayer", "Cache file path: ${cacheFile.absolutePath}")
+
+            // Check if file already exists with correct size
+            if (cacheFile.exists() && cacheFile.length() == fileSize.toLong()) {
+                Log.d("VideoPlayer", "✅ Video already cached with correct size")
+                inputStream.close()
+                return cacheFile
+            }
 
             // Copy file
             val outputStream = FileOutputStream(cacheFile)
@@ -265,30 +268,38 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                     // Start playback
                     start()
                     Log.d("VideoPlayer", "✅ Video playback started")
-
-                    Toast.makeText(this@VideoPlayer, "Video started", Toast.LENGTH_SHORT).show()
                 }
 
                 setOnCompletionListener {
                     Log.d("VideoPlayer", "✅ Video completed")
-                    Toast.makeText(this@VideoPlayer, "Video completed", Toast.LENGTH_SHORT).show()
+
+                    // Show completion message
+                    runOnUiThread {
+                        Toast.makeText(this@VideoPlayer, "影片播放完成", Toast.LENGTH_SHORT).show()
+                    }
+
+                    // Auto-finish after delay
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        finish()
+                    }, 2000)
                 }
 
                 setOnErrorListener { mp, what, extra ->
                     Log.e("VideoPlayer", "❌ MediaPlayer error: what=$what, extra=$extra")
 
                     // Common error codes
-                    when (what) {
-                        MediaPlayer.MEDIA_ERROR_UNKNOWN -> Log.e("VideoPlayer", "MEDIA_ERROR_UNKNOWN")
-                        MediaPlayer.MEDIA_ERROR_SERVER_DIED -> Log.e("VideoPlayer", "MEDIA_ERROR_SERVER_DIED")
-                        MediaPlayer.MEDIA_ERROR_NOT_VALID_FOR_PROGRESSIVE_PLAYBACK -> Log.e("VideoPlayer", "MEDIA_ERROR_NOT_VALID_FOR_PROGRESSIVE_PLAYBACK")
-                        MediaPlayer.MEDIA_ERROR_IO -> Log.e("VideoPlayer", "MEDIA_ERROR_IO (File not found/read error)")
-                        MediaPlayer.MEDIA_ERROR_MALFORMED -> Log.e("VideoPlayer", "MEDIA_ERROR_MALFORMED (Corrupt file)")
-                        MediaPlayer.MEDIA_ERROR_UNSUPPORTED -> Log.e("VideoPlayer", "MEDIA_ERROR_UNSUPPORTED (Format not supported)")
-                        MediaPlayer.MEDIA_ERROR_TIMED_OUT -> Log.e("VideoPlayer", "MEDIA_ERROR_TIMED_OUT")
+                    val errorMessage = when (what) {
+                        MediaPlayer.MEDIA_ERROR_UNKNOWN -> "未知媒體錯誤"
+                        MediaPlayer.MEDIA_ERROR_SERVER_DIED -> "媒體服務器錯誤"
+                        MediaPlayer.MEDIA_ERROR_NOT_VALID_FOR_PROGRESSIVE_PLAYBACK -> "影片格式不支援"
+                        MediaPlayer.MEDIA_ERROR_IO -> "檔案讀取錯誤"
+                        MediaPlayer.MEDIA_ERROR_MALFORMED -> "影片檔案損壞"
+                        MediaPlayer.MEDIA_ERROR_UNSUPPORTED -> "影片格式不支援"
+                        MediaPlayer.MEDIA_ERROR_TIMED_OUT -> "連線超時"
+                        else -> "播放錯誤: what=$what, extra=$extra"
                     }
 
-                    showErrorAndFinish("Playback error: what=$what, extra=$extra")
+                    showErrorAndFinish(errorMessage)
                     true
                 }
 
@@ -332,16 +343,21 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         Log.e("VideoPlayer", "Showing error: $message")
         runOnUiThread {
             AlertDialog.Builder(this)
-                .setTitle("Error")
+                .setTitle("錯誤")
                 .setMessage(message)
-                .setPositiveButton("OK") { _, _ -> finish() }
+                .setPositiveButton("確定") { _, _ -> finish() }
                 .show()
         }
     }
 
     private fun cleanup() {
         Log.d("VideoPlayer", "Cleaning up resources")
-        mediaPlayer?.release()
+        mediaPlayer?.let {
+            if (it.isPlaying) {
+                it.stop()
+            }
+            it.release()
+        }
         mediaPlayer = null
     }
 
@@ -349,11 +365,12 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         super.onPause()
         Log.d("VideoPlayer", "onPause()")
 
-        // Track time like old project
+        // Track time watched
         partialWatchedEndDate = Date()
         val partialWatchedTime = ((partialWatchedEndDate.time - partialWatchedStartDate.time) / 1000).toInt()
         totalWatchedTime += partialWatchedTime
 
+        // Pause video if playing
         mediaPlayer?.pause()
     }
 
@@ -374,7 +391,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
 
         Log.d("VideoPlayer", "Total watched time: $totalWatchedTime seconds")
 
-        // Save to database for analytics (but NO watched tracking)
+        // Save to database for analytics
         if (isExercise && videoCode != null && videoTitle != null) {
             if (totalWatchedTime >= MINIMUM_SECS_FOR_DBENTRY) {
                 Log.d("VideoPlayer", "Saving video to database for analytics...")
@@ -389,28 +406,24 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 } catch (e: Exception) {
                     Log.e("VideoPlayer", "❌ Error saving to database: ${e.message}")
                 }
-
-                // ⬇️⬇️⬇️ REMOVED: No watched videos tracking ⬇️⬇️⬇️
-                // All videos remain available immediately
             }
         }
 
         cleanup()
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-
-        // Clear cache
-        clearVideoCache()
     }
 
-    private fun clearVideoCache() {
-        try {
-            val cacheDir = File(cacheDir, "videos")
-            if (cacheDir.exists()) {
-                cacheDir.listFiles()?.forEach { it.delete() }
-                Log.d("VideoPlayer", "✅ Cleared video cache")
-            }
-        } catch (e: Exception) {
-            Log.e("VideoPlayer", "Error clearing cache: ${e.message}")
-        }
+    override fun onBackPressed() {
+        Log.d("VideoPlayer", "Back button pressed")
+        showExitConfirmation()
+    }
+
+    private fun showExitConfirmation() {
+        AlertDialog.Builder(this)
+            .setTitle("離開影片")
+            .setMessage("確定要離開影片播放嗎？")
+            .setPositiveButton("確定") { _, _ -> finish() }
+            .setNegativeButton("取消", null)
+            .show()
     }
 }

@@ -16,6 +16,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+        <TextView
+    android:id="@+id/videoTitle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Video Title"
+    android:textSize="18sp"
+    android:textStyle="bold"
+    android:layout_margin="16dp"/>
+
     <!-- Loading Progress -->
     <ProgressBar
         android:id="@+id/progressBar"
