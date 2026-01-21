@@ -1,6 +1,7 @@
 package com.lifesensegroup.carin.manager
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import com.lifesensegroup.carin.enumeration.*
 import com.lifesensegroup.carin.model.VideoExercise
@@ -13,7 +14,8 @@ import java.util.concurrent.TimeUnit
 object TrainingManager {
 
     private const val MAX_WEEKS_NUMBER = 8
-    private const val HOURS_PER_CYCLE = 48  // Changed from 7 days to 48 hours
+    private const val MIN_HOURS_BETWEEN_WEEKS = 48  // Minimum 48 hours between weeks
+
     private var cachedStandardVideoInfo: Map<String, VideoInfo> = emptyMap()
     private var cachedPersonalisedVideoInfo: Map<String, VideoInfo> = emptyMap()
 
@@ -21,7 +23,7 @@ object TrainingManager {
     private const val PREFS_NAME = "TrainingManagerPrefs"
     private const val KEY_START_DATE = "training_start_date"
     private const val KEY_CURRENT_WEEK = "current_week"
-    private const val KEY_LAST_CYCLE_END = "last_cycle_end_date"
+    private const val KEY_WEEK_UNLOCK_TIMES = "week_unlock_times" // JSON: {"1": timestamp, "2": timestamp, ...}
 
     data class VideoInfo(
         val code: String,
@@ -32,7 +34,7 @@ object TrainingManager {
         val descriptionGeneral: String? = null
     )
 
-    // ============ WEEK CALCULATION BASED ON 48-HOUR CYCLES ============
+    // ============ SIMPLE LOGIC: Each week needs 48 hours from previous week ============
     fun getTrainingWeek(): Int {
         val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -40,102 +42,153 @@ object TrainingManager {
         val startDateMillis = prefs.getLong(KEY_START_DATE, 0)
 
         if (startDateMillis == 0L) {
-            // First time using the app - set start date to today
-            val today = Calendar.getInstance().timeInMillis
-            prefs.edit().putLong(KEY_START_DATE, today).apply()
-            prefs.edit().putInt(KEY_CURRENT_WEEK, 1).apply()
-            Log.d("TrainingManager", "🎯 Training started today. Week 1 begins.")
+            // First time using the app
+            val now = Calendar.getInstance().timeInMillis
+            prefs.edit().apply {
+                putLong(KEY_START_DATE, now)
+                putInt(KEY_CURRENT_WEEK, 1)
+                // Week 1 unlocked immediately
+                val unlockTimes = JSONObject().apply {
+                    put("1", now)
+                }
+                putString(KEY_WEEK_UNLOCK_TIMES, unlockTimes.toString())
+                apply()
+            }
+            Log.d("TrainingManager", "🎯 Training started. Week 1 unlocked immediately.")
             return 1
         }
 
-        // Check if we should progress to next week based on cycles
-        val currentWeek = prefs.getInt(KEY_CURRENT_WEEK, 1)
+        // Get current stored week
+        var currentWeek = prefs.getInt(KEY_CURRENT_WEEK, 1)
 
+        // If already at max week, return it
         if (currentWeek >= MAX_WEEKS_NUMBER) {
-            Log.d("TrainingManager", "🎯 Max week ($MAX_WEEKS_NUMBER) reached")
+            Log.d("TrainingManager", "🏁 Max week ($MAX_WEEKS_NUMBER) reached")
             return MAX_WEEKS_NUMBER
         }
 
-        // ============ LOGIC: Check for completed 48-hour cycles ============
-        // In old project: Each 48-hour sensor cycle completion triggers week progression
+        // Get unlock times
+        val unlockTimesJson = prefs.getString(KEY_WEEK_UNLOCK_TIMES, "{}") ?: "{}"
+        val unlockTimes = JSONObject(unlockTimesJson)
 
-        // Method 1: Check database for completed cycles
-        val completedCyclesCount = getCompletedCyclesCount()
+        val now = Calendar.getInstance().timeInMillis
 
-        // Method 2: Check time-based progression (fallback)
-        val hoursSinceStart = TimeUnit.MILLISECONDS.toHours(
-            Calendar.getInstance().timeInMillis - startDateMillis
-        ).toInt()
+        // ============ CHECK AND UNLOCK NEXT WEEKS IF 48+ HOURS HAVE PASSED ============
+        // Start from current week and check if we can unlock next weeks
+        var weekToCheck = currentWeek
 
-        val cyclesFromTime = hoursSinceStart / HOURS_PER_CYCLE
-        val totalCycles = maxOf(completedCyclesCount, cyclesFromTime)
+        while (weekToCheck < MAX_WEEKS_NUMBER) {
+            val nextWeek = weekToCheck + 1
 
-        // Each 1 cycle = 1 week (as per your old project)
-        var calculatedWeek = totalCycles + 1
+            // Check if next week is already unlocked
+            if (unlockTimes.has(nextWeek.toString())) {
+                // Already unlocked, move to check next week
+                weekToCheck = nextWeek
+                continue
+            }
 
-        // Don't exceed max weeks
-        if (calculatedWeek > MAX_WEEKS_NUMBER) {
-            calculatedWeek = MAX_WEEKS_NUMBER
+            // Check if current week is unlocked (it should be)
+            if (!unlockTimes.has(weekToCheck.toString())) {
+                Log.e("TrainingManager", "❌ Week $weekToCheck not found in unlock times!")
+                break
+            }
+
+            // Get when current week was unlocked
+            val currentWeekUnlockTime = unlockTimes.getLong(weekToCheck.toString())
+            val hoursSinceCurrentWeek = TimeUnit.MILLISECONDS.toHours(now - currentWeekUnlockTime).toInt()
+
+            Log.d("TrainingManager", "⏰ Hours since Week $weekToCheck unlocked: $hoursSinceCurrentWeek/$MIN_HOURS_BETWEEN_WEEKS")
+
+            // Check if 48+ hours have passed since current week was unlocked
+            if (hoursSinceCurrentWeek >= MIN_HOURS_BETWEEN_WEEKS) {
+                // Unlock next week!
+                unlockTimes.put(nextWeek.toString(), now)
+                prefs.edit().putString(KEY_WEEK_UNLOCK_TIMES, unlockTimes.toString()).apply()
+
+                Log.d("TrainingManager", "🔓 Week $nextWeek unlocked! (after $hoursSinceCurrentWeek hours)")
+
+                // Update current week to the newly unlocked week
+                prefs.edit().putInt(KEY_CURRENT_WEEK, nextWeek).apply()
+                currentWeek = nextWeek
+
+                // Continue checking if we can unlock more weeks
+                weekToCheck = nextWeek
+            } else {
+                // Not enough time yet, stop checking
+                val hoursRemaining = MIN_HOURS_BETWEEN_WEEKS - hoursSinceCurrentWeek
+                Log.d("TrainingManager", "⏳ Need $hoursRemaining more hours for Week $nextWeek")
+                break
+            }
         }
 
-        // Update week if progressed
-        if (calculatedWeek > currentWeek) {
-            prefs.edit().putInt(KEY_CURRENT_WEEK, calculatedWeek).apply()
-            Log.d("TrainingManager", "🎯 Week progressed from $currentWeek to $calculatedWeek")
-            Log.d("TrainingManager", "📊 Based on: $completedCyclesCount completed cycles")
-        }
-
-        val finalWeek = prefs.getInt(KEY_CURRENT_WEEK, 1)
-        Log.d("TrainingManager", "📅 Hours since start: $hoursSinceStart")
-        Log.d("TrainingManager", "🔄 Completed cycles: $completedCyclesCount")
-        Log.d("TrainingManager", "🎯 Current week: $finalWeek")
-
-        return finalWeek
+        Log.d("TrainingManager", "✅ FINAL WEEK: $currentWeek")
+        return currentWeek
     }
 
-    private fun getCompletedCyclesCount(): Int {
-        return try {
-            // Count cycles from CycleManager (like old project)
-            val cycles = CycleManager.instance.getAllCycles()
-            val completedCycles = cycles.count { it.isFinished }
-            completedCycles
-        } catch (e: Exception) {
-            Log.e("TrainingManager", "❌ Error getting cycles: ${e.message}")
-            0
-        }
-    }
-
-    // ============ MANUAL WEEK PROGRESSION FOR TESTING ============
-    fun completeCurrentCycle() {
+    // ============ GET TIME UNTIL NEXT WEEK ============
+    fun getTimeUntilNextWeek(): String {
         val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val currentWeek = prefs.getInt(KEY_CURRENT_WEEK, 1)
 
-        if (currentWeek < MAX_WEEKS_NUMBER) {
-            val newWeek = currentWeek + 1
-            prefs.edit().putInt(KEY_CURRENT_WEEK, newWeek).apply()
+        if (currentWeek >= MAX_WEEKS_NUMBER) {
+            return "All weeks completed!"
+        }
 
-            // Record cycle completion time
-            val now = Calendar.getInstance().timeInMillis
-            prefs.edit().putLong(KEY_LAST_CYCLE_END, now).apply()
+        val unlockTimesJson = prefs.getString(KEY_WEEK_UNLOCK_TIMES, "{}") ?: "{}"
+        val unlockTimes = JSONObject(unlockTimesJson)
 
-            Log.d("TrainingManager", "✅ Cycle completed! Week progressed to $newWeek")
+        if (!unlockTimes.has(currentWeek.toString())) {
+            return "Week $currentWeek not found!"
+        }
 
-            // Also create a cycle in database (optional)
-            try {
-                val cycle = CycleManager.instance.createNewCycle()
-                cycle.isFinished = true
-                cycle.endDate = Date()
-                CycleManager.instance.updateCycle(cycle)
-                Log.d("TrainingManager", "✅ Cycle added to database")
-            } catch (e: Exception) {
-                Log.e("TrainingManager", "❌ Error adding cycle to database: ${e.message}")
-            }
-        } else {
-            Log.d("TrainingManager", "ℹ️ Already at max week $MAX_WEEKS_NUMBER")
+        val currentWeekUnlockTime = unlockTimes.getLong(currentWeek.toString())
+        val now = Calendar.getInstance().timeInMillis
+        val hoursSince = TimeUnit.MILLISECONDS.toHours(now - currentWeekUnlockTime).toInt()
+
+        if (hoursSince >= MIN_HOURS_BETWEEN_WEEKS) {
+            return "Week ${currentWeek + 1} is available!"
+        }
+
+        val hoursRemaining = MIN_HOURS_BETWEEN_WEEKS - hoursSince
+
+        return when {
+            hoursRemaining >= 48 -> "${hoursRemaining / 24} days"
+            hoursRemaining >= 24 -> "1 day ${hoursRemaining % 24} hours"
+            else -> "$hoursRemaining hours"
         }
     }
 
-    // ============ FIBER TYPE CALCULATION ============
+    // ============ CHECK IF SPECIFIC WEEK IS UNLOCKED ============
+    fun isWeekUnlocked(week: Int): Boolean {
+        if (week < 1 || week > MAX_WEEKS_NUMBER) return false
+
+        val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val unlockTimesJson = prefs.getString(KEY_WEEK_UNLOCK_TIMES, "{}") ?: "{}"
+        val unlockTimes = JSONObject(unlockTimesJson)
+
+        return unlockTimes.has(week.toString())
+    }
+
+    // ============ GET WHEN A WEEK WAS UNLOCKED ============
+    fun getWeekUnlockTime(week: Int): Long {
+        val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val unlockTimesJson = prefs.getString(KEY_WEEK_UNLOCK_TIMES, "{}") ?: "{}"
+        val unlockTimes = JSONObject(unlockTimesJson)
+
+        return if (unlockTimes.has(week.toString())) {
+            unlockTimes.getLong(week.toString())
+        } else {
+            0L
+        }
+    }
+
+    // ============ BACKWARD COMPATIBILITY ============
+    fun completeCurrentCycle() {
+        // Just progresses to next week if 48 hours have passed
+        getTrainingWeek() // This will auto-progress if conditions met
+    }
+
+    // ============ FIBER TYPE CALCULATION (UNCHANGED) ============
     private fun calculateTargetFibersFor(week: Int): ProfileManager.TargetFibersValues {
         // ============ TESTING: Change this value to test different fiber types ============
         // return ProfileManager.TargetFibersValues.Slow    // Shows SLOW personalised videos
@@ -193,13 +246,25 @@ object TrainingManager {
         }
     }
 
-    // ============ VIDEO EXERCISES LOADING ============
+    // ============ VIDEO EXERCISES LOADING (UNCHANGED) ============
     fun getVideoExercises(getOption: VideosGettingOption): List<VideoExercise> {
         Log.d("TrainingManager", "==========================================")
         Log.d("TrainingManager", "🎬 getVideoExercises() called with option: $getOption")
 
+        // This will check and unlock weeks if 48+ hours have passed
         val currentWeek = getTrainingWeek()
         Log.d("TrainingManager", "🎯 CURRENT WEEK: $currentWeek")
+
+        // Log all unlocked weeks
+        for (week in 1..MAX_WEEKS_NUMBER) {
+            if (isWeekUnlocked(week)) {
+                val unlockTime = getWeekUnlockTime(week)
+                val hoursAgo = TimeUnit.MILLISECONDS.toHours(
+                    Calendar.getInstance().timeInMillis - unlockTime
+                ).toInt()
+                Log.d("TrainingManager", "   Week $week: Unlocked $hoursAgo hours ago")
+            }
+        }
 
         val weeks = when (getOption) {
             VideosGettingOption.All -> (1..currentWeek).toList()
@@ -540,15 +605,44 @@ object TrainingManager {
      */
     fun setTestingWeek(week: Int) {
         val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putInt(KEY_CURRENT_WEEK, week).apply()
-        Log.d("TrainingManager", "⚠️ TEST MODE: Week manually set to $week")
+        val now = Calendar.getInstance().timeInMillis
+
+        // Create unlock times for all weeks up to specified week
+        val unlockTimes = JSONObject()
+        for (w in 1..week) {
+            unlockTimes.put(w.toString(), now - TimeUnit.HOURS.toMillis(100)) // Set all to unlocked long ago
+        }
+
+        prefs.edit().apply {
+            putInt(KEY_CURRENT_WEEK, week)
+            putString(KEY_WEEK_UNLOCK_TIMES, unlockTimes.toString())
+            apply()
+        }
+        Log.d("TrainingManager", "⚠️ TEST MODE: Week manually set to $week (all previous weeks unlocked)")
     }
 
     /**
-     * Simulate cycle completion (for testing)
+     * Simulate time passing for testing
      */
-    fun simulateCycleCompletion() {
-        completeCurrentCycle()
+    fun simulateTimePassing(hours: Int) {
+        val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val unlockTimesJson = prefs.getString(KEY_WEEK_UNLOCK_TIMES, "{}") ?: "{}"
+        val unlockTimes = JSONObject(unlockTimesJson)
+
+        // Move ALL unlock times back by X hours
+        val keys = unlockTimes.keys()
+        val newUnlockTimes = JSONObject()
+
+        while (keys.hasNext()) {
+            val week = keys.next()
+            val unlockTime = unlockTimes.getLong(week)
+            newUnlockTimes.put(week, unlockTime - TimeUnit.HOURS.toMillis(hours.toLong()))
+        }
+
+        prefs.edit().putString(KEY_WEEK_UNLOCK_TIMES, newUnlockTimes.toString()).apply()
+
+        Log.d("TrainingManager", "⏰ Simulated $hours hours passing")
+        Log.d("TrainingManager", getDebugInfo())
     }
 
     /**
@@ -558,18 +652,35 @@ object TrainingManager {
         val prefs = Appl.context().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val startDateMillis = prefs.getLong(KEY_START_DATE, 0)
         val currentWeek = prefs.getInt(KEY_CURRENT_WEEK, 1)
-        val hoursSinceStart = if (startDateMillis > 0) {
-            TimeUnit.MILLISECONDS.toHours(Calendar.getInstance().timeInMillis - startDateMillis).toInt()
-        } else 0
+        val unlockTimesJson = prefs.getString(KEY_WEEK_UNLOCK_TIMES, "{}") ?: "{}"
+        val unlockTimes = JSONObject(unlockTimesJson)
 
-        val completedCycles = getCompletedCyclesCount()
+        val info = StringBuilder()
+        info.append("=== TRAINING MANAGER DEBUG ===\n")
+        info.append("Start Date: ${if (startDateMillis == 0L) "Not started" else Date(startDateMillis)}\n")
+        info.append("Current Week: $currentWeek\n")
+        info.append("Minimum hours between weeks: $MIN_HOURS_BETWEEN_WEEKS\n\n")
 
-        return """
-            Training Start: ${if (startDateMillis == 0L) "Not started" else Date(startDateMillis)}
-            Current Week: $currentWeek
-            Hours since start: $hoursSinceStart
-            Completed cycles: $completedCycles
-            Next cycle in: ${HOURS_PER_CYCLE - (hoursSinceStart % HOURS_PER_CYCLE)} hours
-        """.trimIndent()
+        info.append("WEEK STATUS:\n")
+        for (week in 1..MAX_WEEKS_NUMBER) {
+            if (unlockTimes.has(week.toString())) {
+                val unlockTime = unlockTimes.getLong(week.toString())
+                val hoursSince = TimeUnit.MILLISECONDS.toHours(
+                    Calendar.getInstance().timeInMillis - unlockTime
+                ).toInt()
+
+                info.append("Week $week: ✅ UNLOCKED ($hoursSince hours ago)\n")
+            } else {
+                info.append("Week $week: ❌ LOCKED\n")
+            }
+        }
+
+        // Time until next week
+        if (currentWeek < MAX_WEEKS_NUMBER) {
+            info.append("\n")
+            info.append("Time until Week ${currentWeek + 1}: ${getTimeUntilNextWeek()}\n")
+        }
+
+        return info.toString()
     }
 }
