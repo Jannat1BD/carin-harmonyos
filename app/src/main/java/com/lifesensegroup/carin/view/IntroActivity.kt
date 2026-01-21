@@ -73,6 +73,14 @@ class IntroActivity : AppCompatActivity() {
             }
         }
 
+        // Disable Terms and Conditions (make it auto-checked and non-interactive)
+        binding.switchTerms.isChecked = true
+        binding.switchTerms.isEnabled = false
+
+        // Disable Terms and Conditions text click
+        binding.tvTermsAndConditions.isClickable = false
+        binding.tvTermsAndConditions.isEnabled = false
+
         setStartButtonStatus()
 
         binding.btnStart.setOnClickListener {
@@ -89,9 +97,11 @@ class IntroActivity : AppCompatActivity() {
             }
         }
 
-        binding.tvTermsAndConditions.setOnClickListener {
-            startActivity(Intent(this, TermsAndConditions::class.java))
-        }
+        // REMOVED: Terms and Conditions click listener since it's hidden
+        // binding.tvTermsAndConditions.setOnClickListener {
+        //     startActivity(Intent(this, TermsAndConditions::class.java))
+        // }
+
         binding.tvPrivacyPolicy.setOnClickListener {
             startActivity(Intent(this, PrivacyPolicy::class.java))
         }
@@ -99,7 +109,8 @@ class IntroActivity : AppCompatActivity() {
         val onCheckedChangeListener = CompoundButton.OnCheckedChangeListener { _, _ ->
             setStartButtonStatus()
         }
-        binding.switchTerms.setOnCheckedChangeListener(onCheckedChangeListener)
+        // REMOVED: Terms switch listener since it's disabled
+        // binding.switchTerms.setOnCheckedChangeListener(onCheckedChangeListener)
         binding.switchPrivacyPolicy.setOnCheckedChangeListener(onCheckedChangeListener)
 
         val timer = Timer()
@@ -132,7 +143,8 @@ class IntroActivity : AppCompatActivity() {
     private fun setStartButtonStatus() {
         val enabled =
             binding.txtEmail.text.toString().isEmail() &&
-                    binding.switchTerms.isChecked &&
+                    // Terms are auto-checked and disabled, so we don't need to check them
+                    // binding.switchTerms.isChecked && // Removed
                     binding.switchPrivacyPolicy.isChecked
         binding.btnStart.isEnabled = enabled
         binding.btnStart.alpha = if (enabled) 1f else 0.3f
