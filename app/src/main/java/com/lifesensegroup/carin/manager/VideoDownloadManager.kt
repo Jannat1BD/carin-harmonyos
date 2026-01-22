@@ -37,14 +37,14 @@ class VideoDownloadManager {
         //"14" to "zh-tw_-_5.17_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
         "15" to "zh-tw_-_5.18_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
        // "16" to "zh-tw_-_5.19_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
-        "17" to "zh-tw_-_6.21_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
-        "18" to "zh-tw_-_6.22_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
-        "19" to "zh-tw_-_7.23_strengthen_the_pelvic_floor_muscles_v1 (360p).mp4",
-       "20" to "zh-tw_-_7.24_strengthen_your_pelvic_floor_muscles (360p).mp4",
-        "21" to "zh-tw_-_6.21_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
-        "22" to "zh-tw_-_6.22_strengthen_your_pelvic_floor_muscles_v1 (360p).mp4",
-        "23" to "zh-tw_-_7.23_strengthen_the_pelvic_floor_muscles_v1 (360p).mp4",
-        "24" to "zh-tw_-_7.24_strengthen_your_pelvic_floor_muscles (360p).mp4",
+        "17" to "zh-tw_-_6.21_strengthen_your_pelvic_floor_muscles_w8 (360p).mp4",
+        "18" to "zh-tw_-_6.22_strengthen_your_pelvic_floor_muscles_w8 (360p).mp4",
+        "19" to "zh-tw_-_7.23_strengthen_the_pelvic_floor_muscles_w8 (360p).mp4",
+       "20" to "zh-tw_-_7.24_strengthen_your_pelvic_floor_muscles_w8 (360p).mp4",
+        "21" to "zh-tw_-_6.21_strengthen_your_pelvic_floor_muscles_w8 (360p).mp4",
+        "22" to "zh-tw_-_6.22_strengthen_your_pelvic_floor_muscles_w8 (360p).mp4",
+        "23" to "zh-tw_-_7.23_strengthen_the_pelvic_floor_muscles_w8 (360p).mp4",
+        "24" to "zh-tw_-_7.24_strengthen_your_pelvic_floor_muscles_w8 (360p).mp4",
 
         // ============ PERSONALISED EXERCISES ============
         // These MUST match your zh-TW_personalised_exercises.json codes

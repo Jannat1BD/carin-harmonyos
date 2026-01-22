@@ -68,6 +68,8 @@
             </intent-filter>
         </receiver>
 
+      
+
         <!-- Foreground Service (Bluetooth DFU) -->
         <service
             android:name=".dfu.DfuService"
@@ -107,7 +109,8 @@
             android:name=".view.VideoPlayer"
             android:exported="true"
             android:configChanges="orientation|keyboardHidden|screenSize"
-            android:theme="@style/FullscreenTheme" />
+            android:theme="@style/FullscreenTheme"
+            android:screenOrientation="sensorLandscape" /> 
 
         <activity
             android:name=".view.GeneralWebActivity"

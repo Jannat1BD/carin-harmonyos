@@ -14,6 +14,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
+import android.content.pm.ActivityInfo
 import com.lifesensegroup.carin.R
 import com.lifesensegroup.carin.enumeration.DBEntryType
 import com.lifesensegroup.carin.manager.DBManager
@@ -39,12 +40,22 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
     // Views
     private lateinit var progressBar: ProgressBar
     private lateinit var videoTitleText: TextView
+    private lateinit var btnClose: ImageButton
+
+    // Handler for auto-hiding title
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_video_player)
 
         Log.d("VideoPlayer", "🎬 === VIDEO PLAYER STARTED ===")
+
+        // 🔥 FORCE LANDSCAPE MODE IMMEDIATELY
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+
+        // Fullscreen immersive mode
+        setupFullscreen()
 
         // Keep screen on during video playback
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -86,16 +97,17 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         // Initialize views
         progressBar = findViewById(R.id.progressBar)
         videoTitleText = findViewById(R.id.videoTitle)
+        btnClose = findViewById(R.id.btnClose)
 
         // Set video title
         videoTitle?.let {
             videoTitleText.text = it
         }
 
-        val btnClose = findViewById<ImageButton>(R.id.btnClose)
+        // Close button - exit fullscreen and finish
         btnClose.setOnClickListener {
             Log.d("VideoPlayer", "Close button clicked")
-            finish()
+            exitFullscreenAndFinish()
         }
 
         // Setup SurfaceView for video playback
@@ -103,9 +115,33 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         playerView.holder.addCallback(this)
     }
 
+    private fun setupFullscreen() {
+        // Hide action bar
+        supportActionBar?.hide()
+
+        // Fullscreen immersive mode for all API levels
+        window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_FULLSCREEN
+                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                )
+    }
+
+    private fun exitFullscreenAndFinish() {
+        // Restore portrait orientation if needed
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+
+        // Show system UI before finishing
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
+
+        finish()
+    }
+
     private fun initializeVideoDownloadManager() {
         try {
-            // Simple check: if we can access instance, it's initialized
             VideoDownloadManager.instance
             Log.d("VideoPlayer", "✅ VideoDownloadManager already initialized")
         } catch (e: UninitializedPropertyAccessException) {
@@ -139,7 +175,6 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 return
             }
 
-            // Ensure VideoDownloadManager is initialized
             initializeVideoDownloadManager()
 
             val hasVideo = VideoDownloadManager.instance.hasVideo(videoCode!!)
@@ -186,7 +221,6 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             val assetPath = "videos/$filename"
             Log.d("VideoPlayer", "Copying from assets: $assetPath")
 
-            // Open asset to check size
             val inputStream = assets.open(assetPath)
             val fileSize = inputStream.available()
             Log.d("VideoPlayer", "Asset file size: $fileSize bytes")
@@ -197,25 +231,21 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                 return null
             }
 
-            // Create cache directory
             val cacheDir = File(cacheDir, "videos")
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs()
                 Log.d("VideoPlayer", "Created cache directory: ${cacheDir.absolutePath}")
             }
 
-            // Create cache file
             val cacheFile = File(cacheDir, filename)
             Log.d("VideoPlayer", "Cache file path: ${cacheFile.absolutePath}")
 
-            // Check if file already exists with correct size
             if (cacheFile.exists() && cacheFile.length() == fileSize.toLong()) {
                 Log.d("VideoPlayer", "✅ Video already cached with correct size")
                 inputStream.close()
                 return cacheFile
             }
 
-            // Copy file
             val outputStream = FileOutputStream(cacheFile)
             inputStream.copyTo(outputStream)
             inputStream.close()
@@ -265,29 +295,35 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                     Log.d("VideoPlayer", "Video duration: $duration ms")
                     hideLoading()
 
-                    // Start playback
+                    // Start playback automatically
                     start()
                     Log.d("VideoPlayer", "✅ Video playback started")
+
+                    // Auto-hide title after 3 seconds
+                    handler.postDelayed({
+                        runOnUiThread {
+                            videoTitleText.visibility = View.GONE
+                            btnClose.visibility = View.VISIBLE
+                        }
+                    }, 3000)
                 }
 
                 setOnCompletionListener {
                     Log.d("VideoPlayer", "✅ Video completed")
 
-                    // Show completion message
                     runOnUiThread {
                         Toast.makeText(this@VideoPlayer, "影片播放完成", Toast.LENGTH_SHORT).show()
-                    }
 
-                    // Auto-finish after delay
-                    Handler(Looper.getMainLooper()).postDelayed({
-                        finish()
-                    }, 2000)
+                        // Auto-finish after delay
+                        handler.postDelayed({
+                            exitFullscreenAndFinish()
+                        }, 2000)
+                    }
                 }
 
                 setOnErrorListener { mp, what, extra ->
                     Log.e("VideoPlayer", "❌ MediaPlayer error: what=$what, extra=$extra")
 
-                    // Common error codes
                     val errorMessage = when (what) {
                         MediaPlayer.MEDIA_ERROR_UNKNOWN -> "未知媒體錯誤"
                         MediaPlayer.MEDIA_ERROR_SERVER_DIED -> "媒體服務器錯誤"
@@ -300,11 +336,6 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
                     }
 
                     showErrorAndFinish(errorMessage)
-                    true
-                }
-
-                setOnInfoListener { mp, what, extra ->
-                    Log.d("VideoPlayer", "MediaPlayer info: what=$what, extra=$extra")
                     true
                 }
 
@@ -329,6 +360,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         Log.d("VideoPlayer", "Showing loading indicator")
         runOnUiThread {
             progressBar.visibility = View.VISIBLE
+            btnClose.visibility = View.GONE
         }
     }
 
@@ -345,13 +377,16 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
             AlertDialog.Builder(this)
                 .setTitle("錯誤")
                 .setMessage(message)
-                .setPositiveButton("確定") { _, _ -> finish() }
+                .setPositiveButton("確定") { _, _ -> exitFullscreenAndFinish() }
                 .show()
         }
     }
 
     private fun cleanup() {
         Log.d("VideoPlayer", "Cleaning up resources")
+        // Remove any pending callbacks
+        handler.removeCallbacksAndMessages(null)
+
         mediaPlayer?.let {
             if (it.isPlaying) {
                 it.stop()
@@ -378,6 +413,9 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         super.onResume()
         Log.d("VideoPlayer", "onResume()")
         partialWatchedStartDate = Date()
+
+        // Resume video if it was playing
+        mediaPlayer?.start()
     }
 
     override fun onDestroy() {
@@ -422,7 +460,7 @@ class VideoPlayer : AppCompatActivity(), SurfaceHolder.Callback {
         AlertDialog.Builder(this)
             .setTitle("離開影片")
             .setMessage("確定要離開影片播放嗎？")
-            .setPositiveButton("確定") { _, _ -> finish() }
+            .setPositiveButton("確定") { _, _ -> exitFullscreenAndFinish() }
             .setNegativeButton("取消", null)
             .show()
     }
