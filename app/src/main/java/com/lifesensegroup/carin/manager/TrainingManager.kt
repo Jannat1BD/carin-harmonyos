@@ -188,13 +188,38 @@ object TrainingManager {
         getTrainingWeek() // This will auto-progress if conditions met
     }
 
-    // ============ FIBER TYPE CALCULATION (UNCHANGED) ============
+    // ============ FIBER TYPE CALCULATION ============
     private fun calculateTargetFibersFor(week: Int): ProfileManager.TargetFibersValues {
-        // ============ TESTING: Change this value to test different fiber types ============
-        // return ProfileManager.TargetFibersValues.Slow    // Shows SLOW personalised videos
-        // return ProfileManager.TargetFibersValues.Fast    // Shows FAST personalised videos
-        return ProfileManager.TargetFibersValues.Both     // Shows BOTH personalised videos
-        // ==================================================================================
+        var lowActivityDuration: Long = 0
+        var mediumHighActivityDuration: Long = 0
+        val sensorStr = ProfileManager.instance.get(ProfileInfo.StringType.SensorType)
+
+        if (sensorStr == "PRO") {
+            DBManager.instance.getCycle(week.toLong())?.takeIf { it.isFinished && didDetectLeaksFor(it.number!!.toInt()) }?.run {
+                for (leak in this.getLeaks()) {
+                    leak.getDuration()?.let { wetTime ->
+                        if (ActivityLevel.isLow(leak.activity!!)) {
+                            lowActivityDuration += wetTime
+                        } else {
+                            mediumHighActivityDuration += wetTime
+                        }
+                    }
+                }
+                return when {
+                    mediumHighActivityDuration > lowActivityDuration -> ProfileManager.TargetFibersValues.Fast
+                    lowActivityDuration > mediumHighActivityDuration -> ProfileManager.TargetFibersValues.Slow
+                    else -> ProfileManager.TargetFibersValues.Both
+                }
+            } ?: run {
+                return calculateTargetFibersFromAnswers()
+            }
+        } else {
+            return calculateTargetFibersFromAnswers() // only check the answer from customer
+        }
+    }
+
+    private fun didDetectLeaksFor(cycle: Int): Boolean {
+        return DBManager.instance.getCycle(cycle.toLong())?.getLeaks()?.isNotEmpty() ?: false
     }
 
     private fun calculateTargetFibersFromAnswers(): ProfileManager.TargetFibersValues {
@@ -238,7 +263,7 @@ object TrainingManager {
     }
 
     fun slowOrFastFibers(): String {
-        val fiberType = calculateTargetFibersFor(0) // Use week 0 for general fiber type
+        val fiberType = calculateTargetFibersFromAnswers()
         return when (fiberType) {
             ProfileManager.TargetFibersValues.Slow -> "slow"
             ProfileManager.TargetFibersValues.Fast -> "fast"
@@ -246,7 +271,7 @@ object TrainingManager {
         }
     }
 
-    // ============ VIDEO EXERCISES LOADING (UNCHANGED) ============
+    // ============ VIDEO EXERCISES LOADING ============
     fun getVideoExercises(getOption: VideosGettingOption): List<VideoExercise> {
         Log.d("TrainingManager", "==========================================")
         Log.d("TrainingManager", "🎬 getVideoExercises() called with option: $getOption")
@@ -642,7 +667,6 @@ object TrainingManager {
         prefs.edit().putString(KEY_WEEK_UNLOCK_TIMES, newUnlockTimes.toString()).apply()
 
         Log.d("TrainingManager", "⏰ Simulated $hours hours passing")
-        Log.d("TrainingManager", getDebugInfo())
     }
 
     /**
