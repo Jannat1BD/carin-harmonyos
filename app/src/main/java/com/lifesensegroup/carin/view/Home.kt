@@ -17,7 +17,6 @@ import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Appl
-import com.lifesensegroup.carin.model.Drink
 import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
@@ -34,6 +33,9 @@ class Home : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // ONLY hide the percentage text, keep the progress donut visible
+        binding.tvProgress.visibility = View.GONE
 
         Utils.askForAccessFineLocationPermission(this)
         NotificationsManager.getInstance().init(Appl.context())
@@ -150,7 +152,6 @@ class Home : AppCompatActivity() {
         binding.btnSync.background = null
 
         binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
-       // binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
 
         binding.btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()) {
@@ -178,13 +179,12 @@ class Home : AppCompatActivity() {
                 Toast.makeText(this@Home, R.string.internet_connection_required, Toast.LENGTH_SHORT).show()
             }
         }
-
-        // Remove the old fab click listener since we're handling it in setFABState()
     }
 
     private fun setProgressChartDefault() {
         binding.progressDonut.progress = 0
-        binding.tvProgress.text = ""
+        // Don't set text since we're hiding it
+        // binding.tvProgress.text = ""
     }
 
     private fun loadLastCycleProgress() {
@@ -199,7 +199,8 @@ class Home : AppCompatActivity() {
         // Calculate progress
         val progress = drinks.sumOf { it.quantity ?: 0L }.toInt()
         binding.progressDonut.progress = progress
-        binding.tvProgress.text = getString(R.string.progress, progress)
+        // Don't set the text since we're hiding the percentage
+        // binding.tvProgress.text = getString(R.string.progress, progress)
     }
 
     private fun setUISyncStatus(txt: String, blink: Boolean) {
