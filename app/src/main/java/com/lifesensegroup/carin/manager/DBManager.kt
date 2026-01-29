@@ -2,13 +2,10 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.enumeration.DrinkType
 import com.lifesensegroup.carin.enumeration.DBEntryType
-import com.lifesensegroup.carin.enumeration.Setting  // Add this import
 import com.lifesensegroup.carin.model.*
 import com.lifesensegroup.carin.util.ObjectBoxManager
 import java.util.*
 import com.lifesensegroup.carin.model.Cycle
-import com.lifesensegroup.carin.manager.CycleManager
-
 
 class DBManager private constructor() {
 
@@ -54,6 +51,7 @@ class DBManager private constructor() {
         ObjectBoxManager.getAllCycles().maxByOrNull { it.startDate?.time ?: 0L }
     }
 
+    // ADD ONLY THIS METHOD - same as old Realm getLastFinishedCycle()
     fun getLastFinishedCycle(): Cycle? {
         return ObjectBoxManager.getLastFinishedCycle()
     }
@@ -166,11 +164,7 @@ class DBManager private constructor() {
         }
     }
 
-    fun getPreviousCycles(): List<Cycle> {
-        val lastCycleNumber = SettingsManager.instance.get(Setting.IntType.LastCycleNumber).toLong()
-        return getCycles().filter { (it.number ?: 0L) < lastCycleNumber }
-    }
-
+    // ADD ONLY THIS METHOD - same as old Realm getCyclesPreviousTo()
     fun getCyclesPreviousTo(cycle: Cycle): List<Cycle> {
         return getCycles().filter { (it.number ?: 0L) < (cycle.number ?: 0L) }
     }

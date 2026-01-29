@@ -8,6 +8,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.util.*
+import com.lifesensegroup.carin.enumeration.Setting
 
 class CycleManager private constructor() {
 
@@ -201,4 +202,15 @@ class CycleManager private constructor() {
             .atZone(ZoneId.systemDefault())
             .toLocalDate()
     }
+
+    fun startNewCycle() {
+        val cycle = createNewCycle()
+
+        // Mark that user has started measuring
+        SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+
+        // Show progress not available for first cycle
+        // The Home screen will detect cycle.number == 1 and show the message
+    }
+
 }

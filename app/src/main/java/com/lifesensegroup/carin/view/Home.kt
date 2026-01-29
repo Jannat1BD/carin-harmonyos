@@ -91,13 +91,17 @@ class Home : AppCompatActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setFABState()
+
+            // Check if user has ever measured
             if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
+                // First time user - show default
                 setProgressChartDefault()
             } else {
                 loadLastCycleProgress()
             }
         }
     }
+
 
     override fun onDestroy() {
         super.onDestroy()
@@ -188,19 +192,50 @@ class Home : AppCompatActivity() {
     }
 
     private fun loadLastCycleProgress() {
-        // Get the last cycle from CycleManager
-        val cycle = CycleManager.instance.getLastCycle() ?: return
+        // Get the last cycle
+        val lastCycle = CycleManager.instance.getLastCycle()
 
-        // Get drinks for this cycle
-        val drinks = cycle.number?.let { cycleNumber ->
-            ObjectBoxManager.getDrinksForCycle(cycleNumber)
-        } ?: emptyList()
+        if (lastCycle == null) {
+            // No cycles yet
+            showProgressNotAvailable()
+            return
+        }
 
-        // Calculate progress
-        val progress = drinks.sumOf { it.quantity ?: 0L }.toInt()
-        binding.progressDonut.progress = progress
-        binding.tvProgress.text = getString(R.string.progress, progress)
+        // Check if it's cycle 1
+        if (lastCycle.number == 1L) {
+            // For cycle 1, show "progress not available" message
+            showProgressNotAvailable()
+            return
+        }
+
+        // For cycle 2+, calculate and show progress
+        val progress = ProgressManager.instance.getProgressToShow()
+        if (progress == null) {
+            showProgressNotAvailable()
+        } else {
+            updateProgressUI(progress)
+        }
     }
+
+
+    private fun showProgressNotAvailable() {
+        runOnUiThread {
+            binding.progressDonut.progress = 0
+            binding.tvProgress.text = getString(R.string.progress_not_available)
+            // Make text smaller if needed
+            binding.tvProgress.textSize = 14f
+        }
+    }
+
+    private fun updateProgressUI(progress: Int) {
+        runOnUiThread {
+            binding.progressDonut.progress = progress
+            binding.tvProgress.text = String.format(getString(R.string.progress), progress)
+            // Reset to normal size
+            binding.tvProgress.textSize = resources.getDimension(R.dimen.progressFontSize)
+        }
+    }
+
 
     private fun setUISyncStatus(txt: String, blink: Boolean) {
         binding.tvSyncStatus.visibility = View.VISIBLE

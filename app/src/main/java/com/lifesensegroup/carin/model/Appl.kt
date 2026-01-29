@@ -48,7 +48,7 @@ class Appl : Application() {
         // Use singleton instance instead of constructor
         CycleManager.instance
         VideoDownloadManager()
-        ProgressManager()
+        ProgressManager.instance
 
         SensorManager.createInstance()
 

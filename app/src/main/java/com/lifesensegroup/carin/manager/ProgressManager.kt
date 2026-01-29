@@ -2,50 +2,51 @@ package com.lifesensegroup.carin.manager
 
 import com.lifesensegroup.carin.model.Cycle
 
-class ProgressManager {
-
-    init {
-        instance = this
-    }
+class ProgressManager private constructor() {
 
     companion object {
         @JvmStatic
-        lateinit var instance: ProgressManager
+        val instance: ProgressManager by lazy { ProgressManager() }
     }
 
-    private val cycles = mutableListOf<Cycle>() // In-memory list to manage cycles
-
-    fun addCycle(cycle: Cycle) {
-        cycles.add(cycle)
-    }
-
+    // EXACTLY same as old Realm calculateProgressFor()
     fun calculateProgressFor(cycle: Cycle): Int {
-        val wetTime = cycle.getWetTime()
+        // For cycle 1, return 0 (no progress to show)
+        if (cycle.number == 1L) return 0
 
-        // Filter out cycles that were completed before the given cycle
-        val previousCycles = cycles.filter { it.number != null && (cycle.number ?: 0L) > it.number!! }
+        val wetTime = cycle.getWetTime()
+        val previousCycles = DBManager.instance.getCyclesPreviousTo(cycle)
 
         if (previousCycles.isEmpty()) return 0
 
         var totalWetTime = previousCycles.sumOf { it.getWetTime() }
+        totalWetTime /= previousCycles.size
 
-        // Avoid division by zero
-        if (totalWetTime == 0L) totalWetTime = 1L
+        if (totalWetTime == 0L) {
+            totalWetTime = 1L
+        }
 
         var progressPercentage = (100 - (wetTime * 100 / totalWetTime)).toInt()
+
         if (progressPercentage < 0) progressPercentage = 0
         if (progressPercentage > 100) progressPercentage = 100
+
         return progressPercentage
     }
 
+    // EXACTLY same as old Realm getProgressToShow()
     fun getProgressToShow(): Int? {
-        val lastFinishedCycle = cycles.filter { it.isFinished && it.number != null }
-            .maxByOrNull { it.number!! }
-            ?: return null
+        val cycle = DBManager.instance.getLastFinishedCycle() ?: return null
 
-        return when (lastFinishedCycle.number) {
-            1L -> null
-            else -> lastFinishedCycle.getProgress()
-        }
+        // For cycle 1, return null (no progress to show)
+        if (cycle.number == 1L) return null
+
+        return cycle.getProgress()
+    }
+
+    // NEW: Simple method to check if progress should be shown
+    fun shouldShowProgress(): Boolean {
+        val lastCycle = DBManager.instance.getLastFinishedCycle() ?: return false
+        return lastCycle.number > 1L  // Show progress only from cycle 2
     }
 }
