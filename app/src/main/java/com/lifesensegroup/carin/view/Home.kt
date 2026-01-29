@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -17,11 +18,12 @@ import com.lifesensegroup.carin.enumeration.MeasuringState
 import com.lifesensegroup.carin.enumeration.Setting
 import com.lifesensegroup.carin.manager.*
 import com.lifesensegroup.carin.model.Appl
-import com.lifesensegroup.carin.model.Drink
 import com.lifesensegroup.carin.util.ObjectBoxManager
 import com.lifesensegroup.carin.util.Utils
 import com.lifesensegroup.carin.view.fragment.QualityOfLifeFragment
 import android.util.Log
+import android.text.Html
+import androidx.core.view.isVisible
 
 class Home : AppCompatActivity() {
 
@@ -43,12 +45,6 @@ class Home : AppCompatActivity() {
 
         setButtonsListeners()
 
-        // Check if already measuring when app starts
-        if (CycleManager.instance.isMeasuring()) {
-            binding.fabStartMeasuring.visibility = View.GONE
-        }
-        binding.btnSync.visibility = View.GONE
-
         binding.fabStartMeasuring.setContent(resources.getString(R.string.start_measuring).uppercase())
         ResourcesCompat.getFont(this, R.font.futura_std_heavy)?.let { font ->
             binding.fabStartMeasuring.setTypeface(font)
@@ -62,23 +58,33 @@ class Home : AppCompatActivity() {
 
         setUISensorConnected()
         CycleManager.instance.finishCyclesIfNeeded()
-
-        // Check and auto-reconnect if needed
-        checkAndReconnectSensorIfNeeded()
-
+        SensorManager.getInstance().setSensorCommunication(false)
         setUISyncStatus("", false)
         setSensorCycleStatus()
 
+        // Sync button visibility - match old logic
+        if (CycleManager.instance.isMeasuring()) {
+            binding.btnSync.visibility = View.INVISIBLE
+        } else {
+            binding.btnSync.visibility = View.VISIBLE
+        }
+
+        // FAB visibility - match old logic
         if (CycleManager.instance.isMeasuring() || SensorManager.getInstance().isConnected) {
             binding.fabStartMeasuring.visibility = View.GONE
         }
-
-        binding.btnSync.visibility = View.GONE
     }
 
     override fun onResume() {
         super.onResume()
         showQualityOfLifeDialogIfNeeded()
+
+        // Sync button visibility - match old logic
+        if (CycleManager.instance.isMeasuring()) {
+            binding.btnSync.visibility = View.INVISIBLE
+        } else {
+            binding.btnSync.visibility = View.VISIBLE
+        }
     }
 
     override fun onStop() {
@@ -91,21 +97,19 @@ class Home : AppCompatActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setFABState()
-
-            // Check if user has ever measured
+            // EXACT COPY from old Realm:
+            // FRA: I set the charts in a default state -> if it's your first time on the start screen there's no data to show
             if (!SettingsManager.instance.get(Setting.BooleanType.HasEverMeasured)) {
-                // First time user - show default
                 setProgressChartDefault()
             } else {
-                loadLastCycleProgress()
+                setProgress()
             }
         }
     }
 
-
     override fun onDestroy() {
         super.onDestroy()
-        ObjectBoxManager.close() // safely close ObjectBox
+        ObjectBoxManager.close()
     }
 
     private fun showQualityOfLifeDialogIfNeeded() {
@@ -134,17 +138,6 @@ class Home : AppCompatActivity() {
         }
     }
 
-    private fun checkAndReconnectSensorIfNeeded() {
-        if (CycleManager.instance.isMeasuring()) {
-            // Check if we have a sensor name saved (sensor was previously paired)
-            val sensorName = SettingsManager.instance.get(Setting.StringType.SensorName)
-            if (sensorName.isNotEmpty() && !SensorManager.getInstance().isConnected) {
-                // Auto-reconnect to sensor when measurement is active
-                SensorManager.getInstance().setSensorCommunication(false)
-            }
-        }
-    }
-
     private fun setButtonsListeners() {
         binding.btnSync.setOnClickListener {
             if (!CycleManager.instance.isMeasuring()) {
@@ -153,28 +146,31 @@ class Home : AppCompatActivity() {
         }
         binding.btnSync.background = null
 
-        binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
-       // binding.btnTutorial.setOnClickListener { startActivity(Intent(this, VideoTutorials::class.java)) }
+        binding.btnSettings.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
 
         binding.btnAddDrink.setOnClickListener {
             if (CycleManager.instance.isMeasuring()) {
                 startActivity(Intent(this, AddDrink::class.java))
             } else {
-                // This should use Utils.customized() method
-                androidx.appcompat.app.AlertDialog.Builder(this)
+                AlertDialog.Builder(this)
                     .setTitle(R.string.not_now)
                     .setMessage(R.string.log_drinks_while_measuring)
                     .setPositiveButton(R.string.got_it) { dialog, _ -> dialog.dismiss() }
                     .show()
-                    .let { dialog ->
-                        // Apply custom styling if you have a customized() extension
-                        // dialog.customized()
-                    }
+                // If you have a .customized() extension, add it here
             }
         }
 
-        binding.btnMeasure.setOnClickListener { startActivity(Intent(this, MeasureActivity::class.java)) }
-        binding.btnCalendar.setOnClickListener { startActivity(Intent(this, CycleCalendar::class.java)) }
+        binding.btnMeasure.setOnClickListener {
+            startActivity(Intent(this, MeasureActivity::class.java))
+        }
+
+        binding.btnCalendar.setOnClickListener {
+            startActivity(Intent(this, CycleCalendar::class.java))
+        }
+
         binding.btnExercise.setOnClickListener {
             if (Utils.isConnectedToInternet(this)) {
                 startActivity(Intent(this, ExercisesActivity::class.java))
@@ -183,135 +179,137 @@ class Home : AppCompatActivity() {
             }
         }
 
-        // Remove the old fab click listener since we're handling it in setFABState()
+        binding.fabStartMeasuring.setOnClickListener {
+            binding.btnSync.visibility = View.INVISIBLE
+            Utils.showStartMeasuringDialog(this@Home)
+        }
     }
 
+    // EXACT COPY from old Realm setProgressChartDefault()
     private fun setProgressChartDefault() {
         binding.progressDonut.progress = 0
         binding.tvProgress.text = ""
     }
 
-    private fun loadLastCycleProgress() {
-        // Get the last cycle
-        val lastCycle = CycleManager.instance.getLastCycle()
-
-        if (lastCycle == null) {
-            // No cycles yet
-            showProgressNotAvailable()
-            return
-        }
-
-        // Check if it's cycle 1
-        if (lastCycle.number == 1L) {
-            // For cycle 1, show "progress not available" message
-            showProgressNotAvailable()
-            return
-        }
-
-        // For cycle 2+, calculate and show progress
-        val progress = ProgressManager.instance.getProgressToShow()
-        if (progress == null) {
-            showProgressNotAvailable()
-        } else {
-            updateProgressUI(progress)
-        }
-    }
-
-
+    // EXACT COPY from old Realm setProgressWillBeAvailableState()
     private fun showProgressNotAvailable() {
-        runOnUiThread {
-            binding.progressDonut.progress = 0
-            binding.tvProgress.text = getString(R.string.progress_not_available)
-            // Make text smaller if needed
-            binding.tvProgress.textSize = 14f
-        }
-    }
+        binding.progressDonut.progress = 0
 
-    private fun updateProgressUI(progress: Int) {
-        runOnUiThread {
-            binding.progressDonut.progress = progress
-            binding.tvProgress.text = String.format(getString(R.string.progress), progress)
-            // Reset to normal size
-            binding.tvProgress.textSize = resources.getDimension(R.dimen.progressFontSize)
-        }
-    }
-
-
-    private fun setUISyncStatus(txt: String, blink: Boolean) {
-        binding.tvSyncStatus.visibility = View.VISIBLE
-        if (blink) {
-            binding.tvSyncStatus.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink))
+        // HTML formatting for superscript
+        val htmlText = getString(R.string.progress_not_available)
+        binding.tvProgress.text = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+            Html.fromHtml(htmlText, Html.FROM_HTML_MODE_COMPACT)
         } else {
-            binding.tvSyncStatus.clearAnimation()
+            Html.fromHtml(htmlText)
         }
-        binding.tvSyncStatus.text = txt
     }
 
+    // EXACT COPY from old Realm setProgress()
+    private fun setProgress() {
+        DBManager.instance.getLastCycle()?.let { cycle ->
+            ProgressManager.instance.getProgressToShow()?.let { progress ->
+                binding.progressDonut.progress = progress
+                binding.tvProgress.text = String.format(getString(R.string.progress), progress)
+            } ?: run {
+                showProgressNotAvailable()
+            }
+        } ?: run {
+            setProgressChartDefault()
+        }
+    }
+
+    // EXACT COPY from old Realm setFABState()
     private fun setFABState() {
         when (CycleManager.instance.getMeasuringState()) {
             MeasuringState.ShouldMeasure -> {
-                binding.fabStartMeasuring.apply {
+                with(binding.fabStartMeasuring) {
                     visibility = View.VISIBLE
                     elevation = 2f
                     setBackgroundButtonColor(resources.getColor(R.color.persianGreen))
-                    setOnClickListener {
-                        // Green button: Show start measuring dialog
-                        Utils.showStartMeasuringDialog(this@Home)
-                    }
+                    setOnClickListener { Utils.showStartMeasuringDialog(this@Home) }
                 }
             }
             MeasuringState.ShouldNotMeasure -> {
-                binding.fabStartMeasuring.apply {
+                with(binding.fabStartMeasuring) {
                     visibility = View.VISIBLE
                     elevation = 0f
                     setBackgroundButtonColor(resources.getColor(R.color.grey226))
-                    setOnClickListener {
-                        // Grey button: Show "should not measure" dialog with "Start Anyway" option
-                        Utils.showShouldNotMeasureDialog(this@Home)
-                    }
+                    setOnClickListener { Utils.showShouldNotMeasureDialog(this@Home) }
                 }
             }
-            MeasuringState.Measuring -> {
-                binding.fabStartMeasuring.visibility = View.GONE
-            }
+            MeasuringState.Measuring -> binding.fabStartMeasuring.visibility = View.GONE
         }
     }
 
+    // EXACT COPY from old Realm setConnectionStatusBroadcastReceiver()
     private fun setConnectionStatusBroadcastReceiver() {
         connectionStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 setUISensorConnected()
             }
         }
-        val intentFilter = IntentFilter(Broadcast.CONNECTION_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(connectionStatusBroadcastReceiver!!, intentFilter)
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(Broadcast.CONNECTION_STATUS_CHANGED.name)
+        LocalBroadcastManager.getInstance(this).registerReceiver(connectionStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
     }
 
+    // EXACT COPY from old Realm setUISensorConnected()
     private fun setUISensorConnected() {
-        val isConnected = SensorManager.getInstance().isConnected
-        Log.d("HOME_DEBUG", "Sensor connected: $isConnected")
-        binding.imgConnected.visibility = if (isConnected) View.VISIBLE else View.INVISIBLE
+        if (SensorManager.getInstance().isConnected) {
+            binding.imgConnected.visibility = View.VISIBLE
+        } else {
+            binding.imgConnected.visibility = View.INVISIBLE
+        }
     }
 
+    // EXACT COPY from old Realm setSyncStatusBroadcastReceiver()
     private fun setSyncStatusBroadcastReceiver() {
         syncStatusBroadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
-                val eventInfo = intent?.getStringExtra("eventInfo").toString()
-                val txt = when (eventInfo) {
-                    "looking for sensors" -> getString(R.string.looking_for_sensors)
-                    "synchronizing_with_the_sensor" -> getString(R.string.synchronizing_with_the_sensor)
-                    else -> eventInfo
+                var blink = true
+                var txt = ""
+                txt = intent?.getStringExtra("eventInfo").toString()
+
+                if (txt == "looking for sensors")
+                    txt = getString(R.string.looking_for_sensors)
+                if (txt == "synchronizing_with_the_sensor")
+                    txt = getString(R.string.synchronizing_with_the_sensor)
+                if (txt == "lasttimesynced") {
+                    blink = false
+                    SettingsManager.instance.set(Setting.DateType.LastTimeDidSensorSync, java.util.Date())
+
+                    // Old logic commented out - keeping exact copy
+                    /*
+                    txt = SettingsManager.instance.get(Setting.DateType.LastTimeDidSensorSync)?.let { date ->
+                        Date().offsetFrom(date)?.let { dateComponent ->
+                            String.format(resources.getString(R.string.last_time_synced), dateComponent.value, dateComponent.timeUnit)
+                        }
+                    } ?: resources.getString(R.string.never_linked)
+                    */
+
+                    // Temporary fix from old code
+                    val date = java.util.Date()
+                    txt = String.format(resources.getString(R.string.last_time_synced), 1, "sec")
                 }
-                setUISyncStatus(txt, eventInfo != "lasttimesynced")
+                setUISyncStatus(txt, blink)
             }
         }
-        val intentFilter = IntentFilter(Broadcast.SYNCING_STATUS_CHANGED.name)
-        LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver!!, intentFilter)
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(Broadcast.SYNCING_STATUS_CHANGED.name)
+        LocalBroadcastManager.getInstance(this).registerReceiver(syncStatusBroadcastReceiver as BroadcastReceiver, intentFilter)
     }
 
-    object InMemoryStore {
-        var currentCycleProgress: Int? = null
-        var hasEverMeasured: Boolean = false
-        var currentCycleNumber: Int? = null
+    // EXACT COPY from old Realm setUISyncStatus()
+    private fun setUISyncStatus(txt: String, blink: Boolean) {
+        binding.tvSyncStatus.visibility = View.VISIBLE
+
+        if (blink) {
+            val blinkAnimation = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.blink)
+            binding.tvSyncStatus.startAnimation(blinkAnimation)
+        } else {
+            binding.tvSyncStatus.clearAnimation()
+        }
+
+        binding.tvSyncStatus.text = txt
     }
 }
