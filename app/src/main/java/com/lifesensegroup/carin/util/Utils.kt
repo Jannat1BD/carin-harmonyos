@@ -256,13 +256,17 @@ object Utils {
         return file.exists()
     }
 
-
     fun showStartSyncDialog(activity: Activity) {
         if (!SettingsManager.instance.get(Setting.StringType.SensorName).isBlank()) {
             AlertDialog.Builder(activity)
                 .setTitle("start sync")
                 .setMessage("get all the events from the sensor hardware")
-                .setPositiveButton(R.string.start) { _,_ -> SensorManager.getInstance().startSync() }
+                .setPositiveButton(R.string.start) { _,_ ->
+                    // NEW: Use safe Bluetooth wrapper
+                    BluetoothUtils.safeBluetoothOperation(activity) {
+                        SensorManager.getInstance().startSync()
+                    }
+                }
                 .setNegativeButton(R.string.cancel) { dialog,_ -> dialog.dismiss() }
                 .show()
                 .customized()
@@ -284,6 +288,8 @@ object Utils {
         }
     }
 
+
+
     fun getDateApproximatedToHourFrom(date: Date) : Date { val dateTime = DateTime(date)
         val year = dateTime.year().get()
         val month = dateTime.monthOfYear().get()
@@ -301,16 +307,19 @@ object Utils {
                 .setTitle(R.string.start_measuring)
                 .setMessage(R.string.start_measuring_details)
                 .setPositiveButton(R.string.start) { _, _ ->
-                    // Create cycle first
-                    val newCycle = CycleManager.instance.createNewCycle()
-                    val cycleNumber = (newCycle.number ?: 1L).toInt()
+                    // NEW: Use safe Bluetooth wrapper
+                    BluetoothUtils.safeBluetoothOperation(activity) {
+                        // Create cycle first
+                        val newCycle = CycleManager.instance.createNewCycle()
+                        val cycleNumber = (newCycle.number ?: 1L).toInt()
 
-                    // Update settings
-                    SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
-                    SettingsManager.instance.set(Setting.IntType.LastCycleNumber, cycleNumber)
+                        // Update settings
+                        SettingsManager.instance.set(Setting.BooleanType.HasEverMeasured, true)
+                        SettingsManager.instance.set(Setting.IntType.LastCycleNumber, cycleNumber)
 
-                    // Then call SensorManager
-                    SensorManager.getInstance().startMeasure()
+                        // Then call SensorManager
+                        SensorManager.getInstance().startMeasure()
+                    }
                 }
                 .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 .show()
@@ -325,13 +334,18 @@ object Utils {
                     activity.startActivity(i)
                 }
                 .setNegativeButton(R.string.start_without_sensor) { _, _ ->
-                    SensorManager.getInstance().startMeasure()
+                    // NEW: Use safe Bluetooth wrapper
+                    BluetoothUtils.safeBluetoothOperation(activity) {
+                        SensorManager.getInstance().startMeasure()
+                    }
                 }
                 .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 .show()
                 .customized()
         }
     }
+
+
 
 
     fun checkIfAppFirstTimeInstalled() : Boolean {
@@ -343,6 +357,7 @@ object Utils {
         }
         return appFirstTimeInstalled
     }
+
 
     fun checkIfAppUpdated(){
         val lastSavedAppBuild = SettingsManager.instance.get(Setting.IntType.LastSavedAppBuild)

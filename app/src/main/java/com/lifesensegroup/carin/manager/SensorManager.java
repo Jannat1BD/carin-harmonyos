@@ -16,6 +16,7 @@ import android.content.IntentFilter;
 import androidx.appcompat.app.AlertDialog;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
+import android.widget.Toast;
 
 import com.lifesensegroup.carin.R;
 import com.lifesensegroup.carin.enumeration.DBEntryType;
@@ -108,6 +109,28 @@ public class SensorManager {
 
     private int currentEventFromSensor = 0;
     private boolean onlySyncNoMeasurering = false;
+
+    // NEW: Helper method to check Bluetooth before operations
+    private boolean checkBluetoothBeforeOperation() {
+        if (bluetoothAdapter == null) {
+            Log.e(TAG, "Device doesn't support Bluetooth");
+            return false;
+        }
+
+        if (!bluetoothAdapter.isEnabled()) {
+            Log.e(TAG, "Bluetooth is disabled");
+            // Show toast on UI thread
+            if (context instanceof android.app.Activity) {
+                ((android.app.Activity) context).runOnUiThread(() -> {
+                    Toast.makeText(context,
+                            "Please enable Bluetooth first",
+                            Toast.LENGTH_LONG).show();
+                });
+            }
+            return false;
+        }
+        return true;
+    }
 
     public void setTestMode() {
         SensorManagerExternals.INSTANCE.enableTestMode();
@@ -475,6 +498,10 @@ public class SensorManager {
     }
 
     public void connectToMySensor(){
+        // NEW: Add Bluetooth check
+        if (!checkBluetoothBeforeOperation()) {
+            return;
+        }
         retrievePairedSensor();
     }
 
@@ -514,7 +541,12 @@ public class SensorManager {
         }
     }
 
-    public void setSensorCommunication(Boolean skipMeasureringCheck){
+    public void setSensorCommunication(Boolean skipMeasureringCheck) {
+        // NEW: Add Bluetooth check
+        if (!checkBluetoothBeforeOperation()) {
+            return;
+        }
+
         if (skipMeasureringCheck)
             onlySyncNoMeasurering = true;
         else
@@ -522,7 +554,7 @@ public class SensorManager {
 
         if(!SettingsManager.getInstance().get(Setting.StringType.SensorName).equals("")){
             // FRA: If I'm in a measuring day, I connect to my sensor
-         //   if(CycleManager.instance.isMeasuring() || skipMeasureringCheck == true){
+            //   if(CycleManager.instance.isMeasuring() || skipMeasureringCheck == true){
             if(CycleManager.Companion.getInstance().isMeasuring() || skipMeasureringCheck == true){
                 if(!isConnected()){
                     if (bluetoothAdapter != null) {
@@ -679,6 +711,11 @@ public class SensorManager {
     }
 
     public void startSync() {
+        // NEW: Add Bluetooth check
+        if (!checkBluetoothBeforeOperation()) {
+            return;
+        }
+
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
 
         SettingsManager.getInstance().set(Setting.IntType.ExpectedEvent, 1);
@@ -695,6 +732,11 @@ public class SensorManager {
     }
 
     public void startMeasure() {
+        // NEW: Add Bluetooth check
+        if (!checkBluetoothBeforeOperation()) {
+            return;
+        }
+
         SettingsManager.getInstance().increaseLastCycleNumber();
         int measuringDayNumber = SettingsManager.getInstance().get(Setting.IntType.LastCycleNumber);
         // DBManager.instance.createCycle(measuringDayNumber, new Date());
@@ -718,6 +760,11 @@ public class SensorManager {
     }
 
     public void tryToUpdateSensorFirmware(UpdateAlert alertForProgressFeedback) {
+        // NEW: Add Bluetooth check
+        if (!checkBluetoothBeforeOperation()) {
+            return;
+        }
+
         if (bluetoothAdapter != null) {
             sendGoToFirmwareUpdate = 1;
             alertForSensorFirmwareUpdateProgress = alertForProgressFeedback;

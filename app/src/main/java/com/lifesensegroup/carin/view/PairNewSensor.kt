@@ -54,7 +54,8 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             arrayOf(
                 Manifest.permission.BLUETOOTH_SCAN,
-                Manifest.permission.BLUETOOTH_CONNECT
+                Manifest.permission.BLUETOOTH_CONNECT,
+                Manifest.permission.ACCESS_FINE_LOCATION // Still needed for older compatibility
             )
         } else {
             arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -66,7 +67,8 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         binding = ActivityPairNewSensorBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        BluetoothUtils.askToTurnOnBluetoothIfNeeded(this)
+        // FIX: Don't call BluetoothUtils.askToTurnOnBluetoothIfNeeded here
+        // It might crash if permissions are not granted
 
         comingFromQuestions = intent.getBooleanExtra(EXTRA_COMING_FROM_QUESTIONS, false)
         shouldConnectAfterClosing = intent.getBooleanExtra(EXTRA_SHOULD_CONNECT_AFTER_CLOSING, false)
@@ -88,7 +90,24 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
 
         hideScanningUI()
         disableConnectButton()
-        shouldStartDiscovery()
+
+        // FIX: Don't call shouldStartDiscovery() directly in onCreate
+        // Check permissions first
+        checkAndRequestBluetoothPermissionsBeforeStart()
+    }
+
+    private fun checkAndRequestBluetoothPermissionsBeforeStart() {
+        val missing = requiredPermissions.filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+
+        if (missing.isNotEmpty()) {
+            // Request permissions first
+            ActivityCompat.requestPermissions(this, missing.toTypedArray(), PERMISSION_REQUEST_CODE)
+        } else {
+            // Permissions granted, now check Bluetooth
+            shouldStartDiscovery()
+        }
     }
 
     private fun hideScanningUI() {
@@ -123,10 +142,42 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
         }
 
         if (!bluetoothAdapter!!.isEnabled) {
-            startActivityForResult(
-                Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE),
-                RequestCode.ENABLE_BLUETOOTH.value
-            )
+            // FIX: Check permissions before trying to enable Bluetooth
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (ActivityCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.BLUETOOTH_CONNECT
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    // Request permission first
+                    ActivityCompat.requestPermissions(
+                        this,
+                        arrayOf(Manifest.permission.BLUETOOTH_CONNECT),
+                        RequestCode.ENABLE_BLUETOOTH.value
+                    )
+                    return
+                }
+            }
+
+            // FIX: Wrap in try-catch to prevent crash
+            try {
+                val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
+                startActivityForResult(enableBtIntent, RequestCode.ENABLE_BLUETOOTH.value)
+            } catch (e: SecurityException) {
+                // Handle permission error gracefully
+                Toast.makeText(this,
+                    "Please grant Bluetooth permission in app settings",
+                    Toast.LENGTH_LONG).show()
+
+                // Open app settings so user can grant permission
+                val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                intent.data = android.net.Uri.parse("package:$packageName")
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this,
+                    "Failed to open Bluetooth settings: ${e.message}",
+                    Toast.LENGTH_SHORT).show()
+            }
             return
         }
 
@@ -155,6 +206,7 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
 
         if (requestCode == PERMISSION_REQUEST_CODE) {
             if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+                // Permissions granted, now try to start discovery
                 shouldStartDiscovery()
             } else {
                 Toast.makeText(this, "Bluetooth permissions are required to scan devices", Toast.LENGTH_SHORT).show()
@@ -166,6 +218,35 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
                 } else {
                     finish()
                 }
+            }
+        } else if (requestCode == RequestCode.ENABLE_BLUETOOTH.value) {
+            // Handle Bluetooth connect permission result
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission granted, try to enable Bluetooth
+                try {
+                    val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
+                    startActivityForResult(enableBtIntent, RequestCode.ENABLE_BLUETOOTH.value)
+                } catch (e: Exception) {
+                    Toast.makeText(this, "Failed to enable Bluetooth", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(this, "Bluetooth permission required", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == RequestCode.ENABLE_BLUETOOTH.value) {
+            if (resultCode == Activity.RESULT_OK) {
+                // Bluetooth enabled, start discovery
+                if (packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+                    SensorDiscoveryManager.getInstance(this).stopDiscovery()
+                    SensorDiscoveryManager.getInstance(this).shouldStartDiscovery()
+                }
+            } else {
+                Toast.makeText(this, "Bluetooth is required to pair sensors", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -226,7 +307,12 @@ class PairNewSensor : AppCompatActivity(), SensorDiscovererDelegate, SensorBlink
             startActivity(intent)
         }
         if (shouldConnectAfterClosing && SettingsManager.instance.get(Setting.StringType.SensorName).isNotBlank()) {
-            SensorManager.getInstance().startMeasure()
+            // FIX: Use safe Bluetooth operation
+            if (BluetoothUtils.isBluetoothEnabled(this)) {
+                SensorManager.getInstance().startMeasure()
+            } else {
+                Toast.makeText(this, "Please enable Bluetooth to start measuring", Toast.LENGTH_LONG).show()
+            }
         }
     }
 
